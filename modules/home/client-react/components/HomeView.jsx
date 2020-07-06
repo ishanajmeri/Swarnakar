@@ -6,13 +6,14 @@ import { PageLayout } from '@gqlapp/look-client-react';
 // import settings from '@gqlapp/config';
 import { enquireScreen } from 'enquire-js';
 
-import Banner0 from './AntdLanding/Banner0';
+import Banner1 from './components/Banner1';
 
-import Content5 from './AntdLanding/Content5';
-
-import Feature0 from './AntdLanding/Feature0';
-
-import Feature3 from './AntdLanding/Feature3';
+import FeaturedListing from './components/FeaturedListing';
+import NewArrivalListing from './components/NewArrivalListing';
+import Feature0 from './components/Feature0';
+import Feature1 from './components/Feature1';
+import Feature2 from './components/Feature2';
+import MidBanner from './components/MidBanner';
 
 let isMobile;
 enquireScreen(b => {
@@ -52,10 +53,13 @@ export default class HomeView extends React.Component {
     //   />
     // );
     const children = [
-      <Banner0 id="Banner0_0" key="Banner0_0" isMobile={this.state.isMobile} />,
+      <Banner1 id="Banner1_0" key="Banner1_0" isMobile={this.state.isMobile} />,
       <Feature0 id="Feature0_0" key="Feature0_0" isMobile={this.state.isMobile} />,
-      <Content5 id="Content5_0" key="Content5_0" isMobile={this.state.isMobile} />,
-      <Feature3 id="Feature3_0" key="Feature3_0" isMobile={this.state.isMobile} />
+      <Feature2 id="Feature2_0" key="Feature2_0" isMobile={this.state.isMobile} />,
+      <FeaturedListing id="FeaturedListing_0" key="FeaturedListing_0" isMobile={this.state.isMobile} />,
+      <Feature1 id="Feature1_0" key="Feature1_0" isMobile={this.state.isMobile} />,
+      <NewArrivalListing id="NewArrivalListing_0" key="NewArrivalListing_0" isMobile={this.state.isMobile} />,
+      <MidBanner id="MidBanner_0" key="MidBanner_0" isMobile={this.state.isMobile} />,
     ];
     return (
       <PageLayout type="home">
