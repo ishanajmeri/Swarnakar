@@ -2,7 +2,7 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import { Col as ADCol } from 'antd';
 
-const Col = ({ children, xs, md, ...props }) => {
+const Col = ({ children, ...props }) => {
   return <ADCol {...props}>{children}</ADCol>;
 };
 

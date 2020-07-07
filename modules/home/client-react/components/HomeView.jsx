@@ -14,6 +14,10 @@ import Feature0 from './components/Feature0';
 import Feature1 from './components/Feature1';
 import Feature2 from './components/Feature2';
 import MidBanner from './components/MidBanner';
+import YVideo from './components/YVideo';
+import WhyUs from './components/WhyUs';
+import Affiliation from './components/Affiliation';
+import Location from './components/Location';
 
 let isMobile;
 enquireScreen(b => {
@@ -60,6 +64,10 @@ export default class HomeView extends React.Component {
       <Feature1 id="Feature1_0" key="Feature1_0" isMobile={this.state.isMobile} />,
       <NewArrivalListing id="NewArrivalListing_0" key="NewArrivalListing_0" isMobile={this.state.isMobile} />,
       <MidBanner id="MidBanner_0" key="MidBanner_0" isMobile={this.state.isMobile} />,
+      <YVideo id="YVideo_0" key="YVideo_0" isMobile={this.state.isMobile} />,
+      <WhyUs id="WhyUs_0" key="WhyUs_0" isMobile={this.state.isMobile} />,
+      <Affiliation id="Affiliation_0" key="Affiliation_0" isMobile={this.state.isMobile} />,
+      <Location id="Location_0" key="Location_0" isMobile={this.state.isMobile} />,
     ];
     return (
       <PageLayout type="home">

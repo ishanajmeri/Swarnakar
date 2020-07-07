@@ -50,7 +50,6 @@
 //Carousel
 
 .carousel-arrow {
-  background: rgba(white, 0.7);
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -62,20 +61,22 @@
   font-size: 50px;
 }
 
-.carousel-arrow:hover {
-  background: rgba(white, 0.5);
-}
-.carousel-arrow:active {
-  background: rgba(white, 0.1);
-  // font-size: 44px;
-  // transform: translateY(3px);
-}
 .carousel-arrow-icon {
+  background: rgba(white, 0.7);
+
   padding: 30px 0px;
   height:100px;
   width: 50px;
   font-size: inherit;
-  background: transparent;
+  // background: transparent;
+}
+.carousel-arrow-icon:hover {
+  background: rgba(white, 0.5);
+}
+.carousel-arrow-icon:active {
+  background: rgba(white, 0.1);
+  // font-size: 44px;
+  // transform: translateY(3px);
 }
 
 .carousel-arrow-left {

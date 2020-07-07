@@ -4,6 +4,7 @@ import QueueAnim from 'rc-queue-anim';
 import TweenOne, { TweenOneGroup } from 'rc-tween-one';
 import BannerAnim, { Element } from 'rc-banner-anim';
 import { isImg } from './utils';
+import {SlickCarousel} from '@gqlapp/look-client-react';
 import 'rc-banner-anim/assets/index.css';
 
 const { BgElement } = Element;
@@ -16,7 +17,7 @@ const Banner10DataSource = {
         name: 'elem0',
         BannerElement: { className: 'banner-user-elem' },
         textWrapper: { className: 'current-banner1-text-wrapper' },
-        bg: { className: 'bg bg0' },
+        bg: { className: 'bg bg0', image:'https://rashiratanjaipur.net/media/wysiwyg/Banner/pmkkgems.jpg' },
         title: {
           className: 'current-banner1-title',
           children: 'https://zos.alipayobjects.com/rmsportal/HqnZZjBjWRbjyMr.png'
@@ -31,7 +32,7 @@ const Banner10DataSource = {
         name: 'elem1',
         BannerElement: { className: 'banner-user-elem' },
         textWrapper: { className: 'current-banner1-text-wrapper' },
-        bg: { className: 'bg bg1' },
+        bg: { className: 'bg bg1', image:'https://rashiratanjaipur.net/media/wysiwyg/Banner/pmkkgems_jewellery-compressor.jpg' },
         title: {
           className: 'current-banner1-title',
           children: 'https://zos.alipayobjects.com/rmsportal/HqnZZjBjWRbjyMr.png'
@@ -46,7 +47,37 @@ const Banner10DataSource = {
         name: 'elem2',
         BannerElement: { className: 'banner-user-elem' },
         textWrapper: { className: 'current-banner1-text-wrapper' },
-        bg: { className: 'bg bg1' },
+        bg: { className: 'bg bg2', image:'https://rashiratanjaipur.net/media/wysiwyg/Banner/Gemstone_recommendation-_PMKK_GEMS.jpg' },
+        title: {
+          className: 'current-banner1-title',
+          children: 'https://zos.alipayobjects.com/rmsportal/HqnZZjBjWRbjyMr.png'
+        },
+        content: {
+          className: 'current-banner1-content',
+          children: '一个高效的页面动画解决方案'
+        },
+        button: { className: 'current-banner1-button', children: 'Learn More' }
+      },
+      {
+        name: 'elem2',
+        BannerElement: { className: 'banner-user-elem' },
+        textWrapper: { className: 'current-banner1-text-wrapper' },
+        bg: { className: 'bg bg3', image:'https://rashiratanjaipur.net/media/wysiwyg/savan_banner.jpg' },
+        title: {
+          className: 'current-banner1-title',
+          children: 'https://zos.alipayobjects.com/rmsportal/HqnZZjBjWRbjyMr.png'
+        },
+        content: {
+          className: 'current-banner1-content',
+          children: '一个高效的页面动画解决方案'
+        },
+        button: { className: 'current-banner1-button', children: 'Learn More' }
+      },
+      {
+        name: 'elem2',
+        BannerElement: { className: 'banner-user-elem' },
+        textWrapper: { className: 'current-banner1-text-wrapper' },
+        bg: { className: 'bg bg4', image:'https://rashiratanjaipur.net/media/wysiwyg/Banner/banner_-_pmkkgems.jpg' },
         title: {
           className: 'current-banner1-title',
           children: 'https://zos.alipayobjects.com/rmsportal/HqnZZjBjWRbjyMr.png'
@@ -61,6 +92,14 @@ const Banner10DataSource = {
   }
 };
 
+const ItemComponent = (props)=>{
+  return(
+    <div>
+      <img src={props.item.bg.image} alt="" width='100%'/>
+    </div>
+  )
+}
+
 class Banner extends React.PureComponent {
   render() {
     const { ...props } = this.props;
@@ -73,8 +112,10 @@ class Banner extends React.PureComponent {
       const { bg, textWrapper, title, content, button } = item;
       return (
         <Element key={i.toString()} {...elem} prefixCls={elemClassName}>
-          <BgElement key="bg" {...bg} />
-          <QueueAnim type={['bottom', 'top']} delay={200} key="text" {...textWrapper}>
+          <BgElement key="bg" className={bg.className} style={{height:'fit-content'}}>
+            <img src={bg.image} alt="" width='100%'/>
+          </BgElement>
+          {/* <QueueAnim type={['bottom', 'top']} delay={200} key="text" {...textWrapper}>
             <div key="logo" {...title}>
               {typeof title.children === 'string' && title.children.match(isImg) ? (
                 <img src={title.children} width="100%" alt="img" />
@@ -88,20 +129,46 @@ class Banner extends React.PureComponent {
             <Button ghost key="button" {...button}>
               {button.children}
             </Button>
-          </QueueAnim>
+          </QueueAnim> */}
         </Element>
       );
     });
+    const itemLength = dataSource.BannerAnim.children.length;
+    const carouselSettings = itemLength => {
+      return {
+        className: "slider variable-width",
+        // centerMode: true,
+        autoplay: false,
+        easing: 1000,
+        infinite: true,
+        speed: 500,
+        slidesToShow: 1,
+        slidesToScroll: 1,
+        swipeToSlide: true,
+
+        arrows: true,
+        dots: true,
+        
+      };
+    };
     return (
       <div {...props} {...dataSource.wrapper}>
         <TweenOneGroup key="bannerGroup" enter={{ opacity: 0, type: 'from' }} leave={{ opacity: 0 }} component="">
           <div className="current-banner1-wrapper" key="wrapper">
-            <BannerAnim key="BannerAnim" {...dataSource.BannerAnim}>
+            {/* <BannerAnim key="BannerAnim" {...dataSource.BannerAnim}>
               {childrenToRender}
-            </BannerAnim>
+            </BannerAnim> */}
+            <SlickCarousel
+            Compo={ItemComponent}
+            settings={carouselSettings(itemLength)}
+            data={dataSource.BannerAnim.children}
+            height={'fit-content'}
+            // node={true}
+            componentStyle={{ width: '100%' }}
+          />
           </div>
         </TweenOneGroup>
-        <TweenOne
+        {/* <TweenOne
           animation={{
             y: '-=20',
             yoyo: true,
@@ -113,7 +180,7 @@ class Banner extends React.PureComponent {
           key="icon"
         >
           <Icon type="down" />
-        </TweenOne>
+        </TweenOne> */}
       </div>
     );
   }
