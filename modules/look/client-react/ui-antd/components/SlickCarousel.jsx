@@ -109,7 +109,7 @@ export default class Carousel extends React.Component {
           <div className="carousel-arrow carousel-arrow-left" onClick={prevSlide}>
             <Icon type="left" className="carousel-arrow-icon" />
           </div>
-          <ADCarousel ref={node => (this.carousel = node)} {...this.props.settings || status} style={{margin:'40px 0'}}>
+          <ADCarousel ref={node => (this.carousel = node)} {...this.props.settings || status}>
             {this.props.data.map((item, key) => (
               <Compo componentStyle={this.props.componentStyle} item={this.props.node ? item.node: item} key={key} />
             ))}
