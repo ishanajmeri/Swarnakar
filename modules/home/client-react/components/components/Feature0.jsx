@@ -13,16 +13,16 @@ const Feature00DataSource = {
   titleWrapper: {
     className: 'title-wrapper',
     children: [
-      {
-        name: 'title',
-        className: 'title-text',
-        children: (
-          <>
-            产品与服务
-            {/* <div className="home-underline"></div> */}
-          </>
-        )
-      }
+      // {
+      //   name: 'title',
+      //   className: 'title-text',
+      //   children: (
+      //     <>
+      //       产品与服务
+      //       {/* <div className="home-underline"></div> */}
+      //     </>
+      //   )
+      // }
     ]
   },
   childWrapper: {
@@ -39,14 +39,8 @@ const Feature00DataSource = {
             {
               name: 'image',
               className: 'current-content0-block-icon',
-              children: 'https://zos.alipayobjects.com/rmsportal/WBnVOjtIlGWbzyQivuyq.png'
-            },
-            {
-              name: 'title',
-              className: 'current-content0-block-title',
-              children: '一站式业务接入'
-            },
-            { name: 'content', children: '支付、结算、核算接入产品效率翻四倍' }
+              children: 'https://rashiratanjaipur.net/media/wysiwyg/Blue_Sapphire.JPG'
+            }
           ]
         }
       },
@@ -61,16 +55,7 @@ const Feature00DataSource = {
             {
               name: 'image',
               className: 'current-content0-block-icon',
-              children: 'https://zos.alipayobjects.com/rmsportal/YPMsLQuCEXtuEkmXTTdk.png'
-            },
-            {
-              name: 'title',
-              className: 'current-content0-block-title',
-              children: '一站式事中风险监控'
-            },
-            {
-              name: 'content',
-              children: '在所有需求配置环节事前风险控制和质量控制能力'
+              children: 'https://rashiratanjaipur.net/media/wysiwyg/Ruby.JPG'
             }
           ]
         }
@@ -86,16 +71,7 @@ const Feature00DataSource = {
             {
               name: 'image',
               className: 'current-content0-block-icon',
-              children: 'https://zos.alipayobjects.com/rmsportal/EkXWVvAaFJKCzhMmQYiX.png'
-            },
-            {
-              name: 'title',
-              className: 'current-content0-block-title',
-              children: '一站式数据运营'
-            },
-            {
-              name: 'content',
-              children: '沉淀产品接入效率和运营小二工作效率数据'
+              children: 'https://rashiratanjaipur.net/media/wysiwyg/opal.JPG'
             }
           ]
         }
@@ -111,16 +87,7 @@ const Feature00DataSource = {
             {
               name: 'image',
               className: 'current-content0-block-icon',
-              children: 'https://zos.alipayobjects.com/rmsportal/EkXWVvAaFJKCzhMmQYiX.png'
-            },
-            {
-              name: 'title',
-              className: 'current-content0-block-title',
-              children: '一站式数据运营'
-            },
-            {
-              name: 'content',
-              children: '沉淀产品接入效率和运营小二工作效率数据'
+              children: 'https://rashiratanjaipur.net/media/wysiwyg/Yellow_Sapphire.JPG'
             }
           ]
         }
@@ -136,16 +103,7 @@ const Feature00DataSource = {
             {
               name: 'image',
               className: 'current-content0-block-icon',
-              children: 'https://zos.alipayobjects.com/rmsportal/EkXWVvAaFJKCzhMmQYiX.png'
-            },
-            {
-              name: 'title',
-              className: 'current-content0-block-title',
-              children: '一站式数据运营'
-            },
-            {
-              name: 'content',
-              children: '沉淀产品接入效率和运营小二工作效率数据'
+              children: 'https://rashiratanjaipur.net/media/wysiwyg/home_page/Blank.jpg'
             }
           ]
         }
@@ -161,16 +119,7 @@ const Feature00DataSource = {
             {
               name: 'image',
               className: 'current-content0-block-icon',
-              children: 'https://zos.alipayobjects.com/rmsportal/EkXWVvAaFJKCzhMmQYiX.png'
-            },
-            {
-              name: 'title',
-              className: 'current-content0-block-title',
-              children: '一站式数据运营'
-            },
-            {
-              name: 'content',
-              children: '沉淀产品接入效率和运营小二工作效率数据'
+              children: 'https://rashiratanjaipur.net/media/wysiwyg/emerald.jpg'
             }
           ]
         }
@@ -188,7 +137,7 @@ class Content extends React.PureComponent {
     return (
       <div {...props} {...wrapper}>
         <div {...page}>
-          <div {...titleWrapper}>{titleWrapper.children.map(getChildrenToRender)}</div>
+          {/* <div {...titleWrapper}>{titleWrapper.children.map(getChildrenToRender)}</div> */}
           <OverPack {...overPackData}>
             <QueueAnim type="bottom" key="block" leaveReverse component={Row} componentProps={childWrapper}>
               {childWrapper.children.map((block, i) => {

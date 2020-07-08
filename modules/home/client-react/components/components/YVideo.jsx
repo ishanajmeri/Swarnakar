@@ -1,5 +1,5 @@
 import React from "react";
-import { Row, Col } from "antd";
+import { Row, Col, SlickCarousel } from "@gqlapp/look-client-react";
 import { TweenOneGroup } from "rc-tween-one";
 import OverPack from "rc-scroll-anim/lib/ScrollOverPack";
 import { getChildrenToRender } from "./utils";
@@ -31,8 +31,7 @@ const Content50DataSource = {
         children: {
           wrapper: { className: "yvideo-content5-block-content" },
           img: {
-            children:
-            "https://www.youtube.com/embed/RcZATf3Lmb0",
+            children: "https://www.youtube.com/embed/RcZATf3Lmb0",
           },
           content: { children: "Ant Design" },
         },
@@ -45,8 +44,7 @@ const Content50DataSource = {
         children: {
           wrapper: { className: "yvideo-content5-block-content" },
           img: {
-            children:
-            "https://www.youtube.com/embed/RcZATf3Lmb0",
+            children: "https://www.youtube.com/embed/RcZATf3Lmb0",
           },
           content: { children: "Ant Motion" },
         },
@@ -59,8 +57,7 @@ const Content50DataSource = {
         children: {
           wrapper: { className: "yvideo-content5-block-content" },
           img: {
-            children:
-            "https://www.youtube.com/embed/RcZATf3Lmb0",
+            children: "https://www.youtube.com/embed/RcZATf3Lmb0",
           },
           content: { children: "Ant Design" },
         },
@@ -73,8 +70,7 @@ const Content50DataSource = {
         children: {
           wrapper: { className: "yvideo-content5-block-content" },
           img: {
-            children:
-            "https://www.youtube.com/embed/RcZATf3Lmb0",
+            children: "https://www.youtube.com/embed/RcZATf3Lmb0",
           },
           content: { children: "Ant Motion" },
         },
@@ -83,30 +79,43 @@ const Content50DataSource = {
   },
 };
 
-class Content5 extends React.PureComponent {
-  getChildrenToRender = (data) =>
-    data.map((item) => {
-      return (
-        <Col key={item.name} {...item}>
-          <iframe
-            width="100%"
-            height="300"
-            src={item.children.img.children}
-            frameborder="0"
-            allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture"
-            allowfullscreen
-          ></iframe>
-        </Col>
-      );
-    });
+const ItemComponent = (props) => {
+  return (
+    <div style={props.componentStyle}>
+      <iframe
+        width="100%"
+        height="300"
+        src={props.item.children.img.children}
+        frameborder="0"
+        allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture"
+        allowfullscreen
+      ></iframe>
+    </div>
+  );
+};
 
+class Content5 extends React.PureComponent {
   render() {
     const { ...props } = this.props;
     const dataSource = Content50DataSource;
     delete props.isMobile;
-    const childrenToRender = this.getChildrenToRender(
-      dataSource.block.children
-    );
+    const itemLength = dataSource.block.children.length;
+    const carouselSettings = (itemLength) => {
+      return {
+        className: "slider variable-width",
+        // centerMode: true,
+        autoplay: false,
+        easing: 1000,
+        infinite: true,
+        speed: 500,
+        slidesToShow: 2,
+        slidesToScroll: 1,
+        swipeToSlide: true,
+
+        arrows: false,
+        dots: true,
+      };
+    };
     return (
       <div {...props} {...dataSource.wrapper}>
         <div {...dataSource.page}>
@@ -129,13 +138,24 @@ class Content5 extends React.PureComponent {
               leave={{ y: "+=30", opacity: 0, ease: "easeInOutQuad" }}
               {...dataSource.block}
             >
+              <div key="ghh" className="current-banner1-wrapper" key="wrapper">
+                {/* <BannerAnim key="BannerAnim" {...dataSource.BannerAnim}>
               {childrenToRender}
+            </BannerAnim> */}
+                <SlickCarousel
+                  Compo={ItemComponent}
+                  settings={carouselSettings(itemLength)}
+                  data={dataSource.block.children}
+                  height={"fit-content"}
+                  // node={true}
+                  componentStyle={{ margin: "0 10px" }}
+                />
+              </div>
             </TweenOneGroup>
           </OverPack>
-          <br/>
-          <div align='center'>
-
-          <Button type='primary'>View More</Button>
+          <br />
+          <div align="center">
+            <Button type="primary">View More</Button>
           </div>
         </div>
       </div>

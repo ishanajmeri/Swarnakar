@@ -146,7 +146,7 @@ class Banner extends React.PureComponent {
         slidesToScroll: 1,
         swipeToSlide: true,
 
-        arrows: true,
+        arrows: false,
         dots: true,
         
       };
