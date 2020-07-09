@@ -1,13 +1,7 @@
 @banner1: current-banner1;
 .@{banner1} {
   // 如果在第一屏且导航位置为 relative, 一屏为 height: calc(~"100vh - 64px");
-  .slick-active {
-    border: 0 !important;
-    transform: scale(1.4) !important;
-  }
-  .slick-dots li:hover {
-    transform: scale(1.3)
-  }
+
   width: 100%;
   height: fit-content;
   position: relative;
@@ -16,7 +10,7 @@
   // margin-top:150px;
   &-wrapper,
   .banner-anim {
-    height: 100%;
+    height: calc((100vw/1300)*400);
   }
   & .queue-anim-leaving {
     position: relative !important;
@@ -27,7 +21,9 @@
     position: relative;
     overflow: hidden;
   }
-
+  .banner-anim-elem{
+    height:fit-content;
+  }
   .bg {
     width: 100%;
     height: fit-content;

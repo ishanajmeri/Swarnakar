@@ -94,7 +94,7 @@ const Banner10DataSource = {
 
 const ItemComponent = (props)=>{
   return(
-    <div>
+    <div style={{width:'100vw', margin:'5px'}}>
       <img src={props.item.bg.image} alt="" width='100%'/>
     </div>
   )
@@ -136,15 +136,13 @@ class Banner extends React.PureComponent {
     const itemLength = dataSource.BannerAnim.children.length;
     const carouselSettings = itemLength => {
       return {
-        className: "slider variable-width",
+        // className: "slider variable-width",
         // centerMode: true,
-        autoplay: false,
-        easing: 1000,
-        infinite: true,
-        speed: 500,
-        slidesToShow: 1,
-        slidesToScroll: 1,
-        swipeToSlide: true,
+        className: "",
+      infinite: true,
+      slidesToShow: 1,
+      slidesToScroll: 1,
+      adaptiveHeight: true,
 
         arrows: false,
         dots: true,
@@ -180,17 +178,17 @@ class Banner extends React.PureComponent {
       <div {...props} {...dataSource.wrapper}>
         <TweenOneGroup key="bannerGroup" enter={{ opacity: 0, type: 'from' }} leave={{ opacity: 0 }} component="">
           <div className="current-banner1-wrapper" key="wrapper">
-            {/* <BannerAnim key="BannerAnim" {...dataSource.BannerAnim}>
+            <BannerAnim key="BannerAnim" type='across' {...dataSource.BannerAnim}>
               {childrenToRender}
-            </BannerAnim> */}
-            <SlickCarousel
+            </BannerAnim>
+            {/* <SlickCarousel
             Compo={ItemComponent}
             settings={carouselSettings(itemLength)}
             data={dataSource.BannerAnim.children}
             height={'fit-content'}
             // node={true}
             componentStyle={{ width: '100%' }}
-          />
+          /> */}
           </div>
         </TweenOneGroup>
         {/* <TweenOne
