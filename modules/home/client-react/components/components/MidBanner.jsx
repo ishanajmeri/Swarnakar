@@ -1,0 +1,111 @@
+import React from "react";
+import { Button, Icon, Card, Row, Col  } from "@gqlapp/look-client-react";
+import QueueAnim from "rc-queue-anim";
+// import { } from 'antd';
+
+import TweenOne, { TweenOneGroup } from "rc-tween-one";
+import OverPack from "rc-scroll-anim/lib/ScrollOverPack";
+
+import { isImg } from "./utils";
+
+const Banner00DataSource = {
+  wrapper: { className: "mid-banner0" },
+  textWrapper: { className: "mid-banner0-text-wrapper" },
+  title: {
+    className: "mid-banner0-title",
+    children:
+      "https://res.cloudinary.com/www-lenshood-in/image/upload/v1580223483/nodejs-starterkit/untitled_4.svg",
+  },
+  content: {
+    className: "mid-banner0-content",
+    children: "An All JavaScript Solution For Your App Needs",
+  },
+  button: { className: "mid-banner0-button", children: "Learn More" },
+};
+
+const dataSourceT = [
+  {
+    image: "https://rashiratanjaipur.net/media/wysiwyg/home_page/Gemstone.jpg",
+    content:
+      "We export, manufacture and sell loose gem at both wholesale and retail prices. Our collection includes authentic gemstones in different cuts, size and grade",
+  },
+  {
+    image:
+      "https://rashiratanjaipur.net/media/wysiwyg/home_page/Rudraksha_1.jpg",
+    content:
+      "As per ancient Indian scriptures Rudraksha is evolved from the eyes of Lord Shiva hence it's also called Tear of Shiva.",
+  },
+  {
+    image: "https://rashiratanjaipur.net/media/wysiwyg/home_page/Puja-item.jpg",
+    content:
+      "We are a big saller of puja items. We assured a best quality of puja items. Our puja items are available in different size, weights, shapes with 100% customer satisfaction.",
+  },
+];
+
+class Banner extends React.PureComponent {
+  render() {
+    const { ...currentProps } = this.props;
+    const dataSource = Banner00DataSource;
+    delete currentProps.isMobile;
+    return (
+      <div style={{background:'white'}}>
+        <div {...currentProps} {...dataSource.wrapper}>
+          <QueueAnim
+            key="QueueAnim"
+            type={["bottom", "top"]}
+            delay={200}
+            {...dataSource.textWrapper}
+          >
+            <h2 key='title' style={{fontSize:'32px', textAlign:'center', color:'white', textDecoration: 'underline', marginTop:'-20px'}}>
+            Exclusive Jewellery
+            </h2>
+            <h5 key='title1' style={{fontSize:'15px', textAlign:'center', color:'white',  marginTop:'-10px'}}>
+            “From Astrological Jewellery to Precious Jewellery - coloured gemstones add colour and sparkle to our work”
+            </h5>
+            <br/>
+            <h3 key='title1' style={{fontSize:'25px', textAlign:'center', color:'white', }}>
+            Beautiful Handcrafted Jewellery for your Gemstones!
+            </h3>
+            <h4 key='title1' style={{fontSize:'15px', textAlign:'center', color:'white'}}>
+            “Have a customized design in mind that you like? We specialize in handcrafted jewellery and CAD jewellery made with gemstones and solitaires. Chat with our helpful sales agents today to see your jewellery idea take shape.”
+            </h4>
+
+            
+
+
+            
+          </QueueAnim>
+          
+        </div>
+        <div style={{height:'fit-content', minHeight:'400px', width:'100%', margin:'100px auto 0', maxWidth:'1200px',}}>
+        <OverPack>
+          <TweenOneGroup
+            component={Row}
+            componentProps={{gutter:30}}
+            key="ul"
+            enter={{
+              y: "+=30",
+              opacity: 0,
+              type: "from",
+              ease: "easeInOutQuad",
+            }}
+            leave={{ y: "+=30", opacity: 0, ease: "easeInOutQuad" }}
+            {...dataSource.block}
+          >
+            {dataSourceT.map((item, key) => (
+              <Col md={8} xs={24} key={key}>
+                <Card style={{ border:'0', background:'transparent'}} cover={<img src={item.image} height="100%" alt='img'/>} actions={[
+                  <>View More</>
+                ]}>
+                  {item.content}
+                </Card>
+              </Col>
+            ))}
+          </TweenOneGroup>
+        </OverPack>
+        </div>
+      </div>
+    );
+  }
+}
+export default Banner;
