@@ -148,7 +148,32 @@ class Banner extends React.PureComponent {
 
         arrows: false,
         dots: true,
-        
+        appendDots: dots => (
+          <div
+            style={{
+              backgroundColor: "transparent",
+              borderRadius: "10px",
+              padding: "10px",
+            }}
+          >
+            <ul style={{}}> {dots} </ul>
+          </div>
+        ),
+        customPaging: i => (
+          <div
+          className='banner-custom-dots'
+            style={{
+              margin:'0 5px',
+              height:'10px',
+              width:'10px',
+              border:'0',
+              background:'white',
+              borderRadius:'50%'
+            }}
+          >
+            
+          </div>
+        )
       };
     };
     return (

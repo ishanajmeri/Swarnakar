@@ -48,7 +48,7 @@ class Banner extends React.PureComponent {
     const dataSource = Banner00DataSource;
     delete currentProps.isMobile;
     return (
-      <>
+      <div style={{background:'white'}}>
         <div {...currentProps} {...dataSource.wrapper}>
           <QueueAnim
             key="QueueAnim"
@@ -77,7 +77,7 @@ class Banner extends React.PureComponent {
           </QueueAnim>
           
         </div>
-        <div style={{height:'fit-content', minHeight:'400px', width:'100%', margin:'100px auto', maxWidth:'1200px',}}>
+        <div style={{height:'fit-content', minHeight:'400px', width:'100%', margin:'100px auto 0', maxWidth:'1200px',}}>
         <OverPack>
           <TweenOneGroup
             component={Row}
@@ -104,7 +104,7 @@ class Banner extends React.PureComponent {
           </TweenOneGroup>
         </OverPack>
         </div>
-      </>
+      </div>
     );
   }
 }

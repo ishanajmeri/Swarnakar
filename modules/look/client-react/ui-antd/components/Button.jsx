@@ -5,10 +5,14 @@ import { Button as ADButton } from 'antd';
 class Button extends React.Component {
   render() {
     const props = this.props;
-
-
+    var type;
+    var buttonType;
+    if(this.props.type === 'submit'){
+      type = this.props.type;
+      buttonType = 'primary';
+    }
     return (
-      <ADButton {...props}>
+      <ADButton {...props} htmlType = {type} type ={buttonType}>
         {props.children}
       </ADButton>
     );

@@ -9,7 +9,7 @@ import { getChildrenToRender } from './utils';
 const Feature00DataSource = {
   wrapper: { className: 'home-page-wrapper current-content0-wrapper' },
   page: { className: 'home-page current-content0' },
-  OverPack: { playScale: 0.3, className: '' },
+  OverPack: { playScale: 0, className: '' },
   titleWrapper: {
     className: 'title-wrapper',
     children: [

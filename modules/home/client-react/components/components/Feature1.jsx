@@ -93,7 +93,7 @@ function Content1(props) {
               <div style={{ marginTop: "20px", width: "200px" }}>
                 <Button
                   className="current-content1-img-left-button"
-                  style={{ background: "rgba(0, 0, 0, 0.7)" }}
+                  style={{ background: "rgba(0, 0, 0, 0.7)", color:'white' }}
                   block
                   type="primary"
                   align="center"
@@ -143,6 +143,7 @@ function Content1(props) {
                   style={{
                     background: "rgba(0, 0, 0, 0.7)",
                     margin: "15px auto",
+                    color:'white'
                   }}
                   type="primary"
                   align="center"
