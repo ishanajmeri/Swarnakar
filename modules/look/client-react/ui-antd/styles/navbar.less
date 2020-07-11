@@ -1,5 +1,5 @@
 @navbar-height-large:132px;
-@navbar-height-small: 40px;
+@navbar-height-small: 110px;
 
 .navbar-parallex{
   z-index: 100;
@@ -12,17 +12,19 @@
 
 
 .ant-layout-header {
+  border-top: 15px solid black;
   height: 100% !important;
   padding: 0 !important;
   width:100%;
   background: #f7f7f7;
   box-shadow: 0 2px 30px rgba(0, 0, 0, 0.10);
   overflow: hidden;
+  position: relative;
 }
 
 .navbar-wrapper{
-  position: relative;
-  margin: auto;
+  position: relative !important;
+  margin: auto !important;
   max-width: 1200px;
   padding: 0 24px;
 }
@@ -38,18 +40,19 @@
 }
 
 
-@media only screen and (max-width: 769px) {
+@media only screen and (max-width: 1023px) {
   .ant-layout-header {
+    border-top: 0;
     height: @navbar-height-small !important;
     z-index: 100;
   }
   .navbar-logo-lg{
-    height:@navbar-height-small !important;
+    height:40px !important;
     padding: 0 !important;
     margin-top:-0px !important;
   }
   .navbar-logo-img{
-    margin-top: -25px;
+    margin-top: 0px;
   }
   .navbar-wrapper{
     padding: 0 5px;
@@ -61,7 +64,7 @@
 
   }
   .navbar-drawer-logo{
-    height:@navbar-height-small;
+    height:44px;
     color: @primary-color;
   }
 

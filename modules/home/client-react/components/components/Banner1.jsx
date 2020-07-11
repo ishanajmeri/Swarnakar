@@ -4,7 +4,7 @@ import QueueAnim from 'rc-queue-anim';
 import TweenOne, { TweenOneGroup } from 'rc-tween-one';
 import BannerAnim, { Element } from 'rc-banner-anim';
 import { isImg } from './utils';
-import {SlickCarousel} from '@gqlapp/look-client-react';
+import { SlickCarousel } from '@gqlapp/look-client-react';
 import 'rc-banner-anim/assets/index.css';
 
 const { BgElement } = Element;
@@ -17,7 +17,7 @@ const Banner10DataSource = {
         name: 'elem0',
         BannerElement: { className: 'banner-user-elem' },
         textWrapper: { className: 'current-banner1-text-wrapper' },
-        bg: { className: 'bg bg0', image:'https://rashiratanjaipur.net/media/wysiwyg/Banner/pmkkgems.jpg' },
+        bg: { className: 'bg bg0', image: 'https://rashiratanjaipur.net/media/wysiwyg/Banner/pmkkgems.jpg' },
         title: {
           className: 'current-banner1-title',
           children: 'https://zos.alipayobjects.com/rmsportal/HqnZZjBjWRbjyMr.png'
@@ -32,7 +32,7 @@ const Banner10DataSource = {
         name: 'elem1',
         BannerElement: { className: 'banner-user-elem' },
         textWrapper: { className: 'current-banner1-text-wrapper' },
-        bg: { className: 'bg bg1', image:'https://rashiratanjaipur.net/media/wysiwyg/Banner/pmkkgems_jewellery-compressor.jpg' },
+        bg: { className: 'bg bg1', image: 'https://rashiratanjaipur.net/media/wysiwyg/Banner/pmkkgems_jewellery-compressor.jpg' },
         title: {
           className: 'current-banner1-title',
           children: 'https://zos.alipayobjects.com/rmsportal/HqnZZjBjWRbjyMr.png'
@@ -47,7 +47,7 @@ const Banner10DataSource = {
         name: 'elem2',
         BannerElement: { className: 'banner-user-elem' },
         textWrapper: { className: 'current-banner1-text-wrapper' },
-        bg: { className: 'bg bg2', image:'https://rashiratanjaipur.net/media/wysiwyg/Banner/Gemstone_recommendation-_PMKK_GEMS.jpg' },
+        bg: { className: 'bg bg2', image: 'https://rashiratanjaipur.net/media/wysiwyg/Banner/Gemstone_recommendation-_PMKK_GEMS.jpg' },
         title: {
           className: 'current-banner1-title',
           children: 'https://zos.alipayobjects.com/rmsportal/HqnZZjBjWRbjyMr.png'
@@ -62,7 +62,7 @@ const Banner10DataSource = {
         name: 'elem2',
         BannerElement: { className: 'banner-user-elem' },
         textWrapper: { className: 'current-banner1-text-wrapper' },
-        bg: { className: 'bg bg3', image:'https://rashiratanjaipur.net/media/wysiwyg/savan_banner.jpg' },
+        bg: { className: 'bg bg3', image: 'https://rashiratanjaipur.net/media/wysiwyg/savan_banner.jpg' },
         title: {
           className: 'current-banner1-title',
           children: 'https://zos.alipayobjects.com/rmsportal/HqnZZjBjWRbjyMr.png'
@@ -77,7 +77,7 @@ const Banner10DataSource = {
         name: 'elem2',
         BannerElement: { className: 'banner-user-elem' },
         textWrapper: { className: 'current-banner1-text-wrapper' },
-        bg: { className: 'bg bg4', image:'https://rashiratanjaipur.net/media/wysiwyg/Banner/banner_-_pmkkgems.jpg' },
+        bg: { className: 'bg bg4', image: 'https://rashiratanjaipur.net/media/wysiwyg/Banner/banner_-_pmkkgems.jpg' },
         title: {
           className: 'current-banner1-title',
           children: 'https://zos.alipayobjects.com/rmsportal/HqnZZjBjWRbjyMr.png'
@@ -92,10 +92,10 @@ const Banner10DataSource = {
   }
 };
 
-const ItemComponent = (props)=>{
-  return(
-    <div style={{width:'100vw', margin:'5px'}}>
-      <img src={props.item.bg.image} alt="" width='100%'/>
+const ItemComponent = (props) => {
+  return (
+    <div style={{ width: '100vw', margin: '5px' }}>
+      <img src={props.item.bg.image} alt="" width='100%' />
     </div>
   )
 }
@@ -112,8 +112,10 @@ class Banner extends React.PureComponent {
       const { bg, textWrapper, title, content, button } = item;
       return (
         <Element key={i.toString()} {...elem} prefixCls={elemClassName}>
-          <BgElement key="bg" className={bg.className} style={{height:'fit-content'}}>
-            <img src={bg.image} alt="" width='100%'/>
+          <BgElement key="bg" className={bg.className} style={{ height: 'fit-content' }}>
+            <a href="">
+              <img src={bg.image} alt="" width='100%' />
+            </a>
           </BgElement>
           {/* <QueueAnim type={['bottom', 'top']} delay={200} key="text" {...textWrapper}>
             <div key="logo" {...title}>
@@ -139,10 +141,10 @@ class Banner extends React.PureComponent {
         // className: "slider variable-width",
         // centerMode: true,
         className: "",
-      infinite: true,
-      slidesToShow: 1,
-      slidesToScroll: 1,
-      adaptiveHeight: true,
+        infinite: true,
+        slidesToShow: 1,
+        slidesToScroll: 1,
+        adaptiveHeight: true,
 
         arrows: false,
         dots: true,
@@ -159,17 +161,17 @@ class Banner extends React.PureComponent {
         ),
         customPaging: i => (
           <div
-          className='banner-custom-dots'
+            className='banner-custom-dots'
             style={{
-              margin:'0 5px',
-              height:'10px',
-              width:'10px',
-              border:'0',
-              background:'white',
-              borderRadius:'50%'
+              margin: '0 5px',
+              height: '10px',
+              width: '10px',
+              border: '0',
+              background: 'white',
+              borderRadius: '50%'
             }}
           >
-            
+
           </div>
         )
       };

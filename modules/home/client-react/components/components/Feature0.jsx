@@ -32,7 +32,7 @@ const Feature00DataSource = {
         name: 'block0',
         className: 'current-content0-block',
         md: 8,
-        xs: 24,
+        xs: 12,
         children: {
           className: 'current-content0-block-item',
           children: [
@@ -48,7 +48,7 @@ const Feature00DataSource = {
         name: 'block1',
         className: 'current-content0-block',
         md: 8,
-        xs: 24,
+        xs: 12,
         children: {
           className: 'current-content0-block-item',
           children: [
@@ -64,7 +64,7 @@ const Feature00DataSource = {
         name: 'block2',
         className: 'current-content0-block',
         md: 8,
-        xs: 24,
+        xs: 12,
         children: {
           className: 'current-content0-block-item',
           children: [
@@ -80,7 +80,7 @@ const Feature00DataSource = {
         name: 'block2',
         className: 'current-content0-block',
         md: 8,
-        xs: 24,
+        xs: 12,
         children: {
           className: 'current-content0-block-item',
           children: [
@@ -96,7 +96,7 @@ const Feature00DataSource = {
         name: 'block2',
         className: 'current-content0-block',
         md: 8,
-        xs: 24,
+        xs: 12,
         children: {
           className: 'current-content0-block-item',
           children: [
@@ -112,7 +112,7 @@ const Feature00DataSource = {
         name: 'block2',
         className: 'current-content0-block',
         md: 8,
-        xs: 24,
+        xs: 12,
         children: {
           className: 'current-content0-block-item',
           children: [

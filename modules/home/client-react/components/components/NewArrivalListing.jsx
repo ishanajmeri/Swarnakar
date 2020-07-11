@@ -172,7 +172,7 @@ class Content5 extends React.PureComponent {
             data={dataContent}
             height={'235px'}
             // node={true}
-            componentStyle={{ margin: '15px 20px', width: '200px' }}
+            componentStyle={{ margin: '15px 20px 15px 0', width: '200px' }}
           />
         </div>
       </div>

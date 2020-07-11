@@ -172,11 +172,11 @@ class Footer extends React.Component {
         <Col key={i.toString()} {...itemProps} title={null} content={null}>
           <h2 {...title}>
             {typeof title.children === "string" &&
-            title.children.match(isImg) ? (
-              <img src={title.children} width="100%" alt="img" />
-            ) : (
-              title.children
-            )}
+              title.children.match(isImg) ? (
+                <img src={title.children} width="100%" alt="img" />
+              ) : (
+                title.children
+              )}
           </h2>
           <div {...childWrapper}>
             {childWrapper.children.map(getChildrenToRender)}
@@ -210,14 +210,30 @@ class Footer extends React.Component {
               className="block"
               style={{ padding: "0 32px" }}
             >
-              <h1 style={{ fontSize: "25px", color: "white" }}>
+              <Row style={{ fontSize: "25px", color: "white" }}>
                 {" "}
-                <Icon type="twitter" /> {"  "}
-                <Icon type="linkedin" />
-                {"  "} <Icon type="youtube" />
-                {"  "}
-                <Icon type="facebook" />
-              </h1>
+                <Col md={3} xs={6} >
+                  <a href="/" target="_blank">
+                    <Icon type="twitter" /> {"  "}
+                  </a>
+                </Col>
+                <Col md={3} xs={6} >
+                  <a href="/" target="_blank">
+                    <Icon type="linkedin" />
+                  </a>
+                </Col>
+                <Col md={3} xs={6} >
+                  <a href="/" target="_blank">
+                    {"  "} <Icon type="youtube" />
+                  </a>
+                </Col>
+                <Col md={3} xs={6} >
+                  <a href="/" target="_blank">
+                    {"  "}
+                    <Icon type="facebook" />
+                  </a>
+                </Col>
+              </Row>
             </Col>
 
             <Col
@@ -226,7 +242,7 @@ class Footer extends React.Component {
               className="block"
               style={{ padding: "0 32px" }}
             >
-              <Input addonBefore="Newsletter" placeholder="email" size='large' addonAfter={<Button type='primary'>Submit</Button>} />
+              {/* <Input addonBefore="Newsletter" placeholder="email" size='large' addonAfter={<Button type='primary'>Submit</Button>} /> */}
             </Col>
           </Row>
           <TweenOne

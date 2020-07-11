@@ -53,7 +53,16 @@
 
 @media screen and (max-width: 767px) {
   .@{content0}-wrapper {
-    min-height: 880px;
+    min-height: 540px;
+    .@{content0} {
+      &-block{
+        min-height:100px;
+        &-icon{
+          height:100px;
+        }
+      }
+      
+    } 
   }
 }
 

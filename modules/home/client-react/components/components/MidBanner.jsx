@@ -77,7 +77,7 @@ class Banner extends React.PureComponent {
           </QueueAnim>
           
         </div>
-        <div style={{height:'fit-content', minHeight:'400px', width:'100%', margin:'100px auto 0', maxWidth:'1200px',}}>
+        <div style={{height:'fit-content', minHeight:'400px', width:'100%', margin:'100px auto 0', maxWidth:'1200px', padding:'0 24px'}}>
         <OverPack>
           <TweenOneGroup
             component={Row}
@@ -94,10 +94,13 @@ class Banner extends React.PureComponent {
           >
             {dataSourceT.map((item, key) => (
               <Col md={8} xs={24} key={key}>
-                <Card style={{ border:'0', background:'transparent'}} cover={<img src={item.image} height="100%" alt='img'/>} actions={[
-                  <>View More</>
-                ]}>
+                <Card style={{ border:'0', background:'transparent', marginBottom:'20px'}} cover={<img src={item.image} height="100%" alt='img'/>}>
                   {item.content}
+                  <br/>
+                  <div align='center'>
+                  <Button type='primary' style={{marginTop:'20px'}}>View More</Button>
+
+                  </div>
                 </Card>
               </Col>
             ))}
