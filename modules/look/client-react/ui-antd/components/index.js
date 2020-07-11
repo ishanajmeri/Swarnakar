@@ -80,5 +80,6 @@ export { default as RenderMentions } from './RenderMentions';
 export { default as Tree } from './Tree';
 export { default as TreeNode } from './TreeNode';
 export { default as TreeSelect } from './TreeSelect';
+export { default as DropDown } from './Dropdown';
 
 export { onAppCreate } from './NavBar';

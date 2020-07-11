@@ -1,50 +1,46 @@
-import React, { useEffect } from 'react';
-import { compose } from '@gqlapp/core-common';
-import { graphql } from 'react-apollo';
-import { Icon, Badge } from 'antd';
+import React, { useEffect } from "react";
+import { compose } from "@gqlapp/core-common";
+import { graphql } from "react-apollo";
+import { Button } from "antd";
+import { NavLink } from "react-router-dom";
 
-import { translate } from '@gqlapp/i18n-client-react';
-import update from 'immutability-helper';
+import { Row, Col, Card } from "@gqlapp/look-client-react";
+import { translate } from "@gqlapp/i18n-client-react";
+import update from "immutability-helper";
+import ORDERS_SUBSCRIPTION from "../graphql/OrdersSubscription.graphql";
+import GET_CART_QUERY from "../graphql/GetCartQuery.graphql";
 
-import CURRENT_USER_QUERY from '@gqlapp/user-client-react/graphql/CurrentUserQuery.graphql';
-import ORDERS_SUBSCRIPTION from '../graphql/OrdersSubscription.graphql';
-import GET_CART_QUERY from '../graphql/GetCartQuery.graphql';
-
-const NavItemCart = props => {
+const NavItemCart = (props) => {
   useEffect(() => {
-    console.log('use effect', props.subscribeToMore);
+    console.log("use effect", props.subscribeToMore);
     const subscribe = subscribeToOrders(props.subscribeToMore);
     props.refetch();
     return () => subscribe();
   });
 
-  console.log('props nav', props);
+  console.log("props nav", props);
   return (
+
     <>
-      {!props.currentUserLoading && (
-        <>
-          <Icon type="shopping-cart" /> Cart{' '}
-          <Badge
-            style={{ marginTop: '-5px' }}
-            count={props.getCart && props.getCart.orderDetails && props.getCart.orderDetails.length}
-          />
-        </>
-      )}
+      {props.getCart &&
+        props.getCart.orderDetails &&
+        props.getCart.orderDetails.length}
     </>
+
   );
 };
 
 const onAddOrder = (prev, node) => {
-  console.log('subscription add', prev, node);
+  console.log("subscription add", prev, node);
   return update(prev, {
     getCart: {
-      $set: node
-    }
+      $set: node,
+    },
   });
 };
 
 const onDeleteOrder = (prev, node) => {
-  console.log('subscription deleted');
+  console.log("subscription deleted");
 
   // ignore if not found
   if (prev.id !== node.id) {
@@ -53,12 +49,12 @@ const onDeleteOrder = (prev, node) => {
 
   return update(prev, {
     getCart: {
-      $set: node
-    }
+      $set: node,
+    },
   });
 };
 
-const subscribeToOrders = subscribeToMore =>
+const subscribeToOrders = (subscribeToMore) =>
   subscribeToMore({
     document: ORDERS_SUBSCRIPTION,
     updateQuery: (
@@ -66,41 +62,37 @@ const subscribeToOrders = subscribeToMore =>
       {
         subscriptionData: {
           data: {
-            ordersUpdated: { mutation, node }
-          }
-        }
+            ordersUpdated: { mutation, node },
+          },
+        },
       }
     ) => {
-      console.log('subscribed');
+      console.log("subscribed");
       let newResult = prev;
-      if (mutation === 'CREATED') {
+      if (mutation === "CREATED") {
         newResult = onAddOrder(prev, node);
-      } else if (mutation === 'UPDATED') {
+      } else if (mutation === "UPDATED") {
         newResult = onAddOrder(prev, node);
-      } else if (mutation === 'DELETED') {
+      } else if (mutation === "DELETED") {
         newResult = onDeleteOrder(prev, node);
       }
       return newResult;
-    }
+    },
   });
 
 export default compose(
-  graphql(CURRENT_USER_QUERY, {
-    props({ data: { loading, error, currentUser } }) {
-      if (error) throw new Error(error);
-      return {
-        currentUserLoading: loading,
-        currentUser
-      };
-    }
-  }),
   graphql(GET_CART_QUERY, {
+    options: (props) => {
+      return {
+        variables: { id: Number(props.currentUser && props.currentUser.id) },
+      };
+    },
     props({ data: { loading, error, getCart, subscribeToMore, refetch } }) {
       if (error) {
-        throw new Error(error);
+        // throw new Error(error);
       }
       return { cartLoading: loading, getCart, subscribeToMore, refetch };
-    }
+    },
   }),
-  translate('order')
+  translate("order")
 )(NavItemCart);

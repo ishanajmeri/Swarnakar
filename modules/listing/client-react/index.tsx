@@ -24,7 +24,7 @@ const NavLinkMyListingsBookmark = () => {
   return (
     <NavLink to="/my-listings-bookmark">
       <div>
-        <Icon type="star" /> {'My Listings Bookmarks'}
+       {'Wishlist'}
       </div>
     </NavLink>
   );
@@ -111,17 +111,19 @@ export default new ClientModule({
       <MenuItem>
         <MyListingsNavItemAccount />
       </MenuItem>
-    </IfLoggedIn>,
-    <IfLoggedIn key="/my-listings-bookmark">
-      <MenuItem>
-        <NavLinkMyListingsBookmark />
-      </MenuItem>
     </IfLoggedIn>
   ],
   navItemAccount: [
     <IfLoggedIn key="/my-listings">
       <MenuItem>
         <NavLinkMyListingsWithI18n />
+      </MenuItem>
+    </IfLoggedIn>
+  ],
+  navItemRight: [
+    <IfLoggedIn key="/my-listings-bookmark">
+      <MenuItem>
+        <NavLinkMyListingsBookmark />
       </MenuItem>
     </IfLoggedIn>
   ],
