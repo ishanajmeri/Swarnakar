@@ -78,8 +78,12 @@ class NavBar extends React.Component {
             <Col span={24}>
               <div align="right" className="navbar-contact-menu">
                 <Row style={{ lineHeight: "70px" }}>
-                  <Col xs={0} md={0} lg={8} align="left">
-                    <DropDown content={"Currency"}>
+                  <Col xs={1} md={2} lg={0} align="left">
+                  </Col>
+                  <Col xs={5} md={4} lg={8} align="left">
+                    <div style={{position:'relative'}}>
+
+                    <DropDown content={"INR"} style={{position:'absolute', top:0, left:0}}>
                       <Menu
                         onClick={this.handleClick}
                         selectedKeys={[this.props.location.pathname]}
@@ -89,8 +93,9 @@ class NavBar extends React.Component {
                         <MenuItem key="pound">&#163; POUND</MenuItem>
                       </Menu>
                     </DropDown>
+                    </div>
                   </Col>
-                  <Col xs={24} md={24} lg={8} align="center">
+                  <Col xs={12} md={12} lg={8} align="center">
                     <NavLink to="/">
                       <div style={{ height: "75" }} className="navbar-logo-img">
                         <img
