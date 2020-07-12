@@ -34,6 +34,23 @@ const withCurrentUser = Component =>
     }
   })(Component);
 
+
+  const withFeaturedListings = Component =>
+  graphql(LISTINGS_QUERY, {
+    options: ({ orderBy, filter }) => {
+      return {
+        variables: { limit: 10, after: 0, orderBy, filter },
+        fetchPolicy: 'network-only'
+      };
+    },
+    props: ({ data }) => {
+      const { loading, error, listings } = data;
+      
+      if (error) throw new Error(error);
+      return { loadingFeaturedListing: loading, listings };
+    }
+  })(Component);
+
 const withListings = Component =>
   graphql(LISTINGS_QUERY, {
     options: ({ orderBy, filter }) => {
@@ -557,5 +574,6 @@ export {
   withUserListing,
   withMyListingsBookmark,
   withToogleListingBookmark,
-  withListingBookmarkStatus
+  withListingBookmarkStatus,
+  withFeaturedListings
 };

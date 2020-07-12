@@ -1,7 +1,10 @@
 import React from 'react';
-import { Row, Col, SlickCarousel } from '@gqlapp/look-client-react';
+import { Row, Col, SlickCarousel, Spin } from '@gqlapp/look-client-react';
 import { TweenOneGroup } from 'rc-tween-one';
 import OverPack from 'rc-scroll-anim/lib/ScrollOverPack';
+import { compose } from '@gqlapp/core-common';
+import {withFeaturedListings} from '@gqlapp/listing-client-react/containers/ListingOperations';
+import RelatedCardComponent from '@gqlapp/listing-client-react/components/RelatedCardComponent';
 import { getChildrenToRender } from './utils';
 
 const Content50DataSource = {
@@ -93,11 +96,15 @@ class Content5 extends React.PureComponent {
 
 
   render() {
+    const {listings, loadingFeaturedListing, currentUser, currentUserLoading} = this.props;
     const { ...props } = this.props;
     const dataSource = Content50DataSource;
     delete props.isMobile;
+    delete props.listings;
+    delete props.loadingFeaturedListing;
+
     // const childrenToRender = this.getChildrenToRender(dataSource.block.children);
-    const itemLength = dataContent.length;
+    const itemLength = listings && listings.edges && listings.edges.length;
     const carouselSettings = itemLength => {
       return {
         className: "slider variable-width",
@@ -106,7 +113,7 @@ class Content5 extends React.PureComponent {
         easing: 1000,
         infinite: true,
         speed: 500,
-        slidesToShow: 3,
+        slidesToShow: itemLength >= 4 ? 4 : itemLength,
         slidesToScroll: 1,
         swipeToSlide: true,
 
@@ -116,7 +123,7 @@ class Content5 extends React.PureComponent {
           {
             breakpoint: 1440,
             settings: {
-              slidesToShow: itemLength >= 3 ? 3 : itemLength,
+              slidesToShow: itemLength >= 4 ? 4 : itemLength,
               slidesToScroll: 1
             }
           },
@@ -166,18 +173,25 @@ class Content5 extends React.PureComponent {
               {childrenToRender}
             </TweenOneGroup>
           </OverPack> */}
-          <SlickCarousel
-            Compo={ItemComponent}
+          {(loadingFeaturedListing || currentUserLoading) && <div align='center'><Spin /></div>}
+          {!loadingFeaturedListing && !currentUserLoading && (
+          listings.edges.length !==0 ?
+          (<SlickCarousel
+            Compo={RelatedCardComponent}
             settings={carouselSettings(itemLength)}
-            data={dataContent}
-            height={'235px'}
-            // node={true}
-            componentStyle={{ margin: '15px 20px 15px 0', width: '200px' }}
-          />
+            data={listings.edges}
+            height={'332px'}
+            node={true}
+            itemName={'listing'}
+            componentProps={{currentUser:currentUser}}
+            componentStyle={{ margin: '0 20px 0 0', width: '275px' }}
+          />):
+          <h3 style={{textAlign:'center'}}>No Listings</h3>
+          )}
         </div>
       </div>
     );
   }
 }
 
-export default Content5;
+export default compose(withFeaturedListings)(Content5);

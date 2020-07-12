@@ -24,7 +24,7 @@ enquireScreen(b => {
   isMobile = b;
 });
 
-export default class HomeView extends React.Component {
+class HomeView extends React.Component {
   constructor(props) {
     super(props);
     this.state = {
@@ -50,6 +50,7 @@ export default class HomeView extends React.Component {
   }
 
   render() {
+    const {loading, currentUser} = this.props;
     // const renderMetaData = t => (
     //   <Helmet
     //     title={`${settings.app.name} - ${t('title')}`}
@@ -60,9 +61,9 @@ export default class HomeView extends React.Component {
       <Banner1 id="Banner1_0" key="Banner1_0" isMobile={this.state.isMobile} />,
       <Feature0 id="Feature0_0" key="Feature0_0" isMobile={this.state.isMobile} />,
       <Feature2 id="Feature2_0" key="Feature2_0" isMobile={this.state.isMobile} />,
-      <FeaturedListing id="FeaturedListing_0" key="FeaturedListing_0" isMobile={this.state.isMobile} />,
+      <FeaturedListing currentUserLoading={loading} currentUser={currentUser} id="FeaturedListing_0" key="FeaturedListing_0" isMobile={this.state.isMobile} />,
       <Feature1 id="Feature1_0" key="Feature1_0" isMobile={this.state.isMobile} />,
-      <NewArrivalListing id="NewArrivalListing_0" key="NewArrivalListing_0" isMobile={this.state.isMobile} />,
+      <NewArrivalListing currentUserLoading={loading} currentUser={currentUser} id="NewArrivalListing_0" key="NewArrivalListing_0" isMobile={this.state.isMobile} />,
       <MidBanner id="MidBanner_0" key="MidBanner_0" isMobile={this.state.isMobile} />,
       <YVideo id="YVideo_0" key="YVideo_0" isMobile={this.state.isMobile} />,
       <WhyUs id="WhyUs_0" key="WhyUs_0" isMobile={this.state.isMobile} />,
@@ -86,3 +87,6 @@ export default class HomeView extends React.Component {
     );
   }
 }
+
+
+export default HomeView;

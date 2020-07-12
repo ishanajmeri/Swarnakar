@@ -40,7 +40,8 @@ export default class Carousel extends React.Component {
   }
   render() {
     // console.log('carousel', this.props);
-    const Compo = this.props.Compo;
+    const {Compo, componentProps} = this.props;
+
     const prevSlide = () => {
       this.carousel.prev();
     };
@@ -111,7 +112,7 @@ export default class Carousel extends React.Component {
           </div>
           <ADCarousel ref={node => (this.carousel = node)} {...this.props.settings || status}>
             {this.props.data.map((item, key) => (
-              <Compo componentStyle={this.props.componentStyle} item={this.props.node ? item.node: item} key={key} />
+              <Compo {...componentProps} componentStyle={this.props.componentStyle} item={this.props.node ? item.node: item} key={key} />
             ))}
           </ADCarousel>
           <div className="carousel-arrow carousel-arrow-right" onClick={nextSlide}>

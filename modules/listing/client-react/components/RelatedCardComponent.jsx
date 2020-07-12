@@ -1,12 +1,21 @@
-import React, { Component } from 'react';
-import { compose } from '@gqlapp/core-common';
-import PropTypes from 'prop-types';
-import { Link } from 'react-router-dom';
-import { Card } from 'antd';
-import BookmarkComponent from './BookmarkComponent';
-import { withToogleListingBookmark } from '../containers/ListingOperations';
+import React, { Component } from "react";
+import { compose } from "@gqlapp/core-common";
+import PropTypes from "prop-types";
+import { Link } from "react-router-dom";
+import { Card } from "antd";
+import BookmarkComponent from "./BookmarkComponent";
+import { withToogleListingBookmark } from "../containers/ListingOperations";
 
 const { Meta } = Card;
+
+
+const NewLabel = () =>{
+  return(
+    <div className='listing-card-new-label'>
+      New
+    </div>
+  )
+}
 class RelatedCardComponent extends Component {
   constructor(props) {
     super(props);
@@ -15,7 +24,7 @@ class RelatedCardComponent extends Component {
 
   bookmarkListing = async (id, userId) => {
     try {
-      console.log('id', id, 'userId', userId);
+      console.log("id", id, "userId", userId);
       await this.props.addOrRemoveListingBookmark(id, userId);
     } catch (e) {
       throw Error(e);
@@ -23,60 +32,73 @@ class RelatedCardComponent extends Component {
   };
 
   render() {
+    console.log("card", this.props);
     // To Do: check if it is not present then set as default value
     const { currentUser, loading } = this.props;
+    const componentStyle = this.props.componentStyle;
     let listing = this.props.listing;
+    if (!listing) {
+      listing = this.props.item;
+    }
 
     const listing_id = listing && listing.id;
     const listing_img =
-      listing && listing.listingImages.length !== 0 && listing.listingImages && listing.listingImages[0].imageUrl;
+      listing &&
+      listing.listingImages.length !== 0 &&
+      listing.listingImages &&
+      listing.listingImages[0].imageUrl;
 
-    const rent_per_day = listing && listing.listingCost && listing.listingCost.cost;
+    const rent_per_day =
+      listing && listing.listingCost && listing.listingCost.cost;
 
     return (
-      <>
+      <div style={componentStyle} className="listing-card-component-wrapper">
         {currentUser && (
           <BookmarkComponent
-            handleBookmark={() => this.bookmarkListing(listing.id, currentUser.id)}
+            handleBookmark={() =>
+              this.bookmarkListing(listing.id, currentUser.id)
+            }
             listing={listing}
             currentUser={currentUser}
           />
         )}
-        <Link className="listing-link" to={`/listing-detail/${listing_id}`}>
-          <Card
-            bodyStyle={{ margin: '0px' }}
-            hoverable
-            cover={
+        <NewLabel />
+        <Card
+          style={{ width: "100%" }}
+          bodyStyle={{ margin: "0px" }}
+          hoverable
+          cover={
+            <Link className="listing-link" to={`/listing-detail/${listing_id}`}>
               <div
                 style={{
-                  overflow: 'hidden',
+                  overflow: "hidden",
 
-                  height: '230px',
+                  height: "230px",
 
-                  borderRadius: '8px 8px 0px 0px'
+                  borderRadius: "8px 8px 0px 0px",
                 }}
                 align="center"
               >
                 <img
                   src={listing_img}
                   style={{
-                    height: '100%'
+                    height: "100%",
                   }}
                 />
-              </div>
+              </div>{" "}
+            </Link>
+          }
+        >
+          <Meta
+            title={<span>{listing && listing.title}</span>}
+            description={
+              <>
+                <h4>&#8377;{rent_per_day} per day</h4>
+              </>
             }
-          >
-            <Meta
-              title={<span>{listing.title}</span>}
-              description={
-                <>
-                  <h4>&#8377;{rent_per_day} per day</h4>
-                </>
-              }
-            />
-          </Card>
-        </Link>
-      </>
+          />
+        </Card>
+      </div>
     );
   }
 }
@@ -85,7 +107,7 @@ RelatedCardComponent.propTypes = {
   listing: PropTypes.object.isRequired,
   addOrRemoveListingBookmark: PropTypes.func,
   currentUser: PropTypes.object,
-  listingBookmarkStatus: PropTypes.bool
+  listingBookmarkStatus: PropTypes.bool,
 };
 
 export default compose(withToogleListingBookmark)(RelatedCardComponent);
