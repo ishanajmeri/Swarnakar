@@ -1,13 +1,17 @@
 import React from "react";
 import PropTypes from "prop-types";
 import { withRouter, NavLink } from "react-router-dom";
-import { Drawer, Menu, Icon, Row, Col, Layout, Input } from "antd";
+import { Drawer, Menu, Icon, Row, Col, Layout, Input, Divider } from "antd";
 import UserAvatar from "@gqlapp/user-client-react/containers/UserAvatar";
 import { Parallax } from "rc-scroll-anim";
 import MenuItem from "./MenuItem";
 import LoggedIn from "../auth/LoggedIn";
 import DropDown from "./Dropdown";
 import NavItemCart from "@gqlapp/order-client-react/containers/NavItemWithUser";
+import AccountDrawer from "./navbar-components/AccountDrawer";
+import GemsDrawer from "./navbar-components/GemsDrawer";
+import CartDrawer from "./navbar-components/CartDrawer";
+import SearchDrawer from "./navbar-components/SearchDrawer";
 
 const { SubMenu } = Menu;
 const { Search } = Input;
@@ -73,7 +77,7 @@ class NavBar extends React.Component {
           <Row className="navbar-wrapper">
             <Col span={24}>
               <div align="right" className="navbar-contact-menu">
-                <Row style={{ lineHeight: "73px" }}>
+                <Row style={{ lineHeight: "70px" }}>
                   <Col xs={0} md={0} lg={8} align="left">
                     <DropDown content={"Currency"}>
                       <Menu
@@ -88,14 +92,15 @@ class NavBar extends React.Component {
                   </Col>
                   <Col xs={24} md={24} lg={8} align="center">
                     <NavLink to="/">
-                      <img
-                        height="56px"
-                        src={
-                          "https://res.cloudinary.com/www-lenshood-in/image/upload/v1580224348/nodejs-starterkit/untitled_5.svg"
-                        }
-                        className="navbar-logo-img"
-                        alt="Mountain"
-                      />
+                      <div style={{ height: "75" }} className="navbar-logo-img">
+                        <img
+                          height="65px"
+                          src={
+                            "https://res.cloudinary.com/www-lenshood-in/image/upload/v1580224348/nodejs-starterkit/untitled_5.svg"
+                          }
+                          alt="Mountain"
+                        />
+                      </div>
                     </NavLink>
                   </Col>
                   <Col xs={0} md={0} lg={8} align="left">
@@ -131,6 +136,7 @@ class NavBar extends React.Component {
                             </DropDown>
                           </MenuItem>
                         )}
+                        {__DEV__ && <Divider type="vertical" />}
 
                         <LoggedIn role="admin">
                           <MenuItem key="admin">
@@ -139,17 +145,16 @@ class NavBar extends React.Component {
                             </DropDown>
                           </MenuItem>
                         </LoggedIn>
-                        <SubMenu
-                          title={
-                            <>
-                              Account <Icon type="down" />
-                            </>
-                          }
-                        >
+                        <LoggedIn role="admin">
+                          <Divider type="vertical" />
+                        </LoggedIn>
+                        <SubMenu title={<>Account</>}>
                           {ref.modules.navItemsUser}
                         </SubMenu>
+                        <Divider type="vertical" />
                         {/* <MenuItem key="account">Account</MenuItem> */}
                         <MenuItem key="daily-deal">Daily deal</MenuItem>
+                        <Divider type="vertical" />
                         {ref.modules.navItemsRight}
 
                         {/* <MenuItem key="login">Login</MenuItem> */}
@@ -161,18 +166,18 @@ class NavBar extends React.Component {
             </Col>
             <Col span={24}>
               <Row>
-                <Col align="left" xs={12} md={12} lg={0}>
+                {/* <Col align="left" xs={12} md={12} lg={0}>
                   <NavLink to="/" className="nav-link">
-                    {/* <img
+                    <img
                       height="40px"
                       src={
                         "https://res.cloudinary.com/www-lenshood-in/image/upload/v1580224348/nodejs-starterkit/untitled_5.svg"
                       }
                       className="navbar-logo-img"
                       alt="Mountain"
-                    /> */}
+                    />
                   </NavLink>
-                </Col>
+                </Col> */}
                 <Col xs={0} md={0} lg={2} align="left">
                   <Parallax
                     location="page-layout"
@@ -341,90 +346,26 @@ class NavBar extends React.Component {
                     </MenuItem>
                   </Menu>
                 </Col>
-                <Col xs={6} md={6} lg={0} align="center" style={{ lineHeight: '40px' }}>
-                  <DropDown
-                    content={<Icon type='menu' />}
-                  >
-
-                    <Menu
-                      onClick={this.handleClick}
-                      selectedKeys={[this.props.location.pathname]}
-                      mode="inline"
-                      overflowedIndicator={<Icon type="menu" />}
-                      style={{ lineHeight: "40px", background: "#f7f7f7" }}
-                    >
-                      <SubMenu
-                        key='gemstones'
-                        title={
-                          <>
-                            GEMSTONES <Icon type="down" />
-                          </>
-                        }
-                      >
-                        <MenuItem key="alexandrite">Alexandrite</MenuItem>
-                        <MenuItem key="coral">
-                          <a>Coral</a>
-                        </MenuItem>
-                        <MenuItem key="diamond">Diamond</MenuItem>
-                        <MenuItem key="ruby">Ruby</MenuItem>
-                      </SubMenu>
-                      <SubMenu
-                        key='semi-precious'
-                        title={
-                          <>
-                            SEMI PRECIOUS STONES <Icon type="down" />
-                          </>
-                        }
-                      >
-                        <MenuItem key="agata">Agata</MenuItem>
-                        <MenuItem key="fluorite">Fluorite</MenuItem>
-                        <MenuItem key="garnet">Garnet</MenuItem>
-                        <MenuItem key="zircon">Zircon</MenuItem>
-                      </SubMenu>
-                      <SubMenu
-                        key='rudrakshas'
-                        title={
-                          <>
-                            RUDRAKSHA <Icon type="down" />
-                          </>
-                        }
-                      >
-                        <MenuItem key="one-m">One Mokhi</MenuItem>
-                        <MenuItem key="two-m">Two Mokhi</MenuItem>
-                        <MenuItem key="three-m">Three Mokhi</MenuItem>
-                        <MenuItem key="four-m">Four Mokhi</MenuItem>
-                      </SubMenu>
-                      <SubMenu
-                        key='gem-locket'
-                        title={
-                          <>
-                            {"GEM LOCKET & RING"} <Icon type="down" />
-                          </>
-                        }
-                      >
-                        <Menu.ItemGroup key="puja-article" title="Puja Article">
-                          <MenuItem key="p-shivling">Parad Shivling</MenuItem>
-                          <MenuItem key="p-ganesh">Parad Ganesh</MenuItem>
-                          <MenuItem key="p-hanuman">Parad Hanuman</MenuItem>
-                          <MenuItem key="p-nandi">Parad Nandi</MenuItem>
-                        </Menu.ItemGroup>
-                        <Menu.ItemGroup
-                          key="gemstone-locket"
-                          title="Gemstone Locket"
-                        >
-                          <MenuItem key="r-locket">Ruby Locket</MenuItem>
-                          <MenuItem key="b-s-locket">
-                            Blue Sapphire Locket
-                        </MenuItem>
-                          <MenuItem key="c-locket">Coral Locket</MenuItem>
-                          <MenuItem key="pearn-locket">Pearn Locket</MenuItem>
-                        </Menu.ItemGroup>
-                      </SubMenu>
-                      <MenuItem key="gems-recommendation">
-                        GEMS RECOMMENDATION
-                    </MenuItem>
-                    </Menu>
-                  </DropDown>
+                <Col
+                  xs={6}
+                  md={6}
+                  lg={0}
+                  align="center"
+                  style={{ lineHeight: "40px" }}
+                >
+                  <GemsDrawer />
+                </Col>
+                <Col
+                  xs={6}
+                  md={6}
+                  lg={0}
+                  align="center"
+                  style={{ lineHeight: "40px" }}
+                >
+                  <SearchDrawer />
+                </Col>
+                <Col xs={6} md={6} lg={0} style={{ lineHeight: "40px" }}>
+                  <CartDrawer />
                 </Col>
                 <Col
                   xs={0}
@@ -436,7 +377,7 @@ class NavBar extends React.Component {
                   <span style={{ paddingRight: "10px" }}>
                     <a href="/">
                       <img
-                        src="https://res.cloudinary.com/dpvrqxttb/image/upload/v1594476361/nodejs-starterkit/fc4pxfvdzqficwl9j8vy.png"
+                        src="https://res.cloudinary.com/dpvrqxttb/image/upload/v1594545516/nodejs-starterkit/izczhjnnfnkjvxnzphwl.svg"
                         alt=""
                         height="20px"
                         width="20px"
@@ -457,73 +398,58 @@ class NavBar extends React.Component {
                     <NavItemCart />
                   </DropDown>
                 </Col>
-                <Col xs={12} md={12} lg={0}>
-                  <div onClick={this.showDrawer} className="navbar-drawer-logo">
-                    <Icon
-                      type="menu"
-                      style={{
-                        color: "inherit",
-                        fontSize: "20px",
-                        position: "absolute",
-                        top: "10px",
-                        right: "0px",
-                      }}
-                    />
-                  </div>
+                <Col xs={6} md={6} lg={0} style={{ lineHeight: "40px" }}>
+                  <AccountDrawer
+                    childrenItems={
+                      <Menu
+                        mode="inline"
+                        selectedKeys={[this.props.location.pathname]}
+                        theme="light"
+                        style={{ lineHeight: "50px" }}
+                      >
+                        <LoggedIn>
+                          <div style={{ height: "100px" }} align="center">
+                            <UserAvatar shape="square" size={100} />
+                          </div>
+                        </LoggedIn>
+                        {ref.modules.navItemsRight}
+                        {ref.modules.navItemsUser}
+                        {/* {this.NavLinkMyInvitesWithI18n()} */}
+                        {__DEV__ && (
+                          <SubMenu
+                            key="test"
+                            style={{ color: "black !important" }}
+                            title={
+                              <MenuItem>
+                                <Icon type="deployment-unit" /> Dev
+                              </MenuItem>
+                            }
+                          >
+                            {ref.modules.navItemsTest}
+                            <MenuItem>
+                              <a href="/graphiql">GraphiQL</a>
+                            </MenuItem>
+                          </SubMenu>
+                        )}
+                        <LoggedIn role="admin">
+                          <SubMenu
+                            key="admin"
+                            title={
+                              <MenuItem>
+                                <Icon type="safety-certificate" /> Admin
+                              </MenuItem>
+                            }
+                          >
+                            {ref.modules.navItemsAdmin}
+                          </SubMenu>
+                        </LoggedIn>
+                        {ref.modules.navItems}
+                      </Menu>
+                    }
+                  />
                 </Col>
               </Row>
             </Col>
-
-            <Drawer
-              placement="right"
-              onClose={this.onClose}
-              visible={this.state.visible}
-            >
-              <Menu
-                mode="inline"
-                selectedKeys={[this.props.location.pathname]}
-                theme="light"
-                style={{ lineHeight: "50px" }}
-              >
-                {ref.modules.navItemsRight}
-                <LoggedIn>
-                  <div style={{ height: "100px" }} align="center">
-                    <UserAvatar shape="square" size={100} />
-                  </div>
-                </LoggedIn>
-                {ref.modules.navItemsUser}
-                {/* {this.NavLinkMyInvitesWithI18n()} */}
-                {__DEV__ && (
-                  <SubMenu
-                    key="test"
-                    style={{ color: "black !important" }}
-                    title={
-                      <MenuItem>
-                        <Icon type="deployment-unit" /> Dev
-                      </MenuItem>
-                    }
-                  >
-                    {ref.modules.navItemsTest}
-                    <MenuItem>
-                      <a href="/graphiql">GraphiQL</a>
-                    </MenuItem>
-                  </SubMenu>
-                )}
-                <LoggedIn role="admin">
-                  <SubMenu
-                    key="admin"
-                    title={
-                      <MenuItem>
-                        <Icon type="safety-certificate" /> Admin
-                      </MenuItem>
-                    }
-                  >
-                    {ref.modules.navItemsAdmin}
-                  </SubMenu>
-                </LoggedIn>
-                {ref.modules.navItems}
-              </Menu>
-            </Drawer>
           </Row>
         </Header>{" "}
       </Parallax>

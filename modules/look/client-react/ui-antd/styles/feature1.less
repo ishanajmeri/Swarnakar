@@ -80,10 +80,10 @@
 
 @media screen and (max-width: 767px) {
   .@{content1}-wrapper {
-    height: 600px;
+    min-height: 800px;
     .@{content1} {
       &-img {
-        height: 200px;
+        height: 300px;
         padding: 0;
         text-align: center;
         margin-top: 64px;
@@ -93,6 +93,14 @@
           height: 200px;
           line-height: 200px;
           margin: auto;
+        }
+      }
+      &-right-circle, &-img-title-left{
+        button{
+          span{
+            display: inline !important;
+            line-height: 30px !important;
+          }
         }
       }
       &-text {

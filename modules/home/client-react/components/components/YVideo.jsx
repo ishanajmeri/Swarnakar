@@ -100,7 +100,7 @@ class Content5 extends React.PureComponent {
     const dataSource = Content50DataSource;
     delete props.isMobile;
     const itemLength = dataSource.block.children.length;
-    const carouselSettings = (itemLength) => {
+    const carouselSettings = () => {
       return {
         className: "slider variable-width",
         // centerMode: true,
@@ -108,12 +108,42 @@ class Content5 extends React.PureComponent {
         easing: 1000,
         infinite: true,
         speed: 500,
-        slidesToShow: 2,
-        slidesToScroll: 1,
+        dots: false,
         swipeToSlide: true,
+        slidesToShow: 2,
+        slidesToScroll:1,
 
         arrows: false,
-        dots: true,
+        responsive: [
+          {
+            breakpoint: 1440,
+            settings: {
+              slidesToShow: 2,
+              slidesToScroll: 1,
+            },
+          },
+          {
+            breakpoint: 1024,
+            settings: {
+              slidesToShow: 2,
+              slidesToScroll: 1,
+            },
+          },
+          {
+            breakpoint: 768,
+            settings: {
+              slidesToShow: 2,
+              slidesToScroll: 1,
+            },
+          },
+          {
+            breakpoint: 480,
+            settings: {
+              slidesToShow: 1,
+              slidesToScroll: 1,
+            },
+          },
+        ],
       };
     };
     return (
@@ -142,21 +172,25 @@ class Content5 extends React.PureComponent {
                 {/* <BannerAnim key="BannerAnim" {...dataSource.BannerAnim}>
               {childrenToRender}
             </BannerAnim> */}
-                <SlickCarousel
-                  Compo={ItemComponent}
-                  settings={carouselSettings(itemLength)}
-                  data={dataSource.block.children}
-                  height={"fit-content"}
-                  // node={true}
-                  componentStyle={{ margin: "0 10px" }}
-                />
+                <Col span={24}>
+                  <SlickCarousel
+                    Compo={ItemComponent}
+                    settings={carouselSettings(itemLength)}
+                    data={dataSource.block.children}
+                    height={"fit-content"}
+                    // node={true}
+                    componentStyle={{ margin: "0 10px" }}
+                  />
+                </Col>
+                <Col span={24}>
+                  <br />
+                  <div align="center" style={{ marginTop: "50px" }}>
+                    <Button type="primary">View More</Button>
+                  </div>
+                </Col>
               </div>
             </TweenOneGroup>
           </OverPack>
-          <br />
-          <div align="center">
-            <Button type="primary">View More</Button>
-          </div>
         </div>
       </div>
     );

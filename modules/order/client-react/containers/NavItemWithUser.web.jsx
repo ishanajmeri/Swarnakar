@@ -6,23 +6,24 @@ import { Card } from "@gqlapp/look-client-react";
 import { translate } from "@gqlapp/i18n-client-react";
 import CURRENT_USER_QUERY from "@gqlapp/user-client-react/graphql/CurrentUserQuery.graphql";
 import NavItemCart from "./NavItemCart.web";
+import { NavLink } from "react-router-dom";
 
 const NavItemWithUser = (props) => {
   console.log("props nav", props);
   return (
     <Card
-      style={{ minWidth: "300px" }}
+      style={{ width: "100%", minWidth: "250px" }}
       title={"Cart"}
       extra={
         <>
           {props.currentUser ? (
-            <Button href="/checkout-cart" type="primary">
-              View Cart
-            </Button>
+            <NavLink to="/checkout-cart">
+              <Button type="primary">View Cart</Button>
+            </NavLink>
           ) : (
-            <Button href="/login" type="primary">
-              Login
-            </Button>
+            <NavLink to="/login">
+              <Button type="primary">Login</Button>
+            </NavLink>
           )}
         </>
       }
