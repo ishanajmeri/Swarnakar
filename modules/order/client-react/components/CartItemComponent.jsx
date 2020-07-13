@@ -105,12 +105,31 @@ class CartItemComponent extends Component {
 
   render() {
     const { item, edit, onSubmit } = this.props;
-    console.log('cart item', item);
+    console.log('cart item', this.props);
+    var coverGrid = {
+      xs: { span: 24 },
+      md: { span: 9 },
+      xxl: { span: 6 }
+    }
+
+    var infoGrid = {
+      xs: { span: 24 },
+      md: { span: 15 },
+      xxl: { span: 18 }
+    }
+
+    if (this.props.mobile) {
+      coverGrid = null;
+      infoGrid = null;
+      coverGrid = { span: 24 };
+      infoGrid = { span: 24 };
+    }
 
     return (
       <Card
         type={this.props.inner && 'inner'}
-        style={{ marginBottom: '24px' }}
+        style={this.props.componentStyle}
+        className='order-cart-item'
         bodyStyle={{
           padding: '0px'
         }}
@@ -148,15 +167,13 @@ class CartItemComponent extends Component {
         {' '}
         <Row>
           <Col
-            xs={{ span: 24 }}
-            md={{ span: 9 }}
-            xxl={{ span: 6 }}
+            {...coverGrid}
             align="center"
             style={{ maxHeight: '200px', overflow: 'hidden' }}
           >
             <img alt="" src={item.thumbnail} width="100%" />
           </Col>
-          <Col xs={{ span: 24 }} md={{ span: 15 }} xxl={{ span: 18 }} style={{ padding: '24px' }}>
+          <Col {...infoGrid} style={{ padding: '24px' }}>
             <h4>
               <strong>
                 <span>Amount</span> &#8377; {`${item.cost} X ${item.quantity} = ${item.cost * item.quantity}`}
@@ -201,28 +218,28 @@ CartItemComponent.propTypes = {
 };
 
 export default // compose(
-//   graphql(DISABLED_DATES, {
-//     options: props => {
-//       return {
-//         variables: { listingId: props.item.listing.id }
-//       };
-//     },
-//     props({ data: { loading, error, disabledDates, subscribeToMore, updateQuery, refetch } }) {
-//       if (error) throw new Error(error);
-//       return { loading, disabledDates, subscribeToMore, updateQuery, refetch };
-//     }
-//   }),
-//   graphql(BOOKED_DATES, {
-//     options: props => {
-//       return {
-//         variables: { listingId: props.item.listing.id }
-//       };
-//     },
-//     props({ data: { loading, error, orderDetailsList } }) {
-//       if (error) throw new Error(error);
-//       return { bookLoading: loading, orderDetailsList };
-//     }
-//   })
-// )(
-CartItemComponent;
+  //   graphql(DISABLED_DATES, {
+  //     options: props => {
+  //       return {
+  //         variables: { listingId: props.item.listing.id }
+  //       };
+  //     },
+  //     props({ data: { loading, error, disabledDates, subscribeToMore, updateQuery, refetch } }) {
+  //       if (error) throw new Error(error);
+  //       return { loading, disabledDates, subscribeToMore, updateQuery, refetch };
+  //     }
+  //   }),
+  //   graphql(BOOKED_DATES, {
+  //     options: props => {
+  //       return {
+  //         variables: { listingId: props.item.listing.id }
+  //       };
+  //     },
+  //     props({ data: { loading, error, orderDetailsList } }) {
+  //       if (error) throw new Error(error);
+  //       return { bookLoading: loading, orderDetailsList };
+  //     }
+  //   })
+  // )(
+  CartItemComponent;
 // );

@@ -8,8 +8,8 @@ import RelatedCardComponent from '@gqlapp/listing-client-react/components/Relate
 import { getChildrenToRender } from './utils';
 
 const Content50DataSource = {
-  wrapper: { className: 'home-page-wrapper current-content5-wrapper' },
-  page: { className: 'home-page current-content5' },
+  wrapper: { className: 'home-page-wrapper newArrivals-wrapper' },
+  page: { className: 'home-page newArrivals' },
   OverPack: { playScale: 0.3, className: '' },
   titleWrapper: {
     className: 'title-wrapper',
@@ -23,7 +23,7 @@ const Content50DataSource = {
     ]
   },
   block: {
-    className: 'current-content5-img-wrapper',
+    className: 'newArrivals-img-wrapper',
     gutter: 16,
 
   }
@@ -36,7 +36,7 @@ const ItemComponent = ({item, key, componentStyle}) => {
   return (
     <div key={key} style={wrapperStyle}>
     <div  className='block' >
-      <div className='current-content5-block-content' style={{ height:'200px', margin:'10px'}}>
+      <div className='newArrivals-block-content' style={{ height:'200px', margin:'10px'}}>
         <span >
           <img src={'https://via.placeholder.com/150'} height="100%" alt="img" />
         </span>

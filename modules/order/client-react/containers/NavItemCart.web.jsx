@@ -4,12 +4,12 @@ import { graphql } from "react-apollo";
 import { Button } from "antd";
 import { NavLink } from "react-router-dom";
 
-import { Row, Col, Card } from "@gqlapp/look-client-react";
+import { Row, Col, Card, SlickCarousel, Spin } from "@gqlapp/look-client-react";
 import { translate } from "@gqlapp/i18n-client-react";
 import update from "immutability-helper";
 import ORDERS_SUBSCRIPTION from "../graphql/OrdersSubscription.graphql";
 import GET_CART_QUERY from "../graphql/GetCartQuery.graphql";
-
+import CartItemComponent from "../components/CartItemComponent";
 const NavItemCart = (props) => {
   useEffect(() => {
     console.log("use effect", props.subscribeToMore);
@@ -18,15 +18,52 @@ const NavItemCart = (props) => {
     return () => subscribe();
   });
 
-  console.log("props nav", props);
-  return (
+  const itemLength =
+    props.getCart &&
+    props.getCart.orderDetails &&
+    props.getCart.orderDetails.length;
+  const carouselSettings = (itemLength) => {
+    return {
+      className: "slider variable-width",
+      variableWidth: true,
+      autoplay: false,
+      easing: 1000,
+      // infinite: true,
+      speed: 500,
+      slidesToShow: 1,
+      slidesToScroll: 1,
+      swipeToSlide: true,
 
-    <>
+      arrows: true,
+      dots: false,
+    };
+  };
+  return (
+    <div className="nav-item-cart-inner-wrapper">
+      {props.cartLoading && (
+        <div align="center">
+          <Spin />
+        </div>
+      )}
       {props.getCart &&
         props.getCart.orderDetails &&
-        props.getCart.orderDetails.length}
-    </>
-
+        props.getCart.orderDetails.length !== 0 ? (
+          <SlickCarousel
+            Compo={CartItemComponent}
+            settings={carouselSettings(itemLength)}
+            data={props.getCart.orderDetails}
+            height={"420px"}
+            // node={true}
+            itemName={"item"}
+            componentProps={{
+              mobile: true,
+              inner: true,
+            }}
+            componentStyle= {{ margin: "0px", width: "300px" }}
+          />
+        ): <h5>No Items in cart</h5>}
+        {}
+    </div>
   );
 };
 

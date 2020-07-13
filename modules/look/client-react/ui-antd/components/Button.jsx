@@ -6,7 +6,7 @@ class Button extends React.Component {
   render() {
     const props = this.props;
     var type;
-    var buttonType;
+    var buttonType = this.props.type;
     if(this.props.type === 'submit'){
       type = this.props.type;
       buttonType = 'primary';

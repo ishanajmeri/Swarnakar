@@ -9,8 +9,8 @@ import {withFeaturedListings} from '@gqlapp/listing-client-react/containers/List
 import RelatedCardComponent from '@gqlapp/listing-client-react/components/RelatedCardComponent';
 
 const Content50DataSource = {
-  wrapper: { className: 'home-page-wrapper current-content5-wrapper' },
-  page: { className: 'home-page current-content5' },
+  wrapper: { className: 'home-page-wrapper featuredHome-wrapper' },
+  page: { className: 'home-page featuredHome' },
   OverPack: { playScale: 0.3, className: '' },
   titleWrapper: {
     className: 'title-wrapper',
@@ -24,7 +24,7 @@ const Content50DataSource = {
     ]
   },
   block: {
-    className: 'current-content5-img-wrapper',
+    className: 'featuredHome-img-wrapper',
     gutter: 16,
 
   }
@@ -37,7 +37,7 @@ const ItemComponent = ({item, key, componentStyle}) => {
   return (
     <div key={key} style={wrapperStyle}>
     <div  className='block' >
-      <div className='current-content5-block-content' style={{ height:'200px', margin:'10px'}}>
+      <div className='featuredHome-block-content' style={{ height:'200px', margin:'10px'}}>
         <span >
           <img src={'https://via.placeholder.com/150'} height="100%" alt="img" />
         </span>
@@ -181,7 +181,7 @@ class Content5 extends React.PureComponent {
             Compo={RelatedCardComponent}
             settings={carouselSettings(itemLength)}
             data={listings.edges}
-            height={'332px'}
+            height={'385px'}
             node={true}
             itemName={'listing'}
             componentProps={{currentUser:currentUser}}

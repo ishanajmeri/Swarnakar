@@ -70,8 +70,8 @@ class NavBar extends React.Component {
       <Parallax
         location="page-layout"
         className="navbar-parallex"
-        animation={{ y: "-88px", playScale: [1, 1.3] }}
-        style={{ transform: "translateY(0px)" }}
+        animation={{ y: "-88px", boxShadow: '0  1px 6px 0 rgba(32, 33, 36, 0.28)', playScale: [1, 1.3] }}
+        style={{ transform: "translateY(0px)", boxShadow:'0' }}
       >
         <Header className="no-print">
           <Row className="navbar-wrapper">
@@ -390,8 +390,10 @@ class NavBar extends React.Component {
                     </a>
                   </span>
                   <DropDown
+                    id='navbar-cart-dropdown'
                     placement="bottomRight"
-                    style={{ width: "fit-content" }}
+                    style={{ width: "400px" }}
+                    noMenu={true}
                     trigger={["hover"]}
                     content={
                       <>

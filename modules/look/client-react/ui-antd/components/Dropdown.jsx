@@ -18,8 +18,9 @@ class DropDown extends React.Component {
     const menu = <Menu>{children}</Menu>;
 
     const content = props.content ? props.content : null;
+    const noMenu = props.noMenu;
     return (
-      <Dropdown overlay={menu} trigger={['click', 'hover']} placement={props.placement || "bottomCenter"}>
+      <Dropdown id={this.props.id} overlay={noMenu ? children : menu} trigger={['click', 'hover']} placement={props.placement || "bottomCenter"}>
         <a className="ant-dropdown-link" href="#">
           {content}
           {!props.noicon ? <Icon className="dropdown" type={props.type ? props.type : 'down'} /> : null}

@@ -1,10 +1,11 @@
-@content5: current-content5;
+@featuredHome: featuredHome;
 
-.@{content5}-wrapper {
+.@{featuredHome}-wrapper {
   min-height: 520px;
   background:white;
-  
-  .@{content5} {
+  // padding: 
+  // margin-bottom: 50px;
+  .@{featuredHome} {
     > p {
       text-align: center;
     }
@@ -14,7 +15,7 @@
       right: 0;
       .block {
         margin-bottom: 24px;
-        .@{content5} {
+        .@{featuredHome} {
           &-block-content {
             display: block;
             background: #fff;
@@ -50,10 +51,10 @@
 }
 
 @media screen and (max-width: 767px) {
-  .@{content5}-wrapper {
+  .@{featuredHome}-wrapper {
     height: 2000px;
     overflow: hidden;
-    .@{content5} {
+    .@{featuredHome} {
       ul {
         li {
           display: block;

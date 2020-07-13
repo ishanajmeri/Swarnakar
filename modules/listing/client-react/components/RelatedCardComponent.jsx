@@ -1,8 +1,10 @@
 import React, { Component } from "react";
-import { compose } from "@gqlapp/core-common";
 import PropTypes from "prop-types";
 import { Link } from "react-router-dom";
 import { Card } from "antd";
+import { Button } from "@gqlapp/look-client-react";
+import { compose } from "@gqlapp/core-common";
+
 import BookmarkComponent from "./BookmarkComponent";
 import { withToogleListingBookmark } from "../containers/ListingOperations";
 
@@ -97,6 +99,11 @@ class RelatedCardComponent extends Component {
               </>
             }
           />
+          <div align='center' style={{marginTop:'20px'}}>
+            <Button type='primary' shape='round'>
+              Add tO Cart
+            </Button>
+          </div>
         </Card>
       </div>
     );
