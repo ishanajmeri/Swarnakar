@@ -4,7 +4,7 @@
   min-height: 520px;
   background:white;
   // padding: 
-  // margin-bottom: 50px;
+  padding-bottom: 50px;
   .@{newArrivals} {
     .newArrivals-title{
       margin-bottom: 0;
@@ -55,7 +55,8 @@
 
 @media screen and (max-width: 767px) {
   .@{newArrivals}-wrapper {
-    height: 2000px;
+    min-height: 520px;
+    height: fit-content;
     overflow: hidden;
     .@{newArrivals} {
       ul {

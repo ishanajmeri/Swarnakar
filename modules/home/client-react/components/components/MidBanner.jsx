@@ -106,10 +106,13 @@ class Banner extends React.PureComponent {
               {dataSourceT.map((item, key) => (
                 <Col md={8} xs={24} key={key}>
                   <Card style={{ border: '0', background: 'transparent', marginBottom: '20px' }} cover={<img src={item.image} height="100%" alt='img' />}>
+                    <p style={{height:'175px'}}>
+
                     {item.content}
+                    </p>
                     <br />
                     <div align='center'>
-                      <Button type='primary' style={{ marginTop: '20px' }}>View More</Button>
+                      <Button icon='info-circle' type='primary' style={{ marginTop: '20px' }} block>View More</Button>
 
                     </div>
                   </Card>

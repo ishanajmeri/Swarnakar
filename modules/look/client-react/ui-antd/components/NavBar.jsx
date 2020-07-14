@@ -158,7 +158,14 @@ class NavBar extends React.Component {
                         <LoggedIn role="admin">
                           <Divider type="vertical" />
                         </LoggedIn>
-                        <SubMenu title={<>Account</>}>
+                        <SubMenu
+                        key='account-menu'
+                          title={
+                            <>
+                              <Icon type="user" /> Account
+                            </>
+                          }
+                        >
                           {ref.modules.navItemsUser}
                         </SubMenu>
                         <Divider type="vertical" />
@@ -402,7 +409,10 @@ class NavBar extends React.Component {
                     trigger={["hover"]}
                     content={
                       <>
-                        <Icon type="shopping-cart" style={{marginRight:'5px'}} />
+                        <Icon
+                          type="shopping-cart"
+                          style={{ marginRight: "5px" }}
+                        />
                         {"Cart "}
                       </>
                     }

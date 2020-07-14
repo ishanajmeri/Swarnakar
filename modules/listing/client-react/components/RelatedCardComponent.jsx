@@ -1,7 +1,7 @@
 import React, { Component } from "react";
 import PropTypes from "prop-types";
 import { Link } from "react-router-dom";
-import { Card } from "antd";
+import { Card, Icon } from "antd";
 import { Button } from "@gqlapp/look-client-react";
 import { compose } from "@gqlapp/core-common";
 
@@ -11,8 +11,8 @@ import { withToogleListingBookmark } from "../containers/ListingOperations";
 const { Meta } = Card;
 
 
-const NewLabel = () =>{
-  return(
+const NewLabel = () => {
+  return (
     <div className='listing-card-new-label'>
       New
     </div>
@@ -99,9 +99,9 @@ class RelatedCardComponent extends Component {
               </>
             }
           />
-          <div align='center' style={{marginTop:'20px'}}>
-            <Button type='primary' shape='round'>
-              Add tO Cart
+          <div align='center' style={{ marginTop: '20px' }}>
+            <Button type='primary' block>
+              <Icon type="plus-circle" /> {' '}Add tO Cart
             </Button>
           </div>
         </Card>

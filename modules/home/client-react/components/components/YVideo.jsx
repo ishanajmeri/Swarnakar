@@ -199,7 +199,7 @@ class Content5 extends React.PureComponent {
                 <Col span={24}>
                   <br />
                   <div align="center" style={{ marginTop: "50px" }}>
-                    <Button type="primary">View More</Button>
+                    <Button type="primary" icon='info-circle'>View More</Button>
                   </div>
                 </Col>
               </div>
