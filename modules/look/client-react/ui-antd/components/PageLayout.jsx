@@ -3,7 +3,7 @@ import Helmet from 'react-helmet';
 import PropTypes from 'prop-types';
 import { Layout, BackTop, Button, Tooltip, Icon } from 'antd';
 import { enquireScreen } from 'enquire-js';
-
+import { ContactModal } from '@gqlapp/contact-client-react';
 import NavBar from './NavBar';
 import Footer from './Footer';
 
@@ -84,11 +84,12 @@ class PageLayout extends React.Component {
         )}
         {renderContent()}
         <div className='whatsapp-icon'>
-          <Button href='https://wa.me/0000000000' target="_blank" type="primary" shape="circle-outline" size="large" style={{background:'transparent', border:'0'}}>
-            
-            <img src="https://res.cloudinary.com/dpvrqxttb/image/upload/v1594450879/nodejs-starterkit/gsgjeuomzm87ohn7hj1e.png" alt="" style={{width:'40px', height:'40px', boxShadow:'3px 5px 5px rgba(0, 0, 0, 0.3)', borderRadius:'50%'}}/>
+          <Button href='https://wa.me/0000000000' target="_blank" type="primary" shape="circle-outline" size="large" style={{ background: 'transparent', border: '0' }}>
+
+            <img src="https://res.cloudinary.com/dpvrqxttb/image/upload/v1594450879/nodejs-starterkit/gsgjeuomzm87ohn7hj1e.png" alt="" style={{ width: '40px', height: '40px', boxShadow: '3px 5px 5px rgba(0, 0, 0, 0.3)', borderRadius: '50%' }} />
           </Button>
         </div>
+        <ContactModal />
         <BackTop>
           <Tooltip placement="left" title="Back to Top" autoAdjustOverflow={true}>
             <Button icon="arrow-up" type="primary" shape="circle-outline" size="large" />

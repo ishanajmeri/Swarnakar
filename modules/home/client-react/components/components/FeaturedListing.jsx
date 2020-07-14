@@ -185,7 +185,7 @@ class Content5 extends React.PureComponent {
             node={true}
             itemName={'listing'}
             componentProps={{currentUser:currentUser}}
-            componentStyle={{ margin: '0 20px 0 0', width: '275px' }}
+            componentStyle={{ margin: '0 20px 0 0', width: '250px' }}
           />):
           <h3 style={{textAlign:'center'}}>No Listings</h3>
           )}
