@@ -70,29 +70,34 @@ class NavBar extends React.Component {
       <Parallax
         location="page-layout"
         className="navbar-parallex"
-        animation={{ y: "-88px", boxShadow: '0  1px 6px 0 rgba(32, 33, 36, 0.28)', playScale: [1, 1.3] }}
-        style={{ transform: "translateY(0px)", boxShadow:'0' }}
+        animation={{
+          y: "-88px",
+          boxShadow: "0  1px 6px 0 rgba(32, 33, 36, 0.28)",
+          playScale: [1, 1.3],
+        }}
+        style={{ transform: "translateY(0px)", boxShadow: "0" }}
       >
         <Header className="no-print">
           <Row className="navbar-wrapper">
             <Col span={24}>
               <div align="right" className="navbar-contact-menu">
                 <Row style={{ lineHeight: "70px" }}>
-                  <Col xs={1} md={2} lg={0} align="left">
-                  </Col>
+                  <Col xs={1} md={2} lg={0} align="left"></Col>
                   <Col xs={5} md={4} lg={8} align="left">
-                    <div style={{position:'relative'}}>
-
-                    <DropDown content={"INR"} style={{position:'absolute', top:0, left:0}}>
-                      <Menu
-                        onClick={this.handleClick}
-                        selectedKeys={[this.props.location.pathname]}
+                    <div style={{ position: "relative" }}>
+                      <DropDown
+                        content={`INR${" "}`}
+                        style={{ position: "absolute", top: 0, left: 0 }}
                       >
-                        <MenuItem key="rupee">&#8377; INR</MenuItem>
-                        <MenuItem key="doller">$ USD</MenuItem>
-                        <MenuItem key="pound">&#163; POUND</MenuItem>
-                      </Menu>
-                    </DropDown>
+                        <Menu
+                          onClick={this.handleClick}
+                          selectedKeys={[this.props.location.pathname]}
+                        >
+                          <MenuItem key="rupee">&#8377; INR</MenuItem>
+                          <MenuItem key="doller">$ USD</MenuItem>
+                          <MenuItem key="pound">&#163; POUND</MenuItem>
+                        </Menu>
+                      </DropDown>
                     </div>
                   </Col>
                   <Col xs={12} md={12} lg={8} align="center">
@@ -390,14 +395,14 @@ class NavBar extends React.Component {
                     </a>
                   </span>
                   <DropDown
-                    id='navbar-cart-dropdown'
+                    id="navbar-cart-dropdown"
                     placement="bottomRight"
                     style={{ width: "400px" }}
                     noMenu={true}
                     trigger={["hover"]}
                     content={
                       <>
-                        <Icon type="shopping-cart" />
+                        <Icon type="shopping-cart" style={{marginRight:'5px'}} />
                         {"Cart "}
                       </>
                     }
