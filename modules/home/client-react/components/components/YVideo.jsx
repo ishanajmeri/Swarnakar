@@ -14,7 +14,7 @@ const Content50DataSource = {
     children: [
       {
         name: "title",
-        children: "Videos Of Rashi Ratan Jaipur",
+        children: "Videos Of Gems Premium Jaipur",
         className: "title-h1 yvideo-content5-title",
       },
       {
@@ -199,7 +199,7 @@ class Content5 extends React.PureComponent {
                 <Col span={24}>
                   <br />
                   <div align="center" style={{ marginTop: "50px" }}>
-                    <Button type="primary" icon='info-circle'>View More</Button>
+                    <Button type="primary" icon='eye'>View More</Button>
                   </div>
                 </Col>
               </div>

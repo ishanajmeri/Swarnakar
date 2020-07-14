@@ -66,7 +66,7 @@ class HomeView extends React.Component {
       <NewArrivalListing currentUserLoading={loading} currentUser={currentUser} id="NewArrivalListing_0" key="NewArrivalListing_0" isMobile={this.state.isMobile} />,
       <MidBanner id="MidBanner_0" key="MidBanner_0" isMobile={this.state.isMobile} />,
       <YVideo id="YVideo_0" key="YVideo_0" isMobile={this.state.isMobile} />,
-      <WhyUs id="WhyUs_0" key="WhyUs_0" isMobile={this.state.isMobile} />,
+      // <WhyUs id="WhyUs_0" key="WhyUs_0" isMobile={this.state.isMobile} />,
       <Affiliation id="Affiliation_0" key="Affiliation_0" isMobile={this.state.isMobile} />,
       <Location id="Location_0" key="Location_0" isMobile={this.state.isMobile} />,
     ];

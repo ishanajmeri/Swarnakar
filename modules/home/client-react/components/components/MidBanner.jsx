@@ -56,10 +56,10 @@ class Banner extends React.PureComponent {
             delay={200}
             {...dataSource.textWrapper}
           >
-            <h2 key='title' style={{ fontSize: '32px', textAlign: 'center', color: 'white', marginTop: '-20px', marginBottom:'0' }}>
+            <h2 key='title' style={{ fontSize: '32px', textAlign: 'center', color: 'white', marginTop: '-20px', marginBottom: '0' }}>
               Exclusive Jewellery
             </h2>
-            <div name='content' className='content-underline'style={{marginBottom:'20px'}}>
+            <div name='content' className='content-underline' style={{ marginBottom: '20px' }}>
 
               <div align="center">
                 <div key="line" className="title-line-wrapper" align="left">
@@ -106,13 +106,14 @@ class Banner extends React.PureComponent {
               {dataSourceT.map((item, key) => (
                 <Col md={8} xs={24} key={key}>
                   <Card style={{ border: '0', background: 'transparent', marginBottom: '20px' }} cover={<img src={item.image} height="100%" alt='img' />}>
-                    <p style={{height:'175px'}}>
+                    <p>
 
-                    {item.content}
+                      {item.content}
                     </p>
+                      {key == 1 && <br />}
                     <br />
                     <div align='center'>
-                      <Button icon='info-circle' type='primary' style={{ marginTop: '20px' }} block>View More</Button>
+                      <Button icon='eye' type='primary' style={{ marginTop: '20px' }} block>View More</Button>
 
                     </div>
                   </Card>

@@ -19,9 +19,8 @@ const Footer10DataSource = {
         title: { children: "QUICK LINKS" },
         childWrapper: {
           children: [
-            { href: "/", name: "link0", children: "Rashi Ratan" },
-            { name: "link1", href: "/home", children: "Home" },
-            { name: "link2", href: "/blog", children: "Blog" },
+            { href: "/", name: "link0", children: "Gems Premium" },
+            { name: "link1", href: "/", children: "Home" },
             { name: "link3", href: "/about-us", children: "About Us" },
             { name: "link4", href: "/contact", children: "Contact" },
             { name: "link5", href: "/wholesale", children: "Wholesale" },
@@ -137,7 +136,7 @@ const Footer10DataSource = {
     children: (
       <>
         <span>
-          <a href="https://approxyma.com">Approxyma</a>
+          <a href="/">Gems Premium &copy; 2020</a>
         </span>
       </>
     ),

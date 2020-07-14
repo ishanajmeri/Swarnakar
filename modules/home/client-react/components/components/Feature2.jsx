@@ -3,6 +3,9 @@ import QueueAnim from 'rc-queue-anim';
 import TweenOne from 'rc-tween-one';
 import { Row, Col } from 'antd';
 import OverPack from 'rc-scroll-anim/lib/ScrollOverPack';
+import { TweenOneGroup } from "rc-tween-one";
+
+import { getChildrenToRender } from "./utils";
 
 const Feature20DataSource = {
   wrapper: { className: 'home-page-wrapper current-content2-wrapper' },
@@ -12,7 +15,7 @@ const Feature20DataSource = {
     children: 'https://zos.alipayobjects.com/rmsportal/tvQTfCupGUFKSfQ.png'
   },
   textWrapper: { className: 'current-content2-text', md: 14, xs: 24 },
-  title: { className: 'current-content2-title', children: 'WELCOME TO RASHI RATAN JAIPUR' },
+  title: { className: 'current-content2-title', children: 'WELCOME TO GEMS PREMIUM JAIPUR' },
   content1:{
     className: "content-underline",
     children: (
@@ -29,12 +32,156 @@ const Feature20DataSource = {
   content: {
     className: 'current-content2-content',
     children1:
-      'Rashi Ratan Jaipur is a well-renounced gemstone trader, established to offer high-quality gems to jewellers, retailers and collectors in India and across the globe. Our company has been an integral part of the Rajasthan’s gem industry for several years. We have successfully served a number of clients with high satisfaction. The immense level of experience in the business gives us more expertise over the other gemstone providers. We have continued the legacy of providing superior quality of gems since the establishment started. Our experts have industry insight into the latest research and development to provide you will the best products.',
-      children2:'Our skilled craftsmen are well experienced and passionately handle their job. They are aware of all the up and coming techniques which give us the benefit of practising new methods. In the past few years, our gemstone endeavour has grown significantly. To meet the high demand of gemstone we deliver them in bulk. If you are looking for wholesale birthstone prices in India, this is the right place for you. We send all our gems to the gemmologists for spotting the authentic stones. Our gemstones experts present you will pure stone with high clarity.',
-      children3: 'Gems maintain their authenticity from the mythological time period till today. At Rashiratan Jaipur an array of gems are available in their natural shade (without any synthesis). Due to the astrological importance these stone can be used as a remedy to the weak points in the birth chart. They are laso believed to have therapeutic effects.',
-      children4: 'Buy Rashi Ratan online from our store where you are offered with a huge range containing gems in different shades, size and shape. Although we are a gemstone dealer from Rajasthan since our brand is providing delivery not only in India but all around the globe. We serve as the best source for the gemstone retailer, designer, jewellery manufactures for purchasing the best stones.'
+      'Gems Premium Jaipur is a well-renounced gemstone trader, established to offer high-quality gems to jewellers, retailers and collectors in India and across the globe. Our company has been an integral part of the Rajasthan’s gem industry for several years. We have successfully served a number of clients with high satisfaction. The immense level of experience in the business gives us more expertise over the other gemstone providers. We have continued the legacy of providing superior quality of gems since the establishment started. Our experts have industry insight into the latest research and development to provide you will the best products.',
+     
+  },
+
+  part2:{
+    wrapper: { className: "home-page-wrapper whyUs-wrapper" },
+    page: { className: "home-page whyUs" },
+    OverPack: { playScale: 0.1, className: "" },
+    titleWrapper: {
+      className: "title-wrapper",
+      children: [
+        // {
+        //   name: 'image',
+        //   children: 'https://gw.alipayobjects.com/zos/rmsportal/PiqyziYmvbgAudYfhuBr.svg',
+        //   className: 'title-image'
+        // },
+        { name: "title", children: "Why Us?", className: "title-h1 current-content2-title" },
+        {
+          name: "content",
+          className: "content-underline",
+          children: (
+            <div align="left" style={{ marginBottom:'20px'}}>
+              <div key="line" className="title-line-wrapper" align="left">
+                <div
+                  className="title-line"
+                // style={{ transform: "translateX(-64px)" }}
+                />
+              </div>
+            </div>
+          ),
+        },
+      ],
+    },
+    block: {
+      className: "img-wrapper",
+      children: [
+        {
+          name: "block0",
+          className: "block",
+          md: 6,
+          xs: 24,
+          children: {
+            wrapper: { className: "block-content" },
+            img: {
+              children:
+                "https://rashiratanjaipur.net/media/wysiwyg/demo/whyus-icon1.png",
+            },
+            content: {
+              text: "LAB CERTIFIED",
+            },
+          },
+        },
+        {
+          name: "block1",
+          className: "block",
+          md: 6,
+          xs: 24,
+          children: {
+            wrapper: { className: "block-content" },
+            img: {
+              children:
+                "https://rashiratanjaipur.net/media/wysiwyg/demo/whyus-icon3.png",
+            },
+            content: {
+              text: "WORLDWIDE SHIPPING",
+            },
+          },
+        },
+        {
+          name: "block2",
+          className: "block",
+          md: 6,
+          xs: 24,
+          children: {
+            wrapper: { className: "block-content" },
+            img: {
+              children:
+                "https://rashiratanjaipur.net/media/wysiwyg/demo/whyus-icon2.png",
+            },
+            content: {
+              text: "HUGE VARIETY",
+            },
+          },
+        },
+        {
+          name: "block3",
+          className: "block",
+          md: 6,
+          xs: 24,
+          children: {
+            wrapper: { className: "block-content" },
+            img: {
+              children:
+                "https://rashiratanjaipur.net/media/wysiwyg/carparking_icon.png",
+            },
+            content: {
+              text: "PARKING FACILITY",
+            },
+          },
+        },
+        {
+          name: "block4",
+          className: "block",
+          md: 6,
+          xs: 24,
+          children: {
+            wrapper: { className: "block-content" },
+            img: {
+              children:
+                "https://rashiratanjaipur.net/media/wysiwyg/demo/whyus-icon5.png",
+            },
+            content: {
+              text: "TRANSPARENT PRICING",
+            },
+          },
+        },
+        {
+          name: "block5",
+          className: "block",
+          md: 6,
+          xs: 24,
+          children: {
+            wrapper: { className: "block-content" },
+            img: {
+              children:
+                "https://rashiratanjaipur.net/media/wysiwyg/demo/whyus-icon6.png",
+            },
+            content: {
+              text: "10000+ HAPPY CUSTOMERS",
+            },
+          },
+        },
+      ],
+    },
   }
 };
+
+const getTheseChildrenToRender = (data) =>
+data.map((item) => {
+  return (
+    <Col key={item.name} {...item}>
+      <div {...item.children.wrapper} align='center' style={{width:'100%'}}>
+        <span {...item.children.img}>
+          <img style={{margin:'0 auto'}} src={item.children.img.children} alt="img" />
+        </span>
+      </div>
+        <h5 style={{marginTop:'20px', fontSize:'20px', textAlign:'center'}}>{item.children.content.text}</h5>
+    </Col>
+  );
+});
 
 function Content2(props) {
   const { ...tagProps } = props;
@@ -74,6 +221,9 @@ function Content2(props) {
       </span>
     </TweenOne>
   );
+  const childrenToRender = getTheseChildrenToRender(
+    dataSource.part2.block.children
+  );
   return (
     <div {...tagProps} {...dataSource.wrapper}>
       {/* <OverPack {...dataSource.OverPack} component={Row}>
@@ -102,15 +252,31 @@ function Content2(props) {
           <div key="p1" {...dataSource.content}>
             {dataSource.content.children1}
           </div>
-          <div key="p2" {...dataSource.content}>
-            {dataSource.content.children2}
+
+          <br/>
+         
+          <div key="title" {...dataSource.titleWrapper}>
+            {dataSource.part2.titleWrapper.children.map(getChildrenToRender)}
           </div>
-          <div key="p3" {...dataSource.content}>
-            {dataSource.content.children3}
-          </div>
-          <div key="p4" {...dataSource.content}>
-            {dataSource.content.children4}
-          </div>
+          <OverPack
+            className={`content-template ${props.className}`}
+            {...dataSource.part2.OverPack}
+          >
+            <TweenOneGroup
+              component={Row}
+              key="ul"
+              enter={{
+                y: "+=30",
+                opacity: 0,
+                type: "from",
+                ease: "easeOutQuad",
+              }}
+              leave={{ y: "+=30", opacity: 0, ease: "easeOutQuad" }}
+              {...dataSource.part2.block}
+            >
+              {childrenToRender}
+            </TweenOneGroup>
+          </OverPack>
           </Col>
           </Row>
         {/* </QueueAnim>

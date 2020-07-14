@@ -86,12 +86,12 @@ class NavBar extends React.Component {
                   <Col xs={5} md={4} lg={8} align="left">
                     <div style={{ position: "relative" }}>
                       <DropDown
-                        content={`INR${" "}`}
+                        content={<>&#8377;{` INR${" "}`}</>}
                         style={{ position: "absolute", top: 0, left: 0 }}
                       >
                         <Menu
-                          onClick={this.handleClick}
-                          selectedKeys={[this.props.location.pathname]}
+                          // onClick={this.handleClick}
+                          // selectedKeys={[this.props.location.pathname]}
                         >
                           <MenuItem key="rupee">&#8377; INR</MenuItem>
                           <MenuItem key="doller">$ USD</MenuItem>
@@ -159,7 +159,7 @@ class NavBar extends React.Component {
                           <Divider type="vertical" />
                         </LoggedIn>
                         <SubMenu
-                        key='account-menu'
+                          key='account-menu'
                           title={
                             <>
                               <Icon type="user" /> Account
@@ -170,7 +170,7 @@ class NavBar extends React.Component {
                         </SubMenu>
                         <Divider type="vertical" />
                         {/* <MenuItem key="account">Account</MenuItem> */}
-                        <MenuItem key="daily-deal">Daily deal</MenuItem>
+                        <MenuItem key="daily-deal"><Icon type="schedule" />{' '} Daily deal</MenuItem>
                         <Divider type="vertical" />
                         {ref.modules.navItemsRight}
 
