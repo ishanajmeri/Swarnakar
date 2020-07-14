@@ -15,7 +15,21 @@ const Content50DataSource = {
       {
         name: "title",
         children: "Videos Of Rashi Ratan Jaipur",
-        className: "title-h1",
+        className: "title-h1 yvideo-content5-title",
+      },
+      {
+        name: "content",
+        className: "content-underline",
+        children: (
+          <div align="center">
+            <div key="line" className="title-line-wrapper" align="left">
+              <div
+                className="title-line"
+              // style={{ transform: "translateX(-64px)" }}
+              />
+            </div>
+          </div>
+        ),
       },
     ],
   },

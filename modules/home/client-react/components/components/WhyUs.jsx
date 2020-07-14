@@ -5,8 +5,8 @@ import OverPack from "rc-scroll-anim/lib/ScrollOverPack";
 import { getChildrenToRender } from "./utils";
 
 const Content120DataSource = {
-  wrapper: { className: "home-page-wrapper why-us-content12-wrapper" },
-  page: { className: "home-page why-us-content12" },
+  wrapper: { className: "home-page-wrapper whyUs-wrapper" },
+  page: { className: "home-page whyUs" },
   OverPack: { playScale: 0.3, className: "" },
   titleWrapper: {
     className: "title-wrapper",
@@ -16,7 +16,21 @@ const Content120DataSource = {
       //   children: 'https://gw.alipayobjects.com/zos/rmsportal/PiqyziYmvbgAudYfhuBr.svg',
       //   className: 'title-image'
       // },
-      { name: "title", children: "Why Us", className: "title-h1" },
+      { name: "title", children: "Why Us", className: "title-h1 whyUs-title" },
+      {
+        name: "content",
+        className: "content-underline",
+        children: (
+          <div align="center">
+            <div key="line" className="title-line-wrapper" align="left">
+              <div
+                className="title-line"
+              // style={{ transform: "translateX(-64px)" }}
+              />
+            </div>
+          </div>
+        ),
+      },
     ],
   },
   block: {

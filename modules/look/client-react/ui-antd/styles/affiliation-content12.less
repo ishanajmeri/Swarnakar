@@ -1,8 +1,11 @@
-@content12: affiliation-content12;
-.@{content12}-wrapper {
+@affiliation: affiliation;
+.@{affiliation}-wrapper {
   background-color: white;
   min-height: 370px;
-  .@{content12} {
+  .@{affiliation} {
+    .affiliation-title{
+      margin-bottom: 0;
+    }
     padding: 64px 24px;
     >p {
       text-align: center;
@@ -34,9 +37,9 @@
 }
 
 @media screen and (max-width: 767px) {
-  .@{content12}-wrapper {
+  .@{affiliation}-wrapper {
     overflow: hidden;
-    .@{content12} {
+    .@{affiliation} {
       ul {
         li {
           display: block;

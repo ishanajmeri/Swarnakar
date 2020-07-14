@@ -14,7 +14,21 @@ const Content50DataSource = {
   titleWrapper: {
     className: 'title-wrapper',
     children: [
-      { name: 'title', children: 'New Arrivals Collection', className: 'title-h1' },
+      { name: 'title', children: 'New Arrivals Collection', className: 'title-h1 newArrivals-title' },
+      {
+        name: "content",
+        className: "content-underline",
+        children: (
+          <div align="center">
+            <div key="line" className="title-line-wrapper" align="left">
+              <div
+                className="title-line"
+              // style={{ transform: "translateX(-64px)" }}
+              />
+            </div>
+          </div>
+        ),
+      },
       // {
       //   name: 'content',
       //   className: 'title-content',

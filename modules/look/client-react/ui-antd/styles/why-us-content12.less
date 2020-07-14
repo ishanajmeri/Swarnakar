@@ -1,8 +1,11 @@
-@content12: why-us-content12;
-.@{content12}-wrapper {
+@whyUs: whyUs;
+.@{whyUs}-wrapper {
   background-color: #fafafa;
   min-height: 470px;
-  .@{content12} {
+  .@{whyUs} {
+    .whyUs-title{
+      margin-bottom: 0;
+    }
     padding: 64px 24px;
     >p {
       text-align: center;
@@ -34,9 +37,9 @@
 }
 
 @media screen and (max-width: 767px) {
-  .@{content12}-wrapper {
+  .@{whyUs}-wrapper {
     overflow: hidden;
-    .@{content12} {
+    .@{whyUs} {
       ul {
         li {
           display: block;

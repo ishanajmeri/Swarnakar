@@ -13,6 +13,19 @@ const Feature20DataSource = {
   },
   textWrapper: { className: 'current-content2-text', md: 14, xs: 24 },
   title: { className: 'current-content2-title', children: 'WELCOME TO RASHI RATAN JAIPUR' },
+  content1:{
+    className: "content-underline",
+    children: (
+      <div align="left">
+        <div key="line" className="title-line-wrapper" align="left">
+          <div
+            className="title-line"
+          // style={{ transform: "translateX(-64px)" }}
+          />
+        </div>
+      </div>
+    ),
+  },
   content: {
     className: 'current-content2-content',
     children1:
@@ -82,7 +95,10 @@ function Content2(props) {
           
           <h2 key="h1" {...dataSource.title}>
             {dataSource.title.children}
-          </h2>
+          </h2 >
+          <div {...dataSource.content1}>
+
+          </div>
           <div key="p1" {...dataSource.content}>
             {dataSource.content.children1}
           </div>
