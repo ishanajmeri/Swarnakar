@@ -31,7 +31,7 @@ export interface Identifier {
   id: number;
 }
 
-const eager = '[listing_images, listing_cost]';
+const eager = '[listing_images, listing_cost, listing_info]';
 
 export default class ListingDAO extends Model {
   private id: any;
@@ -77,13 +77,21 @@ export default class ListingDAO extends Model {
           from: 'listing.id',
           to: 'listing_bookmark.listing_id'
         }
+      },
+      listing_info: {
+        relation: Model.BelongsToOneRelation,
+        modelClass: ListingInfo,
+        join: {
+          from: 'listing.id',
+          to: 'listing_info.listing_id'
+        }
       }
     };
   }
 
   public async listingsPagination(limit: number, after: number, orderBy: any, filter: any) {
     const queryBuilder = ListingDAO.query().eager(eager);
-
+    console.log('filter, sql', filter);
     if (orderBy && orderBy.column) {
       const column = orderBy.column;
       let order = 'asc';
@@ -91,18 +99,42 @@ export default class ListingDAO extends Model {
         order = orderBy.order;
       }
 
-      queryBuilder.orderBy(decamelize(column), order);
+      queryBuilder
+      .from('listing')
+      .leftJoin('listing_cost', 'listing_cost.listing_id', 'listing.id')
+      .leftJoin('listing_info', 'listing_info.listing_id', 'listing.id')
+      .orderBy(column, order);
     } else {
-      queryBuilder.orderBy('id', 'desc');
+      queryBuilder
+      .orderBy('id', 'desc');
     }
 
     if (filter) {
       if (has(filter, 'isActive') && filter.isActive !== '') {
-        queryBuilder.where(function() {
+        queryBuilder
+        .where(function() {
           this.where('is_active', filter.isActive);
         });
       }
+      if (has(filter, 'lowerCost') && filter.lowerCost !== 0) {
+        queryBuilder
+        .from('listing')
+        .leftJoin('listing_cost AS ld', 'ld.listing_id', 'listing.id')
+        .where(function() {
+          this.where('ld.cost', '>',  filter.lowerCost);
+        });
+      }
 
+      if (has(filter, 'upperCost') && filter.upperCost !== 0) {
+        queryBuilder
+        .from('listing')
+        .leftJoin('listing_cost AS ld', 'ld.listing_id', 'listing.id')
+        .where(function() {
+          this.where('ld.cost', '<',  filter.upperCost);
+        });
+      }
+
+      
       if (has(filter, 'searchText') && filter.searchText !== '') {
         queryBuilder
           .from('listing')
@@ -280,6 +312,30 @@ class ListingBookmark extends Model {
         modelClass: ListingDAO,
         join: {
           from: 'listing_bookmark.listing_id',
+          to: 'listing.id'
+        }
+      }
+    };
+  }
+}
+
+// ListingInfo model.
+class ListingInfo extends Model {
+  static get tableName() {
+    return 'listing_info';
+  }
+
+  static get idColumn() {
+    return 'id';
+  }
+
+  static get relationMappings() {
+    return {
+      listing: {
+        relation: Model.BelongsToOneRelation,
+        modelClass: ListingDAO,
+        join: {
+          from: 'listing_info.listing_id',
           to: 'listing.id'
         }
       }

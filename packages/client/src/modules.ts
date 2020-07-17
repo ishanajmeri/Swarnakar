@@ -1,3 +1,4 @@
+import category from '@gqlapp/category-client-react';
 import pages from '@gqlapp/pages-client-react';
 import addresses from '@gqlapp/addresses-client-react';
 import order from '@gqlapp/order-client-react';
@@ -25,6 +26,7 @@ const pagination = require('@gqlapp/pagination-client-react').default;
 const user = require('@gqlapp/user-client-react').default;
 
 const modules = new ClientModule(
+  category,
   pages,
   addresses,
   order,

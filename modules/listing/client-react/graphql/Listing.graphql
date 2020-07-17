@@ -3,6 +3,10 @@ fragment ListingInfo on Listing {
   userId
   title
   description
+  sku
+  inventoryCount
+  isFeatured
+  isNew
   isActive
   createdAt
   updatedAt
@@ -10,6 +14,11 @@ fragment ListingInfo on Listing {
   listingImages {
     id
     imageUrl
+  }
+  listingInfo{
+    id
+    listingId
+    weightInRatti
   }
   listingCost {
     id

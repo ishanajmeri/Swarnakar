@@ -16,7 +16,7 @@ const renderMetaData = (t: TranslateFunction) => (
   />
 );
 
-const ListingView = props => {
+const ListingsView = props => {
   const { t } = props;
   return (
     <PageLayout>
@@ -42,4 +42,4 @@ const ListingView = props => {
   );
 };
 
-export default ListingView;
+export default ListingsView;

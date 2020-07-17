@@ -9,6 +9,10 @@ exports.seed = async function(knex) {
         user_id: Math.floor(Math.random() * 2) + 1,
         // user_id: 1,
         title: `Listing ${ii + 1}`,
+        sku: `${Math.floor(Math.random() * 2) + 1}`,
+        inventory_count:Math.floor(Math.random() * 2) + 1,
+        is_featured:Boolean(Math.round(Math.random())),
+        is_new:Boolean(Math.round(Math.random())),
         description: `This is listing ${ii + 1}`,
         is_active: Math.random() < 0.6 ? false : true
       });
@@ -20,9 +24,25 @@ exports.seed = async function(knex) {
           });
         })
       );
+      await Promise.all(
+        [...Array(3).keys()].map(async () => {
+          return returnId(knex('listing_info')).insert({
+            listing_id: listing[0],
+            weight_in_caret: '23',
+            weight_in_ratti:'25.27473',
+            weight_in_gram:'4.6',
+            color:'Red',
+            benefits:'heart health',
+            quality:'New',
+            shape:'Circle',
+            mantra:'Gayatri',
+            size:'30cm'
+          });
+        })
+      );
       await returnId(knex('listing_cost')).insert({
         listing_id: listing[0],
-        cost: Math.floor(Math.random() * (999 - 100 + 1) + 100)
+        cost: Math.random() * (999 - 100 + 1) + 100
       });
       (Math.random() < 0.6 ? false : true) &&
         (await returnId(knex('listing_bookmark')).insert({

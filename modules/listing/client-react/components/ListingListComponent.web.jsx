@@ -22,7 +22,7 @@ const cancel = () => {
 };
 
 const ListingListComponent = props => {
-  const { orderBy, onOrderBy, loading, listings, t, loadData, deleteListing, toggleListingIsActive } = props;
+  const { orderBy, onOrderBy, loading, listings, t, loadData, deleteListing, toggleListingIsActive, onSearchTextChange } = props;
 
   const renderOrderByArrow = name => {
     if (orderBy && orderBy.column === name) {
@@ -103,6 +103,18 @@ const ListingListComponent = props => {
       )
     },
     {
+      title: (
+        <a onClick={e => handleOrderBy(e, 'listing_cost.cost')} href="#">
+          {'Cost'} {renderOrderByArrow('Cost')}
+        </a>
+      ),
+      dataIndex: 'listingCost.cost',
+      key: 'listing_cost.cost',
+      render: (text, record) => (
+        <>{record.listingCost && record.listingCost.cost.toFixed(2)}</>
+        )
+    },
+    {
       title: t('list.column.actions'),
       key: 'actions',
       width: 200,
@@ -138,6 +150,7 @@ const ListingListComponent = props => {
 
   const RenderListings = () => (
     <Fragment>
+      <Button onClick={() => onSearchTextChange('Listing 50')}>Push</Button>
       <Table dataSource={listings.edges.map(({ node }) => node)} columns={columns} />
       <Pagination
         itemsPerPage={listings.edges.length}
