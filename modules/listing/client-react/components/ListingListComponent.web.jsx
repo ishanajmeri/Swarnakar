@@ -92,8 +92,8 @@ const ListingListComponent = props => {
     },
     {
       title: (
-        <a onClick={e => handleOrderBy(e, 'isActive')} href="#">
-          {t('Is active')} {renderOrderByArrow('isActive')}
+        <a onClick={e => handleOrderBy(e, 'is_active')} href="#">
+          {t('Is active')} {renderOrderByArrow('is_active')}
         </a>
       ),
       dataIndex: 'isActive',
@@ -105,7 +105,7 @@ const ListingListComponent = props => {
     {
       title: (
         <a onClick={e => handleOrderBy(e, 'listing_cost.cost')} href="#">
-          {'Cost'} {renderOrderByArrow('Cost')}
+          {'Cost'} {renderOrderByArrow('listing_cost.cost')}
         </a>
       ),
       dataIndex: 'listingCost.cost',
@@ -150,7 +150,6 @@ const ListingListComponent = props => {
 
   const RenderListings = () => (
     <Fragment>
-      <Button onClick={() => onSearchTextChange('Listing 50')}>Push</Button>
       <Table dataSource={listings.edges.map(({ node }) => node)} columns={columns} />
       <Pagination
         itemsPerPage={listings.edges.length}

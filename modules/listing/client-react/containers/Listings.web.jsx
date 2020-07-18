@@ -18,8 +18,8 @@ import {
 
 const Listings = (props) => {
   console.log("listings admin", props);
-  const filter={isActive:true};
   const { updateQueryListings, subscribeToMore } = props;
+  const filter={};
   const listingsUpdated = useListingsWithSubscription(subscribeToMore, filter);
 
   useEffect(() => {

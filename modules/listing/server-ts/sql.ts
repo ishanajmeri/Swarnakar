@@ -1,8 +1,8 @@
-import { has } from 'lodash';
-import { Model, raw } from 'objection';
-import { camelizeKeys, decamelizeKeys, decamelize } from 'humps';
+import { has } from "lodash";
+import { Model, raw } from "objection";
+import { camelizeKeys, decamelizeKeys, decamelize } from "humps";
 
-import { knex, returnId } from '@gqlapp/database-server-ts';
+import { knex, returnId } from "@gqlapp/database-server-ts";
 // import { User } from '@gqlapp/user-server-ts/sql';
 
 Model.knex(knex);
@@ -31,17 +31,17 @@ export interface Identifier {
   id: number;
 }
 
-const eager = '[listing_images, listing_cost, listing_info]';
+const eager = "[listing_images, listing_cost, listing_info]";
 
 export default class ListingDAO extends Model {
   private id: any;
 
   static get tableName() {
-    return 'listing';
+    return "listing";
   }
 
   static get idColumn() {
-    return 'id';
+    return "id";
   }
 
   static get relationMappings() {
@@ -58,92 +58,119 @@ export default class ListingDAO extends Model {
         relation: Model.HasManyRelation,
         modelClass: ListingImage,
         join: {
-          from: 'listing.id',
-          to: 'listing_image.listing_id'
-        }
+          from: "listing.id",
+          to: "listing_image.listing_id",
+        },
       },
       listing_cost: {
         relation: Model.HasOneRelation,
         modelClass: ListingCost,
         join: {
-          from: 'listing.id',
-          to: 'listing_cost.listing_id'
-        }
+          from: "listing.id",
+          to: "listing_cost.listing_id",
+        },
       },
       listing_bookmark: {
         relation: Model.BelongsToOneRelation,
         modelClass: ListingBookmark,
         join: {
-          from: 'listing.id',
-          to: 'listing_bookmark.listing_id'
-        }
+          from: "listing.id",
+          to: "listing_bookmark.listing_id",
+        },
       },
       listing_info: {
         relation: Model.BelongsToOneRelation,
         modelClass: ListingInfo,
         join: {
-          from: 'listing.id',
-          to: 'listing_info.listing_id'
-        }
-      }
+          from: "listing.id",
+          to: "listing_info.listing_id",
+        },
+      },
     };
   }
 
-  public async listingsPagination(limit: number, after: number, orderBy: any, filter: any) {
+  public async listingsPagination(
+    limit: number,
+    after: number,
+    orderBy: any,
+    filter: any
+  ) {
     const queryBuilder = ListingDAO.query().eager(eager);
-    console.log('filter, sql', filter);
+    console.log("filter, sql", filter);
     if (orderBy && orderBy.column) {
       const column = orderBy.column;
-      let order = 'asc';
+      let order = "asc";
       if (orderBy.order) {
         order = orderBy.order;
       }
 
       queryBuilder
-      .from('listing')
-      .leftJoin('listing_cost', 'listing_cost.listing_id', 'listing.id')
-      .leftJoin('listing_info', 'listing_info.listing_id', 'listing.id')
-      .orderBy(column, order);
+        .from("listing")
+        .leftJoin("listing_cost", "listing_cost.listing_id", "listing.id")
+        .leftJoin("listing_info", "listing_info.listing_id", "listing.id")
+        .orderBy(column, order)
+        .groupBy("listing.id");
     } else {
-      queryBuilder
-      .orderBy('id', 'desc');
+      queryBuilder.orderBy("id", "desc");
     }
 
     if (filter) {
-      if (has(filter, 'isActive') && filter.isActive !== '') {
+      if (has(filter, "isActive") && filter.isActive !== false) {
         queryBuilder
-        .where(function() {
-          this.where('is_active', filter.isActive);
-        });
-      }
-      if (has(filter, 'lowerCost') && filter.lowerCost !== 0) {
-        queryBuilder
-        .from('listing')
-        .leftJoin('listing_cost AS ld', 'ld.listing_id', 'listing.id')
-        .where(function() {
-          this.where('ld.cost', '>',  filter.lowerCost);
-        });
-      }
-
-      if (has(filter, 'upperCost') && filter.upperCost !== 0) {
-        queryBuilder
-        .from('listing')
-        .leftJoin('listing_cost AS ld', 'ld.listing_id', 'listing.id')
-        .where(function() {
-          this.where('ld.cost', '<',  filter.upperCost);
-        });
-      }
-
-      
-      if (has(filter, 'searchText') && filter.searchText !== '') {
-        queryBuilder
-          .from('listing')
-          .leftJoin('listing_cost AS ld', 'ld.listing_id', 'listing.id')
           .where(function() {
-            this.where(raw('LOWER(??) LIKE LOWER(?)', ['description', `%${filter.searchText}%`]))
-              .orWhere(raw('LOWER(??) LIKE LOWER(?)', ['title', `%${filter.searchText}%`]))
-              .orWhere(raw('LOWER(??) LIKE LOWER(?)', ['ld.cost', `%${filter.searchText}%`]));
-          });
+            this.where("is_active", filter.isActive);
+          })
+          .groupBy("listing.id");
+      }
+      if (has(filter, "lowerCost") && filter.lowerCost !== 0) {
+        queryBuilder
+          .from("listing")
+          .leftJoin(
+            "listing_cost AS list_cost",
+            "list_cost.listing_id",
+            "listing.id"
+          )
+          .where(function() {
+            this.where("list_cost.cost", ">", filter.lowerCost);
+          })
+          .groupBy("listing.id");
+      }
+
+      if (has(filter, "upperCost") && filter.upperCost !== 0) {
+        queryBuilder
+          .from("listing")
+          .leftJoin("listing_cost AS ld", "ld.listing_id", "listing.id")
+          .where(function() {
+            this.where("ld.cost", "<", filter.upperCost);
+          })
+          .groupBy("listing.id");
+      }
+
+      if (has(filter, "searchText") && filter.searchText !== "") {
+        queryBuilder
+          .from("listing")
+          .leftJoin("listing_cost AS ld", "ld.listing_id", "listing.id")
+          .where(function() {
+            this.where(
+              raw("LOWER(??) LIKE LOWER(?)", [
+                "description",
+                `%${filter.searchText}%`,
+              ])
+            )
+              .orWhere(
+                raw("LOWER(??) LIKE LOWER(?)", [
+                  "title",
+                  `%${filter.searchText}%`,
+                ])
+              )
+              .orWhere(
+                raw("LOWER(??) LIKE LOWER(?)", [
+                  "ld.cost",
+                  `%${filter.searchText}%`,
+                ])
+              );
+          })
+          .groupBy("listing.id");
       }
     }
 
@@ -159,7 +186,7 @@ export default class ListingDAO extends Model {
       await ListingDAO.query()
         .findById(id)
         .eager(eager)
-        .orderBy('id', 'desc')
+        .orderBy("id", "desc")
     );
     // console.log(query[0]);
     return res;
@@ -176,14 +203,14 @@ export default class ListingDAO extends Model {
   }
 
   public deleteListing(id: number) {
-    return knex('listing')
-      .where('id', '=', id)
+    return knex("listing")
+      .where("id", "=", id)
       .del();
   }
 
   public async toggleListingIsActive(id: number, isActive: any) {
     return returnId(
-      knex('listing')
+      knex("listing")
         .where({ id })
         .update({ is_active: isActive })
     );
@@ -192,9 +219,9 @@ export default class ListingDAO extends Model {
   public async userListings(userId: number) {
     const res = camelizeKeys(
       await ListingDAO.query()
-        .where('user_id', userId)
+        .where("user_id", userId)
         .eager(eager)
-        .orderBy('id', 'desc')
+        .orderBy("id", "desc")
     );
     // console.log(query[0]);
     return res;
@@ -203,13 +230,13 @@ export default class ListingDAO extends Model {
   public async myListingBookmark(userId: number, limit: number, after: number) {
     const res = camelizeKeys(
       await ListingBookmark.query()
-        .where('user_id', userId)
-        .eager('[listing.[listing_images, listing_cost]]')
-        .orderBy('id', 'desc')
+        .where("user_id", userId)
+        .eager("[listing.[listing_images, listing_cost]]")
+        .orderBy("id", "desc")
         .limit(limit)
         .offset(after)
     );
-    const allListings = res.map(item => {
+    const allListings = res.map((item) => {
       return item.listing;
     });
     const total = allListings.length;
@@ -220,8 +247,8 @@ export default class ListingDAO extends Model {
   public async listingBookmarkStatus(listingId: number, userId: number) {
     const count = camelizeKeys(
       await ListingBookmark.query()
-        .where('user_id', userId)
-        .where('listing_id', listingId)
+        .where("user_id", userId)
+        .where("listing_id", listingId)
     ).length;
     let wStatus = false;
     // console.log('count', count);
@@ -233,15 +260,17 @@ export default class ListingDAO extends Model {
 
   public async addOrRemoveListingBookmark(listingId: number, userId: number) {
     const status = await this.listingBookmarkStatus(listingId, userId);
-    console.log('status1', status);
+    console.log("status1", status);
     if (status) {
       await ListingBookmark.query()
-        .where('listing_id', '=', listingId)
-        .andWhere('user_id', '=', userId)
+        .where("listing_id", "=", listingId)
+        .andWhere("user_id", "=", userId)
         .del();
       return false;
     } else {
-      await ListingBookmark.query().insertGraph(decamelizeKeys({ listingId, userId }));
+      await ListingBookmark.query().insertGraph(
+        decamelizeKeys({ listingId, userId })
+      );
       return true;
     }
   }
@@ -250,11 +279,11 @@ export default class ListingDAO extends Model {
 // ListingImage model.
 class ListingImage extends Model {
   static get tableName() {
-    return 'listing_image';
+    return "listing_image";
   }
 
   static get idColumn() {
-    return 'id';
+    return "id";
   }
 
   static get relationMappings() {
@@ -263,10 +292,10 @@ class ListingImage extends Model {
         relation: Model.BelongsToOneRelation,
         modelClass: ListingDAO,
         join: {
-          from: 'listing_image.listing_id',
-          to: 'listing.id'
-        }
-      }
+          from: "listing_image.listing_id",
+          to: "listing.id",
+        },
+      },
     };
   }
 }
@@ -274,11 +303,11 @@ class ListingImage extends Model {
 // ListingCost model.
 class ListingCost extends Model {
   static get tableName() {
-    return 'listing_cost';
+    return "listing_cost";
   }
 
   static get idColumn() {
-    return 'id';
+    return "id";
   }
 
   static get relationMappings() {
@@ -287,10 +316,10 @@ class ListingCost extends Model {
         relation: Model.BelongsToOneRelation,
         modelClass: ListingDAO,
         join: {
-          from: 'listing_cost.listing_id',
-          to: 'listing.id'
-        }
-      }
+          from: "listing_cost.listing_id",
+          to: "listing.id",
+        },
+      },
     };
   }
 }
@@ -298,11 +327,11 @@ class ListingCost extends Model {
 // ListingBookmark model.
 class ListingBookmark extends Model {
   static get tableName() {
-    return 'listing_bookmark';
+    return "listing_bookmark";
   }
 
   static get idColumn() {
-    return 'id';
+    return "id";
   }
 
   static get relationMappings() {
@@ -311,10 +340,10 @@ class ListingBookmark extends Model {
         relation: Model.BelongsToOneRelation,
         modelClass: ListingDAO,
         join: {
-          from: 'listing_bookmark.listing_id',
-          to: 'listing.id'
-        }
-      }
+          from: "listing_bookmark.listing_id",
+          to: "listing.id",
+        },
+      },
     };
   }
 }
@@ -322,11 +351,11 @@ class ListingBookmark extends Model {
 // ListingInfo model.
 class ListingInfo extends Model {
   static get tableName() {
-    return 'listing_info';
+    return "listing_info";
   }
 
   static get idColumn() {
-    return 'id';
+    return "id";
   }
 
   static get relationMappings() {
@@ -335,10 +364,10 @@ class ListingInfo extends Model {
         relation: Model.BelongsToOneRelation,
         modelClass: ListingDAO,
         join: {
-          from: 'listing_info.listing_id',
-          to: 'listing.id'
-        }
-      }
+          from: "listing_info.listing_id",
+          to: "listing.id",
+        },
+      },
     };
   }
 }

@@ -17,7 +17,7 @@ const defaults = {
       searchText: '',
       lowerCost:0,
       upperCost:0,
-      isActive: true,
+      isActive: false,
       __typename: TYPE_LISTINGS_STATE_FILTER
     },
     __typename: TYPE_LISTINGS_STATE

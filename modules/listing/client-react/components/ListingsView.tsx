@@ -7,6 +7,7 @@ import { PageLayout } from '@gqlapp/look-client-react';
 import { TranslateFunction } from '@gqlapp/i18n-client-react';
 import settings from '@gqlapp/config';
 
+import ListingsFilter from '../containers/ListingsFilter';
 import ListingListComponent from './ListingListComponent.web';
 
 const renderMetaData = (t: TranslateFunction) => (
@@ -37,6 +38,7 @@ const ListingsView = props => {
       {/* <hr />
       <ListingFilterComponent {...props} /> */}
       <hr />
+      {!props.loading && (<ListingsFilter {...props} />)}
       <ListingListComponent {...props} />
     </PageLayout>
   );
