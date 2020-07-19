@@ -149,7 +149,7 @@ export default class ListingDAO extends Model {
       if (has(filter, "searchText") && filter.searchText !== "") {
         queryBuilder
           .from("listing")
-          .leftJoin("listing_cost AS ld", "ld.listing_id", "listing.id")
+          .leftJoin("listing_cost AS lc", "lc.listing_id", "listing.id")
           .where(function() {
             this.where(
               raw("LOWER(??) LIKE LOWER(?)", [
@@ -165,7 +165,7 @@ export default class ListingDAO extends Model {
               )
               .orWhere(
                 raw("LOWER(??) LIKE LOWER(?)", [
-                  "ld.cost",
+                  "lc.cost",
                   `%${filter.searchText}%`,
                 ])
               );
