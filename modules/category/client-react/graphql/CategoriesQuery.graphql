@@ -1,0 +1,7 @@
+#import "./Category.graphql"
+
+query categories {
+  categories {
+    ...CategoryInfo
+  }
+}

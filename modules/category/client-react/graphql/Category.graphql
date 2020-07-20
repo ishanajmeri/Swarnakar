@@ -1,0 +1,29 @@
+fragment CategoryInfo on Category {
+  id
+  title
+  avatar
+  cover
+  description
+  createdAt
+  updatedAt
+  subCategories {
+    id
+    categoryId
+    title
+    avatar
+    cover
+    description
+    createdAt
+    updatedAt
+    subSubCategories {
+      id
+      subCategoryId
+      description
+      title
+      avatar
+      cover
+      createdAt
+      updatedAt
+    }
+  }
+}

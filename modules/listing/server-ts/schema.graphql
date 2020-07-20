@@ -124,7 +124,7 @@ input ListingImagesInput {
 }
 input ListingCostInput {
   id: Int
-  cost: Int
+  cost: Float
 }
 
 # Input for editListing Mutation

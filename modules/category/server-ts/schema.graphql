@@ -1,16 +1,88 @@
-# Entity
-type TypeName {
-  typeName: String!
+type Category {
+  id: Int!
+  title: String
+  avatar: String
+  description: String
+  cover: String
+  subCategories: [SubCategory]
+  createdAt: String!
+  updatedAt: String!
+}
+
+type SubCategory {
+  id: Int!
+  title: String
+  avatar: String
+  description: String
+  cover: String
+  categoryId: Int
+  subSubCategories: [SubSubCategory]
+  createdAt: String!
+  updatedAt: String!
+}
+
+type SubSubCategory {
+  id: Int!
+  title: String
+  avatar: String
+  description: String
+  cover: String
+  subCategoryId: Int
+  createdAt: String!
+  updatedAt: String!
 }
 
 extend type Query {
-  queryName: TypeName
+  categories: [Category]
+  category(id: Int!): Category
 }
 
 extend type Mutation {
-  mutationName(varName: Int!): TypeName
+  addCategory(input: AddCategoryInput!): Category
+  updateCategory(input: UpdateCategoryInput!): Category
+  deleteCategory(id: Int!): Category
+}
+
+input AddCategoryInput {
+  id: Int
+  title: String
+  avatar: String
+  description: String
+  cover: String
+  subCategories: [SubCategoryInput]
+}
+
+input SubCategoryInput {
+  id: Int
+  title: String
+  avatar: String
+  description: String
+  cover: String
+  subSubCategories: [SubSubCategoryInput]
+}
+
+input SubSubCategoryInput {
+  id: Int
+  title: String
+  avatar: String
+  description: String
+  cover: String
+}
+
+input UpdateCategoryInput {
+  id: Int!
+  title: String
+  avatar: String
+  description: String
+  cover: String
+  subCategories: [SubCategoryInput]
 }
 
 extend type Subscription {
-  subscriptionName: TypeName
+  categoryUpdated: UpdateCategoryPayload
+}
+
+type UpdateCategoryPayload {
+  mutation: String!
+  node: Category!
 }

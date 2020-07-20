@@ -5,7 +5,8 @@ import { withFormik, FieldArray } from 'formik';
 
 import { isFormError, FieldAdapter as Field } from '@gqlapp/forms-client-react';
 import { minLength, required, validate } from '@gqlapp/validation-common-react';
-import { RenderField, RenderUploadMultiple, Button } from '@gqlapp/look-client-react';
+import { RenderField, RenderUploadMultiple, Button, RenderUpload } from '@gqlapp/look-client-react';
+import  RenderFieldNumber  from '@gqlapp/look-client-react/ui-antd/components/RenderNumberFIeld';
 
 const ListingFormSchema = {
   title: [required, minLength(3)],
@@ -50,7 +51,7 @@ class ListingFormComponent extends React.Component {
 
           <Field
             name="listingCost.cost"
-            component={RenderField}
+            component={RenderFieldNumber}
             placeholder="Cost"
             type="number"
             label="Cost"
