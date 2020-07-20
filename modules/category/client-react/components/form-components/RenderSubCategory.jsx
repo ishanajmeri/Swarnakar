@@ -31,7 +31,7 @@ export default class RenderQuestionsField extends React.Component {
     obj["title"] = "";
     obj["cover"] = "";
     obj["avatar"] = "";
-    obj["subSubType"] = [];
+    obj["subSubCategories"] = [];
 
     arrayHelpers.push(obj);
   };

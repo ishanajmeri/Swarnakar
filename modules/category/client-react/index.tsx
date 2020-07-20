@@ -8,10 +8,10 @@ import { Route, NavLink } from "react-router-dom";
 import { MenuItem } from "@gqlapp/look-client-react";
 import resources from "./locales";
 
-const NavLinkWithI18n = translate("category")(
+const NavLinkWithCategoriesI18n = translate("category")(
   ({ t }: { t: TranslateFunction }) => (
-    <NavLink to="/category" className="nav-link" activeClassName="active">
-      {t("category:navLink")}
+    <NavLink to="/categories" className="nav-link" activeClassName="active">
+      Category
     </NavLink>
   )
 );
@@ -43,10 +43,19 @@ export default new ClientModule({
         import("./containers/CategoryEdit").then((c) => c.default)
       )}
     />,
+    <Route
+      exact
+      path="/category/add/"
+      role={["user", "admin"]}
+      redirect="/login"
+      component={loadable(() =>
+        import("./containers/CategoryAdd").then((c) => c.default)
+      )}
+    />,
   ],
-  navItem: [
-    <MenuItem key="/category">
-      <NavLinkWithI18n />
+  navItemAdmin: [
+    <MenuItem key="/categories">
+      <NavLinkWithCategoriesI18n />
     </MenuItem>,
   ],
   localization: [{ ns: "category", resources }],

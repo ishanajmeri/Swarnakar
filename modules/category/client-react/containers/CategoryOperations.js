@@ -14,7 +14,7 @@ import CATEGORIES_QUERY from "../graphql/CategoriesQuery.graphql";
 // import LISTINGS_STATE_QUERY from "../graphql/ListingsStateQuery.client.graphql";
 
 // Mutation
-// import ADD_LISTING from "../graphql/AddListing.graphql";
+import ADD_CATEGORY from "../graphql/AddCategory.graphql";
 import EDIT_CATEGORY from "../graphql/EditCategory.graphql";
 // import DELETE_LISTING from "../graphql/DeleteListing.graphql";
 // import TOGGLE_LISTING_IS_ACTIVE from "../graphql/ToggleListingIsActive.graphql";
@@ -158,38 +158,38 @@ const withCategories = (Component) =>
 //     }),
 //   })(Component);
 
-// const withAddListing = (Component) =>
-//   graphql(ADD_LISTING, {
-//     props: ({ ownProps: { history }, mutate }) => ({
-//       addListing: async (values) => {
-//         console.log("addlisting", values);
-//         message.destroy();
-//         message.loading("Please wait...", 0);
-//         try {
-//           await mutate({
-//             variables: {
-//               input: values,
-//             },
-//             optimisticResponse: {
-//               __typename: "Mutation",
-//               addListing: {
-//                 __typename: "Listing",
-//                 ...values,
-//               },
-//             },
-//           });
+const withAddCategory = (Component) =>
+  graphql(ADD_CATEGORY, {
+    props: ({ ownProps: { history }, mutate }) => ({
+      addCategory: async (values) => {
+        console.log("addlisting", values);
+        message.destroy();
+        message.loading("Please wait...", 0);
+        try {
+          await mutate({
+            variables: {
+              input: values,
+            },
+            optimisticResponse: {
+              __typename: "Mutation",
+              addCategory: {
+                __typename: "Category",
+                ...values,
+              },
+            },
+          });
 
-//           message.destroy();
-//           message.success("Listing added.");
-//           history.push("/listing_catalogue");
-//         } catch (e) {
-//           message.destroy();
-//           message.error("Couldn't perform the action");
-//           console.error(e);
-//         }
-//       },
-//     }),
-//   })(Component);
+          message.destroy();
+          message.success("Category added.");
+          history.push("/listing_catalogue");
+        } catch (e) {
+          message.destroy();
+          message.error("Couldn't perform the action");
+          console.error(e);
+        }
+      },
+    }),
+  })(Component);
 
 const withCategory = (Component) =>
   graphql(CATEGORY_QUERY, {
@@ -249,7 +249,7 @@ export {
   withCurrentUser,
   withCategories,
   withCategory,
-  // withAddListing,
+  withAddCategory,
   withEditCategory,
   // withListingsDeleting,
   // updateListingsState,

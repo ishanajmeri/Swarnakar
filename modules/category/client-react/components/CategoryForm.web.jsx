@@ -77,7 +77,7 @@ const CategoryForm = ({
         value={avatar}
       />
       <FieldArray
-        name={'subType'}
+        name={'subCategories'}
         render={(arrayHelpersA) => (
           <RenderSubCategory
             // setload={setload}

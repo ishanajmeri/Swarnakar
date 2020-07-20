@@ -47,7 +47,7 @@ const Categories = props => {
     <PageLayout>
       {renderMetaData()}
       <h2>{'Categories'}</h2>
-      <Link to="/categories/new">
+      <Link to="/category/add">
         <Button color="primary">{'Add New'}</Button>
       </Link>
       <hr />
