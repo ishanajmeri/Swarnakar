@@ -1,4 +1,4 @@
-fragment CategoryInfo on Category {
+fragment CategoryFrag on Category {
   id
   title
   avatar
@@ -6,24 +6,14 @@ fragment CategoryInfo on Category {
   description
   createdAt
   updatedAt
+}
+
+fragment CategoryInfo on Category {
+  ...CategoryFrag
   subCategories {
-    id
-    categoryId
-    title
-    avatar
-    cover
-    description
-    createdAt
-    updatedAt
-    subSubCategories {
-      id
-      subCategoryId
-      description
-      title
-      avatar
-      cover
-      createdAt
-      updatedAt
+    ...CategoryFrag
+    subCategories {
+      ...CategoryFrag
     }
   }
 }

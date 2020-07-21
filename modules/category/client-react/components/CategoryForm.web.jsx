@@ -123,16 +123,6 @@ const CategoryFormWithFormik = withFormik({
   mapPropsToValues: (props) => {
     console.log('map props', props);
     const { title, cover, avatar, description, subCategories } = props.initialValues;
-    
-    function getSubSubCategories(subSubCategory){
-      return{
-        id: subSubCategory.id || null,
-        title: subSubCategory.title || "",
-      cover: subSubCategory.cover || "",
-      avatar: subSubCategory.avatar || "",
-      description: subSubCategory.description || "",
-      }
-    }
 
     function getSubCategories(subCategory){
       return{
@@ -141,7 +131,8 @@ const CategoryFormWithFormik = withFormik({
       cover: subCategory.cover || "",
       avatar: subCategory.avatar || "",
       description: subCategory.description || "",
-      subSubCategories: subCategory.subSubCategories && subCategory.subSubCategories.map(getSubSubCategories) || []
+      categoryId: subCategory.categoryId,
+      subCategories: subCategory.subCategories && subCategory.subCategories.map(getSubCategories) || []
       }
     }
     return {

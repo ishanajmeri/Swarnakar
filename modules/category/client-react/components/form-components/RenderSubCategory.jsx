@@ -31,7 +31,7 @@ export default class RenderQuestionsField extends React.Component {
     obj["title"] = "";
     obj["cover"] = "";
     obj["avatar"] = "";
-    obj["subSubCategories"] = [];
+    obj["subCategories"] = [];
 
     arrayHelpers.push(obj);
   };
@@ -119,16 +119,16 @@ export default class RenderQuestionsField extends React.Component {
                 />
               </Row>
               <FieldArray
-                name={`subCategories[${indexv}].subSubCategories`}
+                name={`subCategories[${indexv}].subCategories`}
                 render={(arrayHelpersA) => (
                   <RenderSubSubCategory
                     // setload={setload}
                     arrayHelpers={arrayHelpersA}
-                    values={v.subSubCategories}
+                    values={v.subCategories}
                     setload={load => this.setState({ load: load })}
                     // label={"Add Choices"}
-                    name={`subCategories[${indexv}].subSubCategories`}
-                    buttonText={"Add Sub Sub Types"}
+                    name={`subCategories[${indexv}].subCategories`}
+                    buttonText={"Add Sub Sub Type"}
                     
                   />
                 )}

@@ -4,33 +4,34 @@ type Category {
   avatar: String
   description: String
   cover: String
-  subCategories: [SubCategory]
-  createdAt: String!
-  updatedAt: String!
-}
-
-type SubCategory {
-  id: Int!
-  title: String
-  avatar: String
-  description: String
-  cover: String
   categoryId: Int
-  subSubCategories: [SubSubCategory]
+  subCategories: [Category]
   createdAt: String!
   updatedAt: String!
 }
 
-type SubSubCategory {
-  id: Int!
-  title: String
-  avatar: String
-  description: String
-  cover: String
-  subCategoryId: Int
-  createdAt: String!
-  updatedAt: String!
-}
+# type SubCategory {
+#   id: Int!
+#   title: String
+#   avatar: String
+#   description: String
+#   cover: String
+#   categoryId: Int
+#   subSubCategories: [SubSubCategory]
+#   createdAt: String!
+#   updatedAt: String!
+# }
+
+# type SubSubCategory {
+#   id: Int!
+#   title: String
+#   avatar: String
+#   description: String
+#   cover: String
+#   subCategoryId: Int
+#   createdAt: String!
+#   updatedAt: String!
+# }
 
 extend type Query {
   categories: [Category]
@@ -49,25 +50,25 @@ input AddCategoryInput {
   avatar: String
   description: String
   cover: String
-  subCategories: [SubCategoryInput]
+  subCategories: [AddCategoryInput]
 }
 
-input SubCategoryInput {
-  id: Int
-  title: String
-  avatar: String
-  description: String
-  cover: String
-  subSubCategories: [SubSubCategoryInput]
-}
+# input SubCategoryInput {
+#   id: Int
+#   title: String
+#   avatar: String
+#   description: String
+#   cover: String
+#   subSubCategories: [SubSubCategoryInput]
+# }
 
-input SubSubCategoryInput {
-  id: Int
-  title: String
-  avatar: String
-  description: String
-  cover: String
-}
+# input SubSubCategoryInput {
+#   id: Int
+#   title: String
+#   avatar: String
+#   description: String
+#   cover: String
+# }
 
 input UpdateCategoryInput {
   id: Int!
@@ -75,7 +76,7 @@ input UpdateCategoryInput {
   avatar: String
   description: String
   cover: String
-  subCategories: [SubCategoryInput]
+  subCategories: [AddCategoryInput]
 }
 
 extend type Subscription {

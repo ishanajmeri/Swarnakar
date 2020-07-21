@@ -30,7 +30,7 @@ const Categories = props => {
       updateUsersState(categoriesUpdated, updateQuery);
     }
   });
-
+  console.log('categories props', props);
   const renderMetaData = () => (
     <Helmet
       title={`${settings.app.name} - ${t('categories.title')}`}

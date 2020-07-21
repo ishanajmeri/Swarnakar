@@ -1,44 +1,44 @@
 import {
   camelizeKeys,
-  decamelizeKeys
+  decamelizeKeys,
   //  decamelize
-} from 'humps';
+} from "humps";
 import {
-  Model
+  Model,
   // raw
-} from 'objection';
+} from "objection";
 import {
-  knex
+  knex,
   // returnId
   //  orderedFor
-} from '@gqlapp/database-server-ts';
+} from "@gqlapp/database-server-ts";
 // import { has } from 'lodash';
 
 Model.knex(knex);
 
-const eager = '[sub_categories.[sub_sub_categories]]';
+const eager = "[sub_categories.[sub_categories]]";
 
 export class Category extends Model {
   // private id: any;
 
   static get tableName() {
-    return 'category';
+    return "category";
   }
 
   static get idColumn() {
-    return 'id';
+    return "id";
   }
 
   static get relationMappings() {
     return {
       sub_categories: {
         relation: Model.HasManyRelation,
-        modelClass: SubCategory,
+        modelClass: Category,
         join: {
-          from: 'category.id',
-          to: 'sub_category.category_id'
-        }
-      }
+          from: "category.id",
+          to: "category.category_id",
+        },
+      },
     };
   }
 
@@ -46,7 +46,12 @@ export class Category extends Model {
     return camelizeKeys(
       await Category.query()
         .eager(eager)
-        .orderBy('id', 'desc')
+        .from("category")
+        .leftJoin("category As Cat", "Cat.category_id", "category.id")
+        .where("category.category_id", null)
+        .orderBy("id", "desc")
+        .groupBy("category.id")
+
     );
   }
 
@@ -55,7 +60,11 @@ export class Category extends Model {
       await Category.query()
         .findById(id)
         .eager(eager)
-        .orderBy('id', 'desc')
+        .from("category")
+        .leftJoin("category As Cat", "Cat.category_id", "category.id")
+        .where("category.category_id", null)
+        .orderBy("id", "desc")
+        .groupBy("category.id")
     );
     return res;
   }
@@ -71,65 +80,10 @@ export class Category extends Model {
   }
 
   public async deleteCategory(id: number) {
-    return knex('category')
+    return knex("category")
       .where({ id })
       .del();
   }
 }
-
-export class SubCategory extends Model {
-  static get tableName() {
-    return 'sub_category';
-  }
-
-  static get idColumn() {
-    return 'id';
-  }
-
-  static get relationMappings() {
-    return {
-      category: {
-        relation: Model.BelongsToOneRelation,
-        modelClass: Category,
-        join: {
-          from: 'sub_category.category_id',
-          to: 'category.id'
-        }
-      },
-      sub_sub_categories: {
-        relation: Model.HasManyRelation,
-        modelClass: SubSubCategory,
-        join: {
-          from: 'sub_category.id',
-          to: 'sub_sub_category.sub_category_id'
-        }
-      }
-    };
-  }
-}
-
-export class SubSubCategory extends Model {
-  static get tableName() {
-    return 'sub_sub_category';
-  }
-
-  static get idColumn() {
-    return 'id';
-  }
-
-  static get relationMappings() {
-    return {
-      category: {
-        relation: Model.BelongsToOneRelation,
-        modelClass: SubCategory,
-        join: {
-          from: 'sub_sub_category.sub_category_id',
-          to: 'sub_category.id'
-        }
-      }
-    };
-  }
-}
-
 
 export default Category;
