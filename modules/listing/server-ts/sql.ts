@@ -3,7 +3,7 @@ import { Model, raw } from "objection";
 import { camelizeKeys, decamelizeKeys, decamelize } from "humps";
 
 import { knex, returnId } from "@gqlapp/database-server-ts";
-// import { User } from '@gqlapp/user-server-ts/sql';
+import { CategoryListing } from '@gqlapp/category-server-ts/sql';
 
 Model.knex(knex);
 
@@ -31,7 +31,7 @@ export interface Identifier {
   id: number;
 }
 
-const eager = "[listing_images, listing_cost, listing_info]";
+const eager = "[listing_images, listing_cost, listing_info, category_item]";
 
 export default class ListingDAO extends Model {
   private id: any;
@@ -84,6 +84,14 @@ export default class ListingDAO extends Model {
         join: {
           from: "listing.id",
           to: "listing_info.listing_id",
+        },
+      },
+      category_item: {
+        relation: Model.BelongsToOneRelation,
+        modelClass: CategoryListing,
+        join: {
+          from: "listing.id",
+          to: "category_listing.listing_id",
         },
       },
     };

@@ -1,28 +1,33 @@
-import React from 'react';
-import { PropTypes } from 'prop-types';
-import { Form, Card } from 'antd';
-import { withFormik, FieldArray } from 'formik';
+import React from "react";
+import { PropTypes } from "prop-types";
+import { Form, Card } from "antd";
+import { withFormik, FieldArray } from "formik";
 
-import { isFormError, FieldAdapter as Field } from '@gqlapp/forms-client-react';
-import { minLength, required, validate } from '@gqlapp/validation-common-react';
-import { RenderField, RenderUploadMultiple, Button, RenderUpload } from '@gqlapp/look-client-react';
-import  RenderFieldNumber  from '@gqlapp/look-client-react/ui-antd/components/RenderNumberFIeld';
-
+import { isFormError, FieldAdapter as Field } from "@gqlapp/forms-client-react";
+import { minLength, required, validate } from "@gqlapp/validation-common-react";
+import {
+  RenderField,
+  RenderUploadMultiple,
+  Button,
+  RenderUpload,
+} from "@gqlapp/look-client-react";
+import RenderFieldNumber from "@gqlapp/look-client-react/ui-antd/components/RenderNumberFIeld";
+import TreeSelectCategory from "../containers/TreeSelectCategory";
 const ListingFormSchema = {
   title: [required, minLength(3)],
-  description: [required, minLength(10)]
+  description: [required, minLength(10)],
 };
 
 class ListingFormComponent extends React.Component {
   state = {
-    load: false
+    load: false,
   };
   render() {
-    const { cardTitle, values, handleSubmit } = this.props;
+    const { cardTitle, values, handleSubmit, formik } = this.props;
 
     // console.log('load', load);
 
-    console.log('props form component', this.props.values);
+    console.log("props form component", this.props.values);
     return (
       <Card
         title={
@@ -48,6 +53,15 @@ class ListingFormComponent extends React.Component {
             label="Description"
             value={values.description}
           />
+          <Field
+            component={TreeSelectCategory}
+            type="number"
+            name="categoryItem.categoryId"
+            placeholder="category"
+            label="Select a category"
+            value={values.categoryItem.categoryId}
+          />
+          <br/>
 
           <Field
             name="listingCost.cost"
@@ -59,10 +73,10 @@ class ListingFormComponent extends React.Component {
           />
           <FieldArray
             name="listingImages"
-            label={'Listing Image'}
-            render={arrayHelpers => (
+            label={"Listing Image"}
+            render={(arrayHelpers) => (
               <RenderUploadMultiple
-                setload={load => this.setState({ load: load })}
+                setload={(load) => this.setState({ load: load })}
                 arrayHelpers={arrayHelpers}
                 values={values.listingImages}
                 dictKey="imageUrl"
@@ -83,35 +97,45 @@ ListingFormComponent.propTypes = {
   cardTitle: PropTypes.string,
   t: PropTypes.func,
   handleSubmit: PropTypes.func,
-  values: PropTypes.object
+  values: PropTypes.object,
 };
 
 const ListingWithFormik = withFormik({
   enableReinitialize: true,
-  mapPropsToValues: props => {
+  mapPropsToValues: (props) => {
     function getListingImage(listingImg) {
       return {
         id: (listingImg && listingImg.id) || null,
-        imageUrl: (listingImg && listingImg.imageUrl) || ''
+        imageUrl: (listingImg && listingImg.imageUrl) || "",
       };
     }
 
     return {
       id: (props.listing && props.listing.id) || null,
-      userId: (props.listing && props.listing.userId) || (props.currentUser && props.currentUser.id) || null,
+      userId:
+        (props.listing && props.listing.userId) ||
+        (props.currentUser && props.currentUser.id) ||
+        null,
       isActive: (props.listing && props.listing.isActive) || false,
-      title: (props.listing && props.listing.title) || '',
-      description: (props.listing && props.listing.description) || '',
+      title: (props.listing && props.listing.title) || "",
+      description: (props.listing && props.listing.description) || "",
       listingCost: (props.listing && props.listing.listingCost) || {
-        cost: null
+        cost: null,
+      },
+      categoryItem: (props.listing && props.listing.categoryItem) || {
+        listingId: props.listing.id || null,
+        categoryId: null,
       },
       listingImages:
-        (props.listing && props.listing.listingImages && props.listing.listingImages.map(getListingImage)) || []
+        (props.listing &&
+          props.listing.listingImages &&
+          props.listing.listingImages.map(getListingImage)) ||
+        [],
     };
   },
   async handleSubmit(values, { setErrors, props: { onSubmit } }) {
-    console.log('on submit called');
-    await onSubmit(values).catch(e => {
+    console.log("on submit called");
+    await onSubmit(values).catch((e) => {
       if (isFormError(e)) {
         setErrors(e.errors);
       } else {
@@ -119,8 +143,8 @@ const ListingWithFormik = withFormik({
       }
     });
   },
-  validate: values => validate(values, ListingFormSchema),
-  displayName: 'Listing Form' // helps with React DevTools
+  validate: (values) => validate(values, ListingFormSchema),
+  displayName: "Listing Form", // helps with React DevTools
 });
 
 export default ListingWithFormik(ListingFormComponent);

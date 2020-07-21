@@ -10,6 +10,7 @@ type Category {
   updatedAt: String!
 }
 
+
 # type SubCategory {
 #   id: Int!
 #   title: String

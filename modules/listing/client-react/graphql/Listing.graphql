@@ -24,4 +24,9 @@ fragment ListingInfo on Listing {
     id
     cost
   }
+  categoryItem{
+    id
+    listingId
+    categoryId
+  }
 }

@@ -13,6 +13,7 @@ import {
   //  orderedFor
 } from "@gqlapp/database-server-ts";
 // import { has } from 'lodash';
+import ListingDAO from '@gqlapp/listing-server-ts/sql';
 
 Model.knex(knex);
 
@@ -37,6 +38,14 @@ export class Category extends Model {
         join: {
           from: "category.id",
           to: "category.category_id",
+        },
+      },
+      category_listing: {
+        relation: Model.HasManyRelation,
+        modelClass: CategoryListing,
+        join: {
+          from: "category.id",
+          to: "category_listing.category_id",
         },
       },
     };
@@ -86,4 +95,38 @@ export class Category extends Model {
   }
 }
 
+
+
 export default Category;
+
+
+export class CategoryListing extends Model {
+  static get tableName() {
+    return "category_listing";
+  }
+
+  static get idColumn() {
+    return "id";
+  }
+
+  static get relationMappings() {
+    return {
+      listing: {
+        relation: Model.BelongsToOneRelation,
+        modelClass: ListingDAO,
+        join: {
+          from: "category_listing.listing_id",
+          to: "listing.id",
+        },
+      },
+      category: {
+        relation: Model.BelongsToOneRelation,
+        modelClass: Category,
+        join: {
+          from: "category_listing.category_id",
+          to: "category.id",
+        },
+      },
+    };
+  }
+}

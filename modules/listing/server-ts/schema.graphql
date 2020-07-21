@@ -12,6 +12,7 @@ type Listing {
   listingInfo: ListingInfo
   listingImages: [ListingImages]
   listingCost: ListingCost
+  categoryItem: CategoryListingItem
   createdAt: String!
   updatedAt: String!
 }
@@ -41,6 +42,12 @@ type ListingCost {
   id: Int
   listingId: Int
   cost: Float
+}
+
+type CategoryListingItem {
+  id:Int
+  listingId: Int
+  categoryId: Int
 }
 
 type Listings {
@@ -115,6 +122,7 @@ input AddListingInput {
   isActive: Boolean
   listingImages: [ListingImagesInput]
   listingCost: ListingCostInput
+  categoryItem: CategoryItemInput
 }
 
 # Input for addListing Mutation
@@ -127,6 +135,12 @@ input ListingCostInput {
   cost: Float
 }
 
+input CategoryItemInput{
+  id: Int
+  listingId: Int
+  categoryId: Int
+}
+
 # Input for editListing Mutation
 input EditListingInput {
   id: Int!
@@ -136,6 +150,7 @@ input EditListingInput {
   isActive: Boolean
   listingImages: [ListingImagesInput]
   listingCost: ListingCostInput
+  categoryItem: CategoryItemInput
 }
 
 extend type Subscription {
