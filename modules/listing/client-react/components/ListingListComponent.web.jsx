@@ -1,32 +1,44 @@
 /* eslint-disable react/display-name */
-import React, { Fragment } from 'react';
-import PropTypes from 'prop-types';
-import { Link } from 'react-router-dom';
-import { Popconfirm, Icon, message, Spin } from 'antd';
+import React, { Fragment } from "react";
+import PropTypes from "prop-types";
+import { Link } from "react-router-dom";
+import { Popconfirm, Icon, message, Spin } from "antd";
 
-import { translate } from '@gqlapp/i18n-client-react';
-import { Table, Button, Pagination } from '@gqlapp/look-client-react';
+import { translate } from "@gqlapp/i18n-client-react";
+import { Table, Button, Pagination } from "@gqlapp/look-client-react";
 
-import settings from '../../../../settings';
+import settings from "../../../../settings";
 
 const { itemsNumber, type } = settings.pagination.web;
 
-const Loading = ({ t }) => <Spin text={t('listing.loadMsg')} />;
+const Loading = ({ t }) => <Spin text={t("listing.loadMsg")} />;
 Loading.propTypes = { t: PropTypes.func };
 
-const NoListingsMessage = ({ t }) => <div className="text-center">{t('listing.noListingsMsg')}</div>;
+const NoListingsMessage = ({ t }) => (
+  <div className="text-center">{t("listing.noListingsMsg")}</div>
+);
 NoListingsMessage.propTypes = { t: PropTypes.func };
 
 const cancel = () => {
-  message.error('Click on No');
+  message.error("Click on No");
 };
 
-const ListingListComponent = props => {
-  const { orderBy, onOrderBy, loading, listings, t, loadData, deleteListing, toggleListingIsActive, onSearchTextChange } = props;
+const ListingListComponent = (props) => {
+  const {
+    orderBy,
+    onOrderBy,
+    loading,
+    listings,
+    t,
+    loadData,
+    deleteListing,
+    toggleListingIsActive,
+    onSearchTextChange,
+  } = props;
 
-  const renderOrderByArrow = name => {
+  const renderOrderByArrow = (name) => {
     if (orderBy && orderBy.column === name) {
-      if (orderBy.order === 'desc') {
+      if (orderBy.order === "desc") {
         return <span className="badge badge-primary">&#8595;</span>;
       } else {
         return <span className="badge badge-primary">&#8593;</span>;
@@ -37,14 +49,14 @@ const ListingListComponent = props => {
   };
   const handleOrderBy = (e, name) => {
     e.preventDefault();
-    let order = 'asc';
+    let order = "asc";
     if (orderBy && orderBy.column === name) {
-      if (orderBy.order === 'asc') {
-        order = 'desc';
-      } else if (orderBy.order === 'desc') {
+      if (orderBy.order === "asc") {
+        order = "desc";
+      } else if (orderBy.order === "desc") {
         return onOrderBy({
-          column: '',
-          order: ''
+          column: "",
+          order: "",
         });
       }
     }
@@ -56,67 +68,64 @@ const ListingListComponent = props => {
     const result = await toggleListingIsActive(record.id);
     if (result) {
       record.isActive = isActive;
-      event.target.innerHTML = isActive ? 'Active' : 'InActive';
+      event.target.innerHTML = isActive ? "Active" : "InActive";
     }
   };
 
   const columns = [
     {
       title: (
+        <a onClick={(e) => handleOrderBy(e, "title")} href="#">
+          Title {renderOrderByArrow("title")}
+        </a>
+      ),
+      dataIndex: "title",
+      key: "title",
+      render: (text) => <div>{text}</div>,
+    },
+    {
+      title: (
+        <a onClick={(e) => handleOrderBy(e, "is_active")} href="#">
+          {t("Is active")} {renderOrderByArrow("is_active")}
+        </a>
+      ),
+      dataIndex: "isActive",
+      key: "isActive",
+      render: (text, record) => (
         <a
-          // onClick={e => handleOrderBy(e, "owner")}
-          href="#"
+          onClick={(e) => handleToggleisActive(e, record, text ? false : true)}
         >
-          {'Owner'}
-          {/* {renderOrderByArrow("owner")} */}
+          {text ? "Active" : "Inactive"}
         </a>
       ),
-      dataIndex: 'owner',
-      key: 'owner',
-      render: (text, record) => (
-        <Link to={`/public-profile/${record && record.userId}`}>
-          {console.log('record', record)}
-          {record && record.user && record.user.username}
-        </Link>
-      )
     },
     {
       title: (
-        <a onClick={e => handleOrderBy(e, 'title')} href="#">
-          Title {renderOrderByArrow('title')}
+        <a onClick={(e) => handleOrderBy(e, "listing_cost.cost")} href="#">
+          {"Cost"} {renderOrderByArrow("listing_cost.cost")}
         </a>
       ),
-      dataIndex: 'title',
-      key: 'title',
-      render: text => <div>{text}</div>
-    },
-    {
-      title: (
-        <a onClick={e => handleOrderBy(e, 'is_active')} href="#">
-          {t('Is active')} {renderOrderByArrow('is_active')}
-        </a>
-      ),
-      dataIndex: 'isActive',
-      key: 'isActive',
-      render: (text, record) => (
-        <a onClick={e => handleToggleisActive(e, record, text ? false : true)}>{text ? 'Active' : 'Inactive'}</a>
-      )
-    },
-    {
-      title: (
-        <a onClick={e => handleOrderBy(e, 'listing_cost.cost')} href="#">
-          {'Cost'} {renderOrderByArrow('listing_cost.cost')}
-        </a>
-      ),
-      dataIndex: 'listingCost.cost',
-      key: 'listing_cost.cost',
+      dataIndex: "listingCost.cost",
+      key: "listing_cost.cost",
       render: (text, record) => (
         <>{record.listingCost && record.listingCost.cost.toFixed(2)}</>
-        )
+      ),
     },
     {
-      title: t('list.column.actions'),
-      key: 'actions',
+      title: <>Category</>,
+      dataIndex: "categoryItem.category.title",
+      key: "categoryItem.category.title",
+      render: (text, record) => (
+        <>
+          {record.categoryItem &&
+            record.categoryItem.category &&
+            record.categoryItem.category.title}
+        </>
+      ),
+    },
+    {
+      title: t("list.column.actions"),
+      key: "actions",
       width: 200,
       render: (text, record) => (
         <div>
@@ -137,27 +146,32 @@ const ListingListComponent = props => {
             </Button>
           </Popconfirm>
         </div>
-      )
-    }
+      ),
+    },
   ];
 
   const handlePageChange = (pagination, pageNumber) => {
     const {
-      pageInfo: { endCursor }
+      pageInfo: { endCursor },
     } = listings;
-    pagination === 'relay' ? loadData(endCursor + 1, 'add') : loadData((pageNumber - 1) * itemsNumber, 'replace');
+    pagination === "relay"
+      ? loadData(endCursor + 1, "add")
+      : loadData((pageNumber - 1) * itemsNumber, "replace");
   };
 
   const RenderListings = () => (
     <Fragment>
-      <Table dataSource={listings.edges.map(({ node }) => node)} columns={columns} />
+      <Table
+        dataSource={listings.edges.map(({ node }) => node)}
+        columns={columns}
+      />
       <Pagination
         itemsPerPage={listings.edges.length}
         handlePageChange={handlePageChange}
         hasNextPage={listings.pageInfo.hasNextPage}
         pagination={type}
         total={listings.totalCount}
-        loadMoreText={t('list.btn.more')}
+        loadMoreText={t("list.btn.more")}
         defaultPageSize={itemsNumber}
       />
     </Fragment>
@@ -168,7 +182,11 @@ const ListingListComponent = props => {
       {/* Render loader */}
       {loading && !listings && <Loading t={t} />}
       {/* Render main listing content */}
-      {listings && listings.totalCount ? <RenderListings /> : <NoListingsMessage t={t} />}
+      {listings && listings.totalCount ? (
+        <RenderListings />
+      ) : (
+        <NoListingsMessage t={t} />
+      )}
     </div>
   );
 };
@@ -182,7 +200,7 @@ ListingListComponent.propTypes = {
   deleteListing: PropTypes.func.isRequired,
   toggleListingIsActive: PropTypes.func,
   t: PropTypes.func,
-  history: PropTypes.object
+  history: PropTypes.object,
 };
 
-export default translate('listing')(ListingListComponent);
+export default translate("listing")(ListingListComponent);

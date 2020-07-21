@@ -15,6 +15,7 @@ const defaults = {
     },
     filter: {
       searchText: '',
+      category:'',
       lowerCost:0,
       upperCost:0,
       isActive: false,

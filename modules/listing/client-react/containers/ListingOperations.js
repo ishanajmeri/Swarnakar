@@ -136,6 +136,9 @@ const withFilterUpdating = (Component) =>
       onIsActiveChange(isActive) {
         mutate({ variables: { filter: { isActive } } });
       },
+      onCategoryChange(category) {
+        mutate({ variables: { filter: { category } } });
+      },
     }),
   })(Component);
 

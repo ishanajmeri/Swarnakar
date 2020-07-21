@@ -28,5 +28,12 @@ fragment ListingInfo on Listing {
     id
     listingId
     categoryId
+    category{
+      id
+      title
+      avatar
+      description
+      cover
+    }
   }
 }

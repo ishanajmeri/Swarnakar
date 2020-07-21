@@ -15,6 +15,7 @@ import {
   withOrderByUpdating,
   withListingsState,
 } from "./ListingOperations";
+import {withCategories} from '@gqlapp/category-client-react/containers/CategoryOperations';
 
 const Listings = (props) => {
   console.log("listings admin", props);
@@ -43,5 +44,6 @@ export default compose(
   withListingsDeleting,
   withToogleListingActive,
   withFilterUpdating,
-  withOrderByUpdating
+  withOrderByUpdating,
+  withCategories
 )(translate("listing")(Listings));

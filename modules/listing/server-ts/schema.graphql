@@ -48,6 +48,7 @@ type CategoryListingItem {
   id:Int
   listingId: Int
   categoryId: Int
+  category: Category
 }
 
 type Listings {
@@ -97,6 +98,7 @@ input FilterListInput {
   searchText: String
   lowerCost:Float
   upperCost: Float
+  category: String
 }
 
 extend type Mutation {

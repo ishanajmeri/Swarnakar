@@ -3,7 +3,7 @@ import { Model, raw } from "objection";
 import { camelizeKeys, decamelizeKeys, decamelize } from "humps";
 
 import { knex, returnId } from "@gqlapp/database-server-ts";
-import { CategoryListing } from '@gqlapp/category-server-ts/sql';
+import { CategoryListing } from "@gqlapp/category-server-ts/sql";
 
 Model.knex(knex);
 
@@ -31,7 +31,8 @@ export interface Identifier {
   id: number;
 }
 
-const eager = "[listing_images, listing_cost, listing_info, category_item]";
+const eager =
+  "[listing_images, listing_cost, listing_info, category_item.[category]]";
 
 export default class ListingDAO extends Model {
   private id: any;
@@ -127,6 +128,20 @@ export default class ListingDAO extends Model {
         queryBuilder
           .where(function() {
             this.where("is_active", filter.isActive);
+          })
+          .groupBy("listing.id");
+      }
+      if (has(filter, "category") && filter.category !== "") {
+        queryBuilder
+          .from("listing")
+          .leftJoin(
+            "category_listing AS cate_list",
+            "cate_list.listing_id",
+            "listing.id"
+          )
+          .leftJoin("category AS cate", "cate.id", "cate_list.category_id")
+          .where(function() {
+            this.where("cate.title", filter.category);
           })
           .groupBy("listing.id");
       }

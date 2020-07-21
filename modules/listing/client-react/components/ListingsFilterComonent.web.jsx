@@ -11,16 +11,18 @@ import {
   Label,
   Input,
 } from "@gqlapp/look-client-react";
-
+import FilterCategoryTreeSelect from './form-component/FilterCategoryTreeSelect';
 const ListingsFilterComponent = (props) => {
   console.log("listings filter component", props);
   const {
-    filter: { searchText, lowerCost, upperCost, isActive },
+    filter: { searchText, lowerCost, upperCost, isActive, category },
     onIsActiveChange,
     onOrderBy,
     onSearchTextChange,
     onLowerCostChange,
     onUpperCostChange,
+    categories,
+    onCategoryChange,
   } = props;
 
   const handleChangeSlider = (e) => {
@@ -55,6 +57,9 @@ const ListingsFilterComponent = (props) => {
             Is Active
           </Label>
         </FormItem>
+        <FormItem>
+          <FilterCategoryTreeSelect value={category}  label='Category' categories={categories} onCategoryChange={onCategoryChange} />
+          </FormItem>
         <div style={{ display: "block" }}>
           <FormItem label={"Cost Filter"}>
             <Slider
