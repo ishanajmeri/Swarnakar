@@ -1,7 +1,7 @@
 import React from 'react';
 import Helmet from 'react-helmet';
 import { Link } from 'react-router-dom';
-import { Button } from 'antd';
+import { Button, Divider } from 'antd';
 
 import { PageLayout } from '@gqlapp/look-client-react';
 import { TranslateFunction } from '@gqlapp/i18n-client-react';
@@ -37,7 +37,7 @@ const ListingsView = props => {
       </Link>
       {/* <hr />
       <ListingFilterComponent {...props} /> */}
-      <hr />
+      <Divider />
       {!props.loading && (<ListingsFilter {...props} />)}
       <ListingListComponent {...props} />
     </PageLayout>

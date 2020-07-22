@@ -12,25 +12,25 @@ export interface Listing {
   title: string;
   description: string;
   isActive: boolean;
-  sku: string,
-  inventoryCount:number,
-  isFeatured: boolean,
-  isNew: boolean,
+  sku: string;
+  inventoryCount: number;
+  isFeatured: boolean;
+  isNew: boolean;
   listingImages: ListingImage[];
   listingCost: ListingCost;
-  listingInfo: ListingInfo
+  listingInfo: ListingInfo;
 }
 
 interface ListingInfo {
-  weightInCaret: number
-  weightInRatti: number
-  weightInGram: number
-  color: string
-  benefits: string
-  quality: string
-  shape: string
-  mantra: string
-  size: string
+  weightInCaret: number;
+  weightInRatti: number;
+  weightInGram: number;
+  color: string;
+  benefits: string;
+  quality: string;
+  shape: string;
+  mantra: string;
+  size: string;
 }
 interface ListingImage {
   listingId: number;
@@ -120,8 +120,7 @@ export default class ListingDAO extends Model {
     orderBy: any,
     filter: any
   ) {
-    const queryBuilder = ListingDAO.query()
-      .eager(eager);
+    const queryBuilder = ListingDAO.query().eager(eager);
     console.log("filter, sql", filter);
     if (orderBy && orderBy.column) {
       const column = orderBy.column;
@@ -137,67 +136,69 @@ export default class ListingDAO extends Model {
 
     if (filter) {
       if (has(filter, "isActive") && filter.isActive !== false) {
-        queryBuilder
-          .where(function() {
-            this.where("is_active", filter.isActive);
-          })
+        queryBuilder.where(function() {
+          this.where("is_active", filter.isActive);
+        });
       }
       if (has(filter, "category") && filter.category !== "") {
-        queryBuilder
-          .where(function() {
-            this.where("category.title", filter.category);
-          })
+        queryBuilder.where(function() {
+          this.where("category.title", filter.category);
+        });
       }
       if (has(filter, "lowerCost") && filter.lowerCost !== 0) {
-        queryBuilder
-          .where(function() {
-            this.where("listing_cost.cost", ">", filter.lowerCost);
-          })
+        queryBuilder.where(function() {
+          this.where("listing_cost.cost", ">", filter.lowerCost);
+        });
       }
 
       if (has(filter, "upperCost") && filter.upperCost !== 0) {
-        queryBuilder
-          .where(function() {
-            this.where("listing_cost.cost", "<", filter.upperCost);
-          })
+        queryBuilder.where(function() {
+          this.where("listing_cost.cost", "<", filter.upperCost);
+        });
       }
-      // if (has(filter, "lowerWeight") && filter.lowerWeight !== 0) {
-      //   queryBuilder
-      //   .where(function() {
-      //     this.where("listing_info.weight_in_caret", ">", filter.lowerWeight);
-      //   })    
-      // }
+      if (has(filter, "weightCategory") && filter.weightCategory !== "") {
+        if (has(filter, "lowerWeight") && filter.lowerWeight !== 0) {
+          queryBuilder.where(function() {
+            this.where(
+              `listing_info.${filter.weightCategory}`,
+              ">",
+              filter.lowerWeight
+            );
+          });
+        }
 
-      // if (has(filter, "upperWeight") && filter.upperWeight !== 0) {
-      //   queryBuilder
-      //   .where(function() {
-      //     this.where("listing_info.weight_in_caret", "<", filter.upperWeight);
-      //   })
-      // }
+        if (has(filter, "upperWeight") && filter.upperWeight !== 0) {
+          queryBuilder.where(function() {
+            this.where(
+              `listing_info.${filter.weightCategory}`,
+              "<",
+              filter.upperWeight
+            );
+          });
+        }
+      }
 
       if (has(filter, "searchText") && filter.searchText !== "") {
-        queryBuilder
-          .where(function() {
-            this.where(
+        queryBuilder.where(function() {
+          this.where(
+            raw("LOWER(??) LIKE LOWER(?)", [
+              "listing.description",
+              `%${filter.searchText}%`,
+            ])
+          )
+            .orWhere(
               raw("LOWER(??) LIKE LOWER(?)", [
-                "listing.description",
+                "listing.title",
                 `%${filter.searchText}%`,
               ])
             )
-              .orWhere(
-                raw("LOWER(??) LIKE LOWER(?)", [
-                  "listing.title",
-                  `%${filter.searchText}%`,
-                ])
-              )
-              .orWhere(
-                raw("LOWER(??) LIKE LOWER(?)", [
-                  "listing_cost.cost",
-                  `%${filter.searchText}%`,
-                ])
-              );
-          })
-          ;
+            .orWhere(
+              raw("LOWER(??) LIKE LOWER(?)", [
+                "listing_cost.cost",
+                `%${filter.searchText}%`,
+              ])
+            );
+        });
       }
     }
     const rangeQueryBuilder = ListingDAO.query();
@@ -293,17 +294,13 @@ export default class ListingDAO extends Model {
         .first()
     );
 
-    
-    queryBuilder.from("listing")
-    .leftJoin("listing_cost", "listing_cost.listing_id", "listing.id")
-    .leftJoin("listing_info", "listing_info.listing_id", "listing.id")
-    .leftJoin(
-      "category_listing",
-      "category_listing.listing_id",
-      "listing.id"
-    )
-    .leftJoin("category", "category.id", "category_listing.category_id")
-    .groupBy("listing.id");
+    queryBuilder
+      .from("listing")
+      .leftJoin("listing_cost", "listing_cost.listing_id", "listing.id")
+      .leftJoin("listing_info", "listing_info.listing_id", "listing.id")
+      .leftJoin("category_listing", "category_listing.listing_id", "listing.id")
+      .leftJoin("category", "category.id", "category_listing.category_id")
+      .groupBy("listing.id");
 
     console.log("maxmaxcostcost", maxCost);
     const allListings = camelizeKeys(await queryBuilder);
@@ -338,12 +335,12 @@ export default class ListingDAO extends Model {
   }
 
   public async addListing(params: Listing) {
-    console.log('paramparamparam', params);
+    console.log("paramparamparam", params);
     const res = await ListingDAO.query().insertGraph(decamelizeKeys(params));
-    console.log('resresres', res)
+    console.log("resresres", res);
     return res.id;
   }
-  
+
   public async editListing(params: Listing & Identifier) {
     const res = await ListingDAO.query().upsertGraph(decamelizeKeys(params));
     return res.id;

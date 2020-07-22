@@ -85,7 +85,7 @@ const ListingsFilterComponent = (props) => {
           />
         </FormItem>
         <Divider />
-        {/* <div style={{ display: 'block' }}>
+        <div style={{ display: 'block' }}>
           <WeightFilterComponent
             filterValue={{
               weightCategory: weightCategory,
@@ -97,7 +97,7 @@ const ListingsFilterComponent = (props) => {
             rangeValues={rangeValues}
           />
         </div>
-        <Divider /> */}
+        <Divider />
         <div style={{ display: "block" }}>
           <h5 style={{ fontSize: '' }}>Cost Filter</h5>
           <Slider
