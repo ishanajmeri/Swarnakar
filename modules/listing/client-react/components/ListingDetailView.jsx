@@ -1,6 +1,6 @@
-import React, { Component } from 'react';
-import Helmet from 'react-helmet';
-import PropTypes from 'prop-types';
+import React, { Component } from "react";
+import Helmet from "react-helmet";
+import PropTypes from "prop-types";
 import {
   Row,
   Col,
@@ -13,19 +13,21 @@ import {
   Statistic,
   Carousel,
   Icon,
-  Tooltip
-} from 'antd';
+  Tooltip,
+  Tabs,
+} from "antd";
 
-import { translate } from '@gqlapp/i18n-client-react';
-import { PageLayout, Button } from '@gqlapp/look-client-react';
-import AddToCart from '@gqlapp/order-client-react/containers/AddToCart';
-import BookmarkComponent from './BookmarkComponent';
+import { translate } from "@gqlapp/i18n-client-react";
+import { PageLayout, Button } from "@gqlapp/look-client-react";
+import AddToCart from "@gqlapp/order-client-react/containers/AddToCart";
+import BookmarkComponent from "./BookmarkComponent";
 
-import settings from '../../../../settings';
-
+import settings from "../../../../settings";
+const { TabPane } = Tabs;
 const { Meta } = Card;
 
-const AVATAR = 'https://zos.alipayobjects.com/rmsportal/ODTLcjxAfvqbxHnVXCYX.png';
+const AVATAR =
+  "https://zos.alipayobjects.com/rmsportal/ODTLcjxAfvqbxHnVXCYX.png";
 
 class ListingDetailView extends Component {
   constructor(props) {
@@ -37,12 +39,12 @@ class ListingDetailView extends Component {
 
   renderMetaData = () => (
     <Helmet
-      title={`${settings.app.name} - ${this.props.t('listingDetail.title')}`}
+      title={`${settings.app.name} - ${this.props.t("listingDetail.title")}`}
       meta={[
         {
-          name: 'description',
-          content: this.props.t('listingDetail.meta')
-        }
+          name: "description",
+          content: this.props.t("listingDetail.meta"),
+        },
       ]}
     />
   );
@@ -72,18 +74,24 @@ class ListingDetailView extends Component {
       navigation,
       currentUser,
       handleBookmark,
-      listingBookmarkStatus
+      listingBookmarkStatus,
     } = this.props;
-    const images = listing && listing.listingImages && listing.listingImages.length !== 0 && listing.listingImages;
+    const images =
+      listing &&
+      listing.listingImages &&
+      listing.listingImages.length !== 0 &&
+      listing.listingImages;
     const getName = () => {
-      const firstName = user && user.user && user.user.profile && user.user.profile.firstName;
-      const lastName = user && user.user && user.user.profile && user.user.profile.lastName;
+      const firstName =
+        user && user.user && user.user.profile && user.user.profile.firstName;
+      const lastName =
+        user && user.user && user.user.profile && user.user.profile.lastName;
       if (firstName && lastName) {
         return `${firstName} ${lastName}`;
       } else if (firstName && !lastName) {
         return firstName;
       } else {
-        return 'Name Not Available';
+        return "Name Not Available";
       }
     };
 
@@ -91,7 +99,10 @@ class ListingDetailView extends Component {
       customPaging: function(i) {
         return (
           <a>
-            <img src={images[i].imageUrl} style={{ width: '30px', height: '30px', zIndex: '10' }} />
+            <img
+              src={images[i].imageUrl}
+              style={{ width: "30px", height: "30px", zIndex: "10" }}
+            />
           </a>
         );
       },
@@ -100,7 +111,7 @@ class ListingDetailView extends Component {
       speed: 500,
       slidesToShow: 1,
       slidesToScroll: 1,
-      dots: true
+      dots: true,
 
       // nextArrow: <SampleNextArrow />,
       // prevArrow: <SamplePrevArrow />
@@ -108,131 +119,177 @@ class ListingDetailView extends Component {
     return (
       <PageLayout>
         {this.renderMetaData()}
-        {!loading && !listing && <h3>{'Listing not found!'}</h3>}
+        {!loading && !listing && <h3>{"Listing not found!"}</h3>}
         {loading && !listing ? (
           <Spin />
         ) : (
           listing &&
           user && (
-            <Row>
+            <Row gutter={24}>
               <Breadcrumb
                 separator=">"
                 style={{
-                  padding: '0px 0 0 10px',
-                  marginTop: '5px',
-                  marginBottom: '5px'
+                  padding: "0px 0 0 10px",
+                  marginTop: "5px",
+                  marginBottom: "5px",
                 }}
               >
                 <Breadcrumb.Item>{listing.title}</Breadcrumb.Item>
                 <Breadcrumb.Item>{`Listing ${listing.id}`}</Breadcrumb.Item>
               </Breadcrumb>
-              <Col xl={16} lg={15} md={13} sm={24}>
-                <Card
-                  title={
-                    <Row>
-                      <Col xl={23} lg={23} md={23} sm={23}>
-                        <h1>{listing.title}</h1>
-                      </Col>
-                      <Col xl={1} lg={1} md={1} sm={1}>
-                        {!(typeof listingBookmarkStatus == 'undefined') && (
-                          <BookmarkComponent
-                            handleBookmark={() => handleBookmark(listing.id, listing.userId)}
-                            bookmarkStatus={listingBookmarkStatus && listingBookmarkStatus}
-                          />
-                        )}
-                      </Col>
-                    </Row>
-                  }
-                  style={{
-                    background: 'white',
-                    borderRadius: '10px'
-                  }}
-                  cover={
-                    <div style={{ height: '50vh', paddingTop: '10px' }} align="center">
-                      <div
-                        style={{
-                          height: '300px',
-                          position: 'relative',
-                          marginBottom: '30px'
-                        }}
-                      >
-                        <div className="carousel-arrow carousel-arrow-left" onClick={this.prevSlide}>
-                          <Icon type="left" className="carousel-arrow-icon" />
-                        </div>
-                        <Carousel className="listing-detail-carousel" ref={node => (this.carousel = node)} {...status}>
-                          {images &&
-                            images.map((item, id) => (
-                              <div key={id} align="center">
-                                <img src={item.imageUrl} style={{ height: '300px' }} />
-                              </div>
-                            ))}
-                        </Carousel>
-                        <div className="carousel-arrow carousel-arrow-right" onClick={this.nextSlide}>
-                          <Icon type="right" className="carousel-arrow-icon" />
-                        </div>
-                      </div>
-                    </div>
-                  }
+              <Col xl={10} lg={10} md={13} sm={24}>
+                <div
+                  style={{ height: "50vh", paddingTop: "10px" }}
+                  align="center"
                 >
-                  <Divider />
-                  <Row>
-                    <Col md={12} xs={24}>
-                      <a href={`/public-profile/${listing.userId}`}>
-                        <Tooltip placement="topLeft" title="Visit User's Profile">
-                          <Meta
-                            avatar={
-                              <Avatar
-                                style={{ height: '60px', width: '60px' }}
-                                src={(user && user.user && user.user.profile && user.user.profile.avatar) || AVATAR}
-                              />
-                            }
-                            title={<h2 style={{ marginLeft: '10px' }}>{getName()}</h2>}
-                            description={
-                              <h3
-                                style={{
-                                  marginLeft: '10px',
-                                  marginTop: '-10px'
-                                }}
-                              >
-                                {user && user.user && user.user.username}
-                              </h3>
-                            }
-                          />
-                        </Tooltip>
-                      </a>
-                    </Col>
-                    {/* <Col align="right" md={12} xs={0}>
-                    <AddToCart listing={listing} currentUser={currentUser} history={history} navigation={navigation} />
-                  </Col> */}
-                  </Row>
-                  <br />
-                  <Descriptions layout="horizontal" bordered column={1}>
-                    {listing.listingCost.cost && listing.listingCost.cost && (
-                      <Descriptions.Item label="Cost">
-                        <Statistic
-                          value={
-                            listing && listing.listingCost && listing.listingCost.cost
-                              ? listing.listingCost.cost
-                              : 'Free'
+                  <div
+                    style={{
+                      height: "300px",
+                      position: "relative",
+                      marginBottom: "30px",
+                    }}
+                  >
+                    <div
+                      style={{
+                        position: "absolute",
+                        top: "5",
+                        right: "0",
+                        zIndex: "100",
+                      }}
+                    >
+                      {!(typeof listingBookmarkStatus == "undefined") && (
+                        <BookmarkComponent
+                          handleBookmark={() =>
+                            handleBookmark(listing.id, listing.userId)
                           }
-                          prefix={
-                            <img
-                              height="20px"
-                              width="20px"
-                              alt=""
-                              src="https://res.cloudinary.com/dpvrqxttb/image/upload/v1588191192/edgenus/ddibd7whj8ha7hdml6pq.svg"
-                            />
+                          bookmarkStatus={
+                            listingBookmarkStatus && listingBookmarkStatus
                           }
                         />
-                      </Descriptions.Item>
-                    )}
-                    {<Descriptions.Item label="Description">{listing.description}</Descriptions.Item>}
-                    {/* {<Descriptions.Item label="Is Active">{listing.isActive}</Descriptions.Item>} */}
-                  </Descriptions>
-                </Card>
+                      )}
+                    </div>
+                    <div
+                      className="carousel-arrow carousel-arrow-left"
+                      onClick={this.prevSlide}
+                    >
+                      <Icon type="left" className="carousel-arrow-icon" />
+                    </div>
+                    <Carousel
+                      className="listing-detail-carousel"
+                      ref={(node) => (this.carousel = node)}
+                      {...status}
+                    >
+                      {images &&
+                        images.map((item, id) => (
+                          <div key={id} align="center">
+                            <img
+                              src={item.imageUrl}
+                              style={{ height: "300px" }}
+                            />
+                          </div>
+                        ))}
+                    </Carousel>
+                    <div
+                      className="carousel-arrow carousel-arrow-right"
+                      onClick={this.nextSlide}
+                    >
+                      <Icon type="right" className="carousel-arrow-icon" />
+                    </div>
+                  </div>
+                </div>
+                <Row>
+                  <Col xl={23} lg={23} md={23} sm={23}></Col>
+                  <Col xl={1} lg={1} md={1} sm={1}></Col>
+                </Row>
+                <Row>
+                  {/* <Col align="right" md={12} xs={0}>
+                    <AddToCart listing={listing} currentUser={currentUser} history={history} navigation={navigation} />
+                  </Col> */}
+                </Row>
               </Col>
-              <Col xl={8} lg={9} md={11} sm={24}>
+              <Col xl={14} lg={14} md={11} sm={24}>
                 <AddToCart listing={listing} />
+              </Col>
+              <br />
+              <Col span={24}>
+                <Tabs defaultActiveKey="1">
+                  <TabPane tab="Additional Info" key="1">
+                    <Descriptions
+                      layout="horizontal"
+                      bordered
+                      column={1}
+                      size="small"
+                    >
+                      {listing &&
+                        listing.listingInfo &&
+                        listing.listingInfo.weightInCaret && (
+                          <Descriptions.Item label="Weight in Caret">
+                            {listing.listingInfo.weightInCaret}
+                          </Descriptions.Item>
+                        )}
+                      {listing &&
+                        listing.listingInfo &&
+                        listing.listingInfo.weightInRatti && (
+                          <Descriptions.Item label="Weight in Ratti">
+                            {listing.listingInfo.weightInRatti}
+                          </Descriptions.Item>
+                        )}
+                      {listing &&
+                        listing.listingInfo &&
+                        listing.listingInfo.weightInGram && (
+                          <Descriptions.Item label="Weight in Gram">
+                            {listing.listingInfo.weightInGram}
+                          </Descriptions.Item>
+                        )}
+                      {listing &&
+                        listing.listingInfo &&
+                        listing.listingInfo.color && (
+                          <Descriptions.Item label="Color">
+                            {listing.listingInfo.color}
+                          </Descriptions.Item>
+                        )}
+                      {listing &&
+                        listing.listingInfo &&
+                        listing.listingInfo.benefits && (
+                          <Descriptions.Item label="Benefits">
+                            {listing.listingInfo.benefits}
+                          </Descriptions.Item>
+                        )}
+                      {listing &&
+                        listing.listingInfo &&
+                        listing.listingInfo.quality && (
+                          <Descriptions.Item label="Quality">
+                            {listing.listingInfo.quality}
+                          </Descriptions.Item>
+                        )}
+                      {listing &&
+                        listing.listingInfo &&
+                        listing.listingInfo.shape && (
+                          <Descriptions.Item label="Shape">
+                            {listing.listingInfo.shape}
+                          </Descriptions.Item>
+                        )}
+                      {listing &&
+                        listing.listingInfo &&
+                        listing.listingInfo.mantra && (
+                          <Descriptions.Item label="Mantra">
+                            {listing.listingInfo.mantra}
+                          </Descriptions.Item>
+                        )}
+                      {listing &&
+                        listing.listingInfo &&
+                        listing.listingInfo.size && (
+                          <Descriptions.Item label="Size">
+                            {listing.listingInfo.size}
+                          </Descriptions.Item>
+                        )}
+                      {/* {<Descriptions.Item label="Is Active">{listing.isActive}</Descriptions.Item>} */}
+                    </Descriptions>
+                  </TabPane>
+                  <TabPane tab="Details" key="2">
+                    <p> {listing.description}</p>
+                  </TabPane>
+                </Tabs>
               </Col>
             </Row>
           )
@@ -255,7 +312,7 @@ ListingDetailView.propTypes = {
   currentUser: PropTypes.object,
   handleBookmark: PropTypes.func,
   listingBookmarkStatus: PropTypes.bool,
-  listingBookmarkStatusLoading: PropTypes.bool
+  listingBookmarkStatusLoading: PropTypes.bool,
 };
 
-export default translate('listing')(ListingDetailView);
+export default translate("listing")(ListingDetailView);

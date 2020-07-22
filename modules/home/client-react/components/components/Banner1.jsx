@@ -218,6 +218,7 @@ class Banner extends React.PureComponent {
         >
           <div className="current-banner1-wrapper" key="wrapper">
             <BannerAnim
+            autoPlay={true}
               key="BannerAnim"
               type="across"
               {...dataSource.BannerAnim}

@@ -124,7 +124,7 @@ class Content5 extends React.PureComponent {
       return {
         className: "slider variable-width",
         variableWidth: true,
-        autoplay: false,
+        autoplay: true,
         easing: 1000,
         infinite: true,
         speed: 500,

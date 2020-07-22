@@ -466,6 +466,7 @@ const withAddListing = (Component) =>
 const withListing = (Component) =>
   graphql(LISTING_QUERY, {
     options: (props) => {
+      console.log(props);
       let id = 0;
       if (props.match) {
         id = props.match.params.id;
@@ -629,9 +630,13 @@ const withListingBookmarkStatus = (Component) =>
         id = props.navigation.state.params.id;
       }
       console.log("props LO", props, "id", id);
+      if (props.listing && props.listing.id){
+        id = props.listing.id;
+      }
+      console.log('props.listing', id);
       return {
         variables: {
-          listingId: Number(id || (props.listing && props.listing.id)),
+          listingId: Number(id),
           userId: props.currentUser && props.currentUser.id,
         },
         fetchPolicy: "network-only",

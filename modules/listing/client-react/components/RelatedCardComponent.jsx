@@ -1,7 +1,7 @@
 import React, { Component } from "react";
 import PropTypes from "prop-types";
 import { Link } from "react-router-dom";
-import { Card, Icon } from "antd";
+import { Card, Icon, Statistic } from "antd";
 import { Button } from "@gqlapp/look-client-react";
 import { compose } from "@gqlapp/core-common";
 
@@ -10,14 +10,9 @@ import { withToogleListingBookmark } from "../containers/ListingOperations";
 
 const { Meta } = Card;
 
-
 const NewLabel = () => {
-  return (
-    <div className='listing-card-new-label'>
-      New
-    </div>
-  )
-}
+  return <div className="listing-card-new-label">New</div>;
+};
 class RelatedCardComponent extends Component {
   constructor(props) {
     super(props);
@@ -92,16 +87,20 @@ class RelatedCardComponent extends Component {
           }
         >
           <Meta
-            title={<span>{listing && listing.title}</span>}
+            title={<span style={{ fontSize:'20px', overflow: 'hidden', lineClamp: 1, display: 'box' }}>{listing && listing.title}</span>}
             description={
               <>
-                <h4>&#8377;{rent_per_day} per day</h4>
+                <Statistic
+                  title=""
+                  value={rent_per_day && rent_per_day.toFixed(2)}
+                  prefix={<>&#8377;</>}
+                />
               </>
             }
           />
-          <div align='center' style={{ marginTop: '20px' }}>
-            <Button type='primary' block>
-              <Icon type="plus-circle" /> {' '}Add tO Cart
+          <div align="center" style={{ marginTop: "20px" }}>
+            <Button type="primary" block>
+              <Icon type="plus-circle" /> Add tO Cart
             </Button>
           </div>
         </Card>

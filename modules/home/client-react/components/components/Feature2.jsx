@@ -15,7 +15,7 @@ const Feature20DataSource = {
     children: 'https://zos.alipayobjects.com/rmsportal/tvQTfCupGUFKSfQ.png'
   },
   textWrapper: { className: 'current-content2-text', md: 14, xs: 24 },
-  title: { className: 'current-content2-title', children: 'WELCOME TO GEMS PREMIUM JAIPUR' },
+  title: { className: 'current-content2-title', children: 'WELCOME TO GEMS PREMIUM' },
   content1:{
     className: "content-underline",
     children: (
@@ -32,7 +32,7 @@ const Feature20DataSource = {
   content: {
     className: 'current-content2-content',
     children1:
-      'Gems Premium Jaipur is a well-renounced gemstone trader, established to offer high-quality gems to jewellers, retailers and collectors in India and across the globe. Our company has been an integral part of the Rajasthan’s gem industry for several years. We have successfully served a number of clients with high satisfaction. The immense level of experience in the business gives us more expertise over the other gemstone providers. We have continued the legacy of providing superior quality of gems since the establishment started. Our experts have industry insight into the latest research and development to provide you will the best products.',
+      'Gems Premium is a well-renounced gemstone trader, established to offer high-quality gems to jewellers, retailers and collectors in India and across the globe. Our company has been an integral part of the Rajasthan’s gem industry for several years. We have successfully served a number of clients with high satisfaction. The immense level of experience in the business gives us more expertise over the other gemstone providers. We have continued the legacy of providing superior quality of gems since the establishment started. Our experts have industry insight into the latest research and development to provide you will the best products.',
      
   },
 

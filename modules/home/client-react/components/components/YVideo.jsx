@@ -14,7 +14,7 @@ const Content50DataSource = {
     children: [
       {
         name: "title",
-        children: "Videos Of Gems Premium Jaipur",
+        children: "Videos Of Gems Premium",
         className: "title-h1 yvideo-content5-title",
       },
       {
