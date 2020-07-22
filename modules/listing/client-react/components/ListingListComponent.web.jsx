@@ -108,7 +108,7 @@ const ListingListComponent = (props) => {
       dataIndex: "listingCost.cost",
       key: "listing_cost.cost",
       render: (text, record) => (
-        <>{record.listingCost && record.listingCost.cost.toFixed(2)}</>
+        <>{record.listingCost && record.listingCost.cost && record.listingCost.cost.toFixed(2)}</>
       ),
     },
     {
@@ -120,7 +120,7 @@ const ListingListComponent = (props) => {
       dataIndex: "listingInfo.weightInGram",
       key: "listing_info.weight_in_gram",
       render: (text, record) => (
-        <>{record.listingInfo && record.listingInfo.weightInGram.toFixed(2)}</>
+        <>{record.listingInfo && record.listingInfo.weightInGram && record.listingInfo.weightInGram.toFixed(2)}</>
       ),
     },
     {

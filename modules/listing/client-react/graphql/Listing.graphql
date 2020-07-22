@@ -21,6 +21,12 @@ fragment ListingInfo on Listing {
     weightInRatti
     weightInCaret
     weightInGram
+    color
+    benefits
+    quality
+    shape
+    mantra
+    size
   }
   listingCost {
     id

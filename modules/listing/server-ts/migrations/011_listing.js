@@ -37,15 +37,15 @@ exports.up = function(knex) {
           .references('id')
           .inTable('listing')
           .onDelete('CASCADE');
-        table.float('weight_in_caret');
-        table.float('weight_in_ratti');
-        table.float('weight_in_gram');
-        table.string('color');
-        table.string('benefits');
-        table.string('quality');
-        table.string('shape');
-        table.string('mantra');
-        table.string('size');
+          table.float('weight_in_caret');
+          table.float('weight_in_ratti');
+          table.float('weight_in_gram');
+          table.string('color');
+          table.string('benefits');
+          table.string('quality');
+          table.string('shape');
+          table.string('mantra');
+          table.string('size');
         table.timestamps(false, true);
       })
       .createTable('listing_cost', table => {

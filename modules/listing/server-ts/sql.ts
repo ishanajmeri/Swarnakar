@@ -12,10 +12,26 @@ export interface Listing {
   title: string;
   description: string;
   isActive: boolean;
+  sku: string,
+  inventoryCount:number,
+  isFeatured: boolean,
+  isNew: boolean,
   listingImages: ListingImage[];
   listingCost: ListingCost;
+  listingInfo: ListingInfo
 }
 
+interface ListingInfo {
+  weightInCaret: number
+  weightInRatti: number
+  weightInGram: number
+  color: string
+  benefits: string
+  quality: string
+  shape: string
+  mantra: string
+  size: string
+}
 interface ListingImage {
   listingId: number;
   imageUrl: string;
@@ -80,7 +96,7 @@ export default class ListingDAO extends Model {
         },
       },
       listing_info: {
-        relation: Model.BelongsToOneRelation,
+        relation: Model.HasOneRelation,
         modelClass: ListingInfo,
         join: {
           from: "listing.id",
@@ -88,7 +104,7 @@ export default class ListingDAO extends Model {
         },
       },
       category_item: {
-        relation: Model.BelongsToOneRelation,
+        relation: Model.HasOneRelation,
         modelClass: CategoryListing,
         join: {
           from: "listing.id",
@@ -322,10 +338,12 @@ export default class ListingDAO extends Model {
   }
 
   public async addListing(params: Listing) {
+    console.log('paramparamparam', params);
     const res = await ListingDAO.query().insertGraph(decamelizeKeys(params));
+    console.log('resresres', res)
     return res.id;
   }
-
+  
   public async editListing(params: Listing & Identifier) {
     const res = await ListingDAO.query().upsertGraph(decamelizeKeys(params));
     return res.id;

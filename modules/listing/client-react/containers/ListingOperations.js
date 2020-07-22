@@ -497,7 +497,8 @@ const withEditListing = (Component) =>
         message.destroy();
         message.loading("Please wait...", 0);
         try {
-          const input = removeTypename(values);
+          var input = values;
+          // const input = removeTypename(values);
           input.listingImages = Object.values(input.listingImages);
 
           console.log("input", input);

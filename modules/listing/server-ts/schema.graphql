@@ -133,24 +133,30 @@ input AddListingInput {
   title: String
   description: String
   isActive: Boolean
+  sku: String
+  inventoryCount: Int
+  isFeatured: Boolean
+  isNew: Boolean
   listingImages: [ListingImagesInput]
   listingCost: ListingCostInput
   categoryItem: CategoryItemInput
-  listingInfo: ListingInfoInfo
+  listingInfo: ListingInfoInput
 }
 
 # Input for addListing Mutation
 input ListingImagesInput {
   id: Int
   imageUrl: String!
+  listingId: Int
 }
 input ListingCostInput {
   id: Int
   cost: Float
   dailyDiscount: Float
+  listingId: Int
 }
 
-input ListingInfoInfo {
+input ListingInfoInput {
   id: Int
   weightInCaret: Float
   weightInRatti: Float
@@ -161,6 +167,7 @@ input ListingInfoInfo {
   shape: String
   mantra: String
   size: String
+  listingId: Int
 }
 
 input CategoryItemInput {
@@ -176,9 +183,14 @@ input EditListingInput {
   title: String
   description: String
   isActive: Boolean
+  sku: String
+  inventoryCount: Int
+  isFeatured: Boolean
+  isNew: Boolean
   listingImages: [ListingImagesInput]
   listingCost: ListingCostInput
   categoryItem: CategoryItemInput
+  listingInfo: ListingInfoInput
 }
 
 extend type Subscription {

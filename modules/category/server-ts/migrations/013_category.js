@@ -15,22 +15,22 @@ exports.up = function(knex) {
           .onDelete("CASCADE");
         table.timestamps(false, true);
       })
-      .createTable("category_listing", (table) => {
-        table.increments("id");
+      .createTable('category_listing', table => {
+        table.increments();
         table
-          .integer("listing_id")
+          .integer('listing_id')
           .unsigned()
-          .references("id")
-          .inTable("listing")
-          .onDelete("CASCADE");
-        table
+          .references('id')
+          .inTable('listing')
+          .onDelete('CASCADE');
+          table
           .integer("category_id")
           .unsigned()
           .references("id")
           .inTable("category")
           .onDelete("CASCADE");
         table.timestamps(false, true);
-      }),
+      })
   ]);
 };
 
