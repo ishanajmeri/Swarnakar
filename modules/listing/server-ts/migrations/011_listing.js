@@ -37,9 +37,9 @@ exports.up = function(knex) {
           .references('id')
           .inTable('listing')
           .onDelete('CASCADE');
-        table.string('weight_in_caret');
-        table.string('weight_in_ratti');
-        table.string('weight_in_gram');
+        table.float('weight_in_caret');
+        table.float('weight_in_ratti');
+        table.float('weight_in_gram');
         table.string('color');
         table.string('benefits');
         table.string('quality');
@@ -57,6 +57,7 @@ exports.up = function(knex) {
           .inTable('listing')
           .onDelete('CASCADE');
         table.float('cost');
+        table.float('daily_discount');
         table.timestamps(false, true);
       })
       .createTable('listing_bookmark', table => {

@@ -139,6 +139,10 @@ const withFilterUpdating = (Component) =>
       onCategoryChange(category) {
         mutate({ variables: { filter: { category } } });
       },
+      onWeightChange(weightCategory, lowerWeight, upperWeight) {
+        console.log('onWeightCategoryChange', weightCategory, lowerWeight, upperWeight);
+        mutate({ variables: { filter: {  lowerWeight, upperWeight } } });
+      },
     }),
   })(Component);
 

@@ -9,5 +9,8 @@ fragment ListingsStateInfo on ListingsState {
     upperCost
     isActive
     category
+    weightCategory
+    lowerWeight
+    upperWeight
   }
 }

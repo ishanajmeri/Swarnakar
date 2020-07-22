@@ -18,5 +18,15 @@ query listings(
       endCursor
       hasNextPage
     }
+    rangeValues {
+      maxCost
+      minCost
+      maxWeightCaret
+      minWeightCaret
+      maxWeightRatti
+      minWeightRatti
+      maxWeightGram
+      minWeightGram
+    }
   }
 }

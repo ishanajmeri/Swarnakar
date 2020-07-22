@@ -104,7 +104,8 @@ export default class ListingDAO extends Model {
     orderBy: any,
     filter: any
   ) {
-    const queryBuilder = ListingDAO.query().eager(eager);
+    const queryBuilder = ListingDAO.query()
+      .eager(eager);
     console.log("filter, sql", filter);
     if (orderBy && orderBy.column) {
       const column = orderBy.column;
@@ -113,12 +114,7 @@ export default class ListingDAO extends Model {
         order = orderBy.order;
       }
 
-      queryBuilder
-        .from("listing")
-        .leftJoin("listing_cost", "listing_cost.listing_id", "listing.id")
-        .leftJoin("listing_info", "listing_info.listing_id", "listing.id")
-        .orderBy(column, order)
-        .groupBy("listing.id");
+      queryBuilder.orderBy(column, order);
     } else {
       queryBuilder.orderBy("id", "desc");
     }
@@ -129,79 +125,189 @@ export default class ListingDAO extends Model {
           .where(function() {
             this.where("is_active", filter.isActive);
           })
-          .groupBy("listing.id");
       }
       if (has(filter, "category") && filter.category !== "") {
         queryBuilder
-          .from("listing")
-          .leftJoin(
-            "category_listing AS cate_list",
-            "cate_list.listing_id",
-            "listing.id"
-          )
-          .leftJoin("category AS cate", "cate.id", "cate_list.category_id")
           .where(function() {
-            this.where("cate.title", filter.category);
+            this.where("category.title", filter.category);
           })
-          .groupBy("listing.id");
       }
       if (has(filter, "lowerCost") && filter.lowerCost !== 0) {
         queryBuilder
-          .from("listing")
-          .leftJoin(
-            "listing_cost AS list_cost",
-            "list_cost.listing_id",
-            "listing.id"
-          )
           .where(function() {
-            this.where("list_cost.cost", ">", filter.lowerCost);
+            this.where("listing_cost.cost", ">", filter.lowerCost);
           })
-          .groupBy("listing.id");
       }
 
       if (has(filter, "upperCost") && filter.upperCost !== 0) {
         queryBuilder
-          .from("listing")
-          .leftJoin("listing_cost AS ld", "ld.listing_id", "listing.id")
           .where(function() {
-            this.where("ld.cost", "<", filter.upperCost);
+            this.where("listing_cost.cost", "<", filter.upperCost);
           })
-          .groupBy("listing.id");
       }
+      // if (has(filter, "lowerWeight") && filter.lowerWeight !== 0) {
+      //   queryBuilder
+      //   .where(function() {
+      //     this.where("listing_info.weight_in_caret", ">", filter.lowerWeight);
+      //   })    
+      // }
+
+      // if (has(filter, "upperWeight") && filter.upperWeight !== 0) {
+      //   queryBuilder
+      //   .where(function() {
+      //     this.where("listing_info.weight_in_caret", "<", filter.upperWeight);
+      //   })
+      // }
 
       if (has(filter, "searchText") && filter.searchText !== "") {
         queryBuilder
-          .from("listing")
-          .leftJoin("listing_cost AS lc", "lc.listing_id", "listing.id")
           .where(function() {
             this.where(
               raw("LOWER(??) LIKE LOWER(?)", [
-                "description",
+                "listing.description",
                 `%${filter.searchText}%`,
               ])
             )
               .orWhere(
                 raw("LOWER(??) LIKE LOWER(?)", [
-                  "title",
+                  "listing.title",
                   `%${filter.searchText}%`,
                 ])
               )
               .orWhere(
                 raw("LOWER(??) LIKE LOWER(?)", [
-                  "lc.cost",
+                  "listing_cost.cost",
                   `%${filter.searchText}%`,
                 ])
               );
           })
-          .groupBy("listing.id");
+          ;
       }
     }
+    const rangeQueryBuilder = ListingDAO.query();
 
+    const maxCost = camelizeKeys(
+      await rangeQueryBuilder
+        .from("listing")
+        .leftJoin(
+          "listing_cost AS list_cost",
+          "list_cost.listing_id",
+          "listing.id"
+        )
+        .max("list_cost.cost as var")
+        .first()
+    );
+
+    const minCost = camelizeKeys(
+      await rangeQueryBuilder
+        .from("listing")
+        .leftJoin(
+          "listing_cost AS list_cost1",
+          "list_cost1.listing_id",
+          "listing.id"
+        )
+        .min("list_cost1.cost as var")
+        .first()
+    );
+
+    const maxWeightCaret = camelizeKeys(
+      await rangeQueryBuilder
+        .from("listing")
+        .leftJoin(
+          "listing_info AS list_info",
+          "list_info.listing_id",
+          "listing.id"
+        )
+        .max("list_info.weight_in_caret as var")
+        .first()
+    );
+    const minWeightCaret = camelizeKeys(
+      await rangeQueryBuilder
+        .from("listing")
+        .leftJoin(
+          "listing_info AS list_info1",
+          "list_info1.listing_id",
+          "listing.id"
+        )
+        .min("list_info1.weight_in_caret as var")
+        .first()
+    );
+    const maxWeightRatti = camelizeKeys(
+      await rangeQueryBuilder
+        .from("listing")
+        .leftJoin(
+          "listing_info AS list_info2",
+          "list_info2.listing_id",
+          "listing.id"
+        )
+        .max("list_info2.weight_in_ratti as var")
+        .first()
+    );
+    const minWeightRatti = camelizeKeys(
+      await rangeQueryBuilder
+        .from("listing")
+        .leftJoin(
+          "listing_info AS list_info3",
+          "list_info3.listing_id",
+          "listing.id"
+        )
+        .min("list_info3.weight_in_ratti as var")
+        .first()
+    );
+    const maxWeightGram = camelizeKeys(
+      await rangeQueryBuilder
+        .from("listing")
+        .leftJoin(
+          "listing_info AS list_info4",
+          "list_info4.listing_id",
+          "listing.id"
+        )
+        .max("list_info4.weight_in_gram as var")
+        .first()
+    );
+    const minWeightGram = camelizeKeys(
+      await rangeQueryBuilder
+        .from("listing")
+        .leftJoin(
+          "listing_info AS list_info5",
+          "list_info5.listing_id",
+          "listing.id"
+        )
+        .min("list_info5.weight_in_gram as var")
+        .first()
+    );
+
+    
+    queryBuilder.from("listing")
+    .leftJoin("listing_cost", "listing_cost.listing_id", "listing.id")
+    .leftJoin("listing_info", "listing_info.listing_id", "listing.id")
+    .leftJoin(
+      "category_listing",
+      "category_listing.listing_id",
+      "listing.id"
+    )
+    .leftJoin("category", "category.id", "category_listing.category_id")
+    .groupBy("listing.id");
+
+    console.log("maxmaxcostcost", maxCost);
     const allListings = camelizeKeys(await queryBuilder);
     const total = allListings.length;
     const res = camelizeKeys(await queryBuilder.limit(limit).offset(after));
     console.log(res);
-    return { listings: res, total };
+    return {
+      listings: res,
+      total,
+      rangeValues: {
+        maxCost: maxCost.var,
+        minCost: minCost.var,
+        maxWeightCaret: maxWeightCaret.var,
+        minWeightCaret: minWeightCaret.var,
+        maxWeightRatti: maxWeightRatti.var,
+        minWeightRatti: minWeightRatti.var,
+        maxWeightGram: maxWeightGram.var,
+        minWeightGram: minWeightGram.var,
+      },
+    };
   }
 
   public async listing(id: number) {

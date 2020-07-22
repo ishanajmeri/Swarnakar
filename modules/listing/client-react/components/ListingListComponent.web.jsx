@@ -112,6 +112,18 @@ const ListingListComponent = (props) => {
       ),
     },
     {
+      title: (
+        <a onClick={(e) => handleOrderBy(e, "listing_info.weight_in_gram")} href="#">
+          {"Weight(gm)"} {renderOrderByArrow("listing_info.weight_in_gram")}
+        </a>
+      ),
+      dataIndex: "listingInfo.weightInGram",
+      key: "listing_info.weight_in_gram",
+      render: (text, record) => (
+        <>{record.listingInfo && record.listingInfo.weightInGram.toFixed(2)}</>
+      ),
+    },
+    {
       title: <>Category</>,
       dataIndex: "categoryItem.category.title",
       key: "categoryItem.category.title",

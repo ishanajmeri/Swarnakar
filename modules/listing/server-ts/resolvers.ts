@@ -27,7 +27,7 @@ export default (pubsub: any) => ({
       context: any
     ) {
       const edgesArray: Edges[] = [];
-      const { total, listings } = await context.Listing.listingsPagination(
+      const { total, listings, rangeValues } = await context.Listing.listingsPagination(
         limit,
         after,
         orderBy,
@@ -52,6 +52,7 @@ export default (pubsub: any) => ({
           endCursor,
           hasNextPage,
         },
+        rangeValues
       };
     },
     async listing(obj: any, { id }: Identifier, context: any) {
@@ -255,7 +256,7 @@ export default (pubsub: any) => ({
         (payload, variables) => {
           const { mutation, node } = payload.usersUpdated;
           const {
-            filter: { isActive, cost, searchText },
+            filter: { isActive, cost, searchText, weightCategory, lowerWeight, upperWeight },
           } = variables;
           
           const checkByFilter =
@@ -265,8 +266,13 @@ export default (pubsub: any) => ({
             //     ((cost.lowerLimit && cost.lowerLimit < node.listingInfo.cost) ||
             //       (cost.upperLimit &&
             //         cost.upperLimit > node.listingInfo.cost)))) &&
-            (!searchText ||
-              node.title.toUpperCase().includes(searchText.toUpperCase()));
+            ((!searchText ||
+              node.title.toUpperCase().includes(searchText.toUpperCase()))
+              || (!lowerWeight ||
+                node.listingInfo.lowerWeight.toUpperCase().includes(lowerWeight.toUpperCase()))
+                || (!upperWeight ||
+                  node.listingInfo.upperWeight.toUpperCase().includes(upperWeight.toUpperCase()))
+              );
               // ||node.email.toUpperCase().includes(searchText.toUpperCase()));
               
               console.log('payyyyyyyyyyyy', checkByFilter);

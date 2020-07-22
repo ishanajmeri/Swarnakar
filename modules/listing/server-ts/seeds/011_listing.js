@@ -28,9 +28,9 @@ exports.seed = async function(knex) {
         [...Array(3).keys()].map(async () => {
           return returnId(knex('listing_info')).insert({
             listing_id: listing[0],
-            weight_in_caret: '23',
-            weight_in_ratti:'25.27473',
-            weight_in_gram:'4.6',
+            weight_in_caret: Math.random() * (999 - 100 + 1) + 100,
+            weight_in_ratti:Math.random() * (999 - 100 + 1) + 100,
+            weight_in_gram:Math.random() * (999 - 100 + 1) + 100,
             color:'Red',
             benefits:'heart health',
             quality:'New',
@@ -42,7 +42,8 @@ exports.seed = async function(knex) {
       );
       await returnId(knex('listing_cost')).insert({
         listing_id: listing[0],
-        cost: Math.random() * (999 - 100 + 1) + 100
+        cost: Math.random() * (999 - 100 + 1) + 100,
+        daily_discount: ii
       });
       (Math.random() < 0.6 ? false : true) &&
         (await returnId(knex('listing_bookmark')).insert({

@@ -20,9 +20,9 @@ type Listing {
 type ListingInfo {
   id: Int
   listingId: Int
-  weightInCaret: String
-  weightInRatti: String
-  weightInGram: String
+  weightInCaret: Float
+  weightInRatti: Float
+  weightInGram: Float
   color: String
   benefits: String
   quality: String
@@ -30,7 +30,6 @@ type ListingInfo {
   mantra: String
   size: String
 }
-
 
 type ListingImages {
   id: Int
@@ -42,10 +41,11 @@ type ListingCost {
   id: Int
   listingId: Int
   cost: Float
+  dailyDiscount: Float
 }
 
 type CategoryListingItem {
-  id:Int
+  id: Int
   listingId: Int
   categoryId: Int
   category: Category
@@ -55,6 +55,18 @@ type Listings {
   totalCount: Int
   edges: [ListingEdges]
   pageInfo: ListingPageInfo
+  rangeValues: RangeValues
+}
+
+type RangeValues {
+  maxCost: Float
+  minCost: Float
+  maxWeightCaret: Float
+  minWeightCaret: Float
+  maxWeightRatti: Float
+  minWeightRatti: Float
+  maxWeightGram: Float
+  minWeightGram: Float
 }
 
 type ListingEdges {
@@ -78,11 +90,7 @@ extend type Query {
   userListings(userId: Int): [Listing]
 
   #Bookmark
-  myListingsBookmark(
-    userId: Int
-    limit: Int
-    after: Int
-  ): Listings
+  myListingsBookmark(userId: Int, limit: Int, after: Int): Listings
   listingBookmarkStatus(listingId: Int, userId: Int): Boolean
 }
 
@@ -96,9 +104,12 @@ input OrderByListInput {
 input FilterListInput {
   isActive: Boolean
   searchText: String
-  lowerCost:Float
+  lowerCost: Float
   upperCost: Float
   category: String
+  weightCategory: String
+  lowerWeight: Float
+  upperWeight: Float
 }
 
 extend type Mutation {
@@ -125,6 +136,7 @@ input AddListingInput {
   listingImages: [ListingImagesInput]
   listingCost: ListingCostInput
   categoryItem: CategoryItemInput
+  listingInfo: ListingInfoInfo
 }
 
 # Input for addListing Mutation
@@ -135,9 +147,23 @@ input ListingImagesInput {
 input ListingCostInput {
   id: Int
   cost: Float
+  dailyDiscount: Float
 }
 
-input CategoryItemInput{
+input ListingInfoInfo {
+  id: Int
+  weightInCaret: Float
+  weightInRatti: Float
+  weightInGram: Float
+  color: String
+  benefits: String
+  quality: String
+  shape: String
+  mantra: String
+  size: String
+}
+
+input CategoryItemInput {
   id: Int
   listingId: Int
   categoryId: Int

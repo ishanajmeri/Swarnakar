@@ -19,6 +19,9 @@ const defaults = {
       lowerCost:0,
       upperCost:0,
       isActive: false,
+      weightCategory: '',
+      lowerWeight: 0,
+      upperWeight: 0,
       __typename: TYPE_LISTINGS_STATE_FILTER
     },
     __typename: TYPE_LISTINGS_STATE

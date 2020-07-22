@@ -19,10 +19,13 @@ fragment ListingInfo on Listing {
     id
     listingId
     weightInRatti
+    weightInCaret
+    weightInGram
   }
   listingCost {
     id
     cost
+    dailyDiscount
   }
   categoryItem{
     id
