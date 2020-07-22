@@ -125,93 +125,95 @@ class ListingDetailView extends Component {
         ) : (
           listing &&
           user && (
-            <Row gutter={24}>
-              <Breadcrumb
-                separator=">"
-                style={{
-                  padding: "0px 0 0 10px",
-                  marginTop: "5px",
-                  marginBottom: "5px",
-                }}
-              >
-                <Breadcrumb.Item>{listing.title}</Breadcrumb.Item>
-                <Breadcrumb.Item>{`Listing ${listing.id}`}</Breadcrumb.Item>
-              </Breadcrumb>
-              <Col xl={10} lg={10} md={13} sm={24}>
-                <div
-                  style={{ height: "50vh", paddingTop: "10px" }}
-                  align="center"
+            <>
+              <Row gutter={24}>
+                <Breadcrumb
+                  separator=">"
+                  style={{
+                    padding: "0px 0 0 10px",
+                    marginTop: "5px",
+                    marginBottom: "5px",
+                  }}
                 >
+                  <Breadcrumb.Item>{listing.title}</Breadcrumb.Item>
+                  <Breadcrumb.Item>{`Listing ${listing.id}`}</Breadcrumb.Item>
+                </Breadcrumb>
+                <Col xl={10} lg={10} md={13} sm={24} style={{marginBottom:'30px'}}>
                   <div
-                    style={{
-                      height: "300px",
-                      position: "relative",
-                      marginBottom: "30px",
-                    }}
+                    style={{ height: "50vh", paddingTop: "10px" }}
+                    align="center"
                   >
                     <div
                       style={{
-                        position: "absolute",
-                        top: "5",
-                        right: "0",
-                        zIndex: "100",
+                        height: "300px",
+                        position: "relative",
+                        marginBottom: "30px",
                       }}
                     >
-                      {!(typeof listingBookmarkStatus == "undefined") && (
-                        <BookmarkComponent
-                          handleBookmark={() =>
-                            handleBookmark(listing.id, listing.userId)
-                          }
-                          bookmarkStatus={
-                            listingBookmarkStatus && listingBookmarkStatus
-                          }
-                        />
-                      )}
-                    </div>
-                    <div
-                      className="carousel-arrow carousel-arrow-left"
-                      onClick={this.prevSlide}
-                    >
-                      <Icon type="left" className="carousel-arrow-icon" />
-                    </div>
-                    <Carousel
-                      className="listing-detail-carousel"
-                      ref={(node) => (this.carousel = node)}
-                      {...status}
-                    >
-                      {images &&
-                        images.map((item, id) => (
-                          <div key={id} align="center">
-                            <img
-                              src={item.imageUrl}
-                              style={{ height: "300px" }}
-                            />
-                          </div>
-                        ))}
-                    </Carousel>
-                    <div
-                      className="carousel-arrow carousel-arrow-right"
-                      onClick={this.nextSlide}
-                    >
-                      <Icon type="right" className="carousel-arrow-icon" />
+                      <div
+                        style={{
+                          position: "absolute",
+                          top: "5",
+                          right: "0",
+                          zIndex: "100",
+                        }}
+                      >
+                        {!(typeof listingBookmarkStatus == "undefined") && (
+                          <BookmarkComponent
+                            handleBookmark={() =>
+                              handleBookmark(listing.id, listing.userId)
+                            }
+                            bookmarkStatus={
+                              listingBookmarkStatus && listingBookmarkStatus
+                            }
+                          />
+                        )}
+                      </div>
+                      <div
+                        className="carousel-arrow carousel-arrow-left"
+                        onClick={this.prevSlide}
+                      >
+                        <Icon type="left" className="carousel-arrow-icon" />
+                      </div>
+                      <Carousel
+                        className="listing-detail-carousel"
+                        ref={(node) => (this.carousel = node)}
+                        {...status}
+                      >
+                        {images &&
+                          images.map((item, id) => (
+                            <div key={id} align="center">
+                              <img
+                                src={item.imageUrl}
+                                style={{ height: "300px" }}
+                              />
+                            </div>
+                          ))}
+                      </Carousel>
+                      <div
+                        className="carousel-arrow carousel-arrow-right"
+                        onClick={this.nextSlide}
+                      >
+                        <Icon type="right" className="carousel-arrow-icon" />
+                      </div>
                     </div>
                   </div>
-                </div>
-                <Row>
-                  <Col xl={23} lg={23} md={23} sm={23}></Col>
-                  <Col xl={1} lg={1} md={1} sm={1}></Col>
-                </Row>
-                <Row>
-                  {/* <Col align="right" md={12} xs={0}>
+                  <Row>
+                    <Col xl={23} lg={23} md={23} sm={23}></Col>
+                    <Col xl={1} lg={1} md={1} sm={1}></Col>
+                  </Row>
+                  <Row>
+                    {/* <Col align="right" md={12} xs={0}>
                     <AddToCart listing={listing} currentUser={currentUser} history={history} navigation={navigation} />
                   </Col> */}
-                </Row>
-              </Col>
-              <Col xl={14} lg={14} md={11} sm={24}>
-                <AddToCart listing={listing} />
-              </Col>
-              <br />
-              <Col span={24}>
+                  </Row>
+                </Col>
+                <Col xl={14} lg={14} md={11} sm={24}>
+                  <AddToCart listing={listing} />
+                </Col>
+              </Row>
+              <Divider style={{ marginBottom:'0'}} />
+              <div>
                 <Tabs defaultActiveKey="1">
                   <TabPane tab="Additional Info" key="1">
                     <Descriptions
@@ -290,8 +292,8 @@ class ListingDetailView extends Component {
                     <p> {listing.description}</p>
                   </TabPane>
                 </Tabs>
-              </Col>
-            </Row>
+              </div>
+            </>
           )
         )}
       </PageLayout>
