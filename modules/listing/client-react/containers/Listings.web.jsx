@@ -25,7 +25,7 @@ const Listings = (props) => {
 
   useEffect(() => {
     if (listingsUpdated) {
-      updateListingsState(listingsUpdated, updateQuery);
+      updateListingsState(listingsUpdated, updateQueryListings);
     }
   });
 

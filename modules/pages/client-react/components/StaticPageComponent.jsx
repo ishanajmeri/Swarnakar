@@ -48,31 +48,52 @@ class Banner extends React.PureComponent {
     const dataSource = Banner00DataSource;
     delete currentProps.isMobile;
     return (
-      <div style={{ background: 'white' }}>
-        <div {...currentProps} {...dataSource.wrapper} style={{background:`url(${this.props.background || 'https://rashiratanjaipur.net/media/wysiwyg/home_page/block7.jpg'})`}}>
+      <div style={{ background: "white" }}>
+        <div
+          {...currentProps}
+          {...dataSource.wrapper}
+          style={{
+            background: `url(${this.props.background ||
+              "https://rashiratanjaipur.net/media/wysiwyg/home_page/block7.jpg"})`,
+            backgroundSize: "cover",
+            backgroundAttachment: "fixed",
+            backgroundPosition: "center",
+          }}
+        >
           <QueueAnim
             key="QueueAnim"
             type={["bottom", "top"]}
             delay={200}
             {...dataSource.textWrapper}
           >
-            <h2 key='title' style={{ fontSize: '45px', textAlign: 'center', color: 'white', marginTop: '-20px', marginBottom: '0' }}>
+            <h2
+              key="title"
+              style={{
+                fontSize: "45px",
+                textAlign: "center",
+                color: "white",
+                marginTop: "-20px",
+                marginBottom: "0",
+              }}
+            >
               {this.props.title}
             </h2>
-            <div name='content' className='content-underline' style={{ marginBottom: '20px', height:'3px' }}>
-
+            <div
+              name="content"
+              className="content-underline"
+              style={{ marginBottom: "20px", height: "3px" }}
+            >
               <div align="center">
                 <div key="line" className="title-line-wrapper" align="left">
                   <div
                     className="title-line staticP-title-line"
-                    style={{height:'3px'}}
-                  // style={{ transform: "translateX(-64px)" }}
+                    style={{ height: "3px" }}
+                    // style={{ transform: "translateX(-64px)" }}
                   />
                 </div>
               </div>
             </div>
           </QueueAnim>
-
         </div>
       </div>
     );

@@ -116,7 +116,6 @@ export default (pubsub: any) => ({
           pubsub.publish(LISTINGS_SUBSCRIPTION, {
             listingsUpdated: {
               mutation: "CREATED",
-              id,
               node: listing,
             },
           });
@@ -135,7 +134,6 @@ export default (pubsub: any) => ({
           pubsub.publish(LISTINGS_SUBSCRIPTION, {
             listingsUpdated: {
               mutation: "UPDATED",
-              id: listing.id,
               node: listing,
             },
           });
@@ -162,7 +160,6 @@ export default (pubsub: any) => ({
           pubsub.publish(LISTINGS_SUBSCRIPTION, {
             listingsUpdated: {
               mutation: "DELETED",
-              id,
               node: listing,
             },
           });
@@ -197,7 +194,6 @@ export default (pubsub: any) => ({
           pubsub.publish(LISTINGS_SUBSCRIPTION, {
             listingsUpdated: {
               mutation: "UPDATED",
-              id: list.id,
               node: list,
             },
           });
@@ -254,7 +250,7 @@ export default (pubsub: any) => ({
       subscribe: withFilter(
         () => pubsub.asyncIterator(LISTINGS_SUBSCRIPTION),
         (payload, variables) => {
-          const { mutation, node } = payload.usersUpdated;
+          const { mutation, node } = payload.listingsUpdated;
           const {
             filter: { isActive, cost, searchText, weightCategory, lowerWeight, upperWeight },
           } = variables;

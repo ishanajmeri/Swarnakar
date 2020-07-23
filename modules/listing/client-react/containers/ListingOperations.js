@@ -156,13 +156,10 @@ const withFilterUpdating = (Component) =>
           variables: { filter: { weightCategory, lowerWeight, upperWeight } },
         });
       },
-      onFiltersRemove(
-        filter
-      ) {
+      onFiltersRemove(filter) {
         mutate({
           variables: {
-            filter
-           
+            filter,
           },
         });
       },
@@ -171,6 +168,7 @@ const withFilterUpdating = (Component) =>
 
 const updateListingsState = (ListingsUpdated, updateQuery) => {
   const { mutation, node } = ListingsUpdated;
+  console.log('update listing state', mutation, node);
   updateQuery((prev) => {
     switch (mutation) {
       case "CREATED":
@@ -201,7 +199,7 @@ function onAddListings(prev, node) {
 
 const onDeleteListings = (prev, id) => {
   const index = prev.listings.edges.findIndex((x) => x.node.id === id);
-
+  console.log('ondelete listings subs', prev, id)
   // ignore if not found
   if (index < 0) {
     return prev;
@@ -373,39 +371,8 @@ const withListingsDeleting = (Component) =>
               __typename: "Listing",
             },
           },
-
-          update: (cache, { data: { deleteListing } }) => {
-            // Get previous listings from cache
-            const prevListings = cache.readQuery({
-              query: LISTINGS_QUERY,
-              variables: {
-                limit,
-                after: 0,
-              },
-            });
-
-            const newListListings = onDeleteListing(
-              prevListings,
-              deleteListing.id
-            );
-
-            // Write listings to cache
-            cache.writeQuery({
-              query: LISTINGS_QUERY,
-              variables: {
-                limit,
-                after: 0,
-              },
-              data: {
-                listings: {
-                  ...newListListings.listings,
-                  __typename: "Listings",
-                },
-              },
-            });
-          },
-        });
-        message.warning("Listing deleted.");
+        }),
+          message.warning("Listing deleted.");
       },
     }),
   })(Component);
