@@ -1,7 +1,7 @@
 import React from "react";
 import PropTypes from "prop-types";
 import { DebounceInput } from "react-debounce-input";
-import { Slider, Divider } from "antd";
+import { Slider, Divider, Button } from "antd";
 import { translate } from "@gqlapp/i18n-client-react";
 import {
   Form,
@@ -13,8 +13,9 @@ import {
 } from "@gqlapp/look-client-react";
 import FilterCategoryTreeSelect from "./form-component/FilterCategoryTreeSelect";
 import WeightFilterComponent from "./form-component/WeightFilterComponent";
-
+import SliderControlled from './form-component/FIlterSliderControlledComponent';
 const ListingsFilterComponent = (props) => {
+
   console.log("listings filter component", props);
   const {
     filter: {
@@ -35,23 +36,37 @@ const ListingsFilterComponent = (props) => {
     categories,
     onCategoryChange,
     onWeightChange,
-    listings
+    onFiltersRemove,
+    listings,
   } = props;
   const rangeValues = listings && listings.rangeValues;
   const handleChangeSlider = (e) => {
-    setTimeout(function () {
       onLowerCostChange(e[0]);
       onUpperCostChange(e[1]);
       console.log(e);
-    }, 500);
+    
+  };
+
+  const handleFiltersRemove = () => {
+    const filter = {
+      searchText: "",
+      category: "",
+      lowerCost: 0,
+      upperCost: 0,
+      isActive: false,
+      weightCategory: "",
+      lowerWeight: 0,
+      upperWeight: 0,
+    };
+    onFiltersRemove(filter);
   };
 
   const minCostRangeValues = Math.round(rangeValues && rangeValues.minCost);
-  const maxCostRangeValues = Math.round(rangeValues && rangeValues.maxCost)
+  const maxCostRangeValues = Math.round(rangeValues && rangeValues.maxCost);
   var costMarks = {
     [`${minCostRangeValues}`]: minCostRangeValues,
-    [`${maxCostRangeValues}`]: maxCostRangeValues
-  }
+    [`${maxCostRangeValues}`]: maxCostRangeValues,
+  };
   return (
     <>
       <Form layout="inline">
@@ -71,6 +86,7 @@ const ListingsFilterComponent = (props) => {
             <Input
               type="checkbox"
               defaultChecked={isActive}
+              checked={isActive}
               onChange={() => onIsActiveChange(!isActive)}
             />
             Is Active
@@ -84,8 +100,11 @@ const ListingsFilterComponent = (props) => {
             onCategoryChange={onCategoryChange}
           />
         </FormItem>
+        <FormItem>
+          <Button type='primary' onClick={handleFiltersRemove}>Reset Filters</Button>
+        </FormItem>
         <Divider />
-        <div style={{ display: 'block' }}>
+        <div style={{ display: "block" }}>
           <WeightFilterComponent
             filterValue={{
               weightCategory: weightCategory,
@@ -93,25 +112,25 @@ const ListingsFilterComponent = (props) => {
               upperWeight: upperWeight,
             }}
             onWeightChange={onWeightChange}
-
             rangeValues={rangeValues}
           />
         </div>
         <Divider />
         <div style={{ display: "block" }}>
-          <h5 style={{ fontSize: '' }}>Cost Filter</h5>
-          <Slider
+          <h5 style={{ fontSize: "" }}>Cost Filter</h5>
+          <SliderControlled
             style={{
               width: "100%",
               background: "white",
-
             }}
             max={Math.round(rangeValues && rangeValues.maxCost + 1)}
             min={Math.floor(rangeValues && rangeValues.minCost)}
             marks={costMarks}
             range
-            defaultValue={[lowerCost, upperCost]}
-            onAfterChange={(e) => handleChangeSlider(e)}
+            value={[lowerCost, upperCost]}
+            // value={[lowerCost, upperCost]}
+            // disabled={false}
+            handleSliderChange={(e) => handleChangeSlider(e)}
           />
         </div>
       </Form>

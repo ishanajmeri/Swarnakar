@@ -63,7 +63,7 @@ const withFeaturedListings = (Component) =>
 const withListings = (Component) =>
   graphql(LISTINGS_QUERY, {
     options: ({ orderBy, filter }) => {
-      console.log('filter updated in query', filter);
+      console.log("filter updated in query", filter);
       return {
         fetchPolicy: "network-only",
         variables: { limit: limit, after: 0, orderBy, filter },
@@ -106,7 +106,13 @@ const withListings = (Component) =>
         });
       };
       if (error) throw new Error(error);
-      return { loading, listings, subscribeToMore, loadData, updateQueryListings:updateQuery };
+      return {
+        loading,
+        listings,
+        subscribeToMore,
+        loadData,
+        updateQueryListings: updateQuery,
+      };
     },
   })(Component);
 
@@ -114,7 +120,7 @@ const withOrderByUpdating = (Component) =>
   graphql(UPDATE_ORDER_BY_LISTING, {
     props: ({ mutate }) => ({
       onOrderBy: (orderBy) => {
-        console.log('orderby', mutate)
+        console.log("orderby", mutate);
         mutate({ variables: { orderBy } });
       },
     }),
@@ -124,14 +130,14 @@ const withFilterUpdating = (Component) =>
   graphql(UPDATE_LISTING_FILTER, {
     props: ({ mutate }) => ({
       onSearchTextChange(searchText) {
-        console.log('searchtext', searchText);
+        console.log("searchtext", searchText);
         mutate({ variables: { filter: { searchText } } });
       },
       onUpperCostChange(cost) {
-        mutate({ variables: { filter: { upperCost:cost } } });
+        mutate({ variables: { filter: { upperCost: cost } } });
       },
       onLowerCostChange(cost) {
-        mutate({ variables: { filter: { lowerCost:cost } } });
+        mutate({ variables: { filter: { lowerCost: cost } } });
       },
       onIsActiveChange(isActive) {
         mutate({ variables: { filter: { isActive } } });
@@ -140,8 +146,25 @@ const withFilterUpdating = (Component) =>
         mutate({ variables: { filter: { category } } });
       },
       onWeightChange(weightCategory, lowerWeight, upperWeight) {
-        console.log('onWeightCategoryChange', weightCategory, lowerWeight, upperWeight);
-        mutate({ variables: { filter: {  weightCategory, lowerWeight, upperWeight } } });
+        console.log(
+          "onWeightCategoryChange",
+          weightCategory,
+          lowerWeight,
+          upperWeight
+        );
+        mutate({
+          variables: { filter: { weightCategory, lowerWeight, upperWeight } },
+        });
+      },
+      onFiltersRemove(
+        filter
+      ) {
+        mutate({
+          variables: {
+            filter
+           
+          },
+        });
       },
     }),
   })(Component);
@@ -630,10 +653,10 @@ const withListingBookmarkStatus = (Component) =>
         id = props.navigation.state.params.id;
       }
       console.log("props LO", props, "id", id);
-      if (props.listing && props.listing.id){
+      if (props.listing && props.listing.id) {
         id = props.listing.id;
       }
-      console.log('props.listing', id);
+      console.log("props.listing", id);
       return {
         variables: {
           listingId: Number(id),

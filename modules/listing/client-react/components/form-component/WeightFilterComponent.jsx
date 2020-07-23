@@ -1,12 +1,21 @@
 import React from "react";
 import { Select, Row, Col, Slider } from "antd";
 import { WeightTableColumn } from "@gqlapp/listing-common";
+import SliderControlled from "./FIlterSliderControlledComponent";
 const { Option } = Select;
 
 export default class WeightCategoryFilter extends React.Component {
   constructor(props) {
     super(props);
     this.state = { filterValue: props.filterValue };
+    this.onDropDownChange = this.onDropDownChange.bind(this);
+    this.handleChangeSlider = this.handleChangeSlider.bind(this);
+  }
+
+  componentDidUpdate(prevProps, prevState) {
+    if (prevProps !== this.props) {
+      this.setState({ filterValue: this.props.filterValue });
+    }
   }
 
   onDropDownChange = (value) => {
@@ -18,12 +27,9 @@ export default class WeightCategoryFilter extends React.Component {
 
   handleChangeSlider = (e) => {
     const { onWeightChange } = this.props;
-    const { weightCategory } =
-       this.state.filterValue;
-    setTimeout(function() {
-      onWeightChange(weightCategory, e[0], e[1]);
-      console.log(e, weightCategory);
-    }, 500);
+    const { weightCategory } = this.state.filterValue;
+    onWeightChange(weightCategory, e[0], e[1]);
+    console.log(e, weightCategory);
   };
 
   render() {
@@ -60,6 +66,9 @@ export default class WeightCategoryFilter extends React.Component {
           <h5 style={{ fontSize: "14px" }}>Weight type:</h5>
           <Select
             defaultValue=""
+            value={
+              this.props.filterValue && this.props.filterValue.weightCategory
+            }
             style={{ width: 120 }}
             onChange={this.onDropDownChange}
           >
@@ -73,7 +82,7 @@ export default class WeightCategoryFilter extends React.Component {
         {weightCategory && weightCategory !== "" && (
           <div>
             <h5 style={{ fontSize: "14px" }}>Select Weight Range</h5>
-            <Slider
+            <SliderControlled
               style={{
                 width: "100%",
                 background: "white",
@@ -82,8 +91,8 @@ export default class WeightCategoryFilter extends React.Component {
               min={minWeightRangeValues}
               marks={costMarks}
               range
-              defaultValue={[lowerWeight, upperWeight]}
-              onAfterChange={(e) => this.handleChangeSlider(e)}
+              value={[lowerWeight, upperWeight]}
+              handleSliderChange={(e) => this.handleChangeSlider(e)}
             />
           </div>
         )}
