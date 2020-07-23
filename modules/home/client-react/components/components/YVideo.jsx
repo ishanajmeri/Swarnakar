@@ -166,23 +166,16 @@ class Content5 extends React.PureComponent {
           <div key="title" {...dataSource.titleWrapper}>
             {dataSource.titleWrapper.children.map(getChildrenToRender)}
           </div>
-          <OverPack
+          <div
             className={`content-template ${props.className}`}
             {...dataSource.OverPack}
           >
-            <TweenOneGroup
-              component={Row}
+            <Row
               key="ul"
-              enter={{
-                y: "+=30",
-                opacity: 0,
-                type: "from",
-                ease: "easeInOutQuad",
-              }}
-              leave={{ y: "+=30", opacity: 0, ease: "easeInOutQuad" }}
+              
               {...dataSource.block}
             >
-              <div key="ghh" className="current-banner1-wrapper" key="wrapper">
+              <div key="ghh" className="current-youtube-wrapper" key="wrapper">
                 {/* <BannerAnim key="BannerAnim" {...dataSource.BannerAnim}>
               {childrenToRender}
             </BannerAnim> */}
@@ -203,8 +196,8 @@ class Content5 extends React.PureComponent {
                   </div>
                 </Col>
               </div>
-            </TweenOneGroup>
-          </OverPack>
+            </Row>
+          </div>
         </div>
       </div>
     );
