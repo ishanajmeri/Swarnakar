@@ -1,12 +1,13 @@
 import React from 'react';
 import Helmet from 'react-helmet';
 import { Link } from 'react-router-dom';
-import { Button } from 'antd';
+import { Button, Divider } from 'antd';
 
 import { PageLayout } from '@gqlapp/look-client-react';
 import { TranslateFunction } from '@gqlapp/i18n-client-react';
 import settings from '@gqlapp/config';
 
+import ListingsFilter from '../containers/ListingsFilter';
 import ListingListComponent from './ListingListComponent.web';
 
 const renderMetaData = (t: TranslateFunction) => (
@@ -16,7 +17,7 @@ const renderMetaData = (t: TranslateFunction) => (
   />
 );
 
-const ListingView = props => {
+const ListingsView = props => {
   const { t } = props;
   return (
     <PageLayout>
@@ -36,10 +37,11 @@ const ListingView = props => {
       </Link>
       {/* <hr />
       <ListingFilterComponent {...props} /> */}
-      <hr />
+      <Divider />
+      {!props.loading && (<ListingsFilter {...props} />)}
       <ListingListComponent {...props} />
     </PageLayout>
   );
 };
 
-export default ListingView;
+export default ListingsView;

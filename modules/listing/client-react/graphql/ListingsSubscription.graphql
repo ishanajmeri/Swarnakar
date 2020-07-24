@@ -1,7 +1,7 @@
 #import "./Listing.graphql"
 
-subscription onListingsUpdated($endCursor: Int, $filter: FilterListInput) {
-  listingsUpdated(endCursor: $endCursor, filter: $filter) {
+subscription onListingsUpdated($filter: FilterListInput) {
+  listingsUpdated(filter: $filter) {
     mutation
     node {
       ...ListingInfo

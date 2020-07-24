@@ -4,7 +4,7 @@ import styled from 'styled-components';
 import { PageLayout } from '@gqlapp/look-client-react';
 // import { TranslateFunction } from "@gqlapp/i18n-client-react";
 import { Link } from 'react-router-dom';
-import { Row, Col, Button, Card, Icon, Checkbox, Empty } from 'antd';
+import { Row, Col, Button, Card, Icon, Checkbox, Empty, Divider } from 'antd';
 // import AvailDiscount from '@gqlapp/discounts-client-react/containers/AvailDiscount';
 import settings from '../../../../settings';
 import CheckoutStepsComponent from './CheckoutStepsComponent';
@@ -165,12 +165,15 @@ export default class CheckoutCartView extends React.Component {
                 <Row gutter={24}>
                   <Col lg={{ span: 16, offset: 0 }} xs={{ span: 24, offset: 0 }}>
                     {getCart.orderDetails.map(cartItem => (
+                      <>
                       <CartItemComponent
                         item={cartItem}
                         edit={true}
                         onSubmit={onSubmit}
                         // deleteProduct={this.props.deleteProduct}
                       />
+                      <Divider />
+                      </>
                     ))}
                   </Col>
                   <Col lg={{ span: 8, offset: 0 }} sm={{ span: 24, offset: 0 }} xs={{ span: 24, offset: 0 }}>

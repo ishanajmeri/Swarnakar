@@ -1,4 +1,102 @@
-@import '~antd/dist/antd';
+@import "~antd/dist/antd";
+@primary-color: #df0303; // primary color for all components
+@secondary-color: #feb054;
+@primary-shade-1: rgb(227, 214, 236);
+@tertiary-color: #eeeeee;
+@link-color: #1890ff; // link color
+@success-color: #52c41a; // success state color
+@warning-color: #faad14; // warning state color
+@error-color: #f5222d;
+@border-radius-base: 2px;
+@primary-font-color: #303030;
+@secondary-font-color: #404040;
 
+// dark theme
+@menu-dark-color: white;
+@menu-dark-bg: @primary-color;
+@font-size-text-sm: 15px;
+@font-size-text-md: 20px;
+@font-size-heading-md: 30px;
 
-@secondary-color: #ff8235;
+//Tooltip
+
+.ant-tooltip-inner {
+  background: white;
+  color: black;
+  box-shadow: 0 6px 10px rgba(@primary-color, 0.35);
+  border: 2px solid @primary-color;
+  border-radius: 0;
+}
+
+.ant-tooltip-arrow {
+  border-bottom-color: white !important;
+}
+
+//Input
+.navbar-parallex {
+  .ant-input {
+    border-radius: 40px;
+  }
+}
+//Menu Customization
+.ant-menu-horizontal > .ant-menu-item {
+  border-bottom: 0 !important;
+  padding: 0 5px;
+}
+
+.ant-menu-submenu-title {
+  padding: 0 5px;
+}
+// .ant-menu-submenu-title:hover{
+//   color: @primary-color !important;
+// }
+
+.ant-menu > .ant-menu-item-active > a,
+.ant-menu > .ant-menu-item-active > a:hover,
+.ant-menu > .ant-menu-item > a:hover,
+.ant-menu > .ant-menu-item > a:active {
+  color: white !important;
+}
+
+.ant-menu > .ant-menu-item:active,
+.ant-menu > .ant-menu-item:hover,
+.ant-menu > .ant-menu-item-active {
+  color: white !important;
+  border-bottom: 0 !important;
+  background: @primary-color !important;
+}
+.ant-menu-horizontal > .ant-menu-item-selected > a,
+.ant-menu-item-selected {
+  color: white !important;
+  border-bottom: 0 !important;
+  background: @primary-color;
+}
+
+.ant-menu-horizontal {
+  border-bottom: 0 !important;
+}
+
+.ant-menu-horizontal > .ant-menu-submenu {
+  border-bottom: 0;
+}
+
+.ant-menu-horizontal > .ant-menu-submenu:hover,
+.ant-menu-horizontal > .ant-menu-submenu-active,
+.ant-menu-horizontal > .ant-menu-submenu-open {
+  background: @primary-color !important;
+  color: white !important;
+  border-bottom: 0;
+}
+
+.ant-menu-horizontal > .ant-menu-submenu-open > .ant-menu-submenu-title:hover,
+.ant-menu-submenu-horizontal > .ant-menu-submenu-title:hover {
+  color: white;
+}
+
+.ant-menu-horizontal > .ant-menu-submenu-open:hover {
+  color: white;
+}
+
+.ant-menu-vertical > .ant-menu-submenu > .ant-menu-submenu-title:hover {
+  color: @primary-color;
+}

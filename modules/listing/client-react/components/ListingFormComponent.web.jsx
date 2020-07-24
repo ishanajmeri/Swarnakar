@@ -1,27 +1,35 @@
-import React from 'react';
-import { PropTypes } from 'prop-types';
-import { Form, Card } from 'antd';
-import { withFormik, FieldArray } from 'formik';
+import React from "react";
+import { PropTypes } from "prop-types";
+import { Form, Card } from "antd";
+import { withFormik, FieldArray } from "formik";
+import { removeTypename } from "@gqlapp/core-common";
 
-import { isFormError, FieldAdapter as Field } from '@gqlapp/forms-client-react';
-import { minLength, required, validate } from '@gqlapp/validation-common-react';
-import { RenderField, RenderUploadMultiple, Button } from '@gqlapp/look-client-react';
-
+import { isFormError, FieldAdapter as Field } from "@gqlapp/forms-client-react";
+import { minLength, required, validate } from "@gqlapp/validation-common-react";
+import {
+  RenderField,
+  RenderUploadMultiple,
+  Button,
+  RenderUpload,
+  RenderCheckBox,
+} from "@gqlapp/look-client-react";
+import RenderFieldNumber from "@gqlapp/look-client-react/ui-antd/components/RenderNumberFIeld";
+import TreeSelectCategory from "../containers/TreeSelectCategory";
 const ListingFormSchema = {
   title: [required, minLength(3)],
-  description: [required, minLength(10)]
+  description: [required, minLength(10)],
 };
 
 class ListingFormComponent extends React.Component {
   state = {
-    load: false
+    load: false,
   };
   render() {
-    const { cardTitle, values, handleSubmit } = this.props;
+    const { cardTitle, values, handleSubmit, formik } = this.props;
 
     // console.log('load', load);
 
-    console.log('props form component', this.props.values);
+    console.log("props form component", this.props.values);
     return (
       <Card
         title={
@@ -47,21 +55,158 @@ class ListingFormComponent extends React.Component {
             label="Description"
             value={values.description}
           />
+          <Field
+            name="isActive"
+            component={RenderCheckBox}
+            type="checkbox"
+            label={"Is Active"}
+            checked={values.isActive}
+          />
+          <Field
+            name="isFeatured"
+            component={RenderCheckBox}
+            type="checkbox"
+            label={"Is Featured"}
+            checked={values.isFeatured}
+          />
+          <Field
+            name="isNew"
+            component={RenderCheckBox}
+            type="checkbox"
+            label={"Is New"}
+            checked={values.isNew}
+          />
+          <Field
+            name="sku"
+            component={RenderField}
+            placeholder="Listing Sku"
+            type="text"
+            label="Listing Sku"
+            value={values.sku}
+          />
+          <Field
+            name="inventoryCount"
+            component={RenderField}
+            placeholder="Listing Invontory Count"
+            type="number"
+            label="Listing Invontory Count"
+            value={values.inventoryCount}
+          />
+
+
+          <Field
+            component={TreeSelectCategory}
+            type="number"
+            name="categoryItem.categoryId"
+            placeholder="category"
+            label="Select a category"
+            value={values.categoryItem.categoryId}
+          />
+          <br />
 
           <Field
             name="listingCost.cost"
-            component={RenderField}
+            component={RenderFieldNumber}
             placeholder="Cost"
             type="number"
             label="Cost"
             value={values.listingCost.cost}
           />
+          <Field
+            name="listingCost.dailyDiscount"
+            component={RenderFieldNumber}
+            placeholder="Daily Discount"
+            type="number"
+            label="Daily Discount"
+            value={values.listingCost.dailyDiscount}
+          />
+
+
+
+
+          <Field
+            name="listingInfo.weightInCaret"
+            component={RenderFieldNumber}
+            placeholder="Weight In Caret"
+            type="number"
+            label="Weight In Caret"
+            value={values.listingInfo.weightInCaret}
+          />
+
+          <Field
+            name="listingInfo.weightInRatti"
+            component={RenderFieldNumber}
+            placeholder="Weight In Ratti"
+            type="number"
+            label="Weight In Ratti"
+            value={values.listingInfo.weightInRatti}
+          />
+
+          <Field
+            name="listingInfo.weightInGram"
+            component={RenderFieldNumber}
+            placeholder="Weight In Gram"
+            type="number"
+            label="Weight In Gram"
+            value={values.listingInfo.weightInGram}
+          />
+
+          <Field
+            name="listingInfo.color"
+            component={RenderField}
+            placeholder="Color"
+            type="text"
+            label="Color"
+            value={values.listingInfo.color}
+          />
+          <Field
+            name="listingInfo.benefits"
+            component={RenderField}
+            placeholder="Benefits"
+            type="text"
+            label="Benefits"
+            value={values.listingInfo.benefits}
+          />
+          <Field
+            name="listingInfo.quality"
+            component={RenderField}
+            placeholder="Quality"
+            type="text"
+            label="Quality"
+            value={values.listingInfo.quality}
+          />
+          <Field
+            name="listingInfo.shape"
+            component={RenderField}
+            placeholder="Shape"
+            type="text"
+            label="Shape"
+            value={values.listingInfo.shape}
+          />
+          <Field
+            name="listingInfo.mantra"
+            component={RenderField}
+            placeholder="Mantra"
+            type="text"
+            label="Mantra"
+            value={values.listingInfo.mantra}
+          />
+
+          <Field
+            name="listingInfo.size"
+            component={RenderField}
+            placeholder="Size"
+            type="text"
+            label="Size"
+            value={values.listingInfo.size}
+          />
+
           <FieldArray
             name="listingImages"
-            label={'Listing Image'}
-            render={arrayHelpers => (
+            label={"Listing Image"}
+            render={(arrayHelpers) => (
               <RenderUploadMultiple
-                setload={load => this.setState({ load: load })}
+                setload={(load) => this.setState({ load: load })}
                 arrayHelpers={arrayHelpers}
                 values={values.listingImages}
                 dictKey="imageUrl"
@@ -82,35 +227,86 @@ ListingFormComponent.propTypes = {
   cardTitle: PropTypes.string,
   t: PropTypes.func,
   handleSubmit: PropTypes.func,
-  values: PropTypes.object
+  values: PropTypes.object,
 };
 
 const ListingWithFormik = withFormik({
   enableReinitialize: true,
-  mapPropsToValues: props => {
+  mapPropsToValues: (props) => {
+    const propListing = props.listing;
     function getListingImage(listingImg) {
       return {
         id: (listingImg && listingImg.id) || null,
-        imageUrl: (listingImg && listingImg.imageUrl) || ''
+        imageUrl: (listingImg && listingImg.imageUrl) || "",
       };
     }
 
     return {
-      id: (props.listing && props.listing.id) || null,
-      userId: (props.listing && props.listing.userId) || (props.currentUser && props.currentUser.id) || null,
-      isActive: (props.listing && props.listing.isActive) || false,
-      title: (props.listing && props.listing.title) || '',
-      description: (props.listing && props.listing.description) || '',
-      listingCost: (props.listing && props.listing.listingCost) || {
-        cost: null
+      id: (propListing && propListing.id) || null,
+      userId:
+        (propListing && propListing.userId) ||
+        (props.currentUser && props.currentUser.id) ||
+        null,
+      isActive: (propListing && propListing.isActive) || false,
+      title: (propListing && propListing.title) || "",
+      description: (propListing && propListing.description) || "",
+      sku: (propListing && propListing.sku) || "",
+      inventoryCount: (propListing && propListing.inventoryCount) || 0,
+      isFeatured: (propListing && propListing.isFeatured) || false,
+      isNew: (propListing && propListing.isNew) || false,
+      listingCost: (propListing &&
+        propListing.listingCost && {
+        id: propListing.listingCost.id,
+        listingId: propListing.listingCost.listingId,
+        cost: propListing.listingCost.cost,
+        dailyDiscount: propListing.listingCost.dailyDiscount,
+      }) || {
+        cost: 0,
+        dailyDiscount: 0,
+      },
+      categoryItem: (propListing &&
+        propListing.categoryItem && {
+        id: propListing.categoryItem.id,
+        listingId: propListing.categoryItem.listingId,
+        categoryId: propListing.categoryItem.categoryId,
+      }) || {
+        categoryId: null,
+      },
+
+      listingInfo: (propListing &&
+        propListing.listingInfo && {
+        id: propListing.listingInfo.id,
+        listingId: propListing.listingInfo.listingId,
+        weightInCaret: propListing.listingInfo.weightInCaret,
+        weightInRatti: propListing.listingInfo.weightInRatti,
+        weightInGram: propListing.listingInfo.weightInGram,
+        color: propListing.listingInfo.color,
+        benefits: propListing.listingInfo.benefits,
+        quality: propListing.listingInfo.quality,
+        shape: propListing.listingInfo.shape,
+        mantra: propListing.listingInfo.mantra,
+        size: propListing.listingInfo.size,
+      }) || {
+        weightInCaret: 0,
+        weightInRatti: 0,
+        weightInGram: 0,
+        color: '',
+        benefits: '',
+        quality: '',
+        shape: '',
+        mantra: '',
+        size: '',
       },
       listingImages:
-        (props.listing && props.listing.listingImages && props.listing.listingImages.map(getListingImage)) || []
+        (propListing &&
+          propListing.listingImages &&
+          propListing.listingImages.map(getListingImage)) ||
+        [],
     };
   },
   async handleSubmit(values, { setErrors, props: { onSubmit } }) {
-    console.log('on submit called');
-    await onSubmit(values).catch(e => {
+    console.log("on submit called");
+    await onSubmit(values).catch((e) => {
       if (isFormError(e)) {
         setErrors(e.errors);
       } else {
@@ -118,8 +314,8 @@ const ListingWithFormik = withFormik({
       }
     });
   },
-  validate: values => validate(values, ListingFormSchema),
-  displayName: 'Listing Form' // helps with React DevTools
+  validate: (values) => validate(values, ListingFormSchema),
+  displayName: "Listing Form", // helps with React DevTools
 });
 
 export default ListingWithFormik(ListingFormComponent);

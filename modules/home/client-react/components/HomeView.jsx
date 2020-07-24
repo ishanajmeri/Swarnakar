@@ -6,20 +6,25 @@ import { PageLayout } from '@gqlapp/look-client-react';
 // import settings from '@gqlapp/config';
 import { enquireScreen } from 'enquire-js';
 
-import Banner0 from './AntdLanding/Banner0';
+import Banner1 from './components/Banner1';
 
-import Content5 from './AntdLanding/Content5';
-
-import Feature0 from './AntdLanding/Feature0';
-
-import Feature3 from './AntdLanding/Feature3';
+import FeaturedListing from './components/FeaturedListing';
+import NewArrivalListing from './components/NewArrivalListing';
+import Feature0 from './components/Feature0';
+import Feature1 from './components/Feature1';
+import Feature2 from './components/Feature2';
+import MidBanner from './components/MidBanner';
+import YVideo from './components/YVideo';
+import WhyUs from './components/WhyUs';
+import Affiliation from './components/Affiliation';
+import Location from './components/Location';
 
 let isMobile;
 enquireScreen(b => {
   isMobile = b;
 });
 
-export default class HomeView extends React.Component {
+class HomeView extends React.Component {
   constructor(props) {
     super(props);
     this.state = {
@@ -45,6 +50,7 @@ export default class HomeView extends React.Component {
   }
 
   render() {
+    const {loading, currentUser} = this.props;
     // const renderMetaData = t => (
     //   <Helmet
     //     title={`${settings.app.name} - ${t('title')}`}
@@ -52,10 +58,17 @@ export default class HomeView extends React.Component {
     //   />
     // );
     const children = [
-      <Banner0 id="Banner0_0" key="Banner0_0" isMobile={this.state.isMobile} />,
+      <Banner1 id="Banner1_0" key="Banner1_0" isMobile={this.state.isMobile} />,
       <Feature0 id="Feature0_0" key="Feature0_0" isMobile={this.state.isMobile} />,
-      <Content5 id="Content5_0" key="Content5_0" isMobile={this.state.isMobile} />,
-      <Feature3 id="Feature3_0" key="Feature3_0" isMobile={this.state.isMobile} />
+      <Feature2 id="Feature2_0" key="Feature2_0" isMobile={this.state.isMobile} />,
+      <FeaturedListing currentUserLoading={loading} currentUser={currentUser} id="FeaturedListing_0" key="FeaturedListing_0" isMobile={this.state.isMobile} />,
+      <Feature1 id="Feature1_0" key="Feature1_0" isMobile={this.state.isMobile} />,
+      <NewArrivalListing currentUserLoading={loading} currentUser={currentUser} id="NewArrivalListing_0" key="NewArrivalListing_0" isMobile={this.state.isMobile} />,
+      <MidBanner id="MidBanner_0" key="MidBanner_0" isMobile={this.state.isMobile} />,
+      <YVideo id="YVideo_0" key="YVideo_0" isMobile={this.state.isMobile} />,
+      // <WhyUs id="WhyUs_0" key="WhyUs_0" isMobile={this.state.isMobile} />,
+      <Affiliation id="Affiliation_0" key="Affiliation_0" isMobile={this.state.isMobile} />,
+      <Location id="Location_0" key="Location_0" isMobile={this.state.isMobile} />,
     ];
     return (
       <PageLayout type="home">
@@ -74,3 +87,6 @@ export default class HomeView extends React.Component {
     );
   }
 }
+
+
+export default HomeView;

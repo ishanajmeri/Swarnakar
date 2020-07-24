@@ -1,7 +1,7 @@
 import React from 'react';
 import moment from 'moment';
 import { PropTypes } from 'prop-types';
-import { Card, Button, Icon, Tooltip, Form, DatePicker } from 'antd';
+import { Card, Button, Icon, Tooltip, Form, DatePicker, Divider, Statistic, Row, Col } from 'antd';
 
 import { withFormik } from 'formik';
 
@@ -18,19 +18,38 @@ const AddToCartCardFormSchema = {
 
 const FormItem = Form.Item;
 
-const AddToCartCard = ({ currentUser, values, handleSubmit }) => {
+const AddToCartCard = ({ currentUser, values, handleSubmit, listing }) => {
   const onChange = value => {
     // const { values } = this.props;
     values.date = value._d.toDateString();
     console.log('values', values);
   };
-
+  console.log('values', values);
+  const price = listing && listing.listingCost && listing.listingCost.cost;
   return (
-    <Card>
+    <>
+      <h1 style={{fontSize:'25px'}}>{listing && listing.title}</h1>
+      <p>{`SKU: ${listing && listing.sku}`}</p>
+      <Divider style={{margin:'10px 5px'}} />
+      <Row>
+        <Col span={12}>
+
+          <Statistic
+            title=""
+            value={price && price.toFixed(2)}
+            prefix={<>&#8377;</>}
+          />
+        </Col>
+        <Col span={12} align='right'>
+          <p style={{fontSize:'16px', marginTop:'5px'}}>
+          {`Stock Availability-> ${listing && listing.inventoryCount > 0 ? "Yes" : "No"}`}
+          </p>
+        </Col>
+      </Row>
       <Form onSubmit={handleSubmit}>
-        <FormItem label="Date">
+        {/* <FormItem label="Date">
           <DatePicker placeholder={moment(`${values.date}`, 'YYYY-MM-DD')._i} onChange={onChange} />
-        </FormItem>
+        </FormItem> */}
         <Field
           name="quantity"
           component={RenderField}
@@ -45,7 +64,7 @@ const AddToCartCard = ({ currentUser, values, handleSubmit }) => {
               size="large"
               // block
               onClick={handleSubmit}
-              // disabled={!bookNowValidation}
+            // disabled={!bookNowValidation}
             >
               BOOK NOW
             </Button>
@@ -54,14 +73,14 @@ const AddToCartCard = ({ currentUser, values, handleSubmit }) => {
               size="large"
               // block
               onClick={handleSubmit}
-              // disabled={!bookNowValidation}
+            // disabled={!bookNowValidation}
             >
               ADD TO CART <Icon type="shopping" />
             </Button>
           </ButtonGroup>
         </Tooltip>
       </Form>
-    </Card>
+    </>
   );
 };
 

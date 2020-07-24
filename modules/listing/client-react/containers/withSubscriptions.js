@@ -10,10 +10,10 @@ const useListingsWithSubscription = (subscribeToMore, filter) => {
   const [listingsUpdated, setListingsUpdated] = useState(null);
 
   useEffect(() => {
-    const subscribe = subscribeToListings();
-    return () => subscribe();
+    const unsubscribe = subscribeToListings();
+    return () => unsubscribe();
   });
-
+  console.log('subscribeto Listing', listingsUpdated);
   const subscribeToListings = () => {
     return subscribeToMore({
       document: LISTINGS_SUBSCRIPTION,
@@ -30,7 +30,7 @@ const useListingsWithSubscription = (subscribeToMore, filter) => {
       }
     });
   };
-
+  console.log('listings updated', listingsUpdated);
   return listingsUpdated;
 };
 

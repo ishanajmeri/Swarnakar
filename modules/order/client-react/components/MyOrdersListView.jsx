@@ -1,7 +1,7 @@
 import React, { Component } from 'react';
 import Helmet from 'react-helmet';
 import PropTypes from 'prop-types';
-import { Spin, Row, Col, Button, Icon } from 'antd';
+import { Spin, Row, Col, Button, Icon, Divider } from 'antd';
 
 import { PageLayout } from '@gqlapp/look-client-react';
 
@@ -82,12 +82,15 @@ class MyListingsView extends Component {
           {orders &&
             orders.map(order =>
               order.orderDetails.map(item => (
+                <>
                 <ListingItemComponent
                   history={history}
                   item={item}
                   deleteProduct={delListing}
                   currentUser={currentUser}
                 />
+                <Divider />
+                </>
               ))
             )}
         </>

@@ -1,8 +1,8 @@
-import React from 'react';
-import { Row, Col, Button, Card } from 'antd';
+import React from "react";
+import { Row, Col, Button, Card, Divider } from "antd";
 
-import CartItemComponent from './CartItemComponent';
-import { TotalPrice } from './CheckoutCartView';
+import CartItemComponent from "./CartItemComponent";
+import { TotalPrice } from "./CheckoutCartView";
 
 export default class OrderCardComponent extends React.Component {
   getTotalRent() {
@@ -10,7 +10,9 @@ export default class OrderCardComponent extends React.Component {
     var rent = 0;
     const cartItems = this.props.cartItems
       ? this.props.cartItems
-      : this.props.getCart && this.props.getCart.event.length !== 0 && this.props.getCart.event;
+      : this.props.getCart &&
+        this.props.getCart.event.length !== 0 &&
+        this.props.getCart.event;
     for (var item in cartItems) {
       rent += item.rentPerDay * (item.startDate - item.endDate);
     }
@@ -25,12 +27,17 @@ export default class OrderCardComponent extends React.Component {
         {getCart &&
           getCart.orderDetails &&
           getCart.orderDetails.length !== 0 &&
-          getCart.orderDetails.map((item, key) => <CartItemComponent inner={true} key={key} item={item} />)}
+          getCart.orderDetails.map((item, key) => (
+            <>
+              <CartItemComponent inner={true} key={key} item={item} />
+              <Divider />
+            </>
+          ))}
 
         <h3 className="OrderHead">Cart Summary</h3>
         {this.props.paid === true ? (
           <h5 className="lightText">
-            Total rent amount{' '}
+            Total rent amount{" "}
             <strong className="rightfloat">
               &#8377;
               {TotalPrice(getCart.orderDetails)}
@@ -38,17 +45,26 @@ export default class OrderCardComponent extends React.Component {
           </h5>
         ) : (
           <h4 className="rentAmount">
-            Total amount{' '}
+            Total amount{" "}
             <strong className="colorFloat">
               &#8377;
-              {TotalPrice(getCart && getCart.orderDetails.length !== 0 && getCart.orderDetails)}
+              {TotalPrice(
+                getCart &&
+                  getCart.orderDetails.length !== 0 &&
+                  getCart.orderDetails
+              )}
             </strong>
           </h4>
         )}
         {getCart.paid === true ? (
           <h5 className="lightText">
-            You paid <strong className="colorFloat">&#8377; {TotalPrice(getCart)}</strong>
-            <h6 className="PaidMethodColor">{this.props.product.youPaid.method}</h6>
+            You paid{" "}
+            <strong className="colorFloat">
+              &#8377; {TotalPrice(getCart)}
+            </strong>
+            <h6 className="PaidMethodColor">
+              {this.props.product.youPaid.method}
+            </h6>
           </h5>
         ) : null}
         <br />

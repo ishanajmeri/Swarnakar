@@ -1,0 +1,90 @@
+type Category {
+  id: Int!
+  title: String
+  avatar: String
+  description: String
+  cover: String
+  categoryId: Int
+  subCategories: [Category]
+  createdAt: String!
+  updatedAt: String!
+}
+
+
+# type SubCategory {
+#   id: Int!
+#   title: String
+#   avatar: String
+#   description: String
+#   cover: String
+#   categoryId: Int
+#   subSubCategories: [SubSubCategory]
+#   createdAt: String!
+#   updatedAt: String!
+# }
+
+# type SubSubCategory {
+#   id: Int!
+#   title: String
+#   avatar: String
+#   description: String
+#   cover: String
+#   subCategoryId: Int
+#   createdAt: String!
+#   updatedAt: String!
+# }
+
+extend type Query {
+  categories: [Category]
+  category(id: Int!): Category
+}
+
+extend type Mutation {
+  addCategory(input: AddCategoryInput!): Category
+  updateCategory(input: UpdateCategoryInput!): Category
+  deleteCategory(id: Int!): Category
+}
+
+input AddCategoryInput {
+  id: Int
+  title: String
+  avatar: String
+  description: String
+  cover: String
+  subCategories: [AddCategoryInput]
+}
+
+# input SubCategoryInput {
+#   id: Int
+#   title: String
+#   avatar: String
+#   description: String
+#   cover: String
+#   subSubCategories: [SubSubCategoryInput]
+# }
+
+# input SubSubCategoryInput {
+#   id: Int
+#   title: String
+#   avatar: String
+#   description: String
+#   cover: String
+# }
+
+input UpdateCategoryInput {
+  id: Int!
+  title: String
+  avatar: String
+  description: String
+  cover: String
+  subCategories: [AddCategoryInput]
+}
+
+extend type Subscription {
+  categoryUpdated: UpdateCategoryPayload
+}
+
+type UpdateCategoryPayload {
+  mutation: String!
+  node: Category!
+}

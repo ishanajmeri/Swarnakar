@@ -1,0 +1,16 @@
+fragment ListingsStateInfo on ListingsState {
+  orderBy {
+    column
+    order
+  }
+  filter {
+    searchText
+    lowerCost
+    upperCost
+    isActive
+    category
+    weightCategory
+    lowerWeight
+    upperWeight
+  }
+}

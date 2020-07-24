@@ -1,0 +1,10 @@
+#import "./Category.graphql"
+
+subscription onUsersUpdated{
+  categoryUpdated {
+    mutation
+    node {
+      ...CategoryInfo
+    }
+  }
+}

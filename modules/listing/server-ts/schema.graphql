@@ -5,10 +5,30 @@ type Listing {
   title: String!
   description: String
   isActive: Boolean
+  sku: String
+  inventoryCount: Int
+  isFeatured: Boolean
+  isNew: Boolean
+  listingInfo: ListingInfo
   listingImages: [ListingImages]
   listingCost: ListingCost
+  categoryItem: CategoryListingItem
   createdAt: String!
   updatedAt: String!
+}
+
+type ListingInfo {
+  id: Int
+  listingId: Int
+  weightInCaret: Float
+  weightInRatti: Float
+  weightInGram: Float
+  color: String
+  benefits: String
+  quality: String
+  shape: String
+  mantra: String
+  size: String
 }
 
 type ListingImages {
@@ -20,13 +40,33 @@ type ListingImages {
 type ListingCost {
   id: Int
   listingId: Int
-  cost: Int
+  cost: Float
+  dailyDiscount: Float
+}
+
+type CategoryListingItem {
+  id: Int
+  listingId: Int
+  categoryId: Int
+  category: Category
 }
 
 type Listings {
   totalCount: Int
   edges: [ListingEdges]
   pageInfo: ListingPageInfo
+  rangeValues: RangeValues
+}
+
+type RangeValues {
+  maxCost: Float
+  minCost: Float
+  maxWeightCaret: Float
+  minWeightCaret: Float
+  maxWeightRatti: Float
+  minWeightRatti: Float
+  maxWeightGram: Float
+  minWeightGram: Float
 }
 
 type ListingEdges {
@@ -50,11 +90,7 @@ extend type Query {
   userListings(userId: Int): [Listing]
 
   #Bookmark
-  myListingsBookmark(
-    userId: Int
-    limit: Int
-    after: Int
-  ): Listings
+  myListingsBookmark(userId: Int, limit: Int, after: Int): Listings
   listingBookmarkStatus(listingId: Int, userId: Int): Boolean
 }
 
@@ -68,6 +104,12 @@ input OrderByListInput {
 input FilterListInput {
   isActive: Boolean
   searchText: String
+  lowerCost: Float
+  upperCost: Float
+  category: String
+  weightCategory: String
+  lowerWeight: Float
+  upperWeight: Float
 }
 
 extend type Mutation {
@@ -91,18 +133,47 @@ input AddListingInput {
   title: String
   description: String
   isActive: Boolean
+  sku: String
+  inventoryCount: Int
+  isFeatured: Boolean
+  isNew: Boolean
   listingImages: [ListingImagesInput]
   listingCost: ListingCostInput
+  categoryItem: CategoryItemInput
+  listingInfo: ListingInfoInput
 }
 
 # Input for addListing Mutation
 input ListingImagesInput {
   id: Int
   imageUrl: String!
+  listingId: Int
 }
 input ListingCostInput {
   id: Int
-  cost: Int
+  cost: Float
+  dailyDiscount: Float
+  listingId: Int
+}
+
+input ListingInfoInput {
+  id: Int
+  weightInCaret: Float
+  weightInRatti: Float
+  weightInGram: Float
+  color: String
+  benefits: String
+  quality: String
+  shape: String
+  mantra: String
+  size: String
+  listingId: Int
+}
+
+input CategoryItemInput {
+  id: Int
+  listingId: Int
+  categoryId: Int
 }
 
 # Input for editListing Mutation
@@ -112,13 +183,19 @@ input EditListingInput {
   title: String
   description: String
   isActive: Boolean
+  sku: String
+  inventoryCount: Int
+  isFeatured: Boolean
+  isNew: Boolean
   listingImages: [ListingImagesInput]
   listingCost: ListingCostInput
+  categoryItem: CategoryItemInput
+  listingInfo: ListingInfoInput
 }
 
 extend type Subscription {
   # Subscription for listing list
-  listingsUpdated(endCursor: Int, filter: FilterListInput): UpdateListingPayload
+  listingsUpdated(filter: FilterListInput): UpdateListingsPayload
 
   # Subscription for when editing a listing
   listingUpdated(id: Int): UpdateListingPayload
@@ -132,4 +209,9 @@ type UpdateListingPayload {
   mutation: String!
   id: Int
   node: Listing
+}
+
+type UpdateListingsPayload {
+  mutation: String!
+  node: Listing!
 }

@@ -11,6 +11,7 @@ import resources from './locales';
 
 import NavItemCart from './containers/NavItemCart.web';
 
+export {NavItemCart};
 const NavLinkOrdersWithI18n = translate('order')(({ t }: { t: TranslateFunction }) => (
   <NavLink to="/orders" className="nav-link" activeClassName="active">
     {'Orders'}
@@ -74,11 +75,6 @@ export default new ClientModule({
   //   </MenuItem>
   // ],
   navItemUser: [
-    <MenuItem key="/checkout-cart">
-      <NavLink to="/checkout-cart" className="nav-link" activeClassName="active">
-        <NavItemCart />
-      </NavLink>
-    </MenuItem>,
     <IfLoggedIn key="/my-orders">
       <MenuItem>
         <NavLinkMyOrdersWithI18n />

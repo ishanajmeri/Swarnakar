@@ -10,6 +10,10 @@ exports.up = function(knex) {
           .inTable('user')
           .onDelete('CASCADE');
         table.string('title');
+        table.string('sku');
+        table.integer('inventory_count');
+        table.boolean('is_featured');
+        table.boolean('is_new');
         table.string('description');
         table.boolean('is_active').defaultTo(true);
         table.timestamps(false, true);
@@ -25,6 +29,25 @@ exports.up = function(knex) {
         table.string('image_url');
         table.timestamps(false, true);
       })
+      .createTable('listing_info', table => {
+        table.increments();
+        table
+          .integer('listing_id')
+          .unsigned()
+          .references('id')
+          .inTable('listing')
+          .onDelete('CASCADE');
+          table.float('weight_in_caret');
+          table.float('weight_in_ratti');
+          table.float('weight_in_gram');
+          table.string('color');
+          table.string('benefits');
+          table.string('quality');
+          table.string('shape');
+          table.string('mantra');
+          table.string('size');
+        table.timestamps(false, true);
+      })
       .createTable('listing_cost', table => {
         table.increments();
         table
@@ -33,7 +56,8 @@ exports.up = function(knex) {
           .references('id')
           .inTable('listing')
           .onDelete('CASCADE');
-        table.integer('cost');
+        table.float('cost');
+        table.float('daily_discount');
         table.timestamps(false, true);
       })
       .createTable('listing_bookmark', table => {
@@ -59,6 +83,8 @@ exports.down = function(knex) {
     knex.schema.dropTable('listing'),
     knex.schema.dropTable('listing_image'),
     knex.schema.dropTable('listing_cost'),
-    knex.schema.dropTable('listing_bookmark')
+    knex.schema.dropTable('listing_bookmark'),
+    knex.schema.dropTable('listing_info')
+
   ]);
 };

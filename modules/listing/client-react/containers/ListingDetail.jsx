@@ -49,10 +49,9 @@ ListingDetail.propTypes = {
 };
 
 export default compose(
-  withListing,
   withCurrentUser,
+  withListing,
   withToogleListingBookmark,
-  withListingBookmarkStatus,
   graphql(USER_QUERY, {
     options: props => {
       let id = 0;
@@ -65,5 +64,6 @@ export default compose(
       if (error) throw new Error(error);
       return { loading, user };
     }
-  })
+  }),
+  // withListingBookmarkStatus,
 )(ListingDetail);

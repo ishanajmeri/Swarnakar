@@ -1,0 +1,19 @@
+fragment CategoryFrag on Category {
+  id
+  title
+  avatar
+  cover
+  description
+  createdAt
+  updatedAt
+}
+
+fragment CategoryInfo on Category {
+  ...CategoryFrag
+  subCategories {
+    ...CategoryFrag
+    subCategories {
+      ...CategoryFrag
+    }
+  }
+}
