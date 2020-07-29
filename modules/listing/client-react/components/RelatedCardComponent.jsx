@@ -39,6 +39,7 @@ class RelatedCardComponent extends Component {
     }
 
     const listing_id = listing && listing.id;
+    const listing_is_new = listing && listing.isNew;
     const listing_img =
       listing &&
       listing.listingImages.length !== 0 &&
@@ -59,7 +60,7 @@ class RelatedCardComponent extends Component {
             currentUser={currentUser}
           />
         )}
-        <NewLabel />
+        {listing_is_new && <NewLabel />}
         <Card
           style={{ width: "100%" }}
           bodyStyle={{ margin: "0px" }}
