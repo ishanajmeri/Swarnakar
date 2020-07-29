@@ -13,6 +13,7 @@ exports.up = function(knex) {
         table.string('sku');
         table.integer('inventory_count');
         table.boolean('is_featured');
+        table.boolean('is_daily_deal');
         table.boolean('is_new');
         table.string('description');
         table.boolean('is_active').defaultTo(true);
@@ -37,6 +38,7 @@ exports.up = function(knex) {
           .references('id')
           .inTable('listing')
           .onDelete('CASCADE');
+          table.string('origin');
           table.float('weight_in_caret');
           table.float('weight_in_ratti');
           table.float('weight_in_gram');

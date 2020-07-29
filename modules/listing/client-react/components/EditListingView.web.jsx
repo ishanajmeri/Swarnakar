@@ -25,7 +25,7 @@ const EditListingView = props => {
           <Spin />
         ) : (
           <>
-            <LayoutCenter>
+            <div style={{margin:'20px auto 30px', maxWidth:'1024px'}}>
               <ListingFormComponent
                 cardTitle="Edit Listing"
                 t={t}
@@ -33,7 +33,7 @@ const EditListingView = props => {
                 onSubmit={editListing}
                 currentUser={currentUser}
               />
-            </LayoutCenter>
+            </div>
           </>
         )}
       </PageLayout>

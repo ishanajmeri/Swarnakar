@@ -8,6 +8,7 @@ fragment ListingInfo on Listing {
   isFeatured
   isNew
   isActive
+  isDailyDeal
   createdAt
   updatedAt
   isActive
@@ -21,6 +22,7 @@ fragment ListingInfo on Listing {
     weightInRatti
     weightInCaret
     weightInGram
+    origin
     color
     benefits
     quality
