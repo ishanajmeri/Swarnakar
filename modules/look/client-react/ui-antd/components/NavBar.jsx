@@ -12,7 +12,7 @@ import AccountDrawer from "./navbar-components/AccountDrawer";
 import GemsDrawer from "./navbar-components/GemsDrawer";
 import CartDrawer from "./navbar-components/CartDrawer";
 import SearchDrawer from "./navbar-components/SearchDrawer";
-
+import CategoriesNavbarItem from '@gqlapp/category-client-react/containers/CategoriesNavbarItem.web';
 const { SubMenu } = Menu;
 const { Search } = Input;
 
@@ -214,154 +214,8 @@ class NavBar extends React.Component {
                     </NavLink>
                   </Parallax>
                 </Col>
-                <Col xs={0} md={0} lg={18} align="center">
-                  <Menu
-                    onClick={this.handleClick}
-                    selectedKeys={[this.props.location.pathname]}
-                    mode="horizontal"
-                    style={{ lineHeight: "40px", background: "#f7f7f7" }}
-                  >
-                    <MenuItem>
-                      <DropDown content={"GEMSTONES"}>
-                        <Row
-                          gutter={24}
-                          style={{ padding: "20px" }}
-                          className="navbar-large-stone-menu"
-                        >
-                          <Col span={6}>
-                            <h3>Alexandrite</h3>
-                            <h3>Coral</h3>
-                            <h3>Diamond</h3>
-                            <h3>Ruby</h3>
-                          </Col>
-                          <Col span={6}>
-                            <h3>Alexandrite</h3>
-                            <h3>Coral</h3>
-                            <h3>Diamond</h3>
-                            <h3>Ruby</h3>
-                          </Col>
-                          <Col span={6}>
-                            <h3>Alexandrite</h3>
-                            <h3>Coral</h3>
-                            <h3>Diamond</h3>
-                            <h3>Ruby</h3>
-                          </Col>
-                          <Col span={6}>
-                            <h3>Alexandrite</h3>
-                            <h3>Coral</h3>
-                            <h3>Diamond</h3>
-                            <h3>Ruby</h3>
-                          </Col>
-                        </Row>
-                      </DropDown>
-                    </MenuItem>
-                    <MenuItem>
-                      <DropDown content={"SEMI PRECIOUS STONES"}>
-                        <Row
-                          gutter={24}
-                          style={{ padding: "20px" }}
-                          className="navbar-large-stone-menu"
-                        >
-                          <Col span={6}>
-                            <h3>Alexandrite</h3>
-                            <h3>Coral</h3>
-                            <h3>Diamond</h3>
-                            <h3>Ruby</h3>
-                          </Col>
-                          <Col span={6}>
-                            <h3>Alexandrite</h3>
-                            <h3>Coral</h3>
-                            <h3>Diamond</h3>
-                            <h3>Ruby</h3>
-                          </Col>
-                          <Col span={6}>
-                            <h3>Alexandrite</h3>
-                            <h3>Coral</h3>
-                            <h3>Diamond</h3>
-                            <h3>Ruby</h3>
-                          </Col>
-                          <Col span={6}>
-                            <h3>Alexandrite</h3>
-                            <h3>Coral</h3>
-                            <h3>Diamond</h3>
-                            <h3>Ruby</h3>
-                          </Col>
-                        </Row>
-                      </DropDown>
-                    </MenuItem>
-                    <MenuItem>
-                      <DropDown content={"RUDRAKSHA"}>
-                        <Row
-                          gutter={24}
-                          style={{ padding: "20px" }}
-                          className="navbar-large-stone-menu"
-                        >
-                          <Col span={6}>
-                            <h3>Alexandrite</h3>
-                            <h3>Coral</h3>
-                            <h3>Diamond</h3>
-                            <h3>Ruby</h3>
-                          </Col>
-                          <Col span={6}>
-                            <h3>Alexandrite</h3>
-                            <h3>Coral</h3>
-                            <h3>Diamond</h3>
-                            <h3>Ruby</h3>
-                          </Col>
-                          <Col span={6}>
-                            <h3>Alexandrite</h3>
-                            <h3>Coral</h3>
-                            <h3>Diamond</h3>
-                            <h3>Ruby</h3>
-                          </Col>
-                          <Col span={6}>
-                            <h3>Alexandrite</h3>
-                            <h3>Coral</h3>
-                            <h3>Diamond</h3>
-                            <h3>Ruby</h3>
-                          </Col>
-                        </Row>
-                      </DropDown>
-                    </MenuItem>
-                    <MenuItem>
-                      <DropDown content={"GEM LOCKET & RING"}>
-                        <Row
-                          gutter={24}
-                          style={{ padding: "20px" }}
-                          className="navbar-large-stone-menu"
-                        >
-                          <Col span={6}>
-                            <h3>Alexandrite</h3>
-                            <h3>Coral</h3>
-                            <h3>Diamond</h3>
-                            <h3>Ruby</h3>
-                          </Col>
-                          <Col span={6}>
-                            <h3>Alexandrite</h3>
-                            <h3>Coral</h3>
-                            <h3>Diamond</h3>
-                            <h3>Ruby</h3>
-                          </Col>
-                          <Col span={6}>
-                            <h3>Alexandrite</h3>
-                            <h3>Coral</h3>
-                            <h3>Diamond</h3>
-                            <h3>Ruby</h3>
-                          </Col>
-                          <Col span={6}>
-                            <h3>Alexandrite</h3>
-                            <h3>Coral</h3>
-                            <h3>Diamond</h3>
-                            <h3>Ruby</h3>
-                          </Col>
-                        </Row>
-                      </DropDown>
-                    </MenuItem>
-
-                    <MenuItem key="gems-recommendation">
-                      GEMS RECOMMENDATION
-                    </MenuItem>
-                  </Menu>
+                 <Col xs={0} md={0} lg={18} align="center">
+                  <CategoriesNavbarItem />
                 </Col>
                 <Col
                   xs={6}

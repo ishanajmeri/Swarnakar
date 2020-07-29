@@ -3,14 +3,13 @@
 import React, { useState } from 'react';
 import PropTypes from 'prop-types';
 import { Link } from 'react-router-dom';
-import { Card, Avatar } from 'antd'
+import { Card, Avatar, message } from 'antd'
 import { translate } from '@gqlapp/i18n-client-react';
-import { Table, Button } from '@gqlapp/look-client-react';
+import { Table, Button, Popconfirm } from '@gqlapp/look-client-react';
 
 const { Meta } = Card;
 
-const Categories = ({ deleteUser, orderBy, onOrderBy, loading, categories, t }) => {
-  const [errors, setErrors] = useState([]);
+const Categories = ({ deleteCategory, orderBy, onOrderBy, loading, categories, t }) => {
 
   // const handleDeleteUser = async id => {
   //   const result = await deleteUser(id);
@@ -20,6 +19,10 @@ const Categories = ({ deleteUser, orderBy, onOrderBy, loading, categories, t }) 
   //     setErrors([]);
   //   }
   // };
+
+  const cancel = () => {
+    message.error("Click on No");
+  };
 
   const renderOrderByArrow = name => {
     if (orderBy && orderBy.column === name) {
@@ -102,15 +105,23 @@ const Categories = ({ deleteUser, orderBy, onOrderBy, loading, categories, t }) 
     //   key: 'isActive',
     //   render: text => text.toString()
     // },
-    // {
-    //   title: t('categories.column.actions'),
-    //   key: 'actions',
-    //   render: (text, record) => (
-    //     <Button color="primary" size="sm" onClick={() => handleDeleteUser(record.id)}>
-    //       {t('categories.btn.delete')}
-    //     </Button>
-    //   )
-    // }
+    {
+      title: 'Actions',
+      key: 'actions',
+      render: (text, record) => (
+        <Popconfirm
+            title="Are you sure delete this category?"
+            onConfirm={() => deleteCategory(record.id)}
+            onCancel={cancel}
+            okText="Yes"
+            cancelText="No"
+          >
+        <Button color="primary" size="sm">
+          Delete
+        </Button>
+        </Popconfirm>
+      )
+    }
   ];
 
   return (
@@ -119,12 +130,6 @@ const Categories = ({ deleteUser, orderBy, onOrderBy, loading, categories, t }) 
         <div className="text-center">{t('categories.loadMsg')}</div>
       ) : (
           <>
-            {errors &&
-              errors.map(error => (
-                <div className="alert alert-danger" role="alert" key={error.field}>
-                  {error.message}
-                </div>
-              ))}
             {/* for horizontal table responsive on smaller screens */}
             <div style={{ overflowX: 'auto' }}>
               <Table dataSource={categories} columns={columns} />

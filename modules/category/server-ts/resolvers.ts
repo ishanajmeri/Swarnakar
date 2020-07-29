@@ -66,7 +66,15 @@ export default (pubsub: PubSub) => ({
       subscribe: withFilter(
         () => pubsub.asyncIterator(CATEGORY_SUBSCRIPTION),
         (payload, variables) => {
-          return payload.categoryUpdated.id === variables.id;
+          const { mutation, node } = payload.categoryUpdated;
+          switch (mutation) {
+            case "DELETED":
+              return true;
+            case "CREATED":
+              return true;
+            case "UPDATED":
+              return  true;
+          }
         }
       )
     }

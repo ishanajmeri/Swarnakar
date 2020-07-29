@@ -16,7 +16,7 @@ import CATEGORIES_QUERY from "../graphql/CategoriesQuery.graphql";
 // Mutation
 import ADD_CATEGORY from "../graphql/AddCategory.graphql";
 import EDIT_CATEGORY from "../graphql/EditCategory.graphql";
-// import DELETE_LISTING from "../graphql/DeleteListing.graphql";
+import DELETE_CATEGORY from "../graphql/DeleteCategory.graphql";
 // import TOGGLE_LISTING_IS_ACTIVE from "../graphql/ToggleListingIsActive.graphql";
 // import TOOGLE_LISTING_BOOKMARK from "../graphql/ToggleListingBookmark.graphql";
 // import UPDATE_ORDER_BY_LISTING from "../graphql/UpdateOrderByListing.client.graphql";
@@ -58,111 +58,76 @@ const withCategories = (Component) =>
     },
   })(Component);
 
-// const updateListingsState = (ListingsUpdated, updateQuery) => {
-//   const { mutation, node } = ListingsUpdated;
-//   updateQuery((prev) => {
-//     switch (mutation) {
-//       case "CREATED":
-//         return onAddListings(prev, node);
-//       case "DELETED":
-//         return onDeleteListings(prev, node.id);
-//       case "UPDATED":
-//         return onDeleteListings(prev, node.id);
-//       default:
-//         return prev;
-//     }
-//   });
-// };
+const updateCategoriesState = (CategoriesUpdated, updateQuery) => {
+  const { mutation, node } = CategoriesUpdated;
+  console.log("update category", mutation, node);
+  updateQuery((prev) => {
+    switch (mutation) {
+      case "CREATED":
+        return onAddCategories(prev, node);
+      case "DELETED":
+        return onDeleteCategories(prev, node.id);
+      case "UPDATED":
+        return onDeleteCategories(prev, node.id);
+      default:
+        return prev;
+    }
+  });
+};
 
-// function onAddListings(prev, node) {
-//   // check if it is duplicate
-//   // console.log('prev', prev.listings.edges.some(listing => listing.node.id === node.id));
-//   if (prev.listings.edges.some((listing) => listing.node.id === node.id)) {
-//     return prev;
-//   }
+function onAddCategories(prev, node) {
+  // check if it is duplicate
+  // console.log('prev', prev.listings.edges.some(listing => listing.node.id === node.id));
+  if (prev.categories.some((category) => category.id === node.id)) {
+    return prev;
+  }
 
-//   return update(prev, {
-//     listings: {
-//       $set: [...prev.listings, node],
-//     },
-//   });
-// }
+  return update(prev, {
+    categories: {
+      $set: [...prev.categories, node],
+    },
+  });
+}
 
-// const onDeleteListings = (prev, id) => {
-//   const index = prev.listings.edges.findIndex((x) => x.node.id === id);
+const onDeleteCategories = (prev, id) => {
+  const index = prev.categories.findIndex((x) => x.id === id);
 
-//   // ignore if not found
-//   if (index < 0) {
-//     return prev;
-//   }
+  // ignore if not found
+  if (index < 0) {
+    return prev;
+  }
 
-//   return update(prev, {
-//     listings: {
-//       totalCount: {
-//         $set: prev.listings.totalCount - 1,
-//       },
-//       edges: {
-//         $splice: [[index, 1]],
-//       },
-//     },
-//   });
-// };
+  return update(prev, {
+    categories: {
+      $splice: [[index, 1]],
+    },
+  });
+};
 
-// const withListingsDeleting = (Component) =>
-//   graphql(DELETE_LISTING, {
-//     props: ({ mutate }) => ({
-//       deleteListing: (id) => {
-//         mutate({
-//           variables: { id },
-//           optimisticResponse: {
-//             __typename: "Mutation",
-//             deleteListing: {
-//               id: id,
-//               __typename: "Listing",
-//             },
-//           },
-
-//           update: (cache, { data: { deleteListing } }) => {
-//             // Get previous listings from cache
-//             const prevListings = cache.readQuery({
-//               query: LISTINGS_QUERY,
-//               variables: {
-//                 limit,
-//                 after: 0,
-//               },
-//             });
-
-//             const newListListings = onDeleteListing(
-//               prevListings,
-//               deleteListing.id
-//             );
-
-//             // Write listings to cache
-//             cache.writeQuery({
-//               query: LISTINGS_QUERY,
-//               variables: {
-//                 limit,
-//                 after: 0,
-//               },
-//               data: {
-//                 listings: {
-//                   ...newListListings.listings,
-//                   __typename: "Listings",
-//                 },
-//               },
-//             });
-//           },
-//         });
-//         message.warning("Listing deleted.");
-//       },
-//     }),
-//   })(Component);
+const withCategoryDeleting = (Component) =>
+  graphql(DELETE_CATEGORY, {
+    props: ({ mutate }) => ({
+      deleteCategory: (id) => {
+        mutate({
+          variables: { id },
+          optimisticResponse: {
+            __typename: "Mutation",
+            deleteCategory: {
+              id: id,
+              __typename: "Category",
+            },
+          },
+        }),
+          message.warning("Category deleted.");
+      },
+    }),
+  })(Component);
 
 const withAddCategory = (Component) =>
   graphql(ADD_CATEGORY, {
     props: ({ ownProps: { history }, mutate }) => ({
       addCategory: async (values) => {
-        console.log("addlisting", values);
+        console.log("addcategory", values);
         message.destroy();
         message.loading("Please wait...", 0);
         try {
@@ -251,6 +216,7 @@ export {
   withCategory,
   withAddCategory,
   withEditCategory,
+  withCategoryDeleting,
   // withListingsDeleting,
-  // updateListingsState,
+  updateCategoriesState,
 };

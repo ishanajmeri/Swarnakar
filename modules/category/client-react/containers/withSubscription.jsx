@@ -20,7 +20,7 @@ export const useCategoriesWithSubscription = (subscribeToMore, filter) => {
         prev,
         {
           subscriptionData: {
-            data: { categoriesUpdated: newData }
+            data: { categoryUpdated: newData }
           }
         }
       ) => {

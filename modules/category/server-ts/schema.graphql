@@ -4,6 +4,7 @@ type Category {
   avatar: String
   description: String
   cover: String
+  level: Int
   categoryId: Int
   subCategories: [Category]
   createdAt: String!
