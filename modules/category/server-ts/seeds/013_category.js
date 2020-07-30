@@ -34,13 +34,6 @@ export async function seed(knex) {
           ))
         })
       );
-    }),
-    [...Array(50).keys()].map(async j => {
-      return returnId(knex('category_listing')).insert({
-        listing_id: j+1,
-        category_id: Math.floor(Math.random() * (50 - 6) + 6)  
-      });
     })
-
   );
 }

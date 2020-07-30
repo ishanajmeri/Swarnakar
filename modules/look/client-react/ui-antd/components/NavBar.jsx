@@ -215,7 +215,7 @@ class NavBar extends React.Component {
                   </Parallax>
                 </Col>
                  <Col xs={0} md={0} lg={18} align="center">
-                  <CategoriesNavbarItem />
+                  <CategoriesNavbarItem  mobile={false}/>
                 </Col>
                 <Col
                   xs={6}

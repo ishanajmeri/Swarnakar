@@ -3,25 +3,25 @@
 import React, { useState } from "react";
 import PropTypes from "prop-types";
 import { Link } from "react-router-dom";
-import { Menu, Card, Avatar, Row, Col, Divider} from "antd";
+import { Menu, Icon, Row, Col, Divider } from "antd";
 import { translate } from "@gqlapp/i18n-client-react";
-import {   MenuItem } from "@gqlapp/look-client-react";
+import { MenuItem } from "@gqlapp/look-client-react";
 import DropDown from '@gqlapp/look-client-react/ui-antd/components/Dropdown';
 
-// const MenuItem = Menu.Item;
+const { SubMenu } = Menu;
 
 const CategoriesNavbarItemComponent = ({
   orderBy,
   onOrderBy,
   loading,
   categories,
+  mobile,
   t,
 }) => {
   console.log("categories", categories);
-  
-
   return (
-      <Menu
+    <>
+      {!mobile ? (<Menu
         mode="horizontal"
         style={{ lineHeight: "40px", background: "#f7f7f7" }}
       >
@@ -37,7 +37,7 @@ const CategoriesNavbarItemComponent = ({
                   {caT.subCategories && caT.subCategories.map((caTT, caTTI) => (
                     <>{
                       caT.level > 2 ? (
-                        <Col key={caTTI} span={Math.round(24 / (caT.subCategories.length))+1}>
+                        <Col key={caTTI} span={Math.round(24 / (caT.subCategories.length)) + 1}>
                           <h3>{caTT.title}</h3>
                           <br />
                           {caTT.subCategories && caTT.subCategories.map((caTTT, caTTTI) => (
@@ -57,7 +57,40 @@ const CategoriesNavbarItemComponent = ({
           ))}
 
         <MenuItem key="gems-recommendation">GEMS RECOMMENDATION</MenuItem>
-      </Menu>
+      </Menu>) :
+        (
+          <Menu
+            // onClick={this.handleClick}
+            // selectedKeys={[this.props.location.pathname]}
+            mode="inline"
+            overflowedIndicator={<Icon type="menu" />}
+            style={{ lineHeight: "40px", background: "#f7f7f7" }}
+          >
+            {!loading && categories &&
+              categories.map((caT, caI) => (
+                <SubMenu key={`${caI}`} title={caT.title}>
+                  {caT.subCategories && caT.subCategories.map((caTT, caTTI) => (
+                    <>{
+                      caT.level > 2 ? (
+                        <SubMenu key={`${caI}-${caTTI}`} title={caTT.title}>
+                          {caTT.subCategories && caTT.subCategories.map((caTTT, caTTTI) => (
+                            <MenuItem key={`${caI}-${caTTI}-${caTTTI}`}>
+                              {caTTT.title}
+                            </MenuItem>
+                          ))}
+
+                        </SubMenu>
+                      ) : (
+                          <MenuItem key={`${caI}-${caTTI}`}>
+                            {caTT.title}
+                          </MenuItem>
+                        )}</>))}
+                </SubMenu>
+              ))}
+            <MenuItem key="gems-recommendation">GEMS RECOMMENDATION</MenuItem>
+          </Menu>
+        )}
+    </>
   );
 };
 
