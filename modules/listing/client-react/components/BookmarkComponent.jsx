@@ -20,7 +20,7 @@ const BookmarkComponent = props => {
     setStatus(listingBookmarkStatus);
   }, [listingBookmarkStatus]);
 
-  console.log('props', props, 'status', status);
+  // console.log('props', props, 'status', status);
   const handleClick = () => {
     try {
       handleBookmark();
@@ -45,7 +45,7 @@ const BookmarkComponent = props => {
 
 BookmarkComponent.propTypes = {
   handleBookmark: PropTypes.func,
-  listingBookmarkStatus: PropTypes.bool
+  listingBookmarkStatus: PropTypes.bool,
 };
 
 export default compose(withListingBookmarkStatus)(BookmarkComponent);

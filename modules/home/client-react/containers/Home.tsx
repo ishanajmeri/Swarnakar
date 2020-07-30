@@ -1,8 +1,12 @@
 import React from 'react';
-import {withCurrentUser} from '@gqlapp/listing-client-react/containers/ListingOperations';
+import { graphql } from 'react-apollo';
+import { withCurrentUser } from '@gqlapp/listing-client-react/containers/ListingOperations';
 import { compose } from '@gqlapp/core-common';
 
 import { translate, TranslateFunction } from '@gqlapp/i18n-client-react';
+
+import HOME_BANNER_QUERY from '../graphql/HomeBannerQuery.graphql';
+
 import HomeView from '../components/HomeView';
 
 interface HomeProps {
@@ -11,8 +15,17 @@ interface HomeProps {
 
 class Home extends React.Component<HomeProps> {
   public render() {
+    console.log('props', this.props);
     return <HomeView {...this.props} />;
   }
 }
 
-export default compose(withCurrentUser, (translate('home')))(Home);
+export default compose(
+  withCurrentUser,
+  graphql(HOME_BANNER_QUERY, {
+    props({ data: { homeBanners, loading } }) {
+      return { homeBanners, loading };
+    },
+  }),
+  translate('home')
+)(Home);
