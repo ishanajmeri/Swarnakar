@@ -26,10 +26,9 @@ const CategoriesNavbarItem = props => {
   console.log('categories props', props);
 
   return (
-    <>
 
-      {!props.loading && (<CategoriesNavbarItemComponent {...props} />)}
-    </>
+      <CategoriesNavbarItemComponent {...props} />
+
   );
 };
 

@@ -1,166 +1,63 @@
 /* eslint-disable react/display-name */
 
-import React, { useState } from 'react';
-import PropTypes from 'prop-types';
-import { Link } from 'react-router-dom';
-import { Card, Avatar } from 'antd'
-import { translate } from '@gqlapp/i18n-client-react';
-import { Table, Button } from '@gqlapp/look-client-react';
+import React, { useState } from "react";
+import PropTypes from "prop-types";
+import { Link } from "react-router-dom";
+import { Menu, Card, Avatar, Row, Col, Divider} from "antd";
+import { translate } from "@gqlapp/i18n-client-react";
+import {   MenuItem } from "@gqlapp/look-client-react";
+import DropDown from '@gqlapp/look-client-react/ui-antd/components/Dropdown';
 
-const { Meta } = Card;
+// const MenuItem = Menu.Item;
 
-const CategoriesNavbarItemComponent = ({ orderBy, onOrderBy, loading, categories, t }) => {
-  console.log('categories', categories);
+const CategoriesNavbarItemComponent = ({
+  orderBy,
+  onOrderBy,
+  loading,
+  categories,
+  t,
+}) => {
+  console.log("categories", categories);
+  
+
   return (
-    <>
-    {/* <Menu
-      onClick={this.handleClick}
-      selectedKeys={[this.props.location.pathname]}
-      mode="horizontal"
-      style={{ lineHeight: "40px", background: "#f7f7f7" }}
-    >
-      <MenuItem>
-        <DropDown content={"GEMSTONES"}>
-          <Row
-            gutter={24}
-            style={{ padding: "20px" }}
-            className="navbar-large-stone-menu"
-          >
-            <Col span={6}>
-              <h3>Alexandrite</h3>
-              <h3>Coral</h3>
-              <h3>Diamond</h3>
-              <h3>Ruby</h3>
-            </Col>
-            <Col span={6}>
-              <h3>Alexandrite</h3>
-              <h3>Coral</h3>
-              <h3>Diamond</h3>
-              <h3>Ruby</h3>
-            </Col>
-            <Col span={6}>
-              <h3>Alexandrite</h3>
-              <h3>Coral</h3>
-              <h3>Diamond</h3>
-              <h3>Ruby</h3>
-            </Col>
-            <Col span={6}>
-              <h3>Alexandrite</h3>
-              <h3>Coral</h3>
-              <h3>Diamond</h3>
-              <h3>Ruby</h3>
-            </Col>
-          </Row>
-        </DropDown>
-      </MenuItem>
-      <MenuItem>
-        <DropDown content={"SEMI PRECIOUS STONES"}>
-          <Row
-            gutter={24}
-            style={{ padding: "20px" }}
-            className="navbar-large-stone-menu"
-          >
-            <Col span={6}>
-              <h3>Alexandrite</h3>
-              <h3>Coral</h3>
-              <h3>Diamond</h3>
-              <h3>Ruby</h3>
-            </Col>
-            <Col span={6}>
-              <h3>Alexandrite</h3>
-              <h3>Coral</h3>
-              <h3>Diamond</h3>
-              <h3>Ruby</h3>
-            </Col>
-            <Col span={6}>
-              <h3>Alexandrite</h3>
-              <h3>Coral</h3>
-              <h3>Diamond</h3>
-              <h3>Ruby</h3>
-            </Col>
-            <Col span={6}>
-              <h3>Alexandrite</h3>
-              <h3>Coral</h3>
-              <h3>Diamond</h3>
-              <h3>Ruby</h3>
-            </Col>
-          </Row>
-        </DropDown>
-      </MenuItem>
-      <MenuItem>
-        <DropDown content={"RUDRAKSHA"}>
-          <Row
-            gutter={24}
-            style={{ padding: "20px" }}
-            className="navbar-large-stone-menu"
-          >
-            <Col span={6}>
-              <h3>Alexandrite</h3>
-              <h3>Coral</h3>
-              <h3>Diamond</h3>
-              <h3>Ruby</h3>
-            </Col>
-            <Col span={6}>
-              <h3>Alexandrite</h3>
-              <h3>Coral</h3>
-              <h3>Diamond</h3>
-              <h3>Ruby</h3>
-            </Col>
-            <Col span={6}>
-              <h3>Alexandrite</h3>
-              <h3>Coral</h3>
-              <h3>Diamond</h3>
-              <h3>Ruby</h3>
-            </Col>
-            <Col span={6}>
-              <h3>Alexandrite</h3>
-              <h3>Coral</h3>
-              <h3>Diamond</h3>
-              <h3>Ruby</h3>
-            </Col>
-          </Row>
-        </DropDown>
-      </MenuItem>
-      <MenuItem>
-        <DropDown content={"GEM LOCKET & RING"}>
-          <Row
-            gutter={24}
-            style={{ padding: "20px" }}
-            className="navbar-large-stone-menu"
-          >
-            <Col span={6}>
-              <h3>Alexandrite</h3>
-              <h3>Coral</h3>
-              <h3>Diamond</h3>
-              <h3>Ruby</h3>
-            </Col>
-            <Col span={6}>
-              <h3>Alexandrite</h3>
-              <h3>Coral</h3>
-              <h3>Diamond</h3>
-              <h3>Ruby</h3>
-            </Col>
-            <Col span={6}>
-              <h3>Alexandrite</h3>
-              <h3>Coral</h3>
-              <h3>Diamond</h3>
-              <h3>Ruby</h3>
-            </Col>
-            <Col span={6}>
-              <h3>Alexandrite</h3>
-              <h3>Coral</h3>
-              <h3>Diamond</h3>
-              <h3>Ruby</h3>
-            </Col>
-          </Row>
-        </DropDown>
-      </MenuItem>
+      <Menu
+        mode="horizontal"
+        style={{ lineHeight: "40px", background: "#f7f7f7" }}
+      >
+        {!loading && categories &&
+          categories.map((caT, caI) => (
+            <MenuItem key={caI} >
+              <DropDown content={caT.title}>
+                <Row
+                  gutter={24}
+                  style={{ padding: "20px" }}
+                  className="navbar-large-stone-menu"
+                >
+                  {caT.subCategories && caT.subCategories.map((caTT, caTTI) => (
+                    <>{
+                      caT.level > 2 ? (
+                        <Col key={caTTI} span={Math.round(24 / (caT.subCategories.length))+1}>
+                          <h3>{caTT.title}</h3>
+                          <br />
+                          {caTT.subCategories && caTT.subCategories.map((caTTT, caTTTI) => (
+                            <h4 key={caTTTI}>{caTTT.title}</h4>
+                          ))}
+                          <Divider />
+                        </Col>
+                      ) : (
+                          <Col key={caTTI} span={6}>
+                            <h3>{caTT.title}</h3>
+                          </Col>
+                        )
+                    }</>))}
+                </Row>
+              </DropDown>
+            </MenuItem>
+          ))}
 
-      <MenuItem key="gems-recommendation">
-        GEMS RECOMMENDATION
-                    </MenuItem>
-    </Menu> */}
-    </>
+        <MenuItem key="gems-recommendation">GEMS RECOMMENDATION</MenuItem>
+      </Menu>
   );
 };
 
@@ -170,7 +67,7 @@ CategoriesNavbarItemComponent.propTypes = {
   orderBy: PropTypes.object,
   onOrderBy: PropTypes.func.isRequired,
   deleteUser: PropTypes.func.isRequired,
-  t: PropTypes.func
+  t: PropTypes.func,
 };
 
-export default translate('user')(CategoriesNavbarItemComponent);
+export default CategoriesNavbarItemComponent;

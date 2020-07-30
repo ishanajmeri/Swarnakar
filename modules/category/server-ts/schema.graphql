@@ -52,6 +52,7 @@ input AddCategoryInput {
   avatar: String
   description: String
   cover: String
+  level: Int
   subCategories: [AddCategoryInput]
 }
 
@@ -78,6 +79,7 @@ input UpdateCategoryInput {
   avatar: String
   description: String
   cover: String
+  level: Int
   subCategories: [AddCategoryInput]
 }
 

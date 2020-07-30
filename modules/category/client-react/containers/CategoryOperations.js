@@ -191,6 +191,7 @@ const withEditCategory = (Component) =>
       editCategory: async (values) => {
         message.destroy();
         message.loading("Please wait...", 0);
+        console.log('values editCategory', values);
         try {
           // const input = removeTypename(values);
 

@@ -19,10 +19,10 @@ import RenderSubSubCategory from './RenderSubSubCategory';
 const FormItem = Form.Item;
 
 export default class RenderQuestionsField extends React.Component {
-    constructor(props) {
-        super(props);
-        this.state = {load:false};
-      }
+  constructor(props) {
+    super(props);
+    this.state = { load: false };
+  }
   add = () => {
     const arrayHelpers = this.props.arrayHelpers;
     let obj = {};
@@ -51,6 +51,7 @@ export default class RenderQuestionsField extends React.Component {
     const values = this.props.values;
     const arrayHelpers = this.props.arrayHelpers;
     const sectionIndex = this.props.sectionIndex;
+    const { categoryLevel } = this.props;
     let formItems = null;
     console.log("valllll", values);
 
@@ -72,8 +73,8 @@ export default class RenderQuestionsField extends React.Component {
                     // label={<h3 style={{ marginBottom: '0', display: 'inline' }}>{`Question Description`}</h3>}
                     // label={`${k.label || k.key} #${indexv + 1}`}
                     value={v.title}
-                    //   key={indexv}
-                    // style={{ display: 'inline-block', margin: '0px 5px' }}
+                  //   key={indexv}
+                  // style={{ display: 'inline-block', margin: '0px 5px' }}
                   />
                 </Col>
                 <Col span={6} align="right">
@@ -118,7 +119,7 @@ export default class RenderQuestionsField extends React.Component {
                   value={v.avatar}
                 />
               </Row>
-              <FieldArray
+              {categoryLevel > 2 && (<FieldArray
                 name={`subCategories[${indexv}].subCategories`}
                 render={(arrayHelpersA) => (
                   <RenderSubSubCategory
@@ -129,13 +130,13 @@ export default class RenderQuestionsField extends React.Component {
                     // label={"Add Choices"}
                     name={`subCategories[${indexv}].subCategories`}
                     buttonText={"Add Sub Sub Type"}
-                    
+
                   />
                 )}
                 // skills={skills}
                 values={v.subSubCategories}
-                //   handleQuestions={handleChoices}
-              />
+              //   handleQuestions={handleChoices}
+              />)}
             </Col>
           </Card>
         </FormItem>

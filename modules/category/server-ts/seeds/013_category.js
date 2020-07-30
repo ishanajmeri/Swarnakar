@@ -1,15 +1,16 @@
 import { returnId, truncateTables } from '@gqlapp/database-server-ts';
 
 export async function seed(knex) {
-  await truncateTables(knex, Promise, ['category']);
+  await truncateTables(knex, Promise, ['category', 'category_listing']);
 
   await Promise.all(
-    [...Array(10).keys()].map(async i => {
+    [...Array(4).keys()].map(async i => {
       let category = await returnId(knex('category')).insert({
         title: `Category ${i + 1}`,
         description: `Category description ${i + 1}`,
         cover: 'https://res.cloudinary.com/dpvrqxttb/image/upload/v1587816894/vjpsys4h8owcwgndhqxk.jpg',
-        avatar: 'https://picsum.photos/200'
+        avatar: 'https://picsum.photos/200',
+        level: i % 2 === 0 ? 3 : 2,
       });
       await Promise.all(
         [...Array(10).keys()].map(async ii => {
@@ -20,7 +21,7 @@ export async function seed(knex) {
             cover: 'https://res.cloudinary.com/dpvrqxttb/image/upload/v1587816894/vjpsys4h8owcwgndhqxk.jpg',
             avatar: 'https://picsum.photos/200'
           });
-          category[0] % 2 === 0 && (await Promise.all(
+          i % 2 === 0 && (await Promise.all(
             [...Array(5).keys()].map(async iii => {
               return returnId(knex('category')).insert({
                 category_id: subCategory[0],
@@ -33,6 +34,13 @@ export async function seed(knex) {
           ))
         })
       );
+    }),
+    [...Array(50).keys()].map(async j => {
+      return returnId(knex('category_listing')).insert({
+        listing_id: j+1,
+        category_id: Math.floor(Math.random() * (50 - 6) + 6)  
+      });
     })
+
   );
 }

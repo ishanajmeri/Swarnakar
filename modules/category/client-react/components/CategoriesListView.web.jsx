@@ -64,15 +64,12 @@ const Categories = ({ deleteCategory, orderBy, onOrderBy, loading, categories, t
       dataIndex: 'title',
       key: 'title',
       render: (text, record) => (
-        <Link className="user-link" to={`/categories/${record.id}`}>
           <Card style={{ width: '200px', height: '60px' }} bodyStyle={{ padding: '10px' }}>
             <Meta
               title={record.title}
               avatar={<Avatar size={46} src={record.avatar} alt='' />}
             />
           </Card>
-
-        </Link>
       )
     },
     {
@@ -109,6 +106,8 @@ const Categories = ({ deleteCategory, orderBy, onOrderBy, loading, categories, t
       title: 'Actions',
       key: 'actions',
       render: (text, record) => (
+        <>
+        <Button color="primary" icon='edit' size="sm" href={`/category/edit/${record.id}`}/>
         <Popconfirm
             title="Are you sure delete this category?"
             onConfirm={() => deleteCategory(record.id)}
@@ -120,6 +119,7 @@ const Categories = ({ deleteCategory, orderBy, onOrderBy, loading, categories, t
           Delete
         </Button>
         </Popconfirm>
+        </>
       )
     }
   ];
