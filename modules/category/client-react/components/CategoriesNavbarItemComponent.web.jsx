@@ -19,6 +19,9 @@ const CategoriesNavbarItemComponent = ({
   t,
 }) => {
   console.log("categories", categories);
+  const handleClick = e => {
+    console.log('click ', e);
+  };
   return (
     <>
       {!mobile ? (<Menu
@@ -60,7 +63,7 @@ const CategoriesNavbarItemComponent = ({
       </Menu>) :
         (
           <Menu
-            // onClick={this.handleClick}
+            onClick={handleClick}
             // selectedKeys={[this.props.location.pathname]}
             mode="inline"
             overflowedIndicator={<Icon type="menu" />}
@@ -68,23 +71,23 @@ const CategoriesNavbarItemComponent = ({
           >
             {!loading && categories &&
               categories.map((caT, caI) => (
-                <SubMenu key={`${caI}`} title={caT.title}>
-                  {caT.subCategories && caT.subCategories.map((caTT, caTTI) => (
-                    <>{
-                      caT.level > 2 ? (
-                        <SubMenu key={`${caI}-${caTTI}`} title={caTT.title}>
-                          {caTT.subCategories && caTT.subCategories.map((caTTT, caTTTI) => (
-                            <MenuItem key={`${caI}-${caTTI}-${caTTTI}`}>
-                              {caTTT.title}
-                            </MenuItem>
-                          ))}
+                <SubMenu key={caT.title} title={caT.title}>
+                  {caT.subCategories && caT.subCategories.map((caTT, caTTI) => {
+                    return caT.level > 2 ? (
+                      <SubMenu key={caTT.title} title={caTT.title}>
+                        {caTT.subCategories && caTT.subCategories.map((caTTT, caTTTI) => (
+                          <Menu.Item key={caTTT.title}>
+                            {caTTT.title}
+                          </Menu.Item>
+                        ))}
 
-                        </SubMenu>
-                      ) : (
-                          <MenuItem key={`${caI}-${caTTI}`}>
-                            {caTT.title}
-                          </MenuItem>
-                        )}</>))}
+                      </SubMenu>
+                    ) : (
+                        <Menu.Item key={caTT.title}>
+                          {caTT.title}
+                        </Menu.Item>
+                      )
+                  })}
                 </SubMenu>
               ))}
             <MenuItem key="gems-recommendation">GEMS RECOMMENDATION</MenuItem>
