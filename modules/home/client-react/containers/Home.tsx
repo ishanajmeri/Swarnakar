@@ -5,7 +5,7 @@ import { compose } from '@gqlapp/core-common';
 
 import { translate, TranslateFunction } from '@gqlapp/i18n-client-react';
 
-import HOME_BANNER_QUERY from '../graphql/HomeBannerQuery.graphql';
+import HOME_BANNERS_QUERY from '../graphql/HomeBannersQuery.graphql';
 
 import HomeView from '../components/HomeView';
 
@@ -22,7 +22,7 @@ class Home extends React.Component<HomeProps> {
 
 export default compose(
   withCurrentUser,
-  graphql(HOME_BANNER_QUERY, {
+  graphql(HOME_BANNERS_QUERY, {
     props({ data: { homeBanners, loading } }) {
       return { homeBanners, loading };
     },

@@ -1,0 +1,7 @@
+query homeBanners {
+  homeBanners {
+    id
+    link
+    imageUrl
+  }
+}

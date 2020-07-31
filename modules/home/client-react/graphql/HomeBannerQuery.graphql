@@ -1,5 +1,5 @@
-query homeBanners {
-  homeBanners {
+query homeBanner($id: Int!) {
+  homeBanner(id: $id) {
     id
     link
     imageUrl

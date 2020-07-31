@@ -8,6 +8,7 @@ type HomeBanner {
 
 extend type Query {
   homeBanners: [HomeBanner]
+  homeBanner(id: Int!): HomeBanner
 }
 
 extend type Mutation {
@@ -17,6 +18,7 @@ extend type Mutation {
 }
 
 input AddHomeBannerInput {
+  id: Int
   label: String
   link: String
   imageUrl: String!

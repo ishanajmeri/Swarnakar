@@ -25,6 +25,9 @@ export default class Home extends Model {
   public async homeBanners() {
     return camelizeKeys(await HomeBanner.query());
   }
+  public async homeBanner(id: number) {
+    return camelizeKeys(await HomeBanner.query().findById(id));
+  }
 
   public async addHomeBanner(input: HomeBannerInput & Identifier) {
     return camelizeKeys(await HomeBanner.query().insertGraph(decamelizeKeys(input)));

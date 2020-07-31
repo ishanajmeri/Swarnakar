@@ -1,0 +1,3 @@
+mutation addHomeBanner($input: AddHomeBannerInput!) {
+  addHomeBanner(input: $input)
+}

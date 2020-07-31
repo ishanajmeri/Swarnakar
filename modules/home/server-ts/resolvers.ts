@@ -1,7 +1,10 @@
 export default (pubsub: any) => ({
   Query: {
-    homeBanners(obj, { id }, { Home, req: { identity, t } }) {
+    homeBanners(obj, { }, { Home, req: { identity, t } }) {
       return Home.homeBanners();
+    },
+    homeBanner(obj, { id }, { Home, req: { identity, t } }) {
+      return Home.homeBanner(id);
     }
   },
   Mutation: {
