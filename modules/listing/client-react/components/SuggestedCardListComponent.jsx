@@ -19,7 +19,7 @@ class SuggestedCardListComponent extends Component {
     const listings = !this.props.loading && this.props.listings;
     !this.props.loading &&
       this.setState({
-        hasMore: listings.pageInfo.hasNextPage,
+        hasMore: listings && listings.pageInfo && listings.pageInfo.hasNextPage,
         loading: false,
         data: listings
       });
@@ -27,8 +27,8 @@ class SuggestedCardListComponent extends Component {
 
   async fetchMoreData() {
     this.setState({ loading: true });
-    const hasMore = this.props.listings.pageInfo.hasNextPage;
-    const endCursor = this.props.listings.pageInfo.endCursor;
+    const hasMore = this.props.listings && this.props.listings.pageInfo && this.props.listings.pageInfo.hasNextPage;
+    const endCursor = this.props.listings && this.props.listings.pageInfo && this.props.listings.pageInfo.endCursor;
 
     if (!hasMore) {
       console.log('end reached');
@@ -45,11 +45,11 @@ class SuggestedCardListComponent extends Component {
   }
 
   render() {
-    console.log('in', this.state);
     return (
-      <InfiniteScroll
+      <>
+      {!this.props.loading && (<InfiniteScroll
         style={{ overflow: 'none' }}
-        dataLength={this.props.listings.totalCount}
+        dataLength={this.props.listings && this.props.listings.totalCount}
         next={this.fetchMoreData.bind(this)}
         hasMore={this.state.hasMore}
         loader={
@@ -75,7 +75,7 @@ class SuggestedCardListComponent extends Component {
             xl: 4,
             xxl: 4
           }}
-          dataSource={this.state.data.edges}
+          dataSource={this.state.data && this.state.data.edges}
           renderItem={item => (
             <List.Item key={item.node.id}>
               <RelatedCardComponent
@@ -87,7 +87,8 @@ class SuggestedCardListComponent extends Component {
             </List.Item>
           )}
         />
-      </InfiniteScroll>
+      </InfiniteScroll>)}
+      </>
     );
   }
 }

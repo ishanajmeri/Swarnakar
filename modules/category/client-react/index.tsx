@@ -27,21 +27,21 @@ export default new ClientModule({
     />,
     <Route
       exact
-      path="/category/:cid/:ctitle/:scid/:sctitle/:sscid/:ssctitle"
+      path="/category-item/:cid/:ctitle/:scid/:sctitle/:sscid/:ssctitle"
       component={loadable(() =>
         import("./containers/CategoryPage").then((c) => c.default)
       )}
     />,
     <Route
       exact
-      path="/category/:cid/:ctitle/:scid/:sctitle"
+      path="/category-item/:cid/:ctitle/:scid/:sctitle"
       component={loadable(() =>
         import("./containers/CategoryPage").then((c) => c.default)
       )}
     />,
     <Route
       exact
-      path="/category/:cid/:ctitle"
+      path="/category-item/:cid/:ctitle"
       component={loadable(() =>
         import("./containers/CategoryPage").then((c) => c.default)
       )}

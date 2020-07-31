@@ -21,9 +21,7 @@ import {
 } from './CategoryOperations';
 
 const CategoriesNavbarItem = props => {
-  const { t } = props;
  
-  console.log('categories props', props);
 
   return (
 

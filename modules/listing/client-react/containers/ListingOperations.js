@@ -63,7 +63,6 @@ const withFeaturedListings = (Component) =>
 const withListings = (Component) =>
   graphql(LISTINGS_QUERY, {
     options: ({ orderBy, filter }) => {
-      console.log("filter updated in query", filter);
       return {
         fetchPolicy: "network-only",
         variables: { limit: limit, after: 0, orderBy, filter },
@@ -619,11 +618,9 @@ const withListingBookmarkStatus = (Component) =>
       } else if (props.navigation) {
         id = props.navigation.state.params.id;
       }
-      console.log("props LO", props, "id", id);
       if (props.listing && props.listing.id) {
         id = props.listing.id;
       }
-      console.log("props.listing", id);
       return {
         variables: {
           listingId: Number(id),

@@ -21,7 +21,6 @@ class RelatedCardComponent extends Component {
 
   bookmarkListing = async (id, userId) => {
     try {
-      console.log("id", id, "userId", userId);
       await this.props.addOrRemoveListingBookmark(id, userId);
     } catch (e) {
       throw Error(e);
@@ -29,7 +28,6 @@ class RelatedCardComponent extends Component {
   };
 
   render() {
-    console.log("card", this.props);
     // To Do: check if it is not present then set as default value
     const { currentUser, loading } = this.props;
     const componentStyle = this.props.componentStyle;

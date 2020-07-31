@@ -22,6 +22,7 @@ import {
   Button,
   Alert,
 } from "@gqlapp/look-client-react";
+// import RenderContentField from "@gqlapp/look-client-react/ui-antd/components/RenderContentField";
 import settings from "@gqlapp/config";
 import RenderSubCategory from "./form-components/RenderSubCategory";
 
@@ -40,9 +41,13 @@ const CategoryForm = ({
   shouldDisplayRole,
   shouldDisplayActive,
 }) => {
+  const DataUpdate = (data) => (values.description = data);
   const { title, description, cover, avatar, subCategories } = values;
   console.log("form values", values);
   const [load, setload] = React.useState(false);
+  // React.useEffect(()=>{
+  //   setload(true);
+  // })  
 
   return (
     <Form name="category" onSubmit={handleSubmit}>
@@ -53,12 +58,14 @@ const CategoryForm = ({
         label={"Title"}
         value={title}
       />
+
       <Field
         name="description"
         component={RenderField}
-        type="textarea"
-        label={"Description"}
-        value={description}
+        type="text"
+        label={"Content"}
+        // DataUpdate={DataUpdate}
+        value={values.description}
       />
       <Field
         name="cover"
@@ -99,7 +106,7 @@ const CategoryForm = ({
         )}
         // skills={skills}
         values={subCategories}
-        //   handleQuestions={handleChoices}
+      //   handleQuestions={handleChoices}
       />
 
       {errors && errors.errorMsg && (

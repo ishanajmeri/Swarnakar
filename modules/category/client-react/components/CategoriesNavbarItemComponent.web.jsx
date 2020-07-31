@@ -16,7 +16,6 @@ const CategoriesNavbarItemComponent = ({
   mobile,
   t,
 }) => {
-  console.log("categories", categories);
   const handleClick = (e) => {
     console.log("click ", e);
   };
@@ -33,7 +32,7 @@ const CategoriesNavbarItemComponent = ({
               <MenuItem key={caI}>
                 <DropDown
                   content={
-                    <NavLink className='navbar-link' to={`/category/${caT.id}/${UrlMethod(caT.title)}`}>
+                    <NavLink className='navbar-link' to={`/category-item/${caT.id}/${UrlMethod(caT.title)}`}>
                       {caT.title}
                     </NavLink>
                   }
@@ -54,7 +53,7 @@ const CategoriesNavbarItemComponent = ({
                               }
                             >
                               <NavLink className='navbar-link'
-                                to={`/category/${caT.id}/${UrlMethod(caT.title)}/${
+                                to={`/category-item/${caT.id}/${UrlMethod(caT.title)}/${
                                   caTT.id
                                 }/${UrlMethod(caTT.title)}`}
                               >
@@ -64,7 +63,7 @@ const CategoriesNavbarItemComponent = ({
                               {caTT.subCategories &&
                                 caTT.subCategories.map((caTTT, caTTTI) => (
                                   <NavLink className='navbar-link'
-                                    to={`/category/${caT.id}/${UrlMethod(caT.title)}/${
+                                    to={`/category-item/${caT.id}/${UrlMethod(caT.title)}/${
                                       caTT.id
                                     }/${UrlMethod(caTT.title)}/${
                                       caTTT.id
@@ -78,7 +77,7 @@ const CategoriesNavbarItemComponent = ({
                           ) : (
                             <Col key={caTTI} span={6}>
                               <NavLink className='navbar-link'
-                                to={`/category/${caT.id}/${UrlMethod(caT.title)}/${
+                                to={`/category-item/${caT.id}/${UrlMethod(caT.title)}/${
                                   caTT.id
                                 }/${UrlMethod(caTT.title)}`}
                               >
@@ -111,7 +110,7 @@ const CategoriesNavbarItemComponent = ({
               <SubMenu
                 key={caT.title}
                 title={
-                  <NavLink className='navbar-link' to={`/category/${caT.id}/${UrlMethod(caT.title)}`}>
+                  <NavLink className='navbar-link' to={`/category-item/${caT.id}/${UrlMethod(caT.title)}`}>
                     {caT.title}
                   </NavLink>
                 }
@@ -123,7 +122,7 @@ const CategoriesNavbarItemComponent = ({
                         key={caTT.title}
                         title={
                           <NavLink className='navbar-link'
-                            to={`/category/${caT.id}/${UrlMethod(caT.title)}/${
+                            to={`/category-item/${caT.id}/${UrlMethod(caT.title)}/${
                               caTT.id
                             }/${UrlMethod(caTT.title)}`}
                           >
@@ -135,7 +134,7 @@ const CategoriesNavbarItemComponent = ({
                           caTT.subCategories.map((caTTT, caTTTI) => (
                             <Menu.Item key={caTTT.title}>
                               <NavLink className='navbar-link'
-                                to={`/category/${caT.id}/${UrlMethod(caT.title)}/${
+                                to={`/category-item/${caT.id}/${UrlMethod(caT.title)}/${
                                   caTT.id
                                 }/${UrlMethod(caTT.title)}/${
                                   caTTT.id
@@ -149,7 +148,7 @@ const CategoriesNavbarItemComponent = ({
                     ) : (
                       <Menu.Item key={caTT.title}>
                         <NavLink className='navbar-link'
-                          to={`/category/${caT.id}/${UrlMethod(caT.title)}/${
+                          to={`/category-item/${caT.id}/${UrlMethod(caT.title)}/${
                             caTT.id
                           }/${UrlMethod(caTT.title)}`}
                         >

@@ -1,0 +1,45 @@
+import React, { useEffect } from "react";
+import { PropTypes } from "prop-types";
+import { compose } from "@gqlapp/core-common";
+import { translate } from "@gqlapp/i18n-client-react";
+import {withCategories} from '@gqlapp/category-client-react/containers/CategoryOperations';
+import CategoryPageListingsComponent from "../components/CategoryPageListingsComponent";
+import { useListingsWithSubscription } from "./withSubscriptions";
+import {
+  withListings,
+  updateListingsState,
+  withCurrentUser,
+  withFilterUpdating,
+  withOrderByUpdating,
+  withListingsState,
+} from "./ListingOperations";
+
+const CategoryPageListings = (props) => {
+  const { updateQuery, subscribeToMore, filter } = props;
+  const listingsUpdated = useListingsWithSubscription(subscribeToMore, filter);
+
+  useEffect(() => {
+    if (listingsUpdated) {
+      updateListingsState(listingsUpdated, updateQuery);
+    }
+  });
+
+  console.log("props", props);
+  return <CategoryPageListingsComponent {...props} />;
+};
+
+CategoryPageListings.propTypes = {
+  subscribeToMore: PropTypes.func,
+  filter: PropTypes.object,
+  updateQuery: PropTypes.func,
+};
+
+export default compose(
+  withListingsState,
+  withCurrentUser,
+  withListings,
+  withFilterUpdating,
+  withOrderByUpdating,
+  withCategories,
+  translate("listing")
+)(CategoryPageListings);

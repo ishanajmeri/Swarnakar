@@ -11,7 +11,7 @@ const CategoryPage = (props) => {
     console.log("category page", props);
     return (
         <PageLayout>
-            {props.loading ? <Loader /> : (<CategoryPageView />)}
+            {props.loading ? <Loader /> : (<CategoryPageView {...props}/>)}
         </PageLayout>
     );
 };
@@ -21,13 +21,13 @@ export default compose(
         options: (props) => {
             let id = 0;
             if (props.match) {
-                const { sscid, scid, cid } = props.match.params;
+                const { cid } = props.match.params;
                 console.log("match", props.match);
-                id = sscid || scid || cid;
+                id = cid;
                 // id = props.match.params.id;
             } else if (props.navigation) {
-                const { sscid, scid, cid } = props.navigation.state.params;
-                id = sscid || scid || cid;
+                const { cid } = props.navigation.state.params;
+                id = cid;
             }
             console.log("category query tame", id);
             return {
