@@ -2,7 +2,8 @@ import React from "react";
 import { Typography, Breadcrumb, Divider } from "antd";
 import { NavLink } from "react-router-dom";
 import { UrlMethod } from "@gqlapp/core-client-react";
-import CategoryPageListings from '@gqlapp/listing-client-react/containers/CategoryPageListings';
+import CategoryPageListings from "@gqlapp/listing-client-react/containers/CategoryPageListings";
+import CategoryCards from "./CategoryCards";
 const { Title, Paragraph, Text } = Typography;
 const BreadCrumbItem = Breadcrumb.Item;
 
@@ -21,11 +22,6 @@ const CategoryPageView = (props) => {
     subCategory &&
     subCategory.subCategories &&
     subCategory.subCategories.find((suBBB) => suBBB.id === Number(sscid));
-
-  console.log("categoryItem", cid, category);
-  console.log("subCategoryItem", scid, subCategory);
-  console.log("subSubCategoryItem", sscid, subSubCategory);
-
   const currentCategory = subSubCategory || subCategory || category;
   return (
     <>
@@ -73,8 +69,29 @@ const CategoryPageView = (props) => {
           <Paragraph>{currentCategory.description}</Paragraph>
         </Typography>
       )}
-    <Divider />
-    <CategoryPageListings categoryTitle={currentCategory && currentCategory.title} />
+      {currentCategory &&
+      currentCategory.subCategories &&
+      currentCategory.subCategories.length !== 0 ? (
+        <>
+          <Divider orientation="left">
+            <Title level={3}>Sub Categories</Title>
+          </Divider>
+          <CategoryCards
+            category={category}
+            subCategory={subCategory}
+            subSubCategory={subSubCategory}
+            categories={currentCategory.subCategories}
+          />
+        </>
+      ) : (
+        <>
+          <Divider />
+
+          {category && (<CategoryPageListings
+            categoryTitle={currentCategory && currentCategory.title}
+          />)}
+        </>
+      )}
     </>
   );
 };

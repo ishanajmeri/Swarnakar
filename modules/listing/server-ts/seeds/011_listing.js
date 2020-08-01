@@ -9,7 +9,7 @@ exports.seed = async function(knex) {
   ]);
 
   await Promise.all(
-    [...Array(50).keys()].map(async (ii) => {
+    [...Array(150).keys()].map(async (ii) => {
       const listing = await returnId(knex("listing")).insert({
         user_id: Math.floor(Math.random() * 2) + 1,
         // user_id: 1,

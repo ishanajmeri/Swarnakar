@@ -17,16 +17,12 @@ import {
 const CategoryPageListings = (props) => {
   const { updateQuery, subscribeToMore, categoryTitle, filter, onCategoryChange } = props;
   const listingsUpdated = useListingsWithSubscription(subscribeToMore, filter);
-
   useEffect(() => {
     if (listingsUpdated) {
       updateListingsState(listingsUpdated, updateQuery);
     }
   });
   onCategoryChange(categoryTitle);
-
-
-  console.log("props", props);
   return <CategoryPageListingsComponent {...props} />;
 };
 
