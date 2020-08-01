@@ -1,7 +1,7 @@
 import React, { Component } from 'react';
 import PropTypes from 'prop-types';
 import { Link } from 'react-router-dom';
-import { Card, Icon, Statistic } from 'antd';
+import { Card, Icon, Statistic, Row, Col } from 'antd';
 import { Button } from '@gqlapp/look-client-react';
 import { compose } from '@gqlapp/core-common';
 
@@ -40,8 +40,12 @@ class RelatedCardComponent extends Component {
       listing = this.props.item;
     }
 
+
+
     const listing_id = listing && listing.id;
     const listing_is_new = listing && listing.isNew;
+    const isDailyDeal = listing && listing.isDailyDeal;
+    const dailyDiscount = listing && listing.listingCost && listing.listingCost.dailyDiscount;
     const listing_img =
       listing && listing.listingImages.length !== 0 && listing.listingImages && listing.listingImages[0].imageUrl;
 
@@ -90,9 +94,14 @@ class RelatedCardComponent extends Component {
               </span>
             }
             description={
-              <>
+              <Row>
+                <Col align='left' span={12}>
                 <Statistic title="" value={rent_per_day && rent_per_day.toFixed(2)} prefix={<>&#8377;</>} />
-              </>
+                </Col>
+                {isDailyDeal && (<Col align='right' span={12}>
+                <Statistic title="" value={dailyDiscount && dailyDiscount.toFixed(2)} prefix={'%'} />                
+                </Col>)}
+              </Row>
             }
           />
           <div align="center" style={{ marginTop: '20px' }}>

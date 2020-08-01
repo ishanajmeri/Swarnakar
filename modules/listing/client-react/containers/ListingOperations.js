@@ -645,17 +645,9 @@ const withListingBookmarkStatus = Component =>
       } else if (props.navigation) {
         id = props.navigation.state.params.id;
       }
-<<<<<<< HEAD
       if (props.listing && props.listing.id) {
         id = props.listing.id;
       }
-=======
-      // console.log('props LO', props, 'id', id);
-      if (props.listing && props.listing.id) {
-        id = props.listing.id;
-      }
-      // console.log('props.listing', id);
->>>>>>> upstream/master
       return {
         variables: {
           listingId: Number(id),
