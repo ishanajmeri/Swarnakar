@@ -1,0 +1,3 @@
+mutation deleteHomeBanner($id: Int!) {
+  deleteHomeBanner(id: $id)
+}

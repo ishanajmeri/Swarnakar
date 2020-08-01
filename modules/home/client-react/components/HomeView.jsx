@@ -29,7 +29,7 @@ class HomeView extends React.Component {
     super(props);
     this.state = {
       isMobile,
-      show: true //!location.port, ToDo - find a better approach this
+      show: true, //!location.port, ToDo - find a better approach this
     };
   }
 
@@ -43,14 +43,14 @@ class HomeView extends React.Component {
 
     setTimeout(() => {
       this.setState({
-        show: true
+        show: true,
       });
     }, 500);
     // }
   }
 
   render() {
-    const {loading, currentUser} = this.props;
+    const { loading, currentUser, homeBanners } = this.props;
     // const renderMetaData = t => (
     //   <Helmet
     //     title={`${settings.app.name} - ${t('title')}`}
@@ -58,12 +58,24 @@ class HomeView extends React.Component {
     //   />
     // );
     const children = [
-      <Banner1 id="Banner1_0" key="Banner1_0" isMobile={this.state.isMobile} />,
+      homeBanners && <Banner1 id="Banner1_0" key="Banner1_0" data={homeBanners} isMobile={this.state.isMobile} />,
       <Feature0 id="Feature0_0" key="Feature0_0" isMobile={this.state.isMobile} />,
       <Feature2 id="Feature2_0" key="Feature2_0" isMobile={this.state.isMobile} />,
-      <FeaturedListing currentUserLoading={loading} currentUser={currentUser} id="FeaturedListing_0" key="FeaturedListing_0" isMobile={this.state.isMobile} />,
+      <FeaturedListing
+        currentUserLoading={loading}
+        currentUser={currentUser}
+        id="FeaturedListing_0"
+        key="FeaturedListing_0"
+        isMobile={this.state.isMobile}
+      />,
       <Feature1 id="Feature1_0" key="Feature1_0" isMobile={this.state.isMobile} />,
-      <NewArrivalListing currentUserLoading={loading} currentUser={currentUser} id="NewArrivalListing_0" key="NewArrivalListing_0" isMobile={this.state.isMobile} />,
+      <NewArrivalListing
+        currentUserLoading={loading}
+        currentUser={currentUser}
+        id="NewArrivalListing_0"
+        key="NewArrivalListing_0"
+        isMobile={this.state.isMobile}
+      />,
       <MidBanner id="MidBanner_0" key="MidBanner_0" isMobile={this.state.isMobile} />,
       <YVideo id="YVideo_0" key="YVideo_0" isMobile={this.state.isMobile} />,
       // <WhyUs id="WhyUs_0" key="WhyUs_0" isMobile={this.state.isMobile} />,
@@ -87,6 +99,5 @@ class HomeView extends React.Component {
     );
   }
 }
-
 
 export default HomeView;
