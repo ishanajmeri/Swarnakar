@@ -140,6 +140,21 @@ export default class ListingDAO extends Model {
           this.where("is_active", filter.isActive);
         });
       }
+      if (has(filter, "isFeatured") && filter.isFeatured !== false) {
+        queryBuilder.where(function() {
+          this.where("is_featured", filter.isFeatured);
+        });
+      }
+      if (has(filter, "isDailyDeal") && filter.isDailyDeal !== false) {
+        queryBuilder.where(function() {
+          this.where("is_daily_deal", filter.isDailyDeal);
+        });
+      }
+      if (has(filter, "isNew") && filter.isNew !== false) {
+        queryBuilder.where(function() {
+          this.where("is_new", filter.isNew);
+        });
+      }
       if (has(filter, "category") && filter.category !== "") {
         queryBuilder.where(function() {
           this.where("category.title", filter.category);

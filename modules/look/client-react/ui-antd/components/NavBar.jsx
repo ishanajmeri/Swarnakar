@@ -170,7 +170,7 @@ class NavBar extends React.Component {
                         </SubMenu>
                         <Divider type="vertical" />
                         {/* <MenuItem key="account">Account</MenuItem> */}
-                        <MenuItem key="daily-deal"><Icon type="schedule" />{' '} Daily deal</MenuItem>
+                        <MenuItem key="/daily-deal"><NavLink to='/daily-deal'><Icon type="schedule" />{' '} Daily deal</NavLink></MenuItem>
                         <Divider type="vertical" />
                         {ref.modules.navItemsRight}
 

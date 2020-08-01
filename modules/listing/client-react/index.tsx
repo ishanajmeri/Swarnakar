@@ -72,6 +72,13 @@ export default new ClientModule({
         import("./containers/ListingDetail").then((c) => c.default)
       )}
     />,
+    <Route
+      exact
+      path="/daily-deal"
+      component={loadable(() =>
+        import("./containers/DailyDealListings").then((c) => c.default)
+      )}
+    />,
     <AuthRoute
       exact
       role={["admin"]}

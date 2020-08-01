@@ -28,8 +28,8 @@ const Listings = (props) => {
       updateListingsState(listingsUpdated, updateQueryListings);
     }
   });
-
-  return <ListingsView {...props} />;
+  const title='All Listings'
+  return <ListingsView pageTitle={title} {...props} />;
 };
 
 Listings.propTypes = {

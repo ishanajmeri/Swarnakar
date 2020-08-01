@@ -19,7 +19,8 @@ const ListingsCatalogue = props => {
   });
 
   console.log('props', props);
-  return <ListingCatalogueView {...props} />;
+  const pageTitle='All Listings'
+  return <ListingCatalogueView pageTitle={pageTitle} {...props} />;
 };
 
 ListingsCatalogue.propTypes = {

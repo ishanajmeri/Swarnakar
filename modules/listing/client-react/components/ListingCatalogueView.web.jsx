@@ -16,12 +16,12 @@ import settings from '../../../../settings';
 // Loading.propTypes = { t: PropTypes.func };
 
 const ListingCatalogueView = props => {
-  const { t, loading, listings } = props;
+  const { t, loading, listings, pageTitle } = props;
 
   const RenderListings = () => (
     <div>
       <h2 className="headingTop">
-        <strong>All Listings</strong>
+        <strong>{pageTitle}</strong>
       </h2>
       <Divider style={{ margin: '5px 0px 10px' }} />
       <SuggestedCardListComponent {...props} />
@@ -31,7 +31,7 @@ const ListingCatalogueView = props => {
   return (
     <PageLayout>
       <Helmet
-        title={`${settings.app.name} - ${t('list.title')}`}
+        title={`${settings.app.name} - ${pageTitle}`}
         meta={[
           {
             name: 'description',
@@ -39,7 +39,7 @@ const ListingCatalogueView = props => {
           }
         ]}
       />
-      {loading && <Spin />}
+      {loading && <div align='center'><Spin /></div>}
       {listings && listings.totalCount ? <RenderListings /> : !loading ? <NoListingsMessage t={t} /> : null}
     </PageLayout>
   );

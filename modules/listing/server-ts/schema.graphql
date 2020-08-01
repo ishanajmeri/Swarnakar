@@ -105,6 +105,9 @@ input OrderByListInput {
 
 input FilterListInput {
   isActive: Boolean
+  isFeatured: Boolean
+  isDailyDeal: Boolean
+  isNew: Boolean
   searchText: String
   lowerCost: Float
   upperCost: Float

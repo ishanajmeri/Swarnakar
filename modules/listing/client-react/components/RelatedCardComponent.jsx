@@ -13,6 +13,10 @@ const { Meta } = Card;
 const NewLabel = () => {
   return <div className="listing-card-new-label">New</div>;
 };
+
+const DailyDiscount = () => {
+  return <div className="listing-card-new-label">New</div>;
+};
 class RelatedCardComponent extends Component {
   constructor(props) {
     super(props);
