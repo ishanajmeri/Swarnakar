@@ -13,7 +13,7 @@ const RenderField = ({ input, label, type, meta: { touched, error }, placeholder
   }
   return (
     <FormItem label={label} hasFeedback={type != 'textarea'} validateStatus={validateStatus} help={touched && error}>
-      {<InputNumber {...input} />}
+      {<InputNumber {...input} style={{width:'100%'}} />}
 
     </FormItem>
   );

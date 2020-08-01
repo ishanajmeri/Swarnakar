@@ -1,0 +1,6 @@
+#import "./Category.graphql"
+mutation deleteCategory($id: Int!) {
+  deleteCategory(id: $id) {
+    ...CategoryInfo
+  }
+}

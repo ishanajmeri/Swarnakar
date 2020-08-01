@@ -9,6 +9,7 @@ type Listing {
   inventoryCount: Int
   isFeatured: Boolean
   isNew: Boolean
+  isDailyDeal: Boolean
   listingInfo: ListingInfo
   listingImages: [ListingImages]
   listingCost: ListingCost
@@ -24,6 +25,7 @@ type ListingInfo {
   weightInRatti: Float
   weightInGram: Float
   color: String
+  origin: String
   benefits: String
   quality: String
   shape: String
@@ -103,6 +105,9 @@ input OrderByListInput {
 
 input FilterListInput {
   isActive: Boolean
+  isFeatured: Boolean
+  isDailyDeal: Boolean
+  isNew: Boolean
   searchText: String
   lowerCost: Float
   upperCost: Float
@@ -137,6 +142,7 @@ input AddListingInput {
   inventoryCount: Int
   isFeatured: Boolean
   isNew: Boolean
+  isDailyDeal: Boolean
   listingImages: [ListingImagesInput]
   listingCost: ListingCostInput
   categoryItem: CategoryItemInput
@@ -162,6 +168,7 @@ input ListingInfoInput {
   weightInRatti: Float
   weightInGram: Float
   color: String
+  origin: String
   benefits: String
   quality: String
   shape: String
@@ -187,6 +194,7 @@ input EditListingInput {
   inventoryCount: Int
   isFeatured: Boolean
   isNew: Boolean
+  isDailyDeal: Boolean
   listingImages: [ListingImagesInput]
   listingCost: ListingCostInput
   categoryItem: CategoryItemInput

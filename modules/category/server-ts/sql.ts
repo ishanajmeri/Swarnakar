@@ -71,7 +71,7 @@ export class Category extends Model {
         .eager(eager)
         .from("category")
         .leftJoin("category As Cat", "Cat.category_id", "category.id")
-        .where("category.category_id", null)
+        // .where("category.category_id", null)
         .orderBy("id", "desc")
         .groupBy("category.id")
     );

@@ -8,6 +8,9 @@ fragment ListingsStateInfo on ListingsState {
     lowerCost
     upperCost
     isActive
+    isFeatured
+    isDailyDeal
+    isNew
     category
     weightCategory
     lowerWeight

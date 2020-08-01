@@ -13,6 +13,8 @@ import {
   Option,
   Card,
 } from "@gqlapp/look-client-react";
+// import RenderContentField from "@gqlapp/look-client-react/ui-antd/components/RenderContentField";
+
 import RenderDynamicField from "@gqlapp/look-client-react/ui-antd/components/RenderDynamicField";
 const FormItem = Form.Item;
 
@@ -51,7 +53,9 @@ export default class RenderSubSubCategoriesField extends React.Component {
     console.log("valllll", values);
 
     if (values && values.length !== 0) {
-      formItems = values.map((v, indexv) => (
+      formItems = values.map((v, indexv) => {
+        const DataUpdate = data => (v.description = data);
+        return(
         <FormItem required={false} key={indexv} style={{ margin: "0px" }}>
           <Card
             type="inner"
@@ -93,7 +97,8 @@ export default class RenderSubSubCategoriesField extends React.Component {
                 <Field
                   name={`${name}[${indexv}].description`}
                   component={RenderField}
-                  type="textarea"
+                  type="text"
+                  // DataUpdate={DataUpdate}
                   label={"Description"}
                   value={v.description}
                 />
@@ -117,7 +122,7 @@ export default class RenderSubSubCategoriesField extends React.Component {
             </Col>
           </Card>
         </FormItem>
-      ));
+      )});
     }
     return (
       <div>

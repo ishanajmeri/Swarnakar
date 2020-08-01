@@ -27,6 +27,27 @@ export default new ClientModule({
     />,
     <Route
       exact
+      path="/category-item/:cid/:ctitle/:scid/:sctitle/:sscid/:ssctitle"
+      component={loadable(() =>
+        import("./containers/CategoryPage").then((c) => c.default)
+      )}
+    />,
+    <Route
+      exact
+      path="/category-item/:cid/:ctitle/:scid/:sctitle"
+      component={loadable(() =>
+        import("./containers/CategoryPage").then((c) => c.default)
+      )}
+    />,
+    <Route
+      exact
+      path="/category-item/:cid/:ctitle"
+      component={loadable(() =>
+        import("./containers/CategoryPage").then((c) => c.default)
+      )}
+    />,
+    <Route
+      exact
       path="/categories"
       role={["user", "admin"]}
       redirect="/login"

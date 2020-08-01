@@ -58,6 +58,7 @@ class Banner extends React.PureComponent {
             backgroundSize: "cover",
             backgroundAttachment: "fixed",
             backgroundPosition: "center",
+            float:'right'
           }}
         >
           <QueueAnim

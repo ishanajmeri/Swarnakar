@@ -2,7 +2,7 @@ import React, { useEffect } from 'react';
 import PropTypes from 'prop-types';
 import Helmet from 'react-helmet';
 import { Link } from 'react-router-dom';
-
+import {message} from 'antd';
 import { compose } from '@gqlapp/core-common';
 import { translate } from '@gqlapp/i18n-client-react';
 import { Button, PageLayout } from '@gqlapp/look-client-react';
@@ -15,19 +15,19 @@ import {
   // withFilterUpdating,
   // withOrderByUpdating,
   withCategories,
-  // withCategoriesDeleting,
+  withCategoryDeleting,
   // withCategoriesState,
-  // updateCategoriesState
+  updateCategoriesState
 } from './CategoryOperations';
 
 const Categories = props => {
-  const { t, updateQuery, subscribeToMore } = props;
+  const { t, updateQueryCategories, subscribeToMore } = props;
   const filter = { isActive: true };
   const categoriesUpdated = useCategoriesWithSubscription(subscribeToMore, filter);
 
   useEffect(() => {
     if (categoriesUpdated) {
-      updateUsersState(categoriesUpdated, updateQuery);
+      updateCategoriesState(categoriesUpdated, updateQueryCategories);
     }
   });
   console.log('categories props', props);
@@ -69,6 +69,7 @@ Categories.propTypes = {
 export default compose(
   // withCategoriesState,
   withCategories,
+  withCategoryDeleting,
   // withCategoriesDeleting,
   // withOrderByUpdating,
   // withFilterUpdating

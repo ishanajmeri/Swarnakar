@@ -22,8 +22,9 @@ import {
   Button,
   Alert,
 } from "@gqlapp/look-client-react";
+// import RenderContentField from "@gqlapp/look-client-react/ui-antd/components/RenderContentField";
 import settings from "@gqlapp/config";
-import RenderSubCategory from './form-components/RenderSubCategory';
+import RenderSubCategory from "./form-components/RenderSubCategory";
 
 const categoryFormSchema = {
   title: [required, minLength(3)],
@@ -40,9 +41,13 @@ const CategoryForm = ({
   shouldDisplayRole,
   shouldDisplayActive,
 }) => {
+  const DataUpdate = (data) => (values.description = data);
   const { title, description, cover, avatar, subCategories } = values;
   console.log("form values", values);
   const [load, setload] = React.useState(false);
+  // React.useEffect(()=>{
+  //   setload(true);
+  // })  
 
   return (
     <Form name="category" onSubmit={handleSubmit}>
@@ -53,12 +58,14 @@ const CategoryForm = ({
         label={"Title"}
         value={title}
       />
+
       <Field
         name="description"
         component={RenderField}
-        type="textarea"
-        label={"Description"}
-        value={description}
+        type="text"
+        label={"Content"}
+        // DataUpdate={DataUpdate}
+        value={values.description}
       />
       <Field
         name="cover"
@@ -76,15 +83,24 @@ const CategoryForm = ({
         label={"Avatar"}
         value={avatar}
       />
+      <Field
+        name="level"
+        component={RenderField}
+        placeholder="Category levels"
+        type="number"
+        label="Category levels"
+        value={values.level}
+      />
       <FieldArray
-        name={'subCategories'}
+        name={"subCategories"}
         render={(arrayHelpersA) => (
           <RenderSubCategory
             // setload={setload}
             arrayHelpers={arrayHelpersA}
             values={subCategories}
+            categoryLevel={values.level}
             // label={"Add Choices"}
-            name={'subType'}
+            name={"subType"}
             setload={setload}
           />
         )}
@@ -121,30 +137,42 @@ CategoryForm.propTypes = {
 
 const CategoryFormWithFormik = withFormik({
   mapPropsToValues: (props) => {
-    console.log('map props', props);
-    const { title, cover, avatar, description, subCategories } = props.initialValues;
+    console.log("map props", props);
+    const {
+      title,
+      cover,
+      avatar,
+      description,
+      subCategories,
+      level,
+    } = props.initialValues;
 
-    function getSubCategories(subCategory){
-      return{
+    function getSubCategories(subCategory) {
+      return {
         id: subCategory.id || null,
         title: subCategory.title || "",
-      cover: subCategory.cover || "",
-      avatar: subCategory.avatar || "",
-      description: subCategory.description || "",
-      categoryId: subCategory.categoryId,
-      subCategories: subCategory.subCategories && subCategory.subCategories.map(getSubCategories) || []
-      }
+        cover: subCategory.cover || "",
+        avatar: subCategory.avatar || "",
+        description: subCategory.description || "",
+        categoryId: subCategory.categoryId,
+        subCategories:
+          (subCategory.subCategories &&
+            subCategory.subCategories.map(getSubCategories)) ||
+          [],
+      };
     }
     return {
       title: title || "",
       cover: cover || "",
       avatar: avatar || "",
       description: description || "",
-      subCategories: (subCategories && subCategories.map(getSubCategories)) || [] 
+      level: level || 0,
+      subCategories:
+        (subCategories && subCategories.map(getSubCategories)) || [],
     };
   },
   async handleSubmit(values, { setErrors, props: { onSubmit } }) {
-    console.log('vvvvvallllll', values);
+    console.log("vvvvvallllll", values);
     await onSubmit(values).catch((e) => {
       if (isFormError(e)) {
         setErrors(e.errors);

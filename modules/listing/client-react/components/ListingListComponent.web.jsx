@@ -79,6 +79,8 @@ const ListingListComponent = (props) => {
           Title {renderOrderByArrow("title")}
         </a>
       ),
+      width: 100,
+      fixed: "left",
       dataIndex: "title",
       key: "title",
       render: (text) => <div>{text}</div>,
@@ -89,6 +91,8 @@ const ListingListComponent = (props) => {
           {t("Is active")} {renderOrderByArrow("is_active")}
         </a>
       ),
+      width: 100,
+      fixed: "left",
       dataIndex: "isActive",
       key: "isActive",
       render: (text, record) => (
@@ -105,26 +109,103 @@ const ListingListComponent = (props) => {
           {"Cost"} {renderOrderByArrow("listing_cost.cost")}
         </a>
       ),
+      width: 100,
+      fixed: "left",
       dataIndex: "listingCost.cost",
       key: "listing_cost.cost",
       render: (text, record) => (
-        <>{record.listingCost && record.listingCost.cost && record.listingCost.cost.toFixed(2)}</>
+        <>
+          {record.listingCost &&
+            record.listingCost.cost &&
+            record.listingCost.cost.toFixed(2)}
+        </>
       ),
     },
     {
       title: (
-        <a onClick={(e) => handleOrderBy(e, "listing_info.weight_in_gram")} href="#">
+        <a
+          onClick={(e) => handleOrderBy(e, "listing_info.weight_in_gram")}
+          href="#"
+        >
           {"Weight(gm)"} {renderOrderByArrow("listing_info.weight_in_gram")}
         </a>
       ),
       dataIndex: "listingInfo.weightInGram",
       key: "listing_info.weight_in_gram",
       render: (text, record) => (
-        <>{record.listingInfo && record.listingInfo.weightInGram && record.listingInfo.weightInGram.toFixed(2)}</>
+        <>
+          {record.listingInfo &&
+            record.listingInfo.weightInGram &&
+            record.listingInfo.weightInGram.toFixed(2)}
+        </>
+      ),
+    },
+    {
+      title: (
+        <a
+          onClick={(e) => handleOrderBy(e, "listing_info.weight_in_ratti")}
+          href="#"
+        >
+          {"Weight(ratti)"} {renderOrderByArrow("listing_info.weight_in_ratti")}
+        </a>
+      ),
+      dataIndex: "listingInfo.weightInRatti",
+      key: "listing_info.weight_in_ratti",
+      render: (text, record) => (
+        <>
+          {record.listingInfo &&
+            record.listingInfo.weightInRatti &&
+            record.listingInfo.weightInRatti.toFixed(2)}
+        </>
+      ),
+    },
+    {
+      title: (
+        <a
+          onClick={(e) => handleOrderBy(e, "listing_info.weight_in_caret")}
+          href="#"
+        >
+          {"Weight(caret)"} {renderOrderByArrow("listing_info.weight_in_caret")}
+        </a>
+      ),
+      dataIndex: "listingInfo.weightInCaret",
+      key: "listing_info.weight_in_caret",
+      render: (text, record) => (
+        <>
+          {record.listingInfo &&
+            record.listingInfo.weightInCaret &&
+            record.listingInfo.weightInCaret.toFixed(2)}
+        </>
+      ),
+    },
+    {
+      title: (
+        <a onClick={(e) => handleOrderBy(e, "listing_info.color")} href="#">
+          {"Color"} {renderOrderByArrow("listing_info.color")}
+        </a>
+      ),
+      dataIndex: "listingInfo.color",
+      key: "listing_info.color",
+      render: (text, record) => (
+        <>{record.listingInfo && record.listingInfo.color}</>
+      ),
+    },
+    {
+      title: (
+        <a onClick={(e) => handleOrderBy(e, "listing_info.mantra")} href="#">
+          {"Mantra"} {renderOrderByArrow("listing_info.mantra")}
+        </a>
+      ),
+      dataIndex: "listingInfo.mantra",
+      key: "listing_info.mantra",
+      render: (text, record) => (
+        <>{record.listingInfo && record.listingInfo.mantra}</>
       ),
     },
     {
       title: <>Category</>,
+      width: 150,
+      fixed: "right",
       dataIndex: "categoryItem.category.title",
       key: "categoryItem.category.title",
       render: (text, record) => (
@@ -139,6 +220,7 @@ const ListingListComponent = (props) => {
       title: t("list.column.actions"),
       key: "actions",
       width: 200,
+      fixed: "right",
       render: (text, record) => (
         <div>
           <Link className="listing-link" to={`/edit/listing/${record.id}`}>
@@ -174,6 +256,7 @@ const ListingListComponent = (props) => {
   const RenderListings = () => (
     <Fragment>
       <Table
+        scroll={{ x: 1300 }}
         dataSource={listings.edges.map(({ node }) => node)}
         columns={columns}
       />

@@ -9,7 +9,7 @@ exports.seed = async function(knex) {
   ]);
 
   await Promise.all(
-    [...Array(50).keys()].map(async (ii) => {
+    [...Array(150).keys()].map(async (ii) => {
       const listing = await returnId(knex("listing")).insert({
         user_id: Math.floor(Math.random() * 2) + 1,
         // user_id: 1,
@@ -20,6 +20,7 @@ exports.seed = async function(knex) {
         is_new: Boolean(Math.round(Math.random())),
         description: `This is listing ${ii + 1}`,
         is_active: Math.random() < 0.6 ? false : true,
+        is_daily_deal: Math.random() < 0.6 ? false : true,
       });
       await Promise.all(
         [...Array(3).keys()].map(async () => {

@@ -3,6 +3,7 @@ fragment CategoryFrag on Category {
   title
   avatar
   cover
+  level
   description
   createdAt
   updatedAt

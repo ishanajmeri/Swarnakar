@@ -24,6 +24,7 @@ const CategoryEdit = (props) => {
     newValues.descritption = values.descritption;
     newValues.cover = values.cover;
     newValues.avatar = values.avatar;
+    newValues.level = values.level;
     newValues.subCategories = Object.values(values.subCategories);
     newValues.subCategories.map((subC, i)=>{
       var newSub = subC;

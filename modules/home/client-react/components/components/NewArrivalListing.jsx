@@ -127,7 +127,7 @@ class Content5 extends React.PureComponent {
         easing: 1000,
         infinite: true,
         speed: 500,
-        autoplaySpeed: 5000,
+        autoplaySpeed: 2000,
         slidesToShow: itemLength >= 4 ? 4 : itemLength,
         slidesToScroll: 1,
         swipeToSlide: true,

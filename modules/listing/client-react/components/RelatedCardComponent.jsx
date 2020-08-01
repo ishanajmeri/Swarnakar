@@ -13,6 +13,10 @@ const { Meta } = Card;
 const NewLabel = () => {
   return <div className="listing-card-new-label">New</div>;
 };
+
+const DailyDiscount = () => {
+  return <div className="listing-card-new-label">New</div>;
+};
 class RelatedCardComponent extends Component {
   constructor(props) {
     super(props);
@@ -21,7 +25,6 @@ class RelatedCardComponent extends Component {
 
   bookmarkListing = async (id, userId) => {
     try {
-      // console.log("id", id, "userId", userId);
       await this.props.addOrRemoveListingBookmark(id, userId);
     } catch (e) {
       throw Error(e);
@@ -29,7 +32,6 @@ class RelatedCardComponent extends Component {
   };
 
   render() {
-    // console.log("card", this.props);
     // To Do: check if it is not present then set as default value
     const { currentUser, loading } = this.props;
     const componentStyle = this.props.componentStyle;
@@ -39,6 +41,7 @@ class RelatedCardComponent extends Component {
     }
 
     const listing_id = listing && listing.id;
+    const listing_is_new = listing && listing.isNew;
     const listing_img =
       listing && listing.listingImages.length !== 0 && listing.listingImages && listing.listingImages[0].imageUrl;
 
@@ -53,7 +56,7 @@ class RelatedCardComponent extends Component {
             currentUser={currentUser}
           />
         )}
-        <NewLabel />
+        {listing_is_new && <NewLabel />}
         <Card
           style={{ width: '100%' }}
           bodyStyle={{ margin: '0px' }}

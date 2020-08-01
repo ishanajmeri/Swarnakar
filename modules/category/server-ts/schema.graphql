@@ -4,6 +4,7 @@ type Category {
   avatar: String
   description: String
   cover: String
+  level: Int
   categoryId: Int
   subCategories: [Category]
   createdAt: String!
@@ -51,6 +52,7 @@ input AddCategoryInput {
   avatar: String
   description: String
   cover: String
+  level: Int
   subCategories: [AddCategoryInput]
 }
 
@@ -77,6 +79,7 @@ input UpdateCategoryInput {
   avatar: String
   description: String
   cover: String
+  level: Int
   subCategories: [AddCategoryInput]
 }
 
