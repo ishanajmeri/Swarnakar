@@ -106,7 +106,7 @@ class NavBar extends React.Component {
                         <img
                           height="65px"
                           src={
-                            "https://res.cloudinary.com/www-lenshood-in/image/upload/v1580224348/nodejs-starterkit/untitled_5.svg"
+                            "https://res.cloudinary.com/approxyma/image/upload/v1596304728/rsz_logo_final-0-removebg-preview_biq5n2.png"
                           }
                           alt="Mountain"
                         />
@@ -188,7 +188,7 @@ class NavBar extends React.Component {
                     <img
                       height="40px"
                       src={
-                        "https://res.cloudinary.com/www-lenshood-in/image/upload/v1580224348/nodejs-starterkit/untitled_5.svg"
+                        "https://res.cloudinary.com/approxyma/image/upload/v1596304728/rsz_logo_final-0-removebg-preview_biq5n2.png"
                       }
                       className="navbar-logo-img"
                       alt="Mountain"
@@ -205,7 +205,7 @@ class NavBar extends React.Component {
                       <img
                         height="35px"
                         src={
-                          "https://res.cloudinary.com/www-lenshood-in/image/upload/v1580224348/nodejs-starterkit/untitled_5.svg"
+                          "https://res.cloudinary.com/approxyma/image/upload/v1596304728/rsz_logo_final-0-removebg-preview_biq5n2.png"
                         }
                         // className="navbar-logo-img"
                         style={{ marginTop: "-25px" }}
@@ -246,7 +246,7 @@ class NavBar extends React.Component {
                   style={{ lineHeight: "40px", overflow: "hidden" }}
                 >
                   <span style={{ paddingRight: "10px" }}>
-                    <a href="/">
+                    <a href="/#Location_0">
                       <img
                         src="https://res.cloudinary.com/dpvrqxttb/image/upload/v1594545516/nodejs-starterkit/izczhjnnfnkjvxnzphwl.svg"
                         alt=""

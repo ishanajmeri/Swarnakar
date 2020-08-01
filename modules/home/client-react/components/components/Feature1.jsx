@@ -97,6 +97,7 @@ function Content1(props) {
                   block
                   type="primary"
                   align="center"
+                  href='/gems-recommendation'
                 >
                   View Detail
                 </Button>
@@ -140,6 +141,7 @@ function Content1(props) {
               </h5>
               <div style={{ textAlign: "center" }}>
                 <Button
+                  href='/daily-deal'
                   style={{
                     background: "rgba(0, 0, 0, 0.7)",
                     margin: "15px auto",

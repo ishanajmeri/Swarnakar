@@ -27,7 +27,7 @@ const CategoryCards = (props) => {
         categories.length !== 0 &&
         categories.map((caT, caI) => (
           <NavLink to={getUrl(caT)}>
-            <Col span={6} key={caI}>
+            <Col lg={6} md={8} xs={12}  key={caI}>
               <Card
                 bordered={false}
                 style={{ marginBottom: "30px" }}
