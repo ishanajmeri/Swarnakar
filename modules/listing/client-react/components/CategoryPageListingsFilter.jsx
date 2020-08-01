@@ -61,16 +61,16 @@ const ListingsFilterComponent = (props) => {
     [`${maxCostRangeValues}`]: maxCostRangeValues,
   };
 
-  const renderOrderByArrow = () => {
-    if (orderBy.order === "desc") {
-      return <span className="badge badge-primary">&#8595;</span>;
-    } else {
-      return <span className="badge badge-primary">&#8593;</span>;
-    }
+  const handleOrderByOrder = (order) => {
+    const { name } = props;
+    handleOrderBy(name, order);
   };
-  const handleOrderBy = (name) => {
-    
-    let order = "asc";
+  const handleOrderBy = (name, order) => {
+    var order = order;
+    if (!order || (order && order == "")) {
+      order = "asc";
+    }
+    console.log("handleOrderBy", name, order);
     // if (orderBy && orderBy.column === name) {
     //   if (orderBy.order === "asc") {
     //     order = "desc";
@@ -84,13 +84,15 @@ const ListingsFilterComponent = (props) => {
     return onOrderBy({ column: name, order });
   };
 
-  const onDropDownChange = (e) => {
-    handleOrderBy(e);
+  const onDropDownChange = (name) => {
+    const { order } = props;
+    handleOrderBy(name, order);
   };
+  console.log("orderBy", orderBy);
   return (
     <>
       <Form layout="inline">
-        <FormItem>
+        <FormItem label='Order By'>
           <Select
             defaultValue={orderBy.column}
             value={orderBy.column}
@@ -105,7 +107,19 @@ const ListingsFilterComponent = (props) => {
             <Option value={"listing_info.weight_in_ratti"}>Ratti</Option>
           </Select>
         </FormItem>
-        <FormItem>{renderOrderByArrow()}</FormItem>
+
+        {orderBy && orderBy.order !== "" && (
+          <FormItem>
+            <Button
+              shape="circle"
+              style={{ fontSize: "20px" }}
+              icon={orderBy.order === "asc" ? "arrow-up" : "arrow-down"}
+              onClick={() =>
+                handleOrderByOrder(orderBy.order === "asc" ? "desc" : "asc")
+              }
+            />
+          </FormItem>
+        )}
         <FormItem>
           <Button type="primary" onClick={handleFiltersRemove}>
             Reset Filters
