@@ -2,7 +2,7 @@ import React, { useEffect } from "react";
 import { PropTypes } from "prop-types";
 import { compose } from "@gqlapp/core-common";
 import { translate } from "@gqlapp/i18n-client-react";
-import {withCategories} from '@gqlapp/category-client-react/containers/CategoryOperations';
+import { withCategories } from "@gqlapp/category-client-react/containers/CategoryOperations";
 import CategoryPageListingsComponent from "../components/CategoryPageListingsComponent";
 import { useListingsWithSubscription } from "./withSubscriptions";
 import {
@@ -15,7 +15,7 @@ import {
 } from "./ListingOperations";
 
 const CategoryPageListings = (props) => {
-  const { updateQuery, subscribeToMore, filter } = props;
+  const { updateQuery, subscribeToMore, categoryTitle, filter, onCategoryChange } = props;
   const listingsUpdated = useListingsWithSubscription(subscribeToMore, filter);
 
   useEffect(() => {
@@ -23,6 +23,8 @@ const CategoryPageListings = (props) => {
       updateListingsState(listingsUpdated, updateQuery);
     }
   });
+  onCategoryChange(categoryTitle);
+
 
   console.log("props", props);
   return <CategoryPageListingsComponent {...props} />;

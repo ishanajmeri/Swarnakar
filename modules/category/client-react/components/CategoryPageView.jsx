@@ -74,7 +74,7 @@ const CategoryPageView = (props) => {
         </Typography>
       )}
     <Divider />
-    <CategoryPageListings categoryId={currentCategory && currentCategory.id} />
+    <CategoryPageListings categoryTitle={currentCategory && currentCategory.title} />
     </>
   );
 };

@@ -70,17 +70,6 @@ const ListingsFilterComponent = (props) => {
     if (!order || (order && order == "")) {
       order = "asc";
     }
-    console.log("handleOrderBy", name, order);
-    // if (orderBy && orderBy.column === name) {
-    //   if (orderBy.order === "asc") {
-    //     order = "desc";
-    //   } else if (orderBy.order === "desc") {
-    //     return onOrderBy({
-    //       column: "",
-    //       order: "",
-    //     });
-    //   }
-    // }
     return onOrderBy({ column: name, order });
   };
 
@@ -88,7 +77,6 @@ const ListingsFilterComponent = (props) => {
     const { order } = props;
     handleOrderBy(name, order);
   };
-  console.log("orderBy", orderBy);
   return (
     <>
       <Form layout="inline">
