@@ -1,12 +1,12 @@
-import React, { Component } from "react";
-import PropTypes from "prop-types";
-import { Link } from "react-router-dom";
-import { Card, Icon, Statistic } from "antd";
-import { Button } from "@gqlapp/look-client-react";
-import { compose } from "@gqlapp/core-common";
+import React, { Component } from 'react';
+import PropTypes from 'prop-types';
+import { Link } from 'react-router-dom';
+import { Card, Icon, Statistic } from 'antd';
+import { Button } from '@gqlapp/look-client-react';
+import { compose } from '@gqlapp/core-common';
 
-import BookmarkComponent from "./BookmarkComponent";
-import { withToogleListingBookmark } from "../containers/ListingOperations";
+import BookmarkComponent from './BookmarkComponent';
+import { withToogleListingBookmark } from '../containers/ListingOperations';
 
 const { Meta } = Card;
 
@@ -43,65 +43,59 @@ class RelatedCardComponent extends Component {
     const listing_id = listing && listing.id;
     const listing_is_new = listing && listing.isNew;
     const listing_img =
-      listing &&
-      listing.listingImages.length !== 0 &&
-      listing.listingImages &&
-      listing.listingImages[0].imageUrl;
+      listing && listing.listingImages.length !== 0 && listing.listingImages && listing.listingImages[0].imageUrl;
 
-    const rent_per_day =
-      listing && listing.listingCost && listing.listingCost.cost;
+    const rent_per_day = listing && listing.listingCost && listing.listingCost.cost;
 
     return (
       <div style={componentStyle} className="listing-card-component-wrapper">
         {currentUser && (
           <BookmarkComponent
-            handleBookmark={() =>
-              this.bookmarkListing(listing.id, currentUser.id)
-            }
+            handleBookmark={() => this.bookmarkListing(listing.id, currentUser.id)}
             listing={listing}
             currentUser={currentUser}
           />
         )}
         {listing_is_new && <NewLabel />}
         <Card
-          style={{ width: "100%" }}
-          bodyStyle={{ margin: "0px" }}
+          style={{ width: '100%' }}
+          bodyStyle={{ margin: '0px' }}
           hoverable
           cover={
             <Link className="listing-link" to={`/listing-detail/${listing_id}`}>
               <div
                 style={{
-                  overflow: "hidden",
+                  overflow: 'hidden',
 
-                  height: "230px",
+                  height: '230px',
 
-                  borderRadius: "8px 8px 0px 0px",
+                  borderRadius: '8px 8px 0px 0px',
                 }}
                 align="center"
               >
                 <img
                   src={listing_img}
                   style={{
-                    height: "100%",
+                    height: '100%',
                   }}
                 />
-              </div>{" "}
+              </div>{' '}
             </Link>
           }
         >
           <Meta
-            title={<span style={{ fontSize:'20px', overflow: 'hidden', lineClamp: 1, display: 'box' }}>{listing && listing.title}</span>}
+            title={
+              <span style={{ fontSize: '20px', overflow: 'hidden', lineClamp: 1, display: 'box' }}>
+                {listing && listing.title}
+              </span>
+            }
             description={
               <>
-                <Statistic
-                  title=""
-                  value={rent_per_day && rent_per_day.toFixed(2)}
-                  prefix={<>&#8377;</>}
-                />
+                <Statistic title="" value={rent_per_day && rent_per_day.toFixed(2)} prefix={<>&#8377;</>} />
               </>
             }
           />
-          <div align="center" style={{ marginTop: "20px" }}>
+          <div align="center" style={{ marginTop: '20px' }}>
             <Button type="primary" block>
               <Icon type="plus-circle" /> Add tO Cart
             </Button>

@@ -1,16 +1,36 @@
 # Entity
-type TypeName {
-  typeName: String!
+type HomeBanner {
+  id: Int
+  label: String
+  link: String
+  imageUrl: String!
 }
 
 extend type Query {
-  queryName: TypeName
+  homeBanners: [HomeBanner]
+  homeBanner(id: Int!): HomeBanner
 }
 
 extend type Mutation {
-  mutationName(varName: Int!): TypeName
+  addHomeBanner(input: AddHomeBannerInput!): Boolean
+  editHomeBanner(input: EditHomeBannerInput!): Boolean
+  deleteHomeBanner(id: Int!): Boolean
 }
 
-extend type Subscription {
-  subscriptionName: TypeName
+input AddHomeBannerInput {
+  id: Int
+  label: String
+  link: String
+  imageUrl: String!
 }
+
+input EditHomeBannerInput {
+  id: Int!
+  label: String
+  link: String
+  imageUrl: String!
+}
+
+# extend type Subscription {
+#   subscriptionName: TypeName
+# }

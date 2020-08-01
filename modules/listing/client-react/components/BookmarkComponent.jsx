@@ -44,7 +44,7 @@ const BookmarkComponent = props => {
 
 BookmarkComponent.propTypes = {
   handleBookmark: PropTypes.func,
-  listingBookmarkStatus: PropTypes.bool
+  listingBookmarkStatus: PropTypes.bool,
 };
 
 export default compose(withListingBookmarkStatus)(BookmarkComponent);
