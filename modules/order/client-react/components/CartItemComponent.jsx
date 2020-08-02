@@ -71,7 +71,7 @@ const OrderGrey = styled(Col)`
 const BorderListzero = styled(Button)`
   border: 0 !important;
   padding: 0 !important;
-  padding-right: 20px !important;
+  padding-left: 10px !important;
 `;
 
 class CartItemComponent extends Component {
@@ -80,7 +80,7 @@ class CartItemComponent extends Component {
     this.state = {
       visible: false,
       myBooks: [],
-      modal1Visible: false
+      modal1Visible: false,
     };
   }
 
@@ -109,14 +109,14 @@ class CartItemComponent extends Component {
     var coverGrid = {
       xs: { span: 24 },
       md: { span: 9 },
-      xxl: { span: 6 }
-    }
+      xxl: { span: 6 },
+    };
 
     var infoGrid = {
       xs: { span: 24 },
       md: { span: 15 },
-      xxl: { span: 18 }
-    }
+      xxl: { span: 18 },
+    };
 
     if (this.props.mobile) {
       coverGrid = null;
@@ -129,15 +129,15 @@ class CartItemComponent extends Component {
       <Card
         type={this.props.inner && 'inner'}
         style={this.props.componentStyle}
-        className='order-cart-item'
+        className="order-cart-item"
         bodyStyle={{
-          padding: '0px'
+          padding: '0px',
         }}
         title={<h3>{item.title}</h3>}
         extra={
-          <>
+          <Row type="flex" justify="space-around" align="middle">
             {edit && (
-              <>
+              <Col span={12}>
                 <Icon type="edit" onClick={() => this.setState({ visible: true })} />
 
                 <AddToCartForm
@@ -146,31 +146,29 @@ class CartItemComponent extends Component {
                   visible={this.state.visible}
                   handleVisible={() => this.setState({ visible: false })}
                 />
-              </>
+              </Col>
             )}
-            {this.props.deleteProduct && (
-              <Popconfirm
-                title="Are you sure to delete this order?"
-                onConfirm={() => this.props.deleteProduct(item.id)}
-                onCancel={this.cancel}
-                okText="Yes"
-                cancelText="No"
-              >
-                <BorderListzero block>
-                  <Icon type="delete" />
-                </BorderListzero>
-              </Popconfirm>
-            )}
-          </>
+            <Col span={12}>
+              {this.props.deleteProduct && (
+                <Popconfirm
+                  title="Are you sure to delete this order?"
+                  onConfirm={() => this.props.deleteProduct(item.id)}
+                  onCancel={this.cancel}
+                  okText="Yes"
+                  cancelText="No"
+                >
+                  <BorderListzero block>
+                    <Icon type="delete" />
+                  </BorderListzero>
+                </Popconfirm>
+              )}
+            </Col>
+          </Row>
         }
       >
         {' '}
         <Row>
-          <Col
-            {...coverGrid}
-            align="center"
-            style={{ maxHeight: '200px', overflow: 'hidden' }}
-          >
+          <Col {...coverGrid} align="center" style={{ maxHeight: '200px', overflow: 'hidden' }}>
             <img alt="" src={item.thumbnail} width="100%" />
           </Col>
           <Col {...infoGrid} style={{ padding: '24px' }}>
@@ -214,32 +212,32 @@ class CartItemComponent extends Component {
 
 CartItemComponent.propTypes = {
   item: PropTypes.object,
-  deleteProduct: PropTypes.func
+  deleteProduct: PropTypes.func,
 };
 
 export default // compose(
-  //   graphql(DISABLED_DATES, {
-  //     options: props => {
-  //       return {
-  //         variables: { listingId: props.item.listing.id }
-  //       };
-  //     },
-  //     props({ data: { loading, error, disabledDates, subscribeToMore, updateQuery, refetch } }) {
-  //       if (error) throw new Error(error);
-  //       return { loading, disabledDates, subscribeToMore, updateQuery, refetch };
-  //     }
-  //   }),
-  //   graphql(BOOKED_DATES, {
-  //     options: props => {
-  //       return {
-  //         variables: { listingId: props.item.listing.id }
-  //       };
-  //     },
-  //     props({ data: { loading, error, orderDetailsList } }) {
-  //       if (error) throw new Error(error);
-  //       return { bookLoading: loading, orderDetailsList };
-  //     }
-  //   })
-  // )(
-  CartItemComponent;
+//   graphql(DISABLED_DATES, {
+//     options: props => {
+//       return {
+//         variables: { listingId: props.item.listing.id }
+//       };
+//     },
+//     props({ data: { loading, error, disabledDates, subscribeToMore, updateQuery, refetch } }) {
+//       if (error) throw new Error(error);
+//       return { loading, disabledDates, subscribeToMore, updateQuery, refetch };
+//     }
+//   }),
+//   graphql(BOOKED_DATES, {
+//     options: props => {
+//       return {
+//         variables: { listingId: props.item.listing.id }
+//       };
+//     },
+//     props({ data: { loading, error, orderDetailsList } }) {
+//       if (error) throw new Error(error);
+//       return { bookLoading: loading, orderDetailsList };
+//     }
+//   })
+// )(
+CartItemComponent;
 // );
