@@ -189,6 +189,14 @@ export default (pubsub: any) => ({
       try {
         if (identity && identity.role === 'admin') {
           await Order.patchAddress(cartId, id);
+          const orderItem = await Order.order(cartId);
+          console.log('resolver2', orderItem);
+          pubsub.publish(ORDERS_SUBSCRIPTION, {
+            ordersUpdated: {
+              mutation: 'ADDRESS_UPDATED',
+              node: orderItem
+            }
+          });
           return true;
         } else {
           throw new Error("You don't have the rights to do that.");

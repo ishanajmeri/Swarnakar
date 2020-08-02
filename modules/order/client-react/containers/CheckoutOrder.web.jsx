@@ -1,7 +1,8 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { message } from 'antd';
 import { compose } from '@gqlapp/core-common';
 import { graphql } from 'react-apollo';
+import update from 'immutability-helper';
 
 // import { translate, TranslateFunction } from '@gqlapp/i18n-client-react';
 
@@ -9,6 +10,7 @@ import { graphql } from 'react-apollo';
 import CURRENT_USER_QUERY from '@gqlapp/user-client-react/graphql/CurrentUserQuery.graphql';
 import PATCH_ORDER from '../graphql/PatchOrder.graphql';
 import GET_CART_QUERY from '../graphql/GetCartQuery.graphql';
+import ORDERS_SUBSCRIPTION from '../graphql/OrdersSubscription.graphql';
 
 import CheckoutOrderView from '../components/CheckoutOrderView';
 
@@ -57,13 +59,22 @@ const ADDRESSES = [
   },
 ];
 
-class CheckoutOrder extends React.Component {
-  onSubmit = async () => {
-    const { history, navigation } = this.props;
+const CheckoutOrder = props => {
+  const { subscribeToMore, refetch } = props;
+
+  useEffect(() => {
+    const subscribe = subscribeToOrders(subscribeToMore);
+    console.log('use effect', subscribe);
+    refetch();
+    return () => subscribe();
+  });
+
+  const { history, navigation } = props;
+  const onSubmit = async () => {
     console.log('submit pressed!');
-    console.log('this.props.getCart');
+    console.log('props.getCart');
     try {
-      await this.props.patchOrder({ id: this.props.getCart.id, state: 'INITIATED' });
+      await props.patchOrder({ id: props.getCart.id, state: 'INITIATED' });
     } catch (e) {
       message.error('Failed!');
       console.log(e);
@@ -79,21 +90,89 @@ class CheckoutOrder extends React.Component {
     }
   };
 
-  render() {
-    console.log('props', this.props);
-    if (this.props.loading) {
-      return <div>Loading.......................</div>;
-    }
-    return (
-      <CheckoutOrderView
-        // addresses={ADDRESSES}
-        onSubmit={this.onSubmit}
-        // order={ORDER}
-        {...this.props}
-      />
-    );
+  console.log('props', props);
+  if (props.loading) {
+    return <div>Loading.......................</div>;
   }
-}
+  return (
+    <CheckoutOrderView
+      // addresses={ADDRESSES}
+      onSubmit={onSubmit}
+      // order={ORDER}
+      {...props}
+    />
+  );
+};
+
+const onAddOrder = (prev, node) => {
+  console.log('subscription add', prev, node);
+  // ignore if duplicate
+  // if (prev.blogs.some(item => node.id === item.id)) {
+  //   return prev;
+  // }
+  return update(prev, {
+    getCart: {
+      orderDetails: {
+        $push: [node],
+      },
+    },
+  });
+};
+
+const onAddressUpdate = (prev, node) => {
+  console.log('subscription address', prev, node);
+  // ignore if duplicate
+  // if (prev.blogs.some(item => node.id === item.id)) {
+  //   return prev;
+  // }
+  return update(prev, {
+    getCart: {
+      $set: [node],
+    },
+  });
+};
+
+const onDeleteOrder = (prev, node) => {
+  console.log('subscription deleted');
+
+  // ignore if not found
+  if (prev.id !== node.id) {
+    return prev;
+  }
+
+  return update(prev, {
+    getCart: {
+      $set: node,
+    },
+  });
+};
+const subscribeToOrders = subscribeToMore =>
+  subscribeToMore({
+    document: ORDERS_SUBSCRIPTION,
+    updateQuery: (
+      prev,
+      {
+        subscriptionData: {
+          data: {
+            ordersUpdated: { mutation, node },
+          },
+        },
+      }
+    ) => {
+      console.log('subscribed');
+      let newResult = prev;
+      if (mutation === 'CREATED') {
+        newResult = onAddOrder(prev, node);
+      } else if (mutation === 'UPDATED') {
+        newResult = onAddOrder(prev, node);
+      } else if (mutation === 'DELETED') {
+        newResult = onDeleteOrder(prev, node);
+      } else if (mutation === 'ADDRESS_UPDATED') {
+        newResult = onAddressUpdate(prev, node);
+      }
+      return newResult;
+    },
+  });
 
 export default compose(
   graphql(CURRENT_USER_QUERY, {
