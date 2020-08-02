@@ -5,12 +5,14 @@ import { compose, removeTypename } from '@gqlapp/core-common';
 import { translate } from '@gqlapp/i18n-client-react';
 import { message } from 'antd';
 
+import CURRENT_USER_QUERY from '@gqlapp/user-client-react/graphql/CurrentUserQuery.graphql';
+import ADDRESSES_QUERY from '@gqlapp/addresses-client-react/graphql/AddressesQuery.graphql';
 // import CURRENT_USER_ADDRESS_QUERY from '@gqlapp/user-client-react/graphql/CurrentUserAddressQuery.graphql';
-// import ADD_OR_EDIT_ADDRESS from '@gqlapp/addresses-client-react/graphql/AddOrEditAddress.graphql';
+import ADD_OR_EDIT_ADDRESS from '@gqlapp/addresses-client-react/graphql/AddOrEditAddress.graphql';
 // import EDIT_USER from '@gqlapp/user-client-react/graphql/EditUser.graphql';
+import PATCH_ADDRESS from '../graphql/PatchAddress.graphql';
 // import CART_QUERY from '../graphql/GetCart.graphql';
 
-import CURRENT_USER_QUERY from '@gqlapp/user-client-react/graphql/CurrentUserQuery.graphql';
 import CheckoutBillView from '../components/CheckoutBillView';
 import GET_CART_QUERY from '../graphql/GetCartQuery.graphql';
 
@@ -23,7 +25,7 @@ const ORDER = {
       title: 'Listing 1',
       cost: 322,
       date: 'Wed May 20 2020',
-      quantity: 4
+      quantity: 4,
     },
     {
       id: 2,
@@ -31,34 +33,34 @@ const ORDER = {
       title: 'Listing 2',
       cost: 322,
       date: 'Wed May 20 2020',
-      quantity: 3
-    }
-  ]
+      quantity: 3,
+    },
+  ],
   // , delivery: {
 
   // }
 };
 
-const ADDRESSES = [
-  {
-    id: 5,
-    streetAddress1: 'Room A308, Manas Hostel, IITG',
-    streetAddress2: 'North Guwahati',
-    state: 'Assam',
-    city: 'Guwahati',
-    pinCode: '7810390',
-    mobile: '+91-9085626859'
-  },
-  {
-    id: 3,
-    streetAddress1: 'Room A308, Manas Hostel, IITG',
-    streetAddress2: 'Guwahati, North Guwahati',
-    state: 'Assam',
-    city: 'Guwahati',
-    pinCode: '7810390',
-    mobile: '+91-9085626859'
-  }
-];
+// const ADDRESSES = [
+//   {
+//     id: 5,
+//     streetAddress1: 'Room A308, Manas Hostel, IITG',
+//     streetAddress2: 'North Guwahati',
+//     state: 'Assam',
+//     city: 'Guwahati',
+//     pinCode: '7810390',
+//     mobile: '+91-9085626859',
+//   },
+//   {
+//     id: 3,
+//     streetAddress1: 'Room A308, Manas Hostel, IITG',
+//     streetAddress2: 'Guwahati, North Guwahati',
+//     state: 'Assam',
+//     city: 'Guwahati',
+//     pinCode: '7810390',
+//     mobile: '+91-9085626859',
+//   },
+// ];
 
 class CheckoutBill extends React.Component {
   constructor(props) {
@@ -66,7 +68,7 @@ class CheckoutBill extends React.Component {
 
     this.onSubmit = this.onSubmit.bind(this);
     this.state = {
-      addressId: 0
+      addressId: 0,
     };
   }
 
@@ -77,10 +79,10 @@ class CheckoutBill extends React.Component {
       days: 4,
       date: {
         start: "04 Jan'19",
-        end: "07 Jan'19"
+        end: "07 Jan'19",
       },
       refund: 5000,
-      totalRent: 1300
+      totalRent: 1300,
     },
     addresses: [
       {
@@ -89,7 +91,7 @@ class CheckoutBill extends React.Component {
         state: 'Assam',
         city: 'Guwahati',
         pinCode: '7810390',
-        mobile: '+91-9085626859'
+        mobile: '+91-9085626859',
       },
       {
         streetAddress1: 'Room A308, Manas Hostel, IITG',
@@ -97,14 +99,14 @@ class CheckoutBill extends React.Component {
         state: 'Assam',
         city: 'Guwahati',
         pinCode: '7810390',
-        mobile: '+91-9085626859'
-      }
-    ]
+        mobile: '+91-9085626859',
+      },
+    ],
   };
 
   handleSelect = id => {
     console.log('addresses id', id);
-    // this.setState({ addressId: id });
+    this.setState({ addressId: id });
   };
 
   async onSubmit() {
@@ -115,6 +117,11 @@ class CheckoutBill extends React.Component {
     console.log('Selected address Id', this.state.addressId);
 
     console.log('onSubmit Called!');
+    try {
+      this.props.patchAddress(this.state.addressId === 0 ? this.props.addresses[0].id : this.state.addressId);
+    } catch (e) {
+      throw new Error(e);
+    }
 
     // Add Message
     // message.info('Success! Complete Payment.');
@@ -136,8 +143,8 @@ class CheckoutBill extends React.Component {
           <Loader />
         ) : ( */}
         <CheckoutBillView
-          order={ORDER}
-          addresses={ADDRESSES}
+          // order={ORDER}
+          // addresses={ADDRESSES}
           onSubmit={this.onSubmit}
           onSelect={this.handleSelect}
           {...this.props}
@@ -154,9 +161,9 @@ export default compose(
       if (error) throw new Error(error);
       return {
         currentUserLoading: loading,
-        currentUser
+        currentUser,
       };
-    }
+    },
   }),
   graphql(GET_CART_QUERY, {
     props({ data: { loading, error, getCart, subscribeToMore, refetch } }) {
@@ -164,34 +171,56 @@ export default compose(
         throw new Error(error);
       }
       return { cartLoading: loading, getCart, subscribeToMore, refetch };
-    }
+    },
+  }),
+  graphql(ADDRESSES_QUERY, {
+    options: props => {
+      return { variables: { id: props.currentUser && props.currentUser.id } };
+    },
+    props({ data: { loading, error, addresses } }) {
+      if (error) throw new Error(error);
+      return { loading, addresses };
+    },
+  }),
+  graphql(ADD_OR_EDIT_ADDRESS, {
+    props: ({ mutate, ownProps: { currentUser } }) => ({
+      addOrEditAddresses: async values => {
+        message.destroy();
+        message.loading('Please wait...', 0);
+        try {
+          values.userId = currentUser && currentUser.id;
+          values.pinCode = Number(values.pinCode);
+          const input = removeTypename(values);
+          const {
+            data: { addOrEditAddress },
+          } = await mutate({
+            variables: {
+              input: input,
+            },
+          });
+          message.destroy();
+          message.success(addOrEditAddress);
+        } catch (e) {
+          message.destroy();
+          message.error("Couldn't perform the action");
+          console.error(e);
+        }
+      },
+    }),
+  }),
+  graphql(PATCH_ADDRESS, {
+    props: ({ mutate, ownProps: { getCart } }) => ({
+      patchAddress: async id => {
+        console.log('mutation start', id);
+        await mutate({
+          variables: {
+            cartId: getCart && getCart.id,
+            id,
+          },
+        });
+      },
+    }),
   })
-  // graphql(ADD_OR_EDIT_ADDRESS, {
-  //   props: ({ mutate, ownProps: { currentUser } }) => ({
-  //     addOrEditAddresses: async values => {
-  //       message.destroy();
-  //       message.loading('Please wait...', 0);
-  //       try {
-  //         values.userId = currentUser && currentUser.id;
-  //         values.pinCode = Number(values.pinCode);
-  //         const input = removeTypename(values);
-  //         const {
-  //           data: { addOrEditAddress }
-  //         } = await mutate({
-  //           variables: {
-  //             input: input
-  //           }
-  //         });
-  //         message.destroy();
-  //         message.success(addOrEditAddress);
-  //       } catch (e) {
-  //         message.destroy();
-  //         message.error("Couldn't perform the action");
-  //         console.error(e);
-  //       }
-  //     }
-  //   })
-  // })
   // graphql(EDIT_USER, {
   //   props: ({ mutate }) => ({
   //     editUser: async input => {

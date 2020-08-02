@@ -1,5 +1,5 @@
 import React from 'react';
-
+import { message } from 'antd';
 import { compose } from '@gqlapp/core-common';
 import { graphql } from 'react-apollo';
 
@@ -21,7 +21,7 @@ const ORDER = {
       title: 'Listing 1',
       cost: 322,
       date: 'Wed May 20 2020',
-      quantity: 4
+      quantity: 4,
     },
     {
       id: 2,
@@ -29,9 +29,9 @@ const ORDER = {
       title: 'Listing 2',
       cost: 322,
       date: 'Wed May 20 2020',
-      quantity: 3
-    }
-  ]
+      quantity: 3,
+    },
+  ],
   // , delivery: {
 
   // }
@@ -44,7 +44,7 @@ const ADDRESSES = [
     state: 'Assam',
     city: 'Guwahati',
     pinCode: '7810390',
-    mobile: '+91-9085626859'
+    mobile: '+91-9085626859',
   },
   {
     id: 3,
@@ -53,8 +53,8 @@ const ADDRESSES = [
     state: 'Assam',
     city: 'Guwahati',
     pinCode: '7810390',
-    mobile: '+91-9085626859'
-  }
+    mobile: '+91-9085626859',
+  },
 ];
 
 class CheckoutOrder extends React.Component {
@@ -84,7 +84,14 @@ class CheckoutOrder extends React.Component {
     if (this.props.loading) {
       return <div>Loading.......................</div>;
     }
-    return <CheckoutOrderView addresses={ADDRESSES} onSubmit={this.onSubmit} order={ORDER} {...this.props} />;
+    return (
+      <CheckoutOrderView
+        // addresses={ADDRESSES}
+        onSubmit={this.onSubmit}
+        // order={ORDER}
+        {...this.props}
+      />
+    );
   }
 }
 
@@ -93,7 +100,7 @@ export default compose(
     props({ data: { loading, error, currentUser } }) {
       if (error) throw new Error(error);
       return { currentUserLoading: loading, currentUser };
-    }
+    },
   }),
   graphql(GET_CART_QUERY, {
     props({ data: { loading, error, getCart, subscribeToMore, refetch } }) {
@@ -101,7 +108,7 @@ export default compose(
         throw new Error(error);
       }
       return { cartLoading: loading, getCart, subscribeToMore, refetch };
-    }
+    },
   }),
   // graphql(ORDER_TRACK_QUERY, {
   //   options: props => {
@@ -120,11 +127,11 @@ export default compose(
         console.log('mutation start', values);
         await mutate({
           variables: {
-            input: values
-          }
+            input: values,
+          },
         });
         console.log(values, 'mutation called');
-      }
-    })
+      },
+    }),
   })
 )(CheckoutOrder);

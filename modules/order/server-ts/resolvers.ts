@@ -102,11 +102,11 @@ export default (pubsub: any) => ({
         await context.Order.editOrder(input);
         const order = await context.Order.order(input.id);
         pubsub.publish(ORDERS_SUBSCRIPTION, {
-            ordersUpdated: {
-              mutation: 'CREATED',
-              node: order
-            }
-          });
+          ordersUpdated: {
+            mutation: 'CREATED',
+            node: order
+          }
+        });
         return order;
       } catch (e) {
         return e;
@@ -161,7 +161,20 @@ export default (pubsub: any) => ({
       } else {
         throw Error('Failed!');
       }
-    })
+    }),
+    patchAddress: withAuth(async (obj: any, { cartId, id }: any, { Order, req: { identity } }) => {
+      try {
+        if (identity && identity.role === 'admin') {
+          await Order.patchAddress(cartId, id);
+          return true;
+        } else {
+          throw new Error("You don't have the rights to do that.");
+        }
+      } catch (e) {
+        return e;
+      }
+    }),
+
   },
   Subscription: {
     ordersUpdated: {

@@ -53,7 +53,7 @@ export default class CheckoutOrderView extends React.Component {
         //     check: "11 Dec'18"
         //   }
       },
-      completed: 3
+      completed: 3,
     };
   }
 
@@ -119,24 +119,30 @@ export default class CheckoutOrderView extends React.Component {
               <Row gutter={24}>
                 <Col lg={{ span: 10, offset: 0 }} xs={{ span: 24, offset: 0 }} className="margin20">
                   <Row>
-                    <OrderTrackCardComponent
-                      orderStatus={this.props.order.state}
-                      // status={this.state.status}
-                      completed={this.state.completed}
-                    />
-                    <Col lg={{ span: 12, offset: 0 }} sm={{ span: 24, offset: 0 }} xs={{ span: 24, offset: 0 }}>
-                      <AddressView addresses={this.props.addresses} addressId={this.props.addresses[0].id} />
-                    </Col>
+                    {this.props.getCart && this.props.getCart.address && (
+                      <>
+                        <OrderTrackCardComponent
+                          orderStatus={this.props.getCart.state}
+                          // status={this.state.status}
+                          completed={this.state.completed}
+                        />
+                        <Col lg={{ span: 12, offset: 0 }} sm={{ span: 24, offset: 0 }} xs={{ span: 24, offset: 0 }}>
+                          <AddressView addresses={this.props.getCart.address} addressId={this.props.getCart.address.id} />
+                        </Col>
+                      </>
+                    )}
                   </Row>
                 </Col>
                 <Col lg={{ span: 14, offset: 0 }} xs={{ span: 24, offset: 0 }} className="marginT20">
-                  <CheckoutCardComponent
-                    onSubmit={this.props.onSubmit}
-                    getCart={this.props.order}
-                    product={this.state.product}
-                    paid={true}
-                    buttonText={'View All Orders'}
-                  />
+                  {this.props.getCart && (
+                    <CheckoutCardComponent
+                      onSubmit={this.props.onSubmit}
+                      getCart={this.props.getCart}
+                      product={this.state.product}
+                      paid={true}
+                      buttonText={'View All Orders'}
+                    />
+                  )}
                 </Col>
               </Row>
             </Col>

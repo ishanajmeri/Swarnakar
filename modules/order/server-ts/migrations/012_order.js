@@ -16,6 +16,12 @@ exports.up = function(knex, Promise) {
         .references('id')
         .inTable('user')
         .onDelete('CASCADE');
+      table
+        .integer('address_id')
+        .unsigned()
+        .references('id')
+        .inTable('user_address')
+        .onDelete('CASCADE');
       table.string('state').defaultTo(STALE);
       table.timestamps(false, true);
     }),
@@ -45,8 +51,5 @@ exports.up = function(knex, Promise) {
 };
 
 exports.down = function(knex, Promise) {
-  return Promise.all([
-    knex.schema.dropTable('order_detail'),
-    knex.schema.dropTable('order')
-  ]);
+  return Promise.all([knex.schema.dropTable('order_detail'), knex.schema.dropTable('order')]);
 };

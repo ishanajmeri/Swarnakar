@@ -12,8 +12,8 @@ import { RenderField } from '@gqlapp/look-client-react';
 const FormItem = Form.Item;
 
 const AddToCartFormSchema = {
-  date: [required],
-  quantity: [required]
+  // date: [required],
+  quantity: [required],
 };
 
 const AddToCartForm = props => {
@@ -26,9 +26,9 @@ const AddToCartForm = props => {
   return (
     <Modal visible={visible} title={details.title} okText="Save" onCancel={handleVisible} onOk={handleSubmit}>
       <Form onSubmit={handleSubmit}>
-        <FormItem label="Date">
+        {/* <FormItem label="Date">
           <DatePicker placeholder={moment(`${values.date}`, 'YYYY-MM-DD')._i} onChange={onChange} />
-        </FormItem>
+        </FormItem> */}
         <Field
           name="quantity"
           component={RenderField}
@@ -46,7 +46,7 @@ AddToCartForm.propTypes = {
   onSubmit: PropTypes.func,
   currentUser: PropTypes.object,
   values: PropTypes.object,
-  handleSubmit: PropTypes.func
+  handleSubmit: PropTypes.func,
 };
 const AddToCartWithFormik = withFormik({
   mapPropsToValues: props => {
@@ -56,7 +56,7 @@ const AddToCartWithFormik = withFormik({
       id: props.details && props.details.id,
       quantity: (props.details && props.details.quantity) || 0,
       thumbnail: props.details && props.details.thumbnail,
-      title: props.details && props.details.title
+      title: props.details && props.details.title,
     };
   },
   handleSubmit(values, { setErrors, props: { onSubmit, handleVisible } }) {
@@ -73,7 +73,7 @@ const AddToCartWithFormik = withFormik({
     // });
   },
   validate: values => validate(values, AddToCartFormSchema),
-  displayName: 'AddToCart Form' // helps with React DevTools
+  displayName: 'AddToCart Form', // helps with React DevTools
 });
 
 export default AddToCartWithFormik(AddToCartForm);

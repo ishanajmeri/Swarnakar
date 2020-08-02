@@ -26,10 +26,10 @@ class CheckoutBillView extends React.Component {
         days: 4,
         date: {
           start: "04 Jan'19",
-          end: "07 Jan'19"
+          end: "07 Jan'19",
         },
         refund: 5000,
-        totalRent: 1300
+        totalRent: 1300,
       },
       mobile: !this.props.loading && this.props.currentUser && this.props.currentUser.mobile,
       userAddresses:
@@ -39,15 +39,18 @@ class CheckoutBillView extends React.Component {
         this.props.currentUser.profile.addresses &&
         this.props.currentUser.profile.addresses.length !== 0
           ? this.props.currentUser.profile.addresses
-          : null
+          : null,
     };
   }
 
   render() {
     // const addresses = this.getAddresses();
     const { t, values, onSelect, order } = this.props;
-    const { addresses: address } = values;
-    const addresses = [...address];
+    // const {
+    //   addresses,
+    // : address
+    // } = values;
+    // const addresses = [...address];
     const getCart = !this.props.loading && this.props.getCart;
 
     return (
@@ -64,21 +67,23 @@ class CheckoutBillView extends React.Component {
               <br />
             </Col>
             <Col lg={{ span: 12, offset: 0 }} xs={{ span: 24, offset: 0 }}>
-              <FieldArray
-                name="addresses"
-                render={arrayHelpers => (
-                  <RenderAddress
-                    name="addresses"
-                    addresses={addresses}
-                    arrayHelpers={arrayHelpers}
-                    label="addresses"
-                    t={t}
-                    onSubmit={this.props.addOrEditAddresses}
-                    isSelectable={true}
-                    onSelect={onSelect}
-                  />
-                )}
-              />
+              {this.props.addresses && (
+                <FieldArray
+                  name="addresses"
+                  render={arrayHelpers => (
+                    <RenderAddress
+                      name="addresses"
+                      addresses={values.addresses}
+                      arrayHelpers={arrayHelpers}
+                      label="addresses"
+                      t={t}
+                      onSubmit={this.props.addOrEditAddresses}
+                      isSelectable={true}
+                      onSelect={onSelect}
+                    />
+                  )}
+                />
+              )}
             </Col>
             <Col lg={{ span: 12, offset: 0 }} xs={{ span: 24, offset: 0 }}>
               <EventCardComponent
@@ -86,7 +91,7 @@ class CheckoutBillView extends React.Component {
                   console.log('Working!');
                   this.props.onSubmit();
                 }}
-                getCart={order}
+                getCart={getCart}
                 paid={false}
                 buttonText={'Continue'}
               />
@@ -108,10 +113,11 @@ CheckoutBillView.propTypes = {
   loading: PropTypes.bool,
   t: PropTypes.func,
   onSelect: PropTypes.func,
-  getCart: PropTypes.object
+  getCart: PropTypes.object,
 };
 
 const CheckoutBillWithFormik = withFormik({
+  enableReinitialize: true,
   mapPropsToValues: values => {
     const addresses = values && values.addresses;
 
@@ -122,19 +128,19 @@ const CheckoutBillWithFormik = withFormik({
         streetAddress2: address.streetAddress2,
         city: address.city,
         state: address.state,
-        pinCode: address.pinCode
+        pinCode: address.pinCode,
       };
     }
 
     return {
-      addresses: addresses && addresses.length !== 0 ? addresses.map(getAddresses) : []
+      addresses: addresses && addresses.length !== 0 ? addresses.map(getAddresses) : [],
     };
   },
   async handleSubmit(values, { props: { onSubmit } }) {
     // console.log('values', values);
     // onSubmit();
   },
-  displayName: 'CheckoutBill ' // helps with React DevTools
+  displayName: 'CheckoutBill ', // helps with React DevTools
 });
 
 export default CheckoutBillWithFormik(CheckoutBillView);

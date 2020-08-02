@@ -4,7 +4,7 @@ type Order {
   # User module
   # consumer: User
   # vendor: User
-
+  address: Address
   state: String
   orderDetails: [OrderDetail]
 
@@ -21,7 +21,6 @@ type OrderDetail {
   thumbnail: String
   quantity: Int
 }
-
 
 type OrderEdges {
   node: Order
@@ -42,9 +41,7 @@ type Orders {
 extend type Query {
   orders(
     limit: Int!
-    after: Int!
-    # orderBy: OrderByListInput
-    # filter: FilterListInput
+    after: Int! # orderBy: OrderByListInput # filter: FilterListInput
   ): [Order]
 
   userOrders(userId: Int): [Order]
@@ -80,8 +77,9 @@ extend type Mutation {
   changeDateInCart(input: ChangeDateInCartInput!): Boolean
 
   deleteOrderDetail(id: Int!): Boolean
-}
 
+  patchAddress(cartId: Int, id: Int): Boolean
+}
 
 input ChangeDateInCartInput {
   id: Int!
@@ -123,7 +121,6 @@ input EditOrderInput {
   state: String
   orderDetails: [OrderDetailInput]
 }
-
 
 extend type Subscription {
   # Subscription for when editing a order

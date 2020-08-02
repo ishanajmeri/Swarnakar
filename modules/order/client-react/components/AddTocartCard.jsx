@@ -12,8 +12,8 @@ import { RenderField } from '@gqlapp/look-client-react';
 const ButtonGroup = Button.Group;
 
 const AddToCartCardFormSchema = {
-  date: [required],
-  quantity: [required]
+  // date: [required],
+  quantity: [required],
 };
 
 const FormItem = Form.Item;
@@ -22,27 +22,21 @@ const AddToCartCard = ({ currentUser, values, handleSubmit, listing }) => {
   const onChange = value => {
     // const { values } = this.props;
     values.date = value._d.toDateString();
-    console.log('values', values);
   };
   console.log('values', values);
   const price = listing && listing.listingCost && listing.listingCost.cost;
   return (
     <>
-      <h1 style={{fontSize:'25px'}}>{listing && listing.title}</h1>
+      <h1 style={{ fontSize: '25px' }}>{listing && listing.title}</h1>
       <p>{`SKU: ${listing && listing.sku}`}</p>
-      <Divider style={{margin:'10px 5px'}} />
+      <Divider style={{ margin: '10px 5px' }} />
       <Row>
         <Col span={12}>
-
-          <Statistic
-            title=""
-            value={price && price.toFixed(2)}
-            prefix={<>&#8377;</>}
-          />
+          <Statistic title="" value={price && price.toFixed(2)} prefix={<>&#8377;</>} />
         </Col>
-        <Col span={12} align='right'>
-          <p style={{fontSize:'16px', marginTop:'5px'}}>
-          {`Stock Availability-> ${listing && listing.inventoryCount > 0 ? "Yes" : "No"}`}
+        <Col span={12} align="right">
+          <p style={{ fontSize: '16px', marginTop: '5px' }}>
+            {`Stock Availability-> ${listing && listing.inventoryCount > 0 ? 'Yes' : 'No'}`}
           </p>
         </Col>
       </Row>
@@ -64,7 +58,7 @@ const AddToCartCard = ({ currentUser, values, handleSubmit, listing }) => {
               size="large"
               // block
               onClick={handleSubmit}
-            // disabled={!bookNowValidation}
+              // disabled={!bookNowValidation}
             >
               BOOK NOW
             </Button>
@@ -73,7 +67,7 @@ const AddToCartCard = ({ currentUser, values, handleSubmit, listing }) => {
               size="large"
               // block
               onClick={handleSubmit}
-            // disabled={!bookNowValidation}
+              // disabled={!bookNowValidation}
             >
               ADD TO CART <Icon type="shopping" />
             </Button>
@@ -88,14 +82,14 @@ AddToCartCard.propTypes = {
   onSubmit: PropTypes.func,
   currentUser: PropTypes.object,
   values: PropTypes.object,
-  handleSubmit: PropTypes.func
+  handleSubmit: PropTypes.func,
 };
 
 const AddToCartCardWithFormik = withFormik({
   mapPropsToValues: () => {
     return {
       date: '',
-      quantity: 0
+      quantity: 0,
     };
   },
   async handleSubmit(values, { setErrors, props: { onSubmit } }) {
@@ -111,7 +105,7 @@ const AddToCartCardWithFormik = withFormik({
     // });
   },
   validate: values => validate(values, AddToCartCardFormSchema),
-  displayName: 'AddToCart Form' // helps with React DevTools
+  displayName: 'AddToCart Form', // helps with React DevTools
 });
 
 export default AddToCartCardWithFormik(AddToCartCard);

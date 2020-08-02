@@ -105,13 +105,13 @@ const PadB30 = styled.div`
 class RenderAddress extends React.Component {
   constructor(props) {
     super(props);
-    this.props.isSelectable ? this.props.onSelect(0) : null;
+    // this.props.isSelectable ? this.props.onSelect(this.props.addresses[0].id) : null;
   }
 
   state = {
     visible: [],
     newAddressState: false,
-    address: 0
+    address: 0,
   };
 
   componentDidMount() {
@@ -149,7 +149,7 @@ class RenderAddress extends React.Component {
       { key: 'streetAddress2' },
       { key: 'city' },
       { key: 'state' },
-      { key: 'pinCode' }
+      { key: 'pinCode' },
     ];
     keys.map(k => (obj[k.key] = ''));
     arrayHelpers.push(obj);
@@ -177,7 +177,7 @@ class RenderAddress extends React.Component {
       onSubmit,
       backgroundColor,
       borderColor,
-      handleDeleteAddress
+      handleDeleteAddress,
     } = this.props;
     function cancel(e) {
       console.log(e);
@@ -191,7 +191,7 @@ class RenderAddress extends React.Component {
       { key: 'streetAddress2', label: 'streetAddress' },
       { key: 'city', label: 'city' },
       { key: 'state', label: 'state' },
-      { key: 'pinCode', label: 'pinCode' }
+      { key: 'pinCode', label: 'pinCode' },
     ];
 
     let formItems = [];
@@ -350,5 +350,5 @@ RenderAddress.propTypes = {
   onSelect: PropTypes.func,
   handleDeleteAddress: PropTypes.func,
   backgroundColor: PropTypes.string,
-  borderColor: PropTypes.string
+  borderColor: PropTypes.string,
 };
