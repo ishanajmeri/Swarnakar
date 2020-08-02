@@ -33,6 +33,7 @@ export async function seed(knex, Promise) {
   const order_initiated = await returnId(knex('order')).insert({
     consumer_id: 1,
     vendor_id: 1,
+    address_id: 1,
     state: STATES.INITIATED
   });
 
