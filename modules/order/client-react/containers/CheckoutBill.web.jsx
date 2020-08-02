@@ -9,6 +9,7 @@ import CURRENT_USER_QUERY from '@gqlapp/user-client-react/graphql/CurrentUserQue
 import ADDRESSES_QUERY from '@gqlapp/addresses-client-react/graphql/AddressesQuery.graphql';
 // import CURRENT_USER_ADDRESS_QUERY from '@gqlapp/user-client-react/graphql/CurrentUserAddressQuery.graphql';
 import ADD_OR_EDIT_ADDRESS from '@gqlapp/addresses-client-react/graphql/AddOrEditAddress.graphql';
+import DELETE_ADDRESS from '@gqlapp/addresses-client-react/graphql/DeleteAddress.graphql';
 // import EDIT_USER from '@gqlapp/user-client-react/graphql/EditUser.graphql';
 import PATCH_ADDRESS from '../graphql/PatchAddress.graphql';
 // import CART_QUERY from '../graphql/GetCart.graphql';
@@ -225,6 +226,35 @@ export default compose(
         });
         message.destroy();
         return patchAddress && message.success('Address updated') && patchAddress;
+      },
+    }),
+  }),
+  graphql(DELETE_ADDRESS, {
+    props: ({ mutate }) => ({
+      deleteAddress: id => {
+        mutate({
+          variables: { id },
+          optimisticResponse: {
+            __typename: 'Mutation',
+            deleteAddress: {
+              id,
+              __typename: 'Addresses',
+            },
+          },
+          // ,
+
+          // update: store => {
+          //   // Get previous events from cache
+          //   const prevEvents = store.readQuery({ query: EVENTS_QUERY });
+          //   // Write events to cache
+
+          //   store.writeQuery({
+          //     query: EVENTS_QUERY,
+          //     data: { events: prevEvents.events.filter(event => event.id !== id), __typename: 'Events' }
+          //   });
+          // }
+        });
+        message.warning('Address deleted.');
       },
     }),
   })

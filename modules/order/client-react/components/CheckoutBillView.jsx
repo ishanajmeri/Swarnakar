@@ -45,7 +45,7 @@ class CheckoutBillView extends React.Component {
 
   render() {
     // const addresses = this.getAddresses();
-    const { t, values, onSelect, order } = this.props;
+    const { t, values, onSelect, order, deleteAddress } = this.props;
     // const {
     //   addresses,
     // : address
@@ -77,6 +77,7 @@ class CheckoutBillView extends React.Component {
                       arrayHelpers={arrayHelpers}
                       label="addresses"
                       t={t}
+                      handleDeleteAddress={deleteAddress}
                       onSubmit={this.props.addOrEditAddresses}
                       isSelectable={true}
                       onSelect={onSelect}
@@ -92,6 +93,7 @@ class CheckoutBillView extends React.Component {
                   this.props.onSubmit();
                 }}
                 getCart={getCart}
+                showBtn={true}
                 paid={false}
                 buttonText={'Continue'}
               />
