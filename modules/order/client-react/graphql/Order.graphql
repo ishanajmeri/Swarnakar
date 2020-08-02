@@ -18,4 +18,6 @@ fragment OrderInfo on Order {
     title
     thumbnail
   }
+  createdAt
+  updatedAt
 }

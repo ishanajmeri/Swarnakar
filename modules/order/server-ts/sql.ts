@@ -1,6 +1,7 @@
 import { camelizeKeys, decamelizeKeys, decamelize } from 'humps';
-import { Model } from 'objection';
+import { Model, raw } from 'objection';
 import { knex, returnId, orderedFor } from '@gqlapp/database-server-ts';
+import { has } from 'lodash';
 // import { User, UserAddress } from '@gqlapp/user-server-ts/sql';
 import Listing from '@gqlapp/listing-server-ts/sql';
 import Addresses from '@gqlapp/addresses-server-ts/sql';
@@ -98,35 +99,42 @@ export default class OrderDAO extends Model {
       queryBuilder.orderBy('id', 'desc');
     }
 
-    // if (filter) {
-    //   if (has(filter, 'gearCategory') && filter.gearCategory !== '') {
-    //     queryBuilder.where(function() {
-    //       this.where('gear_category', filter.gearCategory);
-    //     });
-    //   }
+    if (filter) {
+      if (has(filter, 'state') && filter.state !== '') {
+        queryBuilder.where(function () {
+          this.where('state', filter.state);
+        });
+      }
+      if (has(filter, 'username') && filter.username !== '') {
+        queryBuilder
+          .where(function () {
+            // console.log('object', this.where('consumer_id', ))
+            this.where(raw('LOWER(??) LIKE LOWER(?)', ['user.username', `%${filter.username}%`]));
+          });
+      }
 
-    //   if (has(filter, 'gearSubcategory') && filter.gearSubcategory !== '') {
-    //     queryBuilder.where(function() {
-    //       this.where('gear_subcategory', filter.gearSubcategory);
-    //     });
-    //   }
+      // if (has(filter, 'searchText') && filter.searchText !== '') {
+      //   queryBuilder
+      //     .from('order')
+      //     .leftJoin('order_content AS ld', 'ld.order_id', 'order.id')
+      //     .where(function() {
+      //       this.where(raw('LOWER(??) LIKE LOWER(?)', ['description', `%${filter.searchText}%`]))
+      //         .orWhere(raw('LOWER(??) LIKE LOWER(?)', ['ld.model', `%${filter.searchText}%`]))
+      //         .orWhere(raw('LOWER(??) LIKE LOWER(?)', ['ld.gear', `%${filter.searchText}%`]))
+      //         .orWhere(raw('LOWER(??) LIKE LOWER(?)', ['ld.brand', `%${filter.searchText}%`]));
+      //     });
+      // }
+    }
+    queryBuilder
+      .from('order')
+      .leftJoin('user', 'user.id', 'order.consumer_id')
+      .groupBy("order.id");
 
-    //   if (has(filter, 'searchText') && filter.searchText !== '') {
-    //     queryBuilder
-    //       .from('order')
-    //       .leftJoin('order_content AS ld', 'ld.order_id', 'order.id')
-    //       .where(function() {
-    //         this.where(raw('LOWER(??) LIKE LOWER(?)', ['description', `%${filter.searchText}%`]))
-    //           .orWhere(raw('LOWER(??) LIKE LOWER(?)', ['ld.model', `%${filter.searchText}%`]))
-    //           .orWhere(raw('LOWER(??) LIKE LOWER(?)', ['ld.gear', `%${filter.searchText}%`]))
-    //           .orWhere(raw('LOWER(??) LIKE LOWER(?)', ['ld.brand', `%${filter.searchText}%`]));
-    //       });
-    //   }
-    // }
-
+    const allOrder = camelizeKeys(await queryBuilder);
+    const total = allOrder.length;
     const res = camelizeKeys(await queryBuilder.limit(limit).offset(after));
     console.log(OrderDAO.query());
-    return res;
+    return { orders: res, total };
   }
 
   public async userDeliveries(userId) {

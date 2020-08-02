@@ -1,18 +1,41 @@
 import { PubSub, withFilter } from 'graphql-subscriptions';
 import withAuth from 'graphql-auth';
 // import { knex, returnId, orderedFor } from '@gqlapp/database-server-ts';
-import { Identifier } from './sql';
+import { Identifier, Order } from './sql';
 
 // import { withFilter } from 'graphql-subscriptions';
 import moment from 'moment';
 
+interface Edges {
+  cursor: number;
+  node: Order & Identifier;
+}
 const ORDERS_SUBSCRIPTION = 'orders_subscription';
 
 export default (pubsub: any) => ({
   Query: {
-    orders(obj, { limit, after, orderBy, filter }, { Order, req: { identity } }) {
+    async orders(obj, { limit, after, orderBy, filter }, { Order, req: { identity } }) {
       if (identity) {
-        return Order.getOrders(limit, after, orderBy, filter);
+        const edgesArray: Edges[] = [];
+        const { orders, total } = await Order.getOrders(limit, after, orderBy, filter);
+        const hasNextPage = total > after + limit;
+
+        orders.map((ord: Order & Identifier, index: number) => {
+          edgesArray.push({
+            cursor: after + index,
+            node: ord
+          });
+        });
+        const endCursor = edgesArray.length > 0 ? edgesArray[edgesArray.length - 1].cursor : 0;
+
+        return {
+          totalCount: total,
+          edges: edgesArray,
+          pageInfo: {
+            endCursor,
+            hasNextPage
+          }
+        };
       } else {
         return null;
       }
