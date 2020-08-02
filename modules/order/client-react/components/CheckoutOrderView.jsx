@@ -139,6 +139,7 @@ export default class CheckoutOrderView extends React.Component {
                       onSubmit={this.props.onSubmit}
                       getCart={this.props.getCart}
                       product={this.state.product}
+                      showBtn={true}
                       paid={true}
                       buttonText={'View All Orders'}
                     />

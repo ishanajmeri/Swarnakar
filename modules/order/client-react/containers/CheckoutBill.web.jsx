@@ -105,7 +105,7 @@ class CheckoutBill extends React.Component {
   };
 
   handleSelect = id => {
-    console.log('addresses id', id);
+    // console.log('addresses id', id);
     this.setState({ addressId: id });
   };
 
@@ -114,24 +114,27 @@ class CheckoutBill extends React.Component {
 
     // Get Values
 
-    console.log('Selected address Id', this.state.addressId);
+    // console.log('Selected address Id', this.state.addressId);
 
-    console.log('onSubmit Called!');
-    try {
-      this.props.patchAddress(this.state.addressId === 0 ? this.props.addresses[0].id : this.state.addressId);
-    } catch (e) {
-      throw new Error(e);
-    }
+    // console.log('onSubmit Called!');
+    //  await this.props.patchAddress(
+    //   this.state.addressId === 0 ? this.props.addresses[0].id : this.state.addressId
+    // );
+    const addressMutation = await this.props
+      .patchAddress(this.state.addressId === 0 ? this.props.addresses[0].id : this.state.addressId)
+      .catch(e => {
+        throw new Error(e);
+      });
+    console.log('object', addressMutation);
 
     // Add Message
     // message.info('Success! Complete Payment.');
 
     // Redirect
-    if (history) {
+    if (history && addressMutation) {
       return history.push(`/checkout-order/${this.props.getCart.id}`);
-    }
-    if (navigation) {
-      return navigation.goBack();
+    } else {
+      message.error('Try again!!');
     }
   }
 
@@ -212,12 +215,16 @@ export default compose(
     props: ({ mutate, ownProps: { getCart } }) => ({
       patchAddress: async id => {
         console.log('mutation start', id);
-        await mutate({
+        const {
+          data: { patchAddress },
+        } = await mutate({
           variables: {
             cartId: getCart && getCart.id,
             id,
           },
         });
+        message.destroy();
+        return patchAddress && message.success('Address updated') && patchAddress;
       },
     }),
   })

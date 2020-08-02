@@ -7,6 +7,7 @@ import { PageLayout } from '@gqlapp/look-client-react';
 
 import settings from '../../../../settings';
 import ListingItemComponent from './CartItemComponent';
+import OrderCardComponent from './OrderItemComponent';
 
 const ButtonGroup = Button.Group;
 
@@ -16,7 +17,7 @@ const MYORDERS = 'My orders';
 
 class MyListingsView extends Component {
   state = {
-    status: ALL
+    status: ALL,
   };
 
   FilterItems(e) {
@@ -48,8 +49,8 @@ class MyListingsView extends Component {
           meta={[
             {
               name: 'description',
-              content: `${settings.app.name} - My Listings)}`
-            }
+              content: `${settings.app.name} - My Listings)}`,
+            },
           ]}
         />
         {/* {loading && !orders ? (
@@ -80,19 +81,20 @@ class MyListingsView extends Component {
           </Row>
           {console.log('orders', orders)}
           {orders &&
-            orders.map(order =>
-              order.orderDetails.map(item => (
-                <>
-                <ListingItemComponent
-                  history={history}
-                  item={item}
-                  deleteProduct={delListing}
-                  currentUser={currentUser}
-                />
-                <Divider />
-                </>
-              ))
-            )}
+            orders.map(order => (
+              // order.orderDetails.map(item => (
+              //   <>
+              //   <ListingItemComponent
+              //     history={history}
+              //     item={item}
+              //     deleteProduct={delListing}
+              //     currentUser={currentUser}
+              //   />
+              //   <Divider />
+              //   </>
+              // ))
+              <OrderCardComponent order={order} />
+            ))}
         </>
         {/* )} */}
       </>
@@ -105,7 +107,7 @@ MyListingsView.propTypes = {
   loading: PropTypes.bool,
   deleteListing: PropTypes.func,
   currentUser: PropTypes.object,
-  history: PropTypes.object
+  history: PropTypes.object,
 };
 
 export default MyListingsView;

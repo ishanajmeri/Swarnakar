@@ -28,15 +28,15 @@ const MyOrders = props => {
       meta={[
         {
           name: 'description',
-          content: `${settings.app.name} - ${''}`
-        }
+          content: `${settings.app.name} - ${''}`,
+        },
       ]}
     />
   );
+  console.log('props', props);
   return (
     <PageLayout>
       {renderMetaData()}
-
       {props.loading ? <>Loading...</> : <MyOrdersListView orders={props.userOrders} {...props} />}
     </PageLayout>
   );
@@ -50,8 +50,8 @@ const onAddOrder = (prev, node) => {
   // }
   return update(prev, {
     userOrders: {
-      $push: [node]
-    }
+      $push: [node],
+    },
   });
 };
 
@@ -65,8 +65,8 @@ const onDeleteOrder = (prev, node) => {
 
   return update(prev, {
     getCart: {
-      $set: node
-    }
+      $set: node,
+    },
   });
 };
 
@@ -78,9 +78,9 @@ const subscribeToOrders = subscribeToMore =>
       {
         subscriptionData: {
           data: {
-            ordersUpdated: { mutation, node }
-          }
-        }
+            ordersUpdated: { mutation, node },
+          },
+        },
       }
     ) => {
       console.log('subscribed');
@@ -93,7 +93,7 @@ const subscribeToOrders = subscribeToMore =>
         newResult = onDeleteOrder(prev, node);
       }
       return newResult;
-    }
+    },
   });
 
 // Orders.propTypes = {
@@ -111,7 +111,7 @@ export default compose(
         throw new Error(error);
       }
       return { loading, userOrders, subscribeToMore, refetch };
-    }
+    },
   }),
   translate('order')
 )(MyOrders);

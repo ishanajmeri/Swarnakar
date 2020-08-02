@@ -11,7 +11,7 @@ import resources from './locales';
 
 import NavItemCart from './containers/NavItemCart.web';
 
-export {NavItemCart};
+export { NavItemCart };
 const NavLinkOrdersWithI18n = translate('order')(({ t }: { t: TranslateFunction }) => (
   <NavLink to="/orders" className="nav-link" activeClassName="active">
     {'Orders'}
@@ -41,11 +41,7 @@ export default new ClientModule({
     />,
     <Route exact path="/order" component={loadable(() => import('./containers/Order').then(c => c.default))} />,
     <Route exact path="/my-orders" component={loadable(() => import('./containers/MyOrder').then(c => c.default))} />,
-    <Route
-      exact
-      path="/my-delivery"
-      component={loadable(() => import('./containers/MyDelivery').then(c => c.default))}
-    />,
+    <Route exact path="/my-delivery" component={loadable(() => import('./containers/MyDelivery').then(c => c.default))} />,
     <Route
       exact
       path="/checkout-cart"
@@ -65,7 +61,12 @@ export default new ClientModule({
       exact
       path="/checkout-order/:id"
       component={loadable(() => import('./containers/CheckoutOrder.web').then(c => c.default))}
-    />
+    />,
+    <Route
+      exact
+      path="/order-detail/:id"
+      component={loadable(() => import('./containers/OrderDetails.web').then(c => c.default))}
+    />,
   ],
   // navItem: [
   //   <MenuItem key="/checkout-cart">
@@ -84,14 +85,14 @@ export default new ClientModule({
       <MenuItem>
         <NavLinkMyDeliveriesWithI18n />
       </MenuItem>
-    </IfLoggedIn>
+    </IfLoggedIn>,
   ],
   navItemAdmin: [
     <IfLoggedIn key="/orders" role="admin">
       <MenuItem>
         <NavLinkOrdersWithI18n />
       </MenuItem>
-    </IfLoggedIn>
+    </IfLoggedIn>,
   ],
-  localization: [{ ns: 'order', resources }]
+  localization: [{ ns: 'order', resources }],
 });
