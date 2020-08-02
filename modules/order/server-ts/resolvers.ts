@@ -180,6 +180,13 @@ export default (pubsub: any) => ({
     deleteOrderDetail: withAuth(async (obj: any, { id }: any, context: any) => {
       const isDeleted = await context.Order.deleteOrderDetail(id);
       if (isDeleted) {
+        const orderItem = await context.Order.getCart(context.req.identity.id);
+        pubsub.publish(ORDERS_SUBSCRIPTION, {
+          ordersUpdated: {
+            mutation: 'DELETED',
+            node: orderItem
+          }
+        });
         return true;
       } else {
         throw Error('Failed!');

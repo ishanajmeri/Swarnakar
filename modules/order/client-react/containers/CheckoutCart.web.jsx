@@ -173,27 +173,23 @@ export default compose(
               __typename: 'Order',
             },
           },
-          update: async store => {
-            const { getCart } = store.readQuery({ query: GET_CART_QUERY });
-            console.log('cachedFiles', getCart);
-            const index = getCart.orderDetails.findIndex(x => x.id === id);
-
-            if (index < 0) {
-              return getCart;
-            }
-
-            await store.writeQuery({
-              query: GET_CART_QUERY,
-              variable: { userId: currentUser && currentUser.id },
-              data: {
-                getCart: {
-                  orderDetails: {
-                    $splice: [[index, 1]],
-                  },
-                },
-              },
-            });
-          },
+          //   update: async store => {
+          //     const prev = store.readQuery({ query: GET_CART_QUERY });
+          //     console.log('cachedFiles', prev);
+          //     prev.getCart.orderDetails = prev.getCart.orderDetails.filter(item => item.id !== id);
+          //     onDeleteOrder(prev, prev);
+          //     // await store.writeQuery({
+          //     //   query: GET_CART_QUERY,
+          //     //   variable: { userId: currentUser && currentUser.id },
+          //     //   data: {
+          //     //     getCart: {
+          //     //       orderDetails: {
+          //     //         $splice: [[index, 1]],
+          //     //       },
+          //     //     },
+          //     //   },
+          //     // });
+          //   },
         }),
           message.warning('Order deleted.');
       },
