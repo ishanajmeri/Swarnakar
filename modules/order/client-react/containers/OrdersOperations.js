@@ -23,7 +23,7 @@ const withOrders = Component =>
       };
     },
     props: ({ data }) => {
-      const { loading, error, orders, fetchMore, subscribeToMore, updateQuery } = data;
+      const { loading, error, orders, fetchMore, subscribeToMore, updateQuery, refetch } = data;
       const loadData = (after, dataDelivery) => {
         return fetchMore({
           variables: {
@@ -49,7 +49,7 @@ const withOrders = Component =>
         });
       };
       if (error) throw new Error(error);
-      return { loading, orders, subscribeToMore, loadData, updateQuery };
+      return { loading, orders, subscribeToMore, loadData, updateQuery, refetch };
     },
   })(Component);
 
