@@ -150,18 +150,52 @@ export default class OrderDAO extends Model {
   }
 
 
-  public async userOrders(userId) {
+  // public async userOrders(userId) {
+  //   const res = camelizeKeys(
+  //     await OrderDAO.query()
+  //       .where('consumer_id', userId)
+  //       .whereNot('state', STATES.STALE)
+  //       .eager(eager)
+  //       .orderBy('id', 'desc')
+  //   );
+  //   // console.log(res);
+  //   return res;
+  // }
+  public async userOrders(userId: number, limit: number, after: number, filter: any) {
+    const queryBuilder = OrderDAO.query().eager(eager);
+
+    if (filter) {
+      if (has(filter, 'state') && filter.state !== '') {
+        queryBuilder.where(function () {
+          this.where('state', filter.state);
+        });
+      }
+
+      // if (has(filter, 'searchText') && filter.searchText !== '') {
+      //   queryBuilder
+      //     .from('order')
+      //     .leftJoin('order_detail AS ld', 'ld.order_id', 'order.id')
+      //     .where(function() {
+      //       this.where(raw('LOWER(??) LIKE LOWER(?)', ['description', `%${filter.searchText}%`]))
+      //         .orWhere(raw('LOWER(??) LIKE LOWER(?)', ['ld.model', `%${filter.searchText}%`]))
+      //         .orWhere(raw('LOWER(??) LIKE LOWER(?)', ['ld.gear', `%${filter.searchText}%`]))
+      //         .orWhere(raw('LOWER(??) LIKE LOWER(?)', ['ld.brand', `%${filter.searchText}%`]));
+      //     });
+    }
+    const total = camelizeKeys(await queryBuilder.where('consumer_id', userId).whereNot('state', STATES.STALE)).length;
+
     const res = camelizeKeys(
-      await OrderDAO.query()
+      await queryBuilder
         .where('consumer_id', userId)
         .whereNot('state', STATES.STALE)
-        .eager(eager)
         .orderBy('id', 'desc')
+        .limit(limit)
+        .offset(after)
     );
-    // console.log(res);
-    return res;
-  }
 
+    // console.log('res', res);
+    return { userOrders: res, total };
+  }
   public getTotal() {
     return knex('order')
       .countDistinct('id as count')

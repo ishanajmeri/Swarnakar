@@ -8,6 +8,7 @@ import ORDERS_QUERY from '../graphql/OrdersQuery.graphql';
 import UPDATE_ORDERS_FILTER from '../graphql/UpdateOrdersFilter.client.graphql';
 import ORDERS_STATE_QUERY from '../graphql/OrdersStateQuery.client.graphql';
 import UPDATE_ORDERS_ORDER_BY from '../graphql/UpdateOrdersOrderBy.client.graphql';
+import MY_ORDERS_QUERY from '../graphql/MyOrdersQuery.graphql';
 
 import settings from '../../../../settings';
 
@@ -53,6 +54,58 @@ const withOrders = Component =>
     },
   })(Component);
 
+const withUserOrders = Component =>
+  graphql(MY_ORDERS_QUERY, {
+    options: ({ orderBy, filter, currentUser }) => {
+      return {
+        variables: {
+          userId: currentUser && currentUser.id,
+          limit: limit,
+          after: 0,
+          orderBy,
+          filter: filter,
+        },
+        fetchPolicy: 'network-only',
+      };
+    },
+    props: ({ data }) => {
+      const { loading, error, userOrders, fetchMore, subscribeToMore, updateQuery, refetch } = data;
+      const loadData = (after, dataDelivery) => {
+        return fetchMore({
+          variables: {
+            after: after,
+          },
+          updateQuery: (previousResult, { fetchMoreResult }) => {
+            const totalCount = fetchMoreResult.userOrders.totalCount;
+            const newEdges = fetchMoreResult.userOrders.edges;
+            const pageInfo = fetchMoreResult.userOrders.pageInfo;
+            const displayedEdges = dataDelivery === 'add' ? [...previousResult.userOrders.edges, ...newEdges] : newEdges;
+
+            return {
+              // By returning `cursor` here, we update the `fetchMore` function
+              // to the new cursor.
+              userOrders: {
+                totalCount,
+                edges: displayedEdges,
+                pageInfo,
+                __typename: 'Listings',
+              },
+            };
+          },
+        });
+      };
+      if (error) throw new Error(error);
+      return {
+        loading,
+        userOrders,
+        subscribeToMore,
+        loadData,
+        updateQuery,
+        refetch,
+      };
+    },
+  })(Component);
+
 // Filter
 const withOrdersStateQuery = Component =>
   graphql(ORDERS_STATE_QUERY, {
@@ -88,6 +141,7 @@ const withOrdersOrderByUpdating = Component =>
 
 export {
   withOrders,
+  withUserOrders,
   //Filter,
   withOrdersStateQuery,
   withUpdateOrdersFilter,

@@ -40,14 +40,41 @@ export default (pubsub: any) => ({
         return null;
       }
     },
-    userOrders(obj, { userId }, { Order, req: { identity } }) {
-      // To Do - Check if admin return with userId or identity.id
+    // userOrders(obj, { userId }, { Order, req: { identity } }) {
+    //   // To Do - Check if admin return with userId or identity.id
 
-      if (identity) {
-        return Order.userOrders(identity.id);
-      } else {
-        return null;
+    //   if (identity) {
+    //     return Order.userOrders(identity.id);
+    //   } else {
+    //     return null;
+    //   }
+    // },
+    async userOrders(obj: any, { userId, limit, after, filter }: any, { Order, req: { identity } }: any) {
+      // To Do - Check if admin return with userId or identity.id
+      if (!userId) {
+        userId = identity.id;
       }
+
+      const edgesArray: Edges[] = [];
+      const { userOrders, total } = await Order.userOrders(userId, limit, after, filter);
+      const hasNextPage = total > after + limit;
+
+      userOrders.map((ord: Order & Identifier, index: number) => {
+        edgesArray.push({
+          cursor: after + index,
+          node: ord
+        });
+      });
+      const endCursor = edgesArray.length > 0 ? edgesArray[edgesArray.length - 1].cursor : 0;
+
+      return {
+        totalCount: total,
+        edges: edgesArray,
+        pageInfo: {
+          endCursor,
+          hasNextPage
+        }
+      };
     },
     userDeliveries(obj, { userId }, { Order, req: { identity } }) {
       // To Do - Check if admin return with userId or identity.id
