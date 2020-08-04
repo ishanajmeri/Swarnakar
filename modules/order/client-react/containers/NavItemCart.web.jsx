@@ -46,23 +46,25 @@ const NavItemCart = (props) => {
         </div>
       )}
       {props.getCart &&
-        props.getCart.orderDetails &&
-        props.getCart.orderDetails.length !== 0 ? (
-          <SlickCarousel
-            Compo={CartItemComponent}
-            settings={carouselSettings(itemLength)}
-            data={props.getCart.orderDetails}
-            height={"420px"}
-            // node={true}
-            itemName={"item"}
-            componentProps={{
-              mobile: true,
-              inner: true,
-            }}
-            componentStyle= {{ margin: "0px", width: "300px" }}
-          />
-        ): <h5>No Items in cart</h5>}
-        {}
+      props.getCart.orderDetails &&
+      props.getCart.orderDetails.length !== 0 ? (
+        <SlickCarousel
+          Compo={CartItemComponent}
+          settings={carouselSettings(itemLength)}
+          data={props.getCart.orderDetails}
+          height={"500px"}
+          // node={true}
+          itemName={"item"}
+          componentProps={{
+            mobile: true,
+            inner: true,
+          }}
+          componentStyle={{ margin: "0px", width: "300px" }}
+        />
+      ) : (
+        <h5>No Items in cart</h5>
+      )}
+      {}
     </div>
   );
 };
