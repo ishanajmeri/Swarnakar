@@ -20,7 +20,7 @@ export default class OrderCardComponent extends React.Component {
     const SubmitButton = this.props.SubmitButton;
     const getCart = this.props.getCart;
     return (
-      <Card className="boxShadowTheme borderRadius9" align="left">
+      <Card align="left">
         <h3 className="OrderHead">Order Status</h3>
         {getCart &&
           getCart.orderDetails &&

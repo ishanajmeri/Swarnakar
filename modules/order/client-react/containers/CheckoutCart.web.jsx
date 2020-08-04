@@ -19,14 +19,14 @@ import CheckoutCartView from '../components/CheckoutCartView';
 const CheckoutCart = props => {
   const { getCart, editOrder } = props;
   useEffect(() => {
-    console.log('use effect', props.subscribeToMore);
     const subscribe = subscribeToOrders(props.subscribeToMore);
+    // console.log('use effect', subscribe);
     props.refetch();
     return () => subscribe();
   });
 
   const handleSubmit = async values => {
-    console.log('props', props, 'values', values);
+    // console.log('props', props, 'values', values);
     const index = getCart.orderDetails.indexOf(getCart.orderDetails.filter((order, index) => order.id === values.id)[0]);
     getCart.orderDetails[index] = values;
     console.log('value', {
@@ -45,19 +45,7 @@ const CheckoutCart = props => {
       throw Error(e);
     }
   };
-
-  // const onSubmit = async () => {
-  //   const { history, navigation } = props;
-
-  //   // Redirect
-  //   if (history) {
-  //     return history.push('/checkout-bill/');
-  //   }
-  //   if (navigation) {
-  //     return navigation.goBack();
-  //   }
-  // };
-
+  console.log('props', props);
   return (
     <>
       {props.currentUserLoading || props.cartLoading ? (

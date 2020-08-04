@@ -7,71 +7,90 @@ import { PropTypes } from 'prop-types';
 
 import AddToCartForm from './AddToCartForm';
 
-const OrderCard = styled(Card)`
-  margin: 0px 0px 15px 0px !important;
-  border-radius: 10px !important;
-  min-width: 100%;
-  box-shadow: 1px 2px 10px rgba(0, 0, 0, 0.3);
-`;
+// const OrderCard = styled(Card)`
+//   margin: 0px 0px 15px 0px !important;
+//   border-radius: 10px !important;
+//   min-width: 100%;
+//   box-shadow: 1px 2px 10px rgba(0, 0, 0, 0.3);
+// `;
 
-const OrderHorizontalImage = styled.img`
-  height: 100%;
-`;
+// const OrderHorizontalImage = styled.img`
+//   height: 100%;
+// `;
 
-const OrderCardCol = styled(Col)`
-  overflow: hidden !important;
-  border-radius: 10px 0px 0px 10px !important;
+// const OrderCardCol = styled(Col)`
+//   overflow: hidden !important;
+//   border-radius: 10px 0px 0px 10px !important;
 
-  object-fit: cover;
-  height: 250px;
-`;
+//   object-fit: cover;
+//   height: 250px;
+// `;
 
-const ItemName = styled.h2`
-  font-size: 13px;
-  line-height: 14px;
-  color: #4a4a4a;
-  letter-spacing: 0.1px;
-  text-align: justify;
-`;
+// const ItemName = styled.h2`
+//   font-size: 13px;
+//   line-height: 14px;
+//   color: #4a4a4a;
+//   letter-spacing: 0.1px;
+//   text-align: justify;
+// `;
 
-const Title = styled.span`
-  margin-left: -5px;
-  margin-right: -5px;
-`;
+// const Title = styled.span`
+//   margin-left: -5px;
+//   margin-right: -5px;
+// `;
 
 const { Meta } = Card;
 
-const RelCardMeta = styled(Meta)`
-  margin-top: 20px !important;
-  padding: 0 !important;
-`;
+// const RelCardMeta = styled(Meta)`
+//   margin-top: 20px !important;
+//   padding: 0 !important;
+// `;
 
-const CatalogUserName = styled.h3`
-  font-size: 13px;
-  line-height: 14px;
-  margin: 0;
-`;
+// const CatalogUserName = styled.h3`
+//   font-size: 13px;
+//   line-height: 14px;
+//   margin: 0;
+// `;
 
-const CardRate = styled(Rate)`
-  color: #23b195 !important;
-  font-size: 11px !important;
-`;
+// const CardRate = styled(Rate)`
+//   color: #23b195 !important;
+//   font-size: 11px !important;
+// `;
 
-const OrderTotalDate = styled(Col)`
-  margin-top: 13px !important;
-  margin-bottom: 2px !important;
-`;
+// const OrderTotalDate = styled(Col)`
+//   margin-top: 13px !important;
+//   margin-bottom: 2px !important;
+// `;
 
-const OrderGrey = styled(Col)`
-  color: #676767;
-  position: relative;
-  bottom: 10px;
-`;
+// const OrderGrey = styled(Col)`
+//   color: #676767;
+//   position: relative;
+//   bottom: 10px;
+// `;
 
 const BorderListzero = styled(Button)`
   border: 0 !important;
   padding: 0 !important;
   padding-left: 10px !important;
+`;
+
+const Ribbon = styled.div`
+  width: ${props => (props.width ? props.width : '150px')};
+  top: ${props => props.top && props.top};
+  bottom: ${props => props.bottom && props.bottom};
+  background: ${props => (props.color ? props.color : 'rgb(123, 159, 199)')};
+
+  position: absolute;
+  right: 0;
+  z-index: 1;
+  padding: 0 0.5em 0 0.5em;
+  font-size: 2em;
+  margin: 0 0 0 -0.625em;
+  line-height: 1.875em;
+  text-align: center;
+  color: #e6e2c8;
+  border-radius: 0 0.156em 0.156em 0;
+  box-shadow: -1px 2px 3px rgba(0, 0, 0, 0.5);
 `;
 
 class CartItemComponent extends Component {
@@ -126,86 +145,80 @@ class CartItemComponent extends Component {
     }
 
     return (
-      <Card
-        type={this.props.inner && 'inner'}
-        style={this.props.componentStyle}
-        className="order-cart-item"
-        bodyStyle={{
-          padding: '0px',
-        }}
-        title={<h3>{item.title}</h3>}
-        extra={
-          <Row type="flex" justify="space-around" align="middle">
-            {edit && (
-              <Col span={12}>
-                <Icon type="edit" onClick={() => this.setState({ visible: true })} />
+      <Col span={24}>
+        <Ribbon top="90px" width="120px" color="#df0303">
+          {item.quantity}
+        </Ribbon>
+        <Ribbon bottom="30px">&#8377; {` ${item.cost * item.quantity}`}</Ribbon>
 
-                <AddToCartForm
-                  onSubmit={onSubmit}
-                  details={item}
-                  visible={this.state.visible}
-                  handleVisible={() => this.setState({ visible: false })}
-                />
-              </Col>
-            )}
-            <Col span={12}>
-              {this.props.deleteProduct && (
-                <Popconfirm
-                  title="Are you sure to delete this order?"
-                  onConfirm={() => this.props.deleteProduct(item.id)}
-                  onCancel={this.cancel}
-                  okText="Yes"
-                  cancelText="No"
-                >
-                  <BorderListzero block>
-                    <Icon type="delete" />
-                  </BorderListzero>
-                </Popconfirm>
-              )}
+        <Card
+          type={this.props.inner && 'inner'}
+          style={
+            (this.props.componentStyle && this.props.componentStyle) || { boxShadow: '0px 1px 24px rgba(0, 0, 0, 0.12)' }
+          }
+          // className="order-cart-item"
+          bodyStyle={{
+            padding: '0px',
+          }}
+        >
+          <Row>
+            <Col {...coverGrid} align="center" style={{ maxHeight: '250px', overflow: 'hidden' }}>
+              <img alt="" src={item.thumbnail} width="100%" />
+            </Col>
+            <Col {...infoGrid}>
+              <Card
+                style={{ height: '250px', borderWidth: '0px' }}
+                title={<h3>{item.title}</h3>}
+                extra={
+                  <Row type="flex" justify="space-around" align="middle">
+                    {edit && (
+                      <Col span={12}>
+                        <Icon type="edit" onClick={() => this.setState({ visible: true })} />
+
+                        <AddToCartForm
+                          onSubmit={onSubmit}
+                          details={item}
+                          visible={this.state.visible}
+                          handleVisible={() => this.setState({ visible: false })}
+                        />
+                      </Col>
+                    )}
+                    <Col span={12}>
+                      {this.props.deleteProduct && (
+                        <Popconfirm
+                          title="Are you sure to delete this order?"
+                          onConfirm={() => this.props.deleteProduct(item.id)}
+                          onCancel={this.cancel}
+                          okText="Yes"
+                          cancelText="No"
+                        >
+                          <BorderListzero block>
+                            <Icon type="delete" />
+                          </BorderListzero>
+                        </Popconfirm>
+                      )}
+                    </Col>
+                  </Row>
+                }
+              >
+                <h4>
+                  <span>Quatity: </span> <strong>{item.quantity}</strong>
+                </h4>
+                <br />
+                <Col span={12}>
+                  <Row type="flex" justify="start">
+                    <h4>
+                      <strong>
+                        <span>Amount</span> &#8377; {`${item.cost} X ${item.quantity}`}
+                      </strong>
+                    </h4>
+                  </Row>
+                </Col>
+              </Card>
             </Col>
           </Row>
-        }
-      >
-        {' '}
-        <Row>
-          <Col {...coverGrid} align="center" style={{ maxHeight: '200px', overflow: 'hidden' }}>
-            <img alt="" src={item.thumbnail} width="100%" />
-          </Col>
-          <Col {...infoGrid} style={{ padding: '24px' }}>
-            <h4>
-              <strong>
-                <span>Amount</span> &#8377; {`${item.cost} X ${item.quantity} = ${item.cost * item.quantity}`}
-              </strong>
-            </h4>{' '}
-            <br />
-            <h4>
-              <span>Date</span> {item.date}
-            </h4>
-            <br />
-            {/* <Link
-              target='_blank'
-              className='listing-link'
-              to={`/public-profile/${user.id}`}
-            >
-              <Tooltip placement='topLeft' title="Visit User's Profile">
-                <Meta
-                  avatar={<Avatar src={sellerAvatar} />}
-                  title={
-                    <h4>
-                      {seller}
-                      <br />
-                    </h4>
-                  }
-                  description={
-                    <h5 style={{ marginTop: '-10px' }}>{user.username}</h5>
-                  }
-                />
-              </Tooltip>
-            </Link> */}
-            <OrderTotalDate span={24}></OrderTotalDate>
-          </Col>
-        </Row>
-      </Card>
+        </Card>
+      </Col>
     );
   }
 }

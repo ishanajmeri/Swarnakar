@@ -18,7 +18,7 @@ class AddToCart extends React.Component {
   }
 
   onSubmit = async (values, redirect = false) => {
-    const { history, navigation, currentUser } = this.props;
+    const { history, listing, navigation, currentUser } = this.props;
 
     // if (!currentUser) {
     //   return history.push("/login/");
@@ -32,8 +32,8 @@ class AddToCart extends React.Component {
     const obj = {
       consumerId: 1,
       orderDetail: {
-        cost: 491,
-        title: 'Listing 50',
+        cost: listing.cost,
+        title: listing.title,
         quantity: values.quantity,
         // date:values.date,
         thumbnail:

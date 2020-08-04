@@ -89,7 +89,7 @@ export default class CheckoutCartView extends React.Component {
       cartItem: null,
       books: [],
       randomVal: 2000,
-      checkout: true,
+      checkout: false,
     };
     this.onChange = this.onChange.bind(this);
   }
@@ -136,12 +136,11 @@ export default class CheckoutCartView extends React.Component {
     const { history, navigation, onSubmit } = this.props;
     const getCart = this.props.order;
 
-    const cartLength = getCart && getCart.length;
+    const cartLength = getCart && getCart.orderDetails && getCart.orderDetails.length;
 
     return (
       <PageLayout>
         {renderMetaData()}
-        {console.log('props', this.props)}
         {// !this.props.loading &&
         getCart.orderDetails.length > 0 ? (
           <CheckoutDiv>
@@ -151,14 +150,20 @@ export default class CheckoutCartView extends React.Component {
               </Col>
               <MarginV15 lg={{ span: 23, offset: 1 }} xs={{ span: 24, offset: 0 }}>
                 <Col span={24}>
-                  <font14>
-                    <strong>My cart - </strong>
-                    {cartLength} items
-                  </font14>
-                  <h4>orderId - {getCart.id}</h4>
-                  <div>
-                    Total price: <strong>&#8377; {TotalPrice(getCart.orderDetails)} </strong>
-                  </div>
+                  <Col span={8}>
+                    <font14>
+                      <strong>My cart - </strong>
+                      {cartLength} items
+                    </font14>
+                  </Col>
+                  <Col span={8}>
+                    <h4>Order id - {getCart.id}</h4>
+                  </Col>
+                  <Col span={8}>
+                    <div>
+                      Total price: <strong>&#8377; {TotalPrice(getCart.orderDetails)} </strong>
+                    </div>
+                  </Col>
                 </Col>
                 <br />
                 <br />
