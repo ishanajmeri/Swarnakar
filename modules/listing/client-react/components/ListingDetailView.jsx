@@ -1,6 +1,7 @@
 import React, { Component } from "react";
 import Helmet from "react-helmet";
 import PropTypes from "prop-types";
+import { NavLink } from "react-router-dom";
 import {
   Row,
   Col,
@@ -16,15 +17,16 @@ import {
   Tooltip,
   Tabs,
 } from "antd";
-
+import { UrlMethod } from "@gqlapp/core-client-react";
 import { translate } from "@gqlapp/i18n-client-react";
 import { PageLayout, Button } from "@gqlapp/look-client-react";
 import AddToCart from "@gqlapp/order-client-react/containers/AddToCart";
 import BookmarkComponent from "./BookmarkComponent";
-
 import settings from "../../../../settings";
+
 const { TabPane } = Tabs;
 const { Meta } = Card;
+const BreadCrumbItem = Breadcrumb.Item;
 
 const AVATAR =
   "https://zos.alipayobjects.com/rmsportal/ODTLcjxAfvqbxHnVXCYX.png";
@@ -67,6 +69,7 @@ class ListingDetailView extends Component {
 
   render() {
     const {
+      categories,
       listing,
       loading,
       history,
@@ -80,7 +83,7 @@ class ListingDetailView extends Component {
       listing.listingImages &&
       listing.listingImages.length !== 0 &&
       listing.listingImages;
-    const user = listing && listing.user;      
+    const user = listing && listing.user;
     const getName = () => {
       const firstName =
         user && user.profile && user.profile.firstName;
@@ -94,9 +97,35 @@ class ListingDetailView extends Component {
         return "Name Not Available";
       }
     };
-
+    const currentCategoryId = listing && listing.categoryItem && listing.categoryItem.categoryId;
+    var currentCate;
+    var currentSubCate;
+    var currentSubSubCate;
+    const currentCategory = categories && categories.find(caT => {
+      if (caT && caT.id == currentCategoryId) {
+        currentCate = caT;
+        return caT;
+      } else {
+        return caT && caT.subCategories && caT.subCategories.find(subCaT => {
+          if (subCaT && subCaT.id == currentCategoryId) {
+            currentCate = caT;
+            currentSubCate = subCaT;
+            return subCaT;
+          } else {
+            return subCaT && subCaT.subCategories && subCaT.subCategories.find(subSubCat => {
+              if (subSubCat && subSubCat.id == currentCategoryId) {
+                currentCate = caT;
+                currentSubCate = subCaT;
+                currentSubSubCate = subSubCat;
+                return subSubCat;
+              }
+            })
+          }
+        })
+      }
+    })
     const status = {
-      customPaging: function(i) {
+      customPaging: function (i) {
         return (
           <a>
             <img
@@ -121,188 +150,225 @@ class ListingDetailView extends Component {
         {this.renderMetaData()}
         {!loading && !listing && <h3>{"Listing not found!"}</h3>}
         {loading && !listing ? (
-          <Spin />
+          <div align='center'><Spin /></div>
         ) : (
-          listing &&
-          (
-            <>
-              <Row gutter={24}>
-                <Breadcrumb
-                  separator=">"
-                  style={{
-                    padding: "0px 0 0 10px",
-                    marginTop: "5px",
-                    marginBottom: "5px",
-                  }}
-                >
-                  <Breadcrumb.Item>{listing.title}</Breadcrumb.Item>
-                  <Breadcrumb.Item>{`Listing ${listing.id}`}</Breadcrumb.Item>
-                </Breadcrumb>
-                <Col xl={10} lg={10} md={13} sm={24} style={{marginBottom:'30px'}}>
-                  <div
-                    style={{ height: "50vh", paddingTop: "10px" }}
-                    align="center"
+            listing && currentCategory &&
+            (
+              <>
+                <Row gutter={24}>
+                  <Breadcrumb
+                    separator=">"
+                    style={{
+                      marginBottom: "5px",
+                    }}
                   >
-                    <div
-                      style={{
-                        height: "300px",
-                        position: "relative",
-                        marginBottom: "30px",
-                      }}
-                    >
+                      <BreadCrumbItem key='home'>
+                        <NavLink to="/">Home</NavLink>
+                      </BreadCrumbItem>
+                      {currentCate && (
+                        <BreadCrumbItem key='category'>
+                          <NavLink
+                            to={`/category-item/${currentCate.id}/${UrlMethod(currentCate.title)}`}
+                          >
+                            {currentCate.title}
+                          </NavLink>
+                        </BreadCrumbItem>
+                      )}
+                      {currentCate && currentSubCate && (
+                        <BreadCrumbItem key='sub-cateogry'>
+                          <NavLink
+                            to={`/category-item/${currentCate.id}/${UrlMethod(currentCate.title)}/${
+                              currentSubCate.id
+                              }/${UrlMethod(currentSubCate.title)}`}
+                          >
+                            {currentSubCate.title}
+                          </NavLink>
+                        </BreadCrumbItem>
+                      )}
+                      {currentCate && currentSubCate && currentSubSubCate && (
+                        <BreadCrumbItem key='sub-sub-category'>
+                          <NavLink
+                            to={`/category-item/${currentCate.id}/${UrlMethod(currentCate.title)}/${
+                              currentSubCate.id
+                              }/${UrlMethod(currentSubCate.title)}/${
+                              currentSubSubCate.id
+                              }/${UrlMethod(currentSubSubCate.title)}`}
+                          >
+                            {currentSubSubCate.title}
+                          </NavLink>
+                        </BreadCrumbItem>
+                      )}
+
+                      <BreadCrumbItem key='listing-title'>
+                        {listing && listing.title}
+                      </BreadCrumbItem>
+
+                    </Breadcrumb>
+                    <Col xl={10} lg={10} md={13} sm={24} style={{ marginBottom: '30px' }}>
                       <div
-                        style={{
-                          position: "absolute",
-                          top: "5",
-                          right: "0",
-                          zIndex: "100",
-                        }}
+                        style={{ height: "50vh", paddingTop: "10px" }}
+                        align="center"
                       >
-                        {!(typeof listingBookmarkStatus == "undefined") && (
-                          <BookmarkComponent
-                            handleBookmark={() =>
-                              handleBookmark(listing.id, listing.userId)
-                            }
-                            bookmarkStatus={
-                              listingBookmarkStatus && listingBookmarkStatus
-                            }
-                          />
-                        )}
-                      </div>
-                      <div
-                        className="carousel-arrow carousel-arrow-left"
-                        onClick={this.prevSlide}
-                      >
-                        <Icon type="left" className="carousel-arrow-icon" />
-                      </div>
-                      <Carousel
-                        className="listing-detail-carousel"
-                        ref={(node) => (this.carousel = node)}
-                        {...status}
-                      >
-                        {images &&
-                          images.map((item, id) => (
-                            <div key={id} align="center">
-                              <img
-                                src={item.imageUrl}
-                                style={{ height: "300px" }}
+                        <div
+                          style={{
+                            height: "300px",
+                            position: "relative",
+                            marginBottom: "30px",
+                          }}
+                        >
+                          <div
+                            style={{
+                              position: "absolute",
+                              top: "5",
+                              right: "0",
+                              zIndex: "100",
+                            }}
+                          >
+                            {!(typeof listingBookmarkStatus == "undefined") && (
+                              <BookmarkComponent
+                                handleBookmark={() =>
+                                  handleBookmark(listing.id, listing.userId)
+                                }
+                                bookmarkStatus={
+                                  listingBookmarkStatus && listingBookmarkStatus
+                                }
                               />
-                            </div>
-                          ))}
-                      </Carousel>
-                      <div
-                        className="carousel-arrow carousel-arrow-right"
-                        onClick={this.nextSlide}
-                      >
-                        <Icon type="right" className="carousel-arrow-icon" />
+                            )}
+                          </div>
+                          <div
+                            className="carousel-arrow carousel-arrow-left"
+                            onClick={this.prevSlide}
+                          >
+                            <Icon type="left" className="carousel-arrow-icon" />
+                          </div>
+                          <Carousel
+                            className="listing-detail-carousel"
+                            ref={(node) => (this.carousel = node)}
+                            {...status}
+                          >
+                            {images &&
+                              images.map((item, id) => (
+                                <div key={id} align="center">
+                                  <img
+                                    src={item.imageUrl}
+                                    style={{ height: "300px" }}
+                                  />
+                                </div>
+                              ))}
+                          </Carousel>
+                          <div
+                            className="carousel-arrow carousel-arrow-right"
+                            onClick={this.nextSlide}
+                          >
+                            <Icon type="right" className="carousel-arrow-icon" />
+                          </div>
+                        </div>
                       </div>
-                    </div>
-                  </div>
-                  <Row>
-                    <Col xl={23} lg={23} md={23} sm={23}></Col>
-                    <Col xl={1} lg={1} md={1} sm={1}></Col>
-                  </Row>
-                  <Row>
-                    {/* <Col align="right" md={12} xs={0}>
+                      <Row>
+                        <Col xl={23} lg={23} md={23} sm={23}></Col>
+                        <Col xl={1} lg={1} md={1} sm={1}></Col>
+                      </Row>
+                      <Row>
+                        {/* <Col align="right" md={12} xs={0}>
                     <AddToCart listing={listing} currentUser={currentUser} history={history} navigation={navigation} />
                   </Col> */}
-                  </Row>
-                </Col>
-                <Col xl={14} lg={14} md={11} sm={24}>
-                  <AddToCart listing={listing} />
-                </Col>
+                      </Row>
+                    </Col>
+                    <Col xl={14} lg={14} md={11} sm={24}>
+                      <AddToCart listing={listing} />
+                    </Col>
               </Row>
-              <Divider style={{ marginBottom:'0'}} />
-              <div>
-                <Tabs defaultActiveKey="1">
-                  <TabPane tab="Additional Info" key="1">
-                    <Descriptions
-                      layout="horizontal"
-                      bordered
-                      column={1}
-                      size="small"
-                    >
-                      {listing &&
-                        listing.listingInfo &&
-                        listing.listingInfo.weightInCaret && (
-                          <Descriptions.Item label="Weight in Caret">
-                            {listing.listingInfo.weightInCaret}
-                          </Descriptions.Item>
-                        )}
-                      {listing &&
-                        listing.listingInfo &&
-                        listing.listingInfo.weightInRatti && (
-                          <Descriptions.Item label="Weight in Ratti">
-                            {listing.listingInfo.weightInRatti}
-                          </Descriptions.Item>
-                        )}
-                      {listing &&
-                        listing.listingInfo &&
-                        listing.listingInfo.weightInGram && (
-                          <Descriptions.Item label="Weight in Gram">
-                            {listing.listingInfo.weightInGram}
-                          </Descriptions.Item>
-                        )}
-                      {listing &&
-                        listing.listingInfo &&
-                        listing.listingInfo.color && (
-                          <Descriptions.Item label="Color">
-                            {listing.listingInfo.color}
-                          </Descriptions.Item>
-                        )}
-                      {listing &&
-                        listing.listingInfo &&
-                        listing.listingInfo.benefits && (
-                          <Descriptions.Item label="Benefits">
-                            {listing.listingInfo.benefits}
-                          </Descriptions.Item>
-                        )}
-                      {listing &&
-                        listing.listingInfo &&
-                        listing.listingInfo.quality && (
-                          <Descriptions.Item label="Quality">
-                            {listing.listingInfo.quality}
-                          </Descriptions.Item>
-                        )}
-                      {listing &&
-                        listing.listingInfo &&
-                        listing.listingInfo.shape && (
-                          <Descriptions.Item label="Shape">
-                            {listing.listingInfo.shape}
-                          </Descriptions.Item>
-                        )}
-                      {listing &&
-                        listing.listingInfo &&
-                        listing.listingInfo.mantra && (
-                          <Descriptions.Item label="Mantra">
-                            {listing.listingInfo.mantra}
-                          </Descriptions.Item>
-                        )}
-                      {listing &&
-                        listing.listingInfo &&
-                        listing.listingInfo.size && (
-                          <Descriptions.Item label="Size">
-                            {listing.listingInfo.size}
-                          </Descriptions.Item>
-                        )}
-                      {/* {<Descriptions.Item label="Is Active">{listing.isActive}</Descriptions.Item>} */}
-                    </Descriptions>
-                  </TabPane>
-                  <TabPane tab="Details" key="2">
-                    <p> {listing.description}</p>
-                  </TabPane>
-                </Tabs>
-              </div>
+                  <Divider style={{ marginBottom: '0' }} />
+                  <div>
+                    <Tabs defaultActiveKey="1">
+                      <TabPane tab="Additional Info" key="1">
+                        <Descriptions
+                          layout="horizontal"
+                          bordered
+                          column={1}
+                          size="small"
+                        >
+                          {listing &&
+                            listing.listingInfo &&
+                            listing.listingInfo.weightInCaret && (
+                              <Descriptions.Item label="Weight in Caret">
+                                {listing.listingInfo.weightInCaret}
+                              </Descriptions.Item>
+                            )}
+                          {listing &&
+                            listing.listingInfo &&
+                            listing.listingInfo.weightInRatti && (
+                              <Descriptions.Item label="Weight in Ratti">
+                                {listing.listingInfo.weightInRatti}
+                              </Descriptions.Item>
+                            )}
+                          {listing &&
+                            listing.listingInfo &&
+                            listing.listingInfo.weightInGram && (
+                              <Descriptions.Item label="Weight in Gram">
+                                {listing.listingInfo.weightInGram}
+                              </Descriptions.Item>
+                            )}
+                          {listing &&
+                            listing.listingInfo &&
+                            listing.listingInfo.color && (
+                              <Descriptions.Item label="Color">
+                                {listing.listingInfo.color}
+                              </Descriptions.Item>
+                            )}
+                          {listing &&
+                            listing.listingInfo &&
+                            listing.listingInfo.benefits && (
+                              <Descriptions.Item label="Benefits">
+                                {listing.listingInfo.benefits}
+                              </Descriptions.Item>
+                            )}
+                          {listing &&
+                            listing.listingInfo &&
+                            listing.listingInfo.quality && (
+                              <Descriptions.Item label="Quality">
+                                {listing.listingInfo.quality}
+                              </Descriptions.Item>
+                            )}
+                          {listing &&
+                            listing.listingInfo &&
+                            listing.listingInfo.shape && (
+                              <Descriptions.Item label="Shape">
+                                {listing.listingInfo.shape}
+                              </Descriptions.Item>
+                            )}
+                          {listing &&
+                            listing.listingInfo &&
+                            listing.listingInfo.mantra && (
+                              <Descriptions.Item label="Mantra">
+                                {listing.listingInfo.mantra}
+                              </Descriptions.Item>
+                            )}
+                          {listing &&
+                            listing.listingInfo &&
+                            listing.listingInfo.size && (
+                              <Descriptions.Item label="Size">
+                                {listing.listingInfo.size}
+                              </Descriptions.Item>
+                            )}
+                          {/* {<Descriptions.Item label="Is Active">{listing.isActive}</Descriptions.Item>} */}
+                        </Descriptions>
+                      </TabPane>
+                      <TabPane tab="Details" key="2">
+                        <p> {listing.description}</p>
+                      </TabPane>
+                    </Tabs>
+                  </div>
             </>
           )
         )}
-      </PageLayout>
-    );
+              </PageLayout>
+            );
   }
 }
 
 ListingDetailView.propTypes = {
-  loading: PropTypes.bool.isRequired,
+          loading: PropTypes.bool.isRequired,
   listing: PropTypes.object,
   reviews: PropTypes.array,
   location: PropTypes.object.isRequired,
