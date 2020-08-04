@@ -1,24 +1,11 @@
-import React, { Component } from "react";
-import {
-  Icon,
-  Button,
-  Row,
-  Col,
-  Card,
-  Rate,
-  Avatar,
-  Divider,
-  Modal,
-  Popconfirm,
-  message,
-  Tooltip,
-} from "antd";
-import { Link } from "react-router-dom";
-import styled from "styled-components";
-import moment from "moment";
-import { PropTypes } from "prop-types";
+import React, { Component } from 'react';
+import { Icon, Button, Row, Col, Card, Rate, Avatar, Divider, Modal, Popconfirm, message, Tooltip } from 'antd';
+import { Link } from 'react-router-dom';
+import styled from 'styled-components';
+import moment from 'moment';
+import { PropTypes } from 'prop-types';
 
-import AddToCartForm from "./AddToCartForm";
+import AddToCartForm from './AddToCartForm';
 
 // const OrderCard = styled(Card)`
 //   margin: 0px 0px 15px 0px !important;
@@ -89,19 +76,22 @@ const BorderListzero = styled(Button)`
 
 const Position = styled.h4`
   position: absolute;
-  bottom: ${(props) => props.bottom && props.bottom};
+  bottom: ${props => props.bottom && `${parseInt(props.bottom)}px`};
+  @media only screen and (max-width: 768px) {
+    bottom: ${props => props.bottom && `${parseInt(props.bottom) + 47}px`};
+  }
 `;
 
 const Ribbon = styled.div`
-  width: ${(props) => (props.width ? props.width : "150px")};
-  bottom: ${(props) => props.bottom && props.bottom};
-  background: ${(props) => (props.color ? props.color : "rgb(123, 159, 199)")};
+  width: ${props => (props.width ? props.width : '150px')};
+  bottom: ${props => props.bottom && props.bottom};
+  background: ${props => (props.color ? props.color : 'rgb(123, 159, 199)')};
 
   position: absolute;
   right: 0;
   z-index: 1;
-  padding: 0 0.5em 0 0.5em;
-  font-size: 2em;
+  padding: 0.15em 0.5em;
+  font-size: 1.3em;
   margin: 0 0 0 -0.625em;
   line-height: 1.875em;
   text-align: center;
@@ -125,7 +115,7 @@ class CartItemComponent extends Component {
   };
 
   cancel = () => {
-    message.error("Click on No");
+    message.error('Click on No');
   };
 
   // disabledDate(current) {
@@ -141,7 +131,7 @@ class CartItemComponent extends Component {
 
   render() {
     const { item, edit, onSubmit } = this.props;
-    console.log("cart item", this.props);
+    console.log('cart item', this.props);
     var coverGrid = {
       xs: { span: 24 },
       md: { span: 9 },
@@ -162,60 +152,53 @@ class CartItemComponent extends Component {
     }
 
     return (
-      <Col span={24} style={{ paddingRight: "10px" }}>
-        <Ribbon bottom="110px" width="120px" color="#df0303">
+      <Col span={24} style={{ paddingRight: '10px' }}>
+        <Ribbon bottom="105px" width="120px" color="#df0303">
           {item.quantity}
         </Ribbon>
         <Ribbon bottom="30px">&#8377; {` ${item.cost * item.quantity}`}</Ribbon>
 
         <Card
-          type={this.props.inner && "inner"}
+          type={this.props.inner && 'inner'}
           style={
             (this.props.componentStyle && this.props.componentStyle) || {
-              boxShadow: "0px 1px 24px rgba(0, 0, 0, 0.12)",
-              maxHeight: "250px",
+              boxShadow: '0px 1px 24px rgba(0, 0, 0, 0.12)',
+              // maxHeight: '250px',
             }
           }
           // className="order-cart-item"
           bodyStyle={{
-            padding: "0px",
+            padding: '0px',
           }}
         >
           <Row>
-            <Col
-              {...coverGrid}
-              align="center"
-              style={{ maxHeight: "250px", overflow: "hidden" }}
-            >
+            <Col {...coverGrid} align="center" style={{ maxHeight: '250px', overflow: 'hidden' }}>
               <img alt="" src={item.thumbnail} width="100%" />
             </Col>
             <Col {...infoGrid}>
               <Card
-                style={{ height: "250px", borderWidth: "0px" }}
+                style={{ height: '250px', borderWidth: '0px' }}
                 title={<h3>{item.title}</h3>}
                 // bodyStyle={{
                 //   padding: "40px 20px 20px 20px",
                 // }}
                 extra={
-                  <Row type="flex" justify="space-around" align="middle">
+                  <Row type="flex" justify="space-around" align="middle" gutter={12}>
                     {edit && (
-                      <Col span={12}>
-                        <Icon
-                          type="edit"
-                          onClick={() => this.setState({ visible: true })}
-                        />
+                      <Col span={10}>
+                        <Button shape="circle" size="large" onClick={() => this.setState({ visible: true })}>
+                          <Icon type="edit" />
+                        </Button>
 
                         <AddToCartForm
                           onSubmit={onSubmit}
                           details={item}
                           visible={this.state.visible}
-                          handleVisible={() =>
-                            this.setState({ visible: false })
-                          }
+                          handleVisible={() => this.setState({ visible: false })}
                         />
                       </Col>
                     )}
-                    <Col span={12}>
+                    <Col span={10}>
                       {this.props.deleteProduct && (
                         <Popconfirm
                           title="Are you sure to delete this order?"
@@ -224,9 +207,9 @@ class CartItemComponent extends Component {
                           okText="Yes"
                           cancelText="No"
                         >
-                          <BorderListzero block>
+                          <Button type="danger" shape="circle" size="large">
                             <Icon type="delete" />
-                          </BorderListzero>
+                          </Button>
                         </Popconfirm>
                       )}
                     </Col>
@@ -235,16 +218,16 @@ class CartItemComponent extends Component {
               >
                 <br />
                 <h3>
-                  <Position bottom="110px">
+                  <Position bottom="110">
                     <span>Quatity: </span>
                   </Position>
                 </h3>
+
                 <br />
                 <br />
-                <Position bottom="30px">
+                <Position bottom="30">
                   <strong>
-                    <span>Amount</span> &#8377;{" "}
-                    {`${item.cost} X ${item.quantity}`}
+                    <span>Amount</span> &#8377; {`${item.cost} X ${item.quantity}`}
                   </strong>
                 </Position>
               </Card>

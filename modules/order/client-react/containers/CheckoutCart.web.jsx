@@ -48,18 +48,18 @@ const CheckoutCart = props => {
   console.log('props', props);
   return (
     <>
-      {props.currentUserLoading || props.cartLoading ? (
+      {/* {props.currentUserLoading || props.cartLoading ? (
         <>Loading...</>
-      ) : (
-        <CheckoutCartView
-          order={props.getCart}
-          onSubmit={handleSubmit}
-          // deleteProduct={deleteProduct}
-          // onSubmit={onSubmit}
-          // cart={props.cart}
-          {...props}
-        />
-      )}
+      ) : ( */}
+      <CheckoutCartView
+        order={props.getCart}
+        onSubmit={handleSubmit}
+        // deleteProduct={deleteProduct}
+        // onSubmit={onSubmit}
+        // cart={props.cart}
+        {...props}
+      />
+      {/* )} */}
     </>
   );
 };

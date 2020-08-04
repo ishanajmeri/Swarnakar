@@ -1,29 +1,27 @@
-import React from "react";
-import Helmet from "react-helmet";
-import { PageLayout } from "@gqlapp/look-client-react";
+import React from 'react';
+import Helmet from 'react-helmet';
+import { PageLayout } from '@gqlapp/look-client-react';
 // import { TranslateFunction } from "@gqlapp/i18n-client-react";
-import { Row, Col, message } from "antd";
+import { Row, Col, Card, Divider } from 'antd';
 
-import AddressView from "@gqlapp/addresses-client-react/components/AddressView";
-import settings from "../../../../settings";
+import AddressView from '@gqlapp/addresses-client-react/components/AddressView';
+import settings from '../../../../settings';
 
-import CheckoutStepsComponent from "./CheckoutStepsComponent";
-import CheckoutCardComponent from "./CheckoutCardComponent";
-import OrderTrackCardComponent from "./OrderTrackCardComponent";
+import CheckoutStepsComponent from './CheckoutStepsComponent';
+import CheckoutCardComponent from './CheckoutCardComponent';
+import OrderTrackCardComponent from './OrderTrackCardComponent';
 
-const renderMetaData = (t) => (
+const renderMetaData = t => (
   <Helmet
     title={`${settings.app.name} - Order`}
-    meta={[
-      { name: "description", content: `${settings.app.name} - ${"meta"}` },
-    ]}
+    meta={[{ name: 'description', content: `${settings.app.name} - ${'meta'}` }]}
   />
 );
 
 export default class CheckoutOrderView extends React.Component {
   constructor(props) {
     super(props);
-    console.log("OrderView", props.loading);
+    console.log('OrderView', props.loading);
     this.state = {
       product: {
         //   name: 'Canon EOS 70D DSLR Camera Bundle with Canon EF-S 18-55mm f/3.5- 5.6 IS ',
@@ -114,24 +112,12 @@ export default class CheckoutOrderView extends React.Component {
         ) : ( */}
         <div className="checkoutDiv">
           <Row gutter={24}>
-            <Col
-              lg={{ span: 24, offset: 0 }}
-              xs={{ span: 24, offset: 0 }}
-              align="center"
-            >
+            <Col lg={{ span: 24, offset: 0 }} xs={{ span: 24, offset: 0 }} align="center">
               <CheckoutStepsComponent step={3} />
             </Col>
-            <Col
-              lg={{ span: 22, offset: 1 }}
-              md={{ span: 22, offset: 1 }}
-              xs={{ span: 24, offset: 0 }}
-            >
+            <Col lg={{ span: 22, offset: 1 }} md={{ span: 22, offset: 1 }} xs={{ span: 24, offset: 0 }}>
               <Row gutter={24}>
-                <Col
-                  lg={{ span: 10, offset: 0 }}
-                  xs={{ span: 24, offset: 0 }}
-                  className="margin20"
-                >
+                <Col lg={{ span: 10, offset: 0 }} xs={{ span: 24, offset: 0 }} className="margin20">
                   <Row>
                     {this.props.getCart && this.props.getCart.address && (
                       <>
@@ -140,28 +126,25 @@ export default class CheckoutOrderView extends React.Component {
                           // status={this.state.status}
                           completed={this.state.completed}
                         />
-                        <Col
-                          lg={{ span: 24, offset: 0 }}
-                          sm={{ span: 24, offset: 0 }}
-                          xs={{ span: 24, offset: 0 }}
-                        >
+                        <Divider />
+                        <Col lg={{ span: 24, offset: 0 }} sm={{ span: 24, offset: 0 }} xs={{ span: 24, offset: 0 }}>
                           {/* <div style={{ marginTop: "200px" }} /> */}
-                          <Row type="flex" justify="center" align="middle">
-                            <AddressView
-                              addresses={this.props.getCart.address}
-                              addressId={this.props.getCart.address.id}
-                            />
-                          </Row>
+                          <Card className="boxShadowTheme borderRadius9">
+                            <h4>The order will be delivered to the address below:</h4>
+                            <hr />
+                            <Row type="flex" justify="center" align="middle">
+                              <AddressView
+                                addresses={this.props.getCart.address}
+                                addressId={this.props.getCart.address.id}
+                              />
+                            </Row>
+                          </Card>
                         </Col>
                       </>
                     )}
                   </Row>
                 </Col>
-                <Col
-                  lg={{ span: 14, offset: 0 }}
-                  xs={{ span: 24, offset: 0 }}
-                  className="marginT20"
-                >
+                <Col lg={{ span: 14, offset: 0 }} xs={{ span: 24, offset: 0 }} className="marginT20">
                   {this.props.getCart && (
                     <CheckoutCardComponent
                       onSubmit={this.props.onSubmit}
@@ -169,7 +152,7 @@ export default class CheckoutOrderView extends React.Component {
                       product={this.state.product}
                       showBtn={true}
                       paid={true}
-                      buttonText={"View All Orders"}
+                      buttonText={'View All Orders'}
                     />
                   )}
                 </Col>

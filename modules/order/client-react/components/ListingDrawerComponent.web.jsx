@@ -9,7 +9,7 @@ const pStyle = {
   color: 'rgba(0,0,0,0.85)',
   lineHeight: '24px',
   display: 'block',
-  marginBottom: 16
+  marginBottom: 16,
 };
 
 const DescriptionItem = ({ title, content }) => (
@@ -18,14 +18,14 @@ const DescriptionItem = ({ title, content }) => (
       fontSize: 14,
       lineHeight: '22px',
       marginBottom: 7,
-      color: 'rgba(0,0,0,0.65)'
+      color: 'rgba(0,0,0,0.65)',
     }}
   >
     <p
       style={{
         marginRight: 8,
         display: 'inline-block',
-        color: 'rgba(0,0,0,0.85)'
+        color: 'rgba(0,0,0,0.85)',
       }}
     >
       {title}:
@@ -39,13 +39,13 @@ export default class ListingDrawerComponent extends Component {
 
   showDrawer = () => {
     this.setState({
-      visible: true
+      visible: true,
     });
   };
 
   onClose = () => {
     this.setState({
-      visible: false
+      visible: false,
     });
   };
 
@@ -56,12 +56,15 @@ export default class ListingDrawerComponent extends Component {
         <a onClick={this.showDrawer}>View Listing</a>
         <Drawer width={640} placement="right" closable={false} onClose={this.onClose} visible={this.state.visible}>
           {listing.map(item => (
-            <ListingItemComponent
-              // history={history}
-              item={item}
-              // deleteProduct={delListing}
-              // currentUser={currentUser}
-            />
+            <>
+              <ListingItemComponent
+                // history={history}
+                item={item}
+                // deleteProduct={delListing}
+                // currentUser={currentUser}
+              />
+              <Divider />
+            </>
           ))}
         </Drawer>
       </div>
@@ -70,10 +73,10 @@ export default class ListingDrawerComponent extends Component {
 }
 
 ListingDrawerComponent.propTypes = {
-  listing: PropTypes.object.isRequired
+  listing: PropTypes.object.isRequired,
 };
 
 DescriptionItem.propTypes = {
   title: PropTypes.string.isRequired,
-  content: PropTypes.string.isRequired
+  content: PropTypes.string.isRequired,
 };

@@ -44,7 +44,7 @@ export default class OrderTrackCardComponent extends React.Component {
     // const dates = this.props.status.date;
     const stepsText = [
       { id: 0, text: 'Payment Done.' },
-      { id: 2, text: 'Event pass booked.' }
+      { id: 2, text: 'Delivery processing.' },
       // {
       //   id: 2,
       //   text: 'Quality check done and prduct picked up from'
@@ -72,9 +72,8 @@ export default class OrderTrackCardComponent extends React.Component {
 
     return (
       <Card className="boxShadowTheme borderRadius9">
-        <h4>
-          <strong>Status</strong>
-        </h4>
+        <h3>Status</h3>
+        <hr />
         <br />
 
         <Steps

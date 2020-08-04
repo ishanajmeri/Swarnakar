@@ -13,25 +13,27 @@ const OrdersFilterView = ({
   t,
 }) => (
   <Form layout="inline">
-    <FormItem label={t('orders.list.item.filter')}>
+    <FormItem label="Username">
       <DebounceInput
         minLength={2}
         debounceTimeout={300}
-        placeholder={t('orders.list.item.search')}
+        placeholder="Username"
         element={Input}
-        value={searchText}
-        onChange={e => onSearchTextChange(e.target.value)}
+        value={username}
+        onChange={e => onUsernameChange(e.target.value)}
       />
     </FormItem>
     &nbsp;
-    <FormItem label={t('orders.list.item.state.label')}>
+    <FormItem label="State">
       <Select name="state" defaultValue={state} style={{ width: '100px' }} onChange={e => onStateChange(e)}>
         <Option key={1} value="">
-          {t('orders.list.item.state.all')}
+          {/* {t('orders.list.item.state.all')} */}
+          All
         </Option>
         {Object.values(STATES).map((item, i) => (
           <Option key={i + 2} value={item}>
-            {t(`orders.list.item.state.${item}`)}
+            {/* {t(`orders.list.item.state.${item}`)} */}
+            {item}
           </Option>
         ))}
         {/* <Option key={2} value="Delivered">
@@ -44,17 +46,6 @@ const OrdersFilterView = ({
           {t('orders.list.item.state.cancelled')}
         </Option> */}
       </Select>
-    </FormItem>
-    &nbsp;
-    <FormItem label={t('orders.list.item.filter')}>
-      <DebounceInput
-        minLength={2}
-        debounceTimeout={300}
-        placeholder={t('orders.list.item.search')}
-        element={Input}
-        value={username}
-        onChange={e => onUsernameChange(e.target.value)}
-      />
     </FormItem>
   </Form>
 );

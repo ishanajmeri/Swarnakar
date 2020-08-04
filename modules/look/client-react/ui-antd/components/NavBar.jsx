@@ -1,17 +1,17 @@
-import React from "react";
-import PropTypes from "prop-types";
-import { withRouter, NavLink } from "react-router-dom";
-import { Drawer, Menu, Icon, Row, Col, Layout, Input, Divider } from "antd";
-import UserAvatar from "@gqlapp/user-client-react/containers/UserAvatar";
-import { Parallax } from "rc-scroll-anim";
-import MenuItem from "./MenuItem";
-import LoggedIn from "../auth/LoggedIn";
-import DropDown from "./Dropdown";
-import NavItemCart from "@gqlapp/order-client-react/containers/NavItemWithUser";
-import AccountDrawer from "./navbar-components/AccountDrawer";
-import GemsDrawer from "./navbar-components/GemsDrawer";
-import CartDrawer from "./navbar-components/CartDrawer";
-import SearchDrawer from "./navbar-components/SearchDrawer";
+import React from 'react';
+import PropTypes from 'prop-types';
+import { withRouter, NavLink } from 'react-router-dom';
+import { Drawer, Menu, Icon, Row, Col, Layout, Input, Divider } from 'antd';
+import UserAvatar from '@gqlapp/user-client-react/containers/UserAvatar';
+import { Parallax } from 'rc-scroll-anim';
+import MenuItem from './MenuItem';
+import LoggedIn from '../auth/LoggedIn';
+import DropDown from './Dropdown';
+import NavItemCart from '@gqlapp/order-client-react/containers/NavItemWithUser';
+import AccountDrawer from './navbar-components/AccountDrawer';
+import GemsDrawer from './navbar-components/GemsDrawer';
+import CartDrawer from './navbar-components/CartDrawer';
+import SearchDrawer from './navbar-components/SearchDrawer';
 import CategoriesNavbarItem from '@gqlapp/category-client-react/containers/CategoriesNavbarItem.web';
 const { SubMenu } = Menu;
 const { Search } = Input;
@@ -20,19 +20,19 @@ const ref = { modules: null };
 
 const { Header } = Layout;
 
-export const onAppCreate = async (modules) => (ref.modules = modules);
+export const onAppCreate = async modules => (ref.modules = modules);
 
 const dataStones = [
   {
-    label: "GEMSTONES",
+    label: 'GEMSTONES',
     items: [
       {
-        key: "Alexandrite",
-        text: "ALEXANDRITE",
+        key: 'Alexandrite',
+        text: 'ALEXANDRITE',
       },
       {
-        key: "Alexandrite",
-        text: "ALEXANDRITE",
+        key: 'Alexandrite',
+        text: 'ALEXANDRITE',
       },
     ],
   },
@@ -42,11 +42,11 @@ class NavBar extends React.Component {
   constructor(props) {
     super(props);
     this.state = {
-      current: "/",
+      current: '/',
     };
   }
 
-  handleClick = (e) => {
+  handleClick = e => {
     this.setState({
       current: e.key,
     });
@@ -71,27 +71,24 @@ class NavBar extends React.Component {
         location="page-layout"
         className="navbar-parallex"
         animation={{
-          y: "-88px",
-          boxShadow: "0  1px 6px 0 rgba(32, 33, 36, 0.28)",
+          y: '-88px',
+          boxShadow: '0  1px 6px 0 rgba(32, 33, 36, 0.28)',
           playScale: [1, 1.3],
         }}
-        style={{ transform: "translateY(0px)", boxShadow: "0" }}
+        style={{ transform: 'translateY(0px)', boxShadow: '0' }}
       >
         <Header className="no-print">
           <Row className="navbar-wrapper">
             <Col span={24}>
               <div align="right" className="navbar-contact-menu">
-                <Row style={{ lineHeight: "70px" }}>
+                <Row style={{ lineHeight: '70px' }}>
                   <Col xs={1} md={2} lg={0} align="left"></Col>
                   <Col xs={5} md={4} lg={8} align="left">
-                    <div style={{ position: "relative" }}>
-                      <DropDown
-                        content={<>&#8377;{` INR${" "}`}</>}
-                        style={{ position: "absolute", top: 0, left: 0 }}
-                      >
+                    <div style={{ position: 'relative' }}>
+                      <DropDown content={<>&#8377;{` INR${' '}`}</>} style={{ position: 'absolute', top: 0, left: 0 }}>
                         <Menu
-                          // onClick={this.handleClick}
-                          // selectedKeys={[this.props.location.pathname]}
+                        // onClick={this.handleClick}
+                        // selectedKeys={[this.props.location.pathname]}
                         >
                           <MenuItem key="rupee">&#8377; INR</MenuItem>
                           <MenuItem key="doller">$ USD</MenuItem>
@@ -102,11 +99,11 @@ class NavBar extends React.Component {
                   </Col>
                   <Col xs={12} md={12} lg={8} align="center">
                     <NavLink to="/">
-                      <div style={{ height: "75" }} className="navbar-logo-img">
+                      <div style={{ height: '75' }} className="navbar-logo-img">
                         <img
                           height="65px"
                           src={
-                            "https://res.cloudinary.com/www-lenshood-in/image/upload/v1580224348/nodejs-starterkit/untitled_5.svg"
+                            'https://res.cloudinary.com/www-lenshood-in/image/upload/v1580224348/nodejs-starterkit/untitled_5.svg'
                           }
                           alt="Mountain"
                         />
@@ -114,26 +111,23 @@ class NavBar extends React.Component {
                     </NavLink>
                   </Col>
                   <Col xs={0} md={0} lg={8} align="left">
-                    <Col
-                      span={24}
-                      style={{ lineHeight: "40px", paddingTop: "5px" }}
-                    >
+                    <Col span={24} style={{ lineHeight: '40px', paddingTop: '5px' }}>
                       <Search
                         className="navbar-search"
                         placeholder="input search text"
-                        onSearch={(value) => console.log(value)}
-                        style={{ width: "100%", borderRadius: "40px" }}
+                        onSearch={value => console.log(value)}
+                        style={{ width: '100%', borderRadius: '40px' }}
                       />
                     </Col>
-                    <Col span={24} style={{ lineHeight: "25px" }}>
+                    <Col span={24} style={{ lineHeight: '25px' }}>
                       <Menu
                         onClick={this.handleClick}
                         selectedKeys={[this.props.location.pathname]}
                         mode="horizontal"
-                        overflowedIndicator={"See More"}
+                        overflowedIndicator={'See More'}
                         style={{
-                          lineHeight: "25px",
-                          background: "#f7f7f7",
+                          lineHeight: '25px',
+                          background: '#f7f7f7',
                         }}
                       >
                         {__DEV__ && (
@@ -150,16 +144,14 @@ class NavBar extends React.Component {
 
                         <LoggedIn role="admin">
                           <MenuItem key="admin">
-                            <DropDown type="safety-certificate">
-                              {ref.modules.navItemsAdmin}
-                            </DropDown>
+                            <DropDown type="safety-certificate">{ref.modules.navItemsAdmin}</DropDown>
                           </MenuItem>
                         </LoggedIn>
                         <LoggedIn role="admin">
                           <Divider type="vertical" />
                         </LoggedIn>
                         <SubMenu
-                          key='account-menu'
+                          key="account-menu"
                           title={
                             <>
                               <Icon type="user" /> Account
@@ -170,7 +162,11 @@ class NavBar extends React.Component {
                         </SubMenu>
                         <Divider type="vertical" />
                         {/* <MenuItem key="account">Account</MenuItem> */}
-                        <MenuItem key="/daily-deal"><NavLink to='/daily-deal'><Icon type="schedule" />{' '} Daily deal</NavLink></MenuItem>
+                        <MenuItem key="/daily-deal">
+                          <NavLink to="/daily-deal">
+                            <Icon type="schedule" /> Daily deal
+                          </NavLink>
+                        </MenuItem>
                         <Divider type="vertical" />
                         {ref.modules.navItemsRight}
 
@@ -196,56 +192,34 @@ class NavBar extends React.Component {
                   </NavLink>
                 </Col> */}
                 <Col xs={0} md={0} lg={2} align="left">
-                  <Parallax
-                    location="page-layout"
-                    animation={{ opacity: 1, playScale: [1, 1.3] }}
-                    style={{ opacity: 0 }}
-                  >
+                  <Parallax location="page-layout" animation={{ opacity: 1, playScale: [1, 1.3] }} style={{ opacity: 0 }}>
                     <NavLink to="/" className="nav-link">
                       <img
                         height="35px"
                         src={
-                          "https://res.cloudinary.com/www-lenshood-in/image/upload/v1580224348/nodejs-starterkit/untitled_5.svg"
+                          'https://res.cloudinary.com/www-lenshood-in/image/upload/v1580224348/nodejs-starterkit/untitled_5.svg'
                         }
                         // className="navbar-logo-img"
-                        style={{ marginTop: "-25px" }}
+                        style={{ marginTop: '-25px' }}
                         alt="Mountain"
                       />
                     </NavLink>
                   </Parallax>
                 </Col>
-                 <Col xs={0} md={0} lg={18} align="center">
-                  <CategoriesNavbarItem  mobile={false}/>
+                <Col xs={0} md={0} lg={18} align="center">
+                  <CategoriesNavbarItem mobile={false} />
                 </Col>
-                <Col
-                  xs={6}
-                  md={6}
-                  lg={0}
-                  align="center"
-                  style={{ lineHeight: "40px" }}
-                >
+                <Col xs={6} md={6} lg={0} align="center" style={{ lineHeight: '40px' }}>
                   <GemsDrawer />
                 </Col>
-                <Col
-                  xs={6}
-                  md={6}
-                  lg={0}
-                  align="center"
-                  style={{ lineHeight: "40px" }}
-                >
+                <Col xs={6} md={6} lg={0} align="center" style={{ lineHeight: '40px' }}>
                   <SearchDrawer />
                 </Col>
-                <Col xs={6} md={6} lg={0} style={{ lineHeight: "40px" }}>
+                <Col xs={6} md={6} lg={0} style={{ lineHeight: '40px' }}>
                   <CartDrawer />
                 </Col>
-                <Col
-                  xs={0}
-                  md={0}
-                  lg={4}
-                  align="right"
-                  style={{ lineHeight: "40px", overflow: "hidden" }}
-                >
-                  <span style={{ paddingRight: "10px" }}>
+                <Col xs={0} md={0} lg={4} align="right" style={{ lineHeight: '40px', overflow: 'hidden' }}>
+                  <span style={{ paddingRight: '10px' }}>
                     <a href="/">
                       <img
                         src="https://res.cloudinary.com/dpvrqxttb/image/upload/v1594545516/nodejs-starterkit/izczhjnnfnkjvxnzphwl.svg"
@@ -258,33 +232,30 @@ class NavBar extends React.Component {
                   <DropDown
                     id="navbar-cart-dropdown"
                     placement="bottomRight"
-                    style={{ width: "400px" }}
+                    style={{ width: '400px' }}
                     noMenu={true}
-                    trigger={["hover"]}
+                    trigger={['hover']}
                     content={
                       <>
-                        <Icon
-                          type="shopping-cart"
-                          style={{ marginRight: "5px" }}
-                        />
-                        {"Cart "}
+                        <Icon type="shopping-cart" style={{ marginRight: '5px' }} />
+                        {'Cart '}
                       </>
                     }
                   >
                     <NavItemCart />
                   </DropDown>
                 </Col>
-                <Col xs={6} md={6} lg={0} style={{ lineHeight: "40px" }}>
+                <Col xs={6} md={6} lg={0} style={{ lineHeight: '40px' }}>
                   <AccountDrawer
                     childrenItems={
                       <Menu
                         mode="inline"
                         selectedKeys={[this.props.location.pathname]}
                         theme="light"
-                        style={{ lineHeight: "50px" }}
+                        style={{ lineHeight: '50px' }}
                       >
                         <LoggedIn>
-                          <div style={{ height: "100px" }} align="center">
+                          <div style={{ height: '100px' }} align="center">
                             <UserAvatar shape="square" size={100} />
                           </div>
                         </LoggedIn>
@@ -294,7 +265,7 @@ class NavBar extends React.Component {
                         {__DEV__ && (
                           <SubMenu
                             key="test"
-                            style={{ color: "black !important" }}
+                            style={{ color: 'black !important' }}
                             title={
                               <MenuItem>
                                 <Icon type="deployment-unit" /> Dev
@@ -327,7 +298,7 @@ class NavBar extends React.Component {
               </Row>
             </Col>
           </Row>
-        </Header>{" "}
+        </Header>{' '}
       </Parallax>
     );
   }

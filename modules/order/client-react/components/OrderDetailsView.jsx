@@ -1,7 +1,7 @@
 import React from 'react';
 import { PageLayout } from '@gqlapp/look-client-react';
 // import { TranslateFunction } from "@gqlapp/i18n-client-react";
-import { Row, Col, message } from 'antd';
+import { Row, Col, Divider, Card } from 'antd';
 
 import AddressView from '@gqlapp/addresses-client-react/components/AddressView';
 
@@ -15,6 +15,14 @@ const OrderDetailsView = props => {
     <PageLayout>
       <div className="checkoutDiv">
         <Row gutter={24}>
+          <Col span={24}>
+            <Row type="flex" justify="center">
+              {order && <h2>Order id - {order.id}</h2>}
+            </Row>
+          </Col>
+          {/* <Col lg={{ span: 24, offset: 0 }} xs={{ span: 24, offset: 0 }} align="center">
+            <CheckoutStepsComponent step={3} />
+          </Col> */}
           <Col lg={{ span: 22, offset: 1 }} md={{ span: 22, offset: 1 }} xs={{ span: 24, offset: 0 }}>
             <Row gutter={24}>
               <Col lg={{ span: 10, offset: 0 }} xs={{ span: 24, offset: 0 }} className="margin20">
@@ -24,10 +32,18 @@ const OrderDetailsView = props => {
                       <OrderTrackCardComponent
                         orderStatus={props.order.state}
                         // status={state.status}
-                        // completed={state.completed}
+                        completed={3}
                       />
-                      <Col lg={{ span: 12, offset: 0 }} sm={{ span: 24, offset: 0 }} xs={{ span: 24, offset: 0 }}>
-                        <AddressView addresses={props.order.address} addressId={props.order.address.id} />
+                      <Divider />
+                      <Col lg={{ span: 24, offset: 0 }} sm={{ span: 24, offset: 0 }} xs={{ span: 24, offset: 0 }}>
+                        {/* <div style={{ marginTop: "200px" }} /> */}
+                        <Card className="boxShadowTheme borderRadius9">
+                          <h4>The order will be delivered to the address below:</h4>
+                          <hr />
+                          <Row type="flex" justify="center" align="middle">
+                            <AddressView addresses={props.order.address} addressId={props.order.address.id} />
+                          </Row>
+                        </Card>
                       </Col>
                     </>
                   )}
@@ -38,7 +54,7 @@ const OrderDetailsView = props => {
                   <CheckoutCardComponent
                     onSubmit={props.onSubmit}
                     getCart={props.order}
-                    // product={state.product}
+                    product={3}
                     showBtn={false}
                     paid={true}
                     buttonText={'View All Orders'}

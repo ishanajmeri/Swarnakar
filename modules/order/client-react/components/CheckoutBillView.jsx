@@ -1,5 +1,5 @@
 import React from 'react';
-import { Row, Col } from 'antd';
+import { Row, Col, Card, Spin } from 'antd';
 import Helmet from 'react-helmet';
 import PropTypes from 'prop-types';
 import { FieldArray, withFormik } from 'formik';
@@ -45,7 +45,7 @@ class CheckoutBillView extends React.Component {
 
   render() {
     // const addresses = this.getAddresses();
-    const { t, values, onSelect, order, deleteAddress } = this.props;
+    const { t, values, onSelect, order, deleteAddress, loading } = this.props;
     // const {
     //   addresses,
     // : address
@@ -58,46 +58,56 @@ class CheckoutBillView extends React.Component {
         {renderMetaData()}
         {console.log('props', this.props)}
         <div className="checkoutDiv">
-          <Row style={{ alignContent: 'center' }}>
+          <Row type="flex" style={{ alignContent: 'center' }} gutter={24}>
             <Col lg={{ span: 24, offset: 0 }} xs={{ span: 24, offset: 0 }} align="center">
               <CheckoutStepsComponent step={1} />
             </Col>
-            <Col span={24}>
-              <h3 className="billingAddress">Billing Address</h3>
-              <br />
-            </Col>
-            <Col lg={{ span: 12, offset: 0 }} xs={{ span: 24, offset: 0 }}>
-              {this.props.addresses && (
-                <FieldArray
-                  name="addresses"
-                  render={arrayHelpers => (
-                    <RenderAddress
-                      name="addresses"
-                      addresses={values.addresses}
-                      arrayHelpers={arrayHelpers}
-                      label="addresses"
-                      t={t}
-                      handleDeleteAddress={deleteAddress}
-                      onSubmit={this.props.addOrEditAddresses}
-                      isSelectable={true}
-                      onSelect={onSelect}
+            {!loading ? (
+              <>
+                <Col lg={{ span: 12, offset: 0 }} xs={{ span: 24, offset: 0 }}>
+                  {this.props.addresses && (
+                    <Card style={{ height: '100%' }}>
+                      <h3 className="billingAddress">Shipping Address</h3>
+                      <hr />
+                      <h4>Select the address you want the order to be delivered at:</h4>
+                      <FieldArray
+                        name="addresses"
+                        render={arrayHelpers => (
+                          <RenderAddress
+                            name="addresses"
+                            addresses={values.addresses}
+                            arrayHelpers={arrayHelpers}
+                            label="addresses"
+                            t={t}
+                            handleDeleteAddress={deleteAddress}
+                            onSubmit={this.props.addOrEditAddresses}
+                            isSelectable={true}
+                            onSelect={onSelect}
+                          />
+                        )}
+                      />
+                    </Card>
+                  )}
+                </Col>
+                <Col lg={{ span: 12, offset: 0 }} xs={{ span: 24, offset: 0 }}>
+                  {getCart && (
+                    <EventCardComponent
+                      onSubmit={() => {
+                        this.props.onSubmit();
+                      }}
+                      getCart={getCart}
+                      showBtn={true}
+                      paid={false}
+                      buttonText={'Continue'}
                     />
                   )}
-                />
-              )}
-            </Col>
-            <Col lg={{ span: 12, offset: 0 }} xs={{ span: 24, offset: 0 }}>
-              <EventCardComponent
-                onSubmit={() => {
-                  console.log('Working!');
-                  this.props.onSubmit();
-                }}
-                getCart={getCart}
-                showBtn={true}
-                paid={false}
-                buttonText={'Continue'}
-              />
-            </Col>
+                </Col>
+              </>
+            ) : (
+              <div align="center">
+                <Spin />
+              </div>
+            )}
           </Row>
         </div>
         <div />
