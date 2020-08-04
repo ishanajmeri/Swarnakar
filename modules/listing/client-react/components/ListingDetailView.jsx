@@ -69,7 +69,6 @@ class ListingDetailView extends Component {
     const {
       listing,
       loading,
-      user,
       history,
       navigation,
       currentUser,
@@ -81,11 +80,12 @@ class ListingDetailView extends Component {
       listing.listingImages &&
       listing.listingImages.length !== 0 &&
       listing.listingImages;
+    const user = listing && listing.user;      
     const getName = () => {
       const firstName =
-        user && user.user && user.user.profile && user.user.profile.firstName;
+        user && user.profile && user.profile.firstName;
       const lastName =
-        user && user.user && user.user.profile && user.user.profile.lastName;
+        user && user && user.profile && user.profile.lastName;
       if (firstName && lastName) {
         return `${firstName} ${lastName}`;
       } else if (firstName && !lastName) {
@@ -124,7 +124,7 @@ class ListingDetailView extends Component {
           <Spin />
         ) : (
           listing &&
-          user && (
+          (
             <>
               <Row gutter={24}>
                 <Breadcrumb

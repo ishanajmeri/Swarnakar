@@ -12,6 +12,17 @@ fragment ListingInfo on Listing {
   createdAt
   updatedAt
   isActive
+  user{
+    id
+    username
+    role
+    isActive
+    profile{
+      firstName
+      lastName
+      fullName
+    }
+  }
   listingImages {
     id
     imageUrl

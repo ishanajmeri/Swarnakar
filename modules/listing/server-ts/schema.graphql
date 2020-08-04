@@ -7,6 +7,7 @@ type Listing {
   isActive: Boolean
   sku: String
   inventoryCount: Int
+  user: User
   isFeatured: Boolean
   isNew: Boolean
   isDailyDeal: Boolean

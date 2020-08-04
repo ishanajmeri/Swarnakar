@@ -1,11 +1,38 @@
 // Helpers
 import { camelizeKeys, decamelizeKeys, decamelize } from 'humps';
 import { has } from 'lodash';
+import { Model, raw } from "objection";
+
 import bcrypt from 'bcryptjs';
 import { knex, returnId } from '@gqlapp/database-server-ts';
+import ListingDAO from '@gqlapp/listing-server-ts';
 
 // Actual query fetching and transformation in DB
-class User {
+
+Model.knex(knex);
+
+export  class User extends Model {
+
+  static get relationMappings() {
+    return {
+      listings: {
+        relation: Model.HasManyRelation,
+        modelClass: ListingDAO,
+        join: {
+          from: 'user.id',
+          to: 'listing.user_id'
+        }
+      },
+    }
+  }
+
+  static get tableName() {
+    return "user";
+  }
+
+  static get idColumn() {
+    return "id";
+  }
   async getUsers(orderBy, filter) {
     const queryBuilder = knex
       .select(

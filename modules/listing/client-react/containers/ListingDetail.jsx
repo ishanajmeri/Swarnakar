@@ -52,18 +52,18 @@ export default compose(
   withCurrentUser,
   withListing,
   withToogleListingBookmark,
-  graphql(USER_QUERY, {
-    options: props => {
-      let id = 0;
-      id = props.listing ? props.listing.userId : id;
-      return {
-        variables: { id: id }
-      };
-    },
-    props({ data: { loading, error, user } }) {
-      if (error) throw new Error(error);
-      return { loading, user };
-    }
-  }),
+  // graphql(USER_QUERY, {
+  //   options: props => {
+  //     let id = 0;
+  //     id = props.listing ? props.listing.userId : id;
+  //     return {
+  //       variables: { id: id }
+  //     };
+  //   },
+  //   props({ data: { loading, error, user } }) {
+  //     if (error) throw new Error(error);
+  //     return { loading, user };
+  //   }
+  // }),
   // withListingBookmarkStatus,
 )(ListingDetail);
