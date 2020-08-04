@@ -7,6 +7,7 @@ import { compose } from "@gqlapp/core-common";
 
 import BookmarkComponent from "./BookmarkComponent";
 import { withToogleListingBookmark } from "../containers/ListingOperations";
+import { IfLoggedIn} from '@gqlapp/user-client-react/containers/Auth';
 
 const { Meta } = Card;
 const { Title, Text } = Typography;
@@ -31,6 +32,7 @@ class RelatedCardComponent extends Component {
       throw Error(e);
     }
   };
+
 
   render() {
     // To Do: check if it is not present then set as default value
@@ -57,7 +59,7 @@ class RelatedCardComponent extends Component {
 
     return (
       <div style={componentStyle} className="listing-card-component-wrapper">
-        {currentUser && (
+        <IfLoggedIn>
           <BookmarkComponent
             handleBookmark={() =>
               this.bookmarkListing(listing.id, currentUser.id)
@@ -65,7 +67,7 @@ class RelatedCardComponent extends Component {
             listing={listing}
             currentUser={currentUser}
           />
-        )}
+        </IfLoggedIn>
         {listing_is_new && <NewLabel />}
         <Card
           style={{ width: "100%" }}
