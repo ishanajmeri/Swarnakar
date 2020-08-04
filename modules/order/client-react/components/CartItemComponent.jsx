@@ -1,11 +1,24 @@
-import React, { Component } from 'react';
-import { Icon, Button, Row, Col, Card, Rate, Avatar, Divider, Modal, Popconfirm, message, Tooltip } from 'antd';
-import { Link } from 'react-router-dom';
-import styled from 'styled-components';
-import moment from 'moment';
-import { PropTypes } from 'prop-types';
+import React, { Component } from "react";
+import {
+  Icon,
+  Button,
+  Row,
+  Col,
+  Card,
+  Rate,
+  Avatar,
+  Divider,
+  Modal,
+  Popconfirm,
+  message,
+  Tooltip,
+} from "antd";
+import { Link } from "react-router-dom";
+import styled from "styled-components";
+import moment from "moment";
+import { PropTypes } from "prop-types";
 
-import AddToCartForm from './AddToCartForm';
+import AddToCartForm from "./AddToCartForm";
 
 // const OrderCard = styled(Card)`
 //   margin: 0px 0px 15px 0px !important;
@@ -74,11 +87,15 @@ const BorderListzero = styled(Button)`
   padding-left: 10px !important;
 `;
 
+const Position = styled.h4`
+  position: absolute;
+  bottom: ${(props) => props.bottom && props.bottom};
+`;
+
 const Ribbon = styled.div`
-  width: ${props => (props.width ? props.width : '150px')};
-  top: ${props => props.top && props.top};
-  bottom: ${props => props.bottom && props.bottom};
-  background: ${props => (props.color ? props.color : 'rgb(123, 159, 199)')};
+  width: ${(props) => (props.width ? props.width : "150px")};
+  bottom: ${(props) => props.bottom && props.bottom};
+  background: ${(props) => (props.color ? props.color : "rgb(123, 159, 199)")};
 
   position: absolute;
   right: 0;
@@ -108,7 +125,7 @@ class CartItemComponent extends Component {
   };
 
   cancel = () => {
-    message.error('Click on No');
+    message.error("Click on No");
   };
 
   // disabledDate(current) {
@@ -124,7 +141,7 @@ class CartItemComponent extends Component {
 
   render() {
     const { item, edit, onSubmit } = this.props;
-    console.log('cart item', this.props);
+    console.log("cart item", this.props);
     var coverGrid = {
       xs: { span: 24 },
       md: { span: 9 },
@@ -145,41 +162,56 @@ class CartItemComponent extends Component {
     }
 
     return (
-      <Col span={24}>
-        <Ribbon top="90px" width="120px" color="#df0303">
+      <Col span={24} style={{ paddingRight: "10px" }}>
+        <Ribbon bottom="110px" width="120px" color="#df0303">
           {item.quantity}
         </Ribbon>
         <Ribbon bottom="30px">&#8377; {` ${item.cost * item.quantity}`}</Ribbon>
 
         <Card
-          type={this.props.inner && 'inner'}
+          type={this.props.inner && "inner"}
           style={
-            (this.props.componentStyle && this.props.componentStyle) || { boxShadow: '0px 1px 24px rgba(0, 0, 0, 0.12)' }
+            (this.props.componentStyle && this.props.componentStyle) || {
+              boxShadow: "0px 1px 24px rgba(0, 0, 0, 0.12)",
+              maxHeight: "250px",
+            }
           }
           // className="order-cart-item"
           bodyStyle={{
-            padding: '0px',
+            padding: "0px",
           }}
         >
           <Row>
-            <Col {...coverGrid} align="center" style={{ maxHeight: '250px', overflow: 'hidden' }}>
+            <Col
+              {...coverGrid}
+              align="center"
+              style={{ maxHeight: "250px", overflow: "hidden" }}
+            >
               <img alt="" src={item.thumbnail} width="100%" />
             </Col>
             <Col {...infoGrid}>
               <Card
-                style={{ height: '250px', borderWidth: '0px' }}
+                style={{ height: "250px", borderWidth: "0px" }}
                 title={<h3>{item.title}</h3>}
+                // bodyStyle={{
+                //   padding: "40px 20px 20px 20px",
+                // }}
                 extra={
                   <Row type="flex" justify="space-around" align="middle">
                     {edit && (
                       <Col span={12}>
-                        <Icon type="edit" onClick={() => this.setState({ visible: true })} />
+                        <Icon
+                          type="edit"
+                          onClick={() => this.setState({ visible: true })}
+                        />
 
                         <AddToCartForm
                           onSubmit={onSubmit}
                           details={item}
                           visible={this.state.visible}
-                          handleVisible={() => this.setState({ visible: false })}
+                          handleVisible={() =>
+                            this.setState({ visible: false })
+                          }
                         />
                       </Col>
                     )}
@@ -201,19 +233,20 @@ class CartItemComponent extends Component {
                   </Row>
                 }
               >
-                <h4>
-                  <span>Quatity: </span> <strong>{item.quantity}</strong>
-                </h4>
                 <br />
-                <Col span={12}>
-                  <Row type="flex" justify="start">
-                    <h4>
-                      <strong>
-                        <span>Amount</span> &#8377; {`${item.cost} X ${item.quantity}`}
-                      </strong>
-                    </h4>
-                  </Row>
-                </Col>
+                <h3>
+                  <Position bottom="110px">
+                    <span>Quatity: </span>
+                  </Position>
+                </h3>
+                <br />
+                <br />
+                <Position bottom="30px">
+                  <strong>
+                    <span>Amount</span> &#8377;{" "}
+                    {`${item.cost} X ${item.quantity}`}
+                  </strong>
+                </Position>
               </Card>
             </Col>
           </Row>

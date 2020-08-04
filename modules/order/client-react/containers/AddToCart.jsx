@@ -32,7 +32,7 @@ class AddToCart extends React.Component {
     const obj = {
       consumerId: 1,
       orderDetail: {
-        cost: listing.cost,
+        cost: parseInt(listing.listingCost.cost),
         title: listing.title,
         quantity: values.quantity,
         // date:values.date,
