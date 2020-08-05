@@ -8,6 +8,7 @@ import { PageLayout } from '@gqlapp/look-client-react';
 
 // import { Row, Col, Divider } from 'antd';
 import SuggestedCardListComponent from './SuggestedCardListComponent';
+import ListingsFilter from '../containers/ListingsFilter';
 import settings from '../../../../settings';
 
 // const { itemsNumber, type } = settings.pagination.web;
@@ -24,6 +25,7 @@ const ListingCatalogueView = props => {
         <strong>{pageTitle}</strong>
       </h2>
       <Divider style={{ margin: '5px 0px 10px' }} />
+      {!props.loading && (<ListingsFilter {...props} />)}
       <SuggestedCardListComponent {...props} />
     </div>
   );

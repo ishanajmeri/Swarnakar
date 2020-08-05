@@ -27,7 +27,6 @@ if ("serviceWorker" in navigator) {
     // Stash the event so it can be triggered later.
     window.deferredPrompt = event;
     // Remove the 'hidden' class from the install button container
-    console.log()
     document.getElementById("install-button").style.display = 'block';
 
     // document.getElementById("myBtn").addEventListener("click", function() {

@@ -12,6 +12,7 @@ import AccountDrawer from "./navbar-components/AccountDrawer";
 import GemsDrawer from "./navbar-components/GemsDrawer";
 import CartDrawer from "./navbar-components/CartDrawer";
 import SearchDrawer from "./navbar-components/SearchDrawer";
+import SearchComponent from '@gqlapp/listing-client-react/containers/SearchComponent';
 import CategoriesNavbarItem from '@gqlapp/category-client-react/containers/CategoriesNavbarItem.web';
 const { SubMenu } = Menu;
 const { Search } = Input;
@@ -119,12 +120,7 @@ class NavBar extends React.Component {
                       span={24}
                       style={{ lineHeight: "40px", paddingTop: "5px" }}
                     >
-                      <Search
-                        className="navbar-search"
-                        placeholder="input search text"
-                        onSearch={(value) => console.log(value)}
-                        style={{ width: "100%", borderRadius: "40px" }}
-                      />
+                      <SearchComponent history={history}/>
                     </Col>
                     <Col span={24} style={{ lineHeight: "25px" }}>
                       <Menu
@@ -234,7 +230,7 @@ class NavBar extends React.Component {
                   align="center"
                   style={{ lineHeight: "40px" }}
                 >
-                  <SearchDrawer />
+                  <SearchDrawer history={history} />
                 </Col>
                 <Col xs={6} md={6} lg={0} style={{ lineHeight: "40px" }}>
                   <CartDrawer />
