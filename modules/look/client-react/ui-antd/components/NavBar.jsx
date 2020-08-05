@@ -14,6 +14,7 @@ import CartDrawer from "./navbar-components/CartDrawer";
 import SearchDrawer from "./navbar-components/SearchDrawer";
 import SearchComponent from '@gqlapp/listing-client-react/containers/SearchComponent';
 import CategoriesNavbarItem from '@gqlapp/category-client-react/containers/CategoriesNavbarItem.web';
+import CurrencyDropDown from '@gqlapp/currency-client-react/containers/CurrencyDropDown';
 const { SubMenu } = Menu;
 const { Search } = Input;
 
@@ -87,19 +88,7 @@ class NavBar extends React.Component {
                   <Col xs={1} md={2} lg={0} align="left"></Col>
                   <Col xs={5} md={4} lg={8} align="left">
                     <div style={{ position: "relative" }}>
-                      <DropDown
-                        content={<>&#8377;{` INR${" "}`}</>}
-                        style={{ position: "absolute", top: 0, left: 0 }}
-                      >
-                        <Menu
-                          // onClick={this.handleClick}
-                          // selectedKeys={[this.props.location.pathname]}
-                        >
-                          <MenuItem key="rupee">&#8377; INR</MenuItem>
-                          <MenuItem key="doller">$ USD</MenuItem>
-                          <MenuItem key="pound">&#163; POUND</MenuItem>
-                        </Menu>
-                      </DropDown>
+                      <CurrencyDropDown />
                     </div>
                   </Col>
                   <Col xs={12} md={12} lg={8} align="center">

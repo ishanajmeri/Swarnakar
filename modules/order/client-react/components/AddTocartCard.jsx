@@ -8,6 +8,7 @@ import { withFormik } from 'formik';
 import { FieldAdapter as Field } from '@gqlapp/forms-client-react';
 import { required, validate } from '@gqlapp/validation-common-react';
 import { RenderField } from '@gqlapp/look-client-react';
+import CurrencyDisplay from "@gqlapp/currency-client-react/containers/CurrencyDisplay";
 
 const ButtonGroup = Button.Group;
 
@@ -26,23 +27,50 @@ const AddToCartCard = ({ currentUser, values, handleSubmit, listing }) => {
   };
   console.log('values', values);
   const price = listing && listing.listingCost && listing.listingCost.cost;
+  const dailyDiscount =
+    listing && listing.listingCost && listing.listingCost.dailyDiscount;
+  const isDailyDeal = listing && listing.isDailyDeal;
+
   return (
     <>
-      <h1 style={{fontSize:'25px'}}>{listing && listing.title}</h1>
+      <h1 style={{ fontSize: '25px' }}>{listing && listing.title}</h1>
       <p>{`SKU: ${listing && listing.sku}`}</p>
-      <Divider style={{margin:'10px 5px'}} />
+      <Divider style={{ margin: '10px 5px' }} />
       <Row>
-        <Col span={12}>
+        <Col span={8}>
+          {isDailyDeal ? (
+            <>
 
-          <Statistic
-            title=""
-            value={price && price.toFixed(2)}
-            prefix={<>&#8377;</>}
-          />
+              <CurrencyDisplay
+                style={{ display: "inline" }}
+                input={(price - (price * (dailyDiscount / 100))).toFixed(
+                  2
+                )}
+              />
+
+              <CurrencyDisplay input={price.toFixed(2)} valueStyle={{ textDecoration: "line-through" }} />
+
+            </>
+          ) : (
+              <CurrencyDisplay input={price.toFixed(2)} />
+            )}
         </Col>
-        <Col span={12} align='right'>
-          <p style={{fontSize:'16px', marginTop:'5px'}}>
-          {`Stock Availability-> ${listing && listing.inventoryCount > 0 ? "Yes" : "No"}`}
+        {isDailyDeal && (
+          <Col align="center" span={8} >
+            <Statistic
+              title=""
+              precision={2}
+              valueStyle={{ color: "#cf1322" }}
+              value={dailyDiscount && dailyDiscount.toFixed(2)}
+              suffix={"%"}
+              prefix={<Icon type="arrow-down" />}
+            />
+          </Col>
+        )}
+
+        <Col span={8} align='right'>
+          <p style={{ fontSize: '16px', marginTop: '5px' }}>
+            {`Stock Availability-> ${listing && listing.inventoryCount > 0 ? "Yes" : "No"}`}
           </p>
         </Col>
       </Row>

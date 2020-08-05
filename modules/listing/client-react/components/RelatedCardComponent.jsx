@@ -7,8 +7,8 @@ import { compose } from "@gqlapp/core-common";
 
 import BookmarkComponent from "./BookmarkComponent";
 import { withToogleListingBookmark } from "../containers/ListingOperations";
-import { IfLoggedIn} from '@gqlapp/user-client-react/containers/Auth';
-
+import { IfLoggedIn } from "@gqlapp/user-client-react/containers/Auth";
+import CurrencyDisplay from "@gqlapp/currency-client-react/containers/CurrencyDisplay";
 const { Meta } = Card;
 const { Title, Text } = Typography;
 
@@ -32,7 +32,6 @@ class RelatedCardComponent extends Component {
       throw Error(e);
     }
   };
-
 
   render() {
     // To Do: check if it is not present then set as default value
@@ -109,31 +108,20 @@ class RelatedCardComponent extends Component {
               </span>
             }
             description={
-              <Row style={{height:'70px'}}>
+              <Row style={{ height: "70px" }}>
                 <Col span={12}>
                   {isDailyDeal ? (
                     <>
-                      <Statistic
-                        title=""
-                        precision={2}
-                        value={((rent_per_day)*(dailyDiscount/100)).toFixed(2)}
-                        prefix={<>&#8377;</>}
-                        suffix={"/-"}
-                        style={{display:'inline'}}
+                      <CurrencyDisplay
+                        style={{ display: "inline" }}
+                        input={(rent_per_day - (rent_per_day * (dailyDiscount / 100))).toFixed(
+                          2
+                        )}
                       />
-                      <Divider type="vertical" />
-                      <Text delete>
-                        {`${rent_per_day &&  rent_per_day.toFixed(2)}/-`}
-                      </Text>
+                      <CurrencyDisplay input={rent_per_day.toFixed(2)} valueStyle={{textDecoration:"line-through"}}/>
                     </>
                   ) : (
-                    <Statistic
-                      title=""
-                      precision={2}
-                      value={rent_per_day}
-                      prefix={<>&#8377;</>}
-                      suffix={"/-"}
-                    />
+                    <CurrencyDisplay input={rent_per_day.toFixed(2)} />
                   )}
                 </Col>
                 {isDailyDeal && (
@@ -141,7 +129,7 @@ class RelatedCardComponent extends Component {
                     <Statistic
                       title=""
                       precision={2}
-                      valueStyle={{ color: '#cf1322' }}
+                      valueStyle={{ color: "#cf1322" }}
                       value={dailyDiscount && dailyDiscount.toFixed(2)}
                       suffix={"%"}
                       prefix={<Icon type="arrow-down" />}
