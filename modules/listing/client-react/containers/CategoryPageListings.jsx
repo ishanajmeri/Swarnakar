@@ -15,7 +15,15 @@ import {
 } from "./ListingOperations";
 
 const CategoryPageListings = (props) => {
-  const { updateQuery, subscribeToMore, categoryTitle, filter, onCategoryChange } = props;
+  const {
+    updateQuery,
+    subscribeToMore,
+    categoryTitle,
+    filter,
+    onCategoryChange,
+    loading,
+    loadingState,
+  } = props;
   const listingsUpdated = useListingsWithSubscription(subscribeToMore, filter);
   useEffect(() => {
     if (listingsUpdated) {
@@ -23,7 +31,8 @@ const CategoryPageListings = (props) => {
     }
   });
   onCategoryChange(categoryTitle);
-  return <CategoryPageListingsComponent {...props} />;
+  console.log('props', props);
+  return <>{!loading && !loadingState &&  <CategoryPageListingsComponent {...props} />}</>;
 };
 
 CategoryPageListings.propTypes = {

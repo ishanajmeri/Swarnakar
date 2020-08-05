@@ -36,6 +36,7 @@ class GemsDrawer extends React.Component {
 
   render() {
     const children = this.props.childrenItems;
+    const {history, location, match} = this.props; 
     return (
       <>
         <div onClick={this.showDrawer} className="navbar-drawer-logo">
@@ -48,7 +49,7 @@ class GemsDrawer extends React.Component {
           onClose={this.onClose}
           visible={this.state.visible}
         >
-          <CategoriesNavbarItem mobile={true} />
+          <CategoriesNavbarItem  location={location} match={match} history={history} mobile={true} />
         </Drawer>
       </>
     );

@@ -66,6 +66,7 @@ class NavBar extends React.Component {
 
   render() {
     const isMobile = this.props && this.props.isMobile;
+    const {history, location, match} = this.props;
     return (
       <Parallax
         location="page-layout"
@@ -215,7 +216,7 @@ class NavBar extends React.Component {
                   </Parallax>
                 </Col>
                  <Col xs={0} md={0} lg={18} align="center">
-                  <CategoriesNavbarItem  mobile={false}/>
+                  <CategoriesNavbarItem location={location} match={match} history={history}  mobile={false}/>
                 </Col>
                 <Col
                   xs={6}
@@ -224,7 +225,7 @@ class NavBar extends React.Component {
                   align="center"
                   style={{ lineHeight: "40px" }}
                 >
-                  <GemsDrawer />
+                  <GemsDrawer location={location} match={match} history={history} />
                 </Col>
                 <Col
                   xs={6}
