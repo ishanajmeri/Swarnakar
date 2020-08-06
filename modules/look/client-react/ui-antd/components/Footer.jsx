@@ -212,11 +212,11 @@ class Footer extends React.Component {
               <Row style={{ fontSize: "25px", color: "white" }}>
                 {" "}
                 <Col md={3} xs={6} >
-                  <a href="/" target="_blank">
+                  <a href="https://twitter.com/GemsPremium" target="_blank">
                     <Icon type="twitter" /> {"  "}
                   </a>
                 </Col>
-                <Col md={3} xs={6} >
+                {/* <Col md={3} xs={6} >
                   <a href="/" target="_blank">
                     <Icon type="linkedin" />
                   </a>
@@ -225,11 +225,17 @@ class Footer extends React.Component {
                   <a href="/" target="_blank">
                     {"  "} <Icon type="youtube" />
                   </a>
-                </Col>
+                </Col> */}
                 <Col md={3} xs={6} >
-                  <a href="/" target="_blank">
+                  <a href="https://www.facebook.com/GemsPremiumcom-110814334060833" target="_blank">
                     {"  "}
                     <Icon type="facebook" />
+                  </a>
+                </Col>
+                <Col md={3} xs={6} >
+                  <a href="https://www.instagram.com/gemspremium_/" target="_blank">
+                    {"  "}
+                    <Icon type="instagram" />
                   </a>
                 </Col>
               </Row>

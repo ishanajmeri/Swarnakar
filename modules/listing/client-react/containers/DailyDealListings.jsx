@@ -18,7 +18,7 @@ import {
 const ListingsCatalogue = (props) => {
   console.log("props", props);
   const pageTitle = "Daily Deals";
-  return <ListingCatalogueView pageTitle={pageTitle} {...props} />;
+  return <ListingCatalogueView Nofilters={true} pageTitle={pageTitle} {...props} />;
 };
 
 ListingsCatalogue.propTypes = {
@@ -29,6 +29,7 @@ ListingsCatalogue.propTypes = {
 
 export default compose(
   withCurrentUser,
+
   withDailyDealListings,
   translate("listing")
 )(ListingsCatalogue);

@@ -46,16 +46,12 @@ class PageLayout extends React.Component {
   }
 
   componentDidMount() {
-    // window && window.addEventListener('beforeinstallprompt', (e) => {
-    //   // Prevent the mini-infobar from appearing on mobile
-    //   e.preventDefault();
-    //   console.log('before install prompt', e);
-    //   // Stash the event so it can be triggered later.
-    //   deferredPrompt = e;
-    //   // Update UI notify the user they can install the PWA
-    //   showInstallPromotion();
-    // });
-    // 适配手机屏幕;
+    if (document) {
+      if (document.body) {
+        document.body.scrollTop = 0;
+        document.documentElement.scrollTop = 0;
+      }
+    }
     enquireScreen(b => {
       this.setState({ isMobile: !!b });
     });

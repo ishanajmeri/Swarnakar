@@ -17,7 +17,8 @@ import {
 import { withCategories } from "@gqlapp/category-client-react/containers/CategoryOperations";
 
 const ListingsCatalogue = (props) => {
-  const { updateQuery, subscribeToMore, filter, onSearchTextChange, location } = props;
+  const { updateQuery, subscribeToMore, filter, onSearchTextChange, location,      history
+  } = props;
   const listingsUpdated = useListingsWithSubscription(subscribeToMore, filter);
 
   useEffect(() => {
@@ -26,13 +27,34 @@ const ListingsCatalogue = (props) => {
     }
   });
 
+    const filterss  = {
+      searchText: "",
+      category: "",
+      lowerCost: 0,
+      upperCost: 0,
+      isActive: false,
+      weightCategory: "",
+      lowerWeight: 0,
+      upperWeight: 0,
+    };
+  props.onFiltersRemove(filterss);
   if(location && location.search && location.search !== ''){
     const searchT = location.search.substring(1);
     onSearchTextChange(searchT);
   }
   console.log("props catalogue listings", props);
   const pageTitle = "All Listings";
-  return <ListingCatalogueView pageTitle={pageTitle} {...props} />;
+
+
+  const onFiltersRemove = (filtersss) =>{
+    console.log('onFilters remove')
+    props.onFiltersRemove(filtersss);
+
+    history && history.replace('/listing_catalogue', {
+      search:''
+    })
+  }
+  return <ListingCatalogueView pageTitle={pageTitle} {...props} onFiltersRemove={onFiltersRemove} />;
 };
 
 ListingsCatalogue.propTypes = {

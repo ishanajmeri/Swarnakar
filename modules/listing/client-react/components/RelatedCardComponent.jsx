@@ -68,12 +68,13 @@ class RelatedCardComponent extends Component {
           />
         </IfLoggedIn>
         {listing_is_new && <NewLabel />}
-        <Card
-          style={{ width: "100%" }}
-          bodyStyle={{ margin: "0px" }}
-          hoverable
-          cover={
-            <Link className="listing-link" to={`/listing-detail/${listing_id}`}>
+        <Link className="listing-link" to={`/listing-detail/${listing_id}`}>
+          <Card
+            style={{ width: "100%" }}
+            bodyStyle={{ margin: "0px" }}
+            hoverable
+            cover={
+
               <div
                 style={{
                   overflow: "hidden",
@@ -90,61 +91,61 @@ class RelatedCardComponent extends Component {
                     height: "100%",
                   }}
                 />
-              </div>{" "}
-            </Link>
-          }
-        >
-          <Meta
-            title={
-              <span
-                style={{
-                  fontSize: "20px",
-                  overflow: "hidden",
-                  lineClamp: 1,
-                  display: "box",
-                }}
-              >
-                {listing && listing.title}
-              </span>
+              </div>
+
             }
-            description={
-              <Row style={{ height: "70px" }}>
-                <Col span={12}>
-                  {isDailyDeal ? (
-                    <>
-                      <CurrencyDisplay
-                        style={{ display: "inline" }}
-                        input={(rent_per_day - (rent_per_day * (dailyDiscount / 100))).toFixed(
-                          2
-                        )}
-                      />
-                      <CurrencyDisplay input={rent_per_day.toFixed(2)} valueStyle={{textDecoration:"line-through"}}/>
-                    </>
-                  ) : (
-                    <CurrencyDisplay input={rent_per_day.toFixed(2)} />
-                  )}
-                </Col>
-                {isDailyDeal && (
-                  <Col align="right" span={12} style={{}}>
-                    <Statistic
-                      title=""
-                      precision={2}
-                      valueStyle={{ color: "#cf1322" }}
-                      value={dailyDiscount && dailyDiscount.toFixed(2)}
-                      suffix={"%"}
-                      prefix={<Icon type="arrow-down" />}
-                    />
+          >
+            <Meta
+              title={
+                <span
+                  style={{
+                    fontSize: "20px",
+                    overflow: "hidden",
+                    lineClamp: 1,
+                    display: "box",
+                  }}
+                >
+                  {listing && listing.title}
+                </span>
+              }
+              description={
+                <Row style={{ height: "70px" }}>
+                  <Col span={12}>
+                    {isDailyDeal ? (
+                      <>
+                        <CurrencyDisplay
+                          style={{ display: "inline" }}
+                          input={(rent_per_day - (rent_per_day * (dailyDiscount / 100))).toFixed(
+                            2
+                          )}
+                        />
+                        <CurrencyDisplay input={rent_per_day.toFixed(2)} valueStyle={{ textDecoration: "line-through", fontSize:'15px' }} />
+                      </>
+                    ) : (
+                        <CurrencyDisplay input={rent_per_day.toFixed(2)} />
+                      )}
                   </Col>
-                )}
-              </Row>
-            }
-          />
-          <div align="center" style={{ marginTop: "20px" }}>
-            <Button type="primary" block>
-              <Icon type="plus-circle" /> Add tO Cart
+                  {isDailyDeal && (
+                    <Col align="right" span={12} style={{}}>
+                      <Statistic
+                        title=""
+                        precision={2}
+                        valueStyle={{ color: "#cf1322" }}
+                        value={dailyDiscount && dailyDiscount.toFixed(2)}
+                        suffix={"%"}
+                        prefix={<Icon type="arrow-down" />}
+                      />
+                    </Col>
+                  )}
+                </Row>
+              }
+            />
+            <div align="center" style={{ marginTop: "20px" }}>
+              <Button type="primary" block>
+                <Icon type="plus-circle" /> Add tO Cart
             </Button>
-          </div>
-        </Card>
+            </div>
+          </Card></Link>
       </div>
     );
   }

@@ -30,9 +30,23 @@ const CategoryPageListings = (props) => {
       updateListingsState(listingsUpdated, updateQuery);
     }
   });
+  if(filter){
+    const filterss  = {
+      searchText: "",
+      category: "",
+      lowerCost: 0,
+      upperCost: 0,
+      isActive: false,
+      weightCategory: "",
+      lowerWeight: 0,
+      upperWeight: 0,
+    };
+    props.onFiltersRemove(filterss);
+  }
   onCategoryChange(categoryTitle);
-  console.log('props', props);
-  return <>{!loading && !loadingState &&  <CategoryPageListingsComponent {...props} />}</>;
+
+ 
+  return <>{!loading && !loadingState &&  <CategoryPageListingsComponent onFiltersRemove={onFiltersRemove} {...modifiedProps} />}</>;
 };
 
 CategoryPageListings.propTypes = {

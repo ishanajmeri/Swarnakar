@@ -21,6 +21,7 @@ class SearchComponent extends React.Component {
   }
 
   componentDidUpdate(prevProps, prevState) {
+    console.log('componentDidUpdate', this.props);
     if (prevProps !== this.props) {
       this.setState({ text: this.props.filter && this.props.filter.searchText });
     }

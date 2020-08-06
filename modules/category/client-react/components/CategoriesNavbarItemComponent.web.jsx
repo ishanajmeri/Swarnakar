@@ -29,6 +29,7 @@ const CategoriesNavbarItemComponent = ({
     <>
       {!mobile ? (
         <Menu
+        overflowedIndicator={'View More...'}
           mode="horizontal"
           style={{ lineHeight: "40px", background: "#f7f7f7" }}
         >
@@ -51,7 +52,7 @@ const CategoriesNavbarItemComponent = ({
                           )}`}
                         >
                           <Button ghost block type="primary">
-                            {caT.title}
+                            {`View all in ${caT.title}`}
                           </Button>
                         </NavLink>
                         <Divider />

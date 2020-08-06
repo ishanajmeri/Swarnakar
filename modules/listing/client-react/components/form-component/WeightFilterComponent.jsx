@@ -65,12 +65,13 @@ export default class WeightCategoryFilter extends React.Component {
       [`${maxWeightRangeValues}`]: maxWeightRangeValues,
     };
 
+    const { style } = this.props;
     const { lowerWeight, upperWeight, weightCategory } = this.state.filterValue;
     var {filterValue} = this.state;
     return (
       <Row>
         <Col xs={24} md={8} lg={6}>
-          <h5 style={{ fontSize: "14px" }}>Weight type:</h5>
+          <h5 style={{ fontSize: "14px", height:'39px', marginBottom:'0', paddingTop:'9px' }}>Weight type:</h5>
           <Select
             defaultValue={WeightTableColumn.GRAM}
             value={

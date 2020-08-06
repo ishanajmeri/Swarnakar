@@ -163,7 +163,7 @@ class ListingDetailView extends Component {
                     }}
                   >
                       <BreadCrumbItem key='home'>
-                        <NavLink to="/">Home</NavLink>
+                        <NavLink to="/"><Icon type="home" /></NavLink>
                       </BreadCrumbItem>
                       {currentCate && (
                         <BreadCrumbItem key='category'>
