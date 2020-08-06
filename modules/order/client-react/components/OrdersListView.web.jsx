@@ -1,14 +1,16 @@
 /* eslint-disable react/display-name */
 import React, { Fragment } from 'react';
+import { message, Popconfirm, Icon } from 'antd';
 import PropTypes from 'prop-types';
 import { Card, Spin } from 'antd';
 import { Link } from 'react-router-dom';
 import { translate } from '@gqlapp/i18n-client-react';
-import { Table, Button, Pagination } from '@gqlapp/look-client-react';
+import { Option, Select, Table, Button, Pagination } from '@gqlapp/look-client-react';
 // import ListingDrawerComponent from '@gqlapp/demo-client-react/components/ListingDrawerComponent';
 import ListingDrawerComponent from './ListingDrawerComponent';
 
 import settings from '../../../../settings';
+import { STATES } from './Constants';
 
 const { itemsNumber, type } = settings.pagination.web;
 const { Meta } = Card;
@@ -19,7 +21,7 @@ NoOrderssMessage.propTypes = { t: PropTypes.func };
 const Loading = ({ t }) => <Spin text={t('order.loadMsg')} />;
 Loading.propTypes = { t: PropTypes.func };
 
-const OrdersView = ({ deleteOrder, onOrdersOrderBy, orderBy, loading, orders, t, loadData }) => {
+const OrdersView = ({ deleteOrder, onOrdersOrderBy, onState, orderBy, loading, orders, t, loadData }) => {
   const renderOrderByArrow = name => {
     if (orderBy && orderBy.column === name) {
       if (orderBy.order === 'desc') {
@@ -46,7 +48,10 @@ const OrdersView = ({ deleteOrder, onOrdersOrderBy, orderBy, loading, orders, t,
     }
     return onOrdersOrderBy({ column: name, order });
   };
-
+  function cancel(e) {
+    console.log(e);
+    message.error('Click on No');
+  }
   const columns = [
     {
       title: (
@@ -73,7 +78,23 @@ const OrdersView = ({ deleteOrder, onOrdersOrderBy, orderBy, loading, orders, t,
       ),
       dataIndex: 'state',
       key: 'state',
-      render: (text, record) => <>{record.state}</>,
+      render: (text, record) => (
+        <>
+          <Select
+            name="state"
+            defaultValue={record.state}
+            style={{ width: '100px' }}
+            onChange={e => onState(record.id, e.toUpperCase())}
+          >
+            {Object.values(STATES).map((item, i) => (
+              <Option key={i + 2} value={item}>
+                {/* {t(`orders.list.item.state.${item}`)} */}
+                {item}
+              </Option>
+            ))}
+          </Select>
+        </>
+      ),
     },
     {
       title: (
@@ -91,10 +112,20 @@ const OrdersView = ({ deleteOrder, onOrdersOrderBy, orderBy, loading, orders, t,
       key: 'actions',
       render: (text, record) => (
         <>
-          <ListingDrawerComponent listing={record.orderDetails} />
-          <Button color="primary" size="sm" onClick={() => deleteOrder(record.id)}>
-            Delete
-          </Button>
+          {record.state !== 'STALE' && <a href={`/order-detail/${record.id}`}>View order details</a>}
+          <br />
+          {/* <ListingDrawerComponent listing={record.orderDetails} /> */}
+          <Popconfirm
+            title="Are you sure to delete this address?"
+            onConfirm={() => deleteOrder(record.id)}
+            onCancel={cancel}
+            okText="Yes"
+            cancelText="No"
+          >
+            <Button type="danger" shape="circle" size="large">
+              <Icon type="delete" />
+            </Button>
+          </Popconfirm>
         </>
       ),
     },

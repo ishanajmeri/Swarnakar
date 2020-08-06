@@ -25,4 +25,6 @@ const LAB_CERTIFICATE = [
   'GJEPC Government Lab -(2 Days) +Rs.1,400.00d',
 ];
 
-export { RING, POOJA, LAB_CERTIFICATE };
+const STATES = ['Completed', 'Initiated', 'Cancelled'];
+
+export { RING, POOJA, LAB_CERTIFICATE, STATES };

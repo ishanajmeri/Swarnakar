@@ -1,4 +1,5 @@
 import React, { useEffect } from 'react';
+import { message } from 'antd';
 import PropTypes from 'prop-types';
 import Helmet from 'react-helmet';
 import update from 'immutability-helper';
@@ -10,6 +11,7 @@ import { translate } from '@gqlapp/i18n-client-react';
 import { Button, PageLayout } from '@gqlapp/look-client-react';
 import settings from '@gqlapp/config';
 import { withOrdersOrderByUpdating, withOrdersStateQuery, withUpdateOrdersFilter, withOrders } from './OrdersOperations';
+import PATCH_ORDER from '../graphql/PatchOrder.graphql';
 import ORDERS_SUBSCRIPTION from '../graphql/OrdersSubscription.graphql';
 
 import OrdersListView from '../components/OrdersListView';
@@ -35,6 +37,15 @@ const Orders = props => {
       ]}
     />
   );
+  const handleState = async (id, state) => {
+    try {
+      await props.patchOrder({ id, state: state.toUpperCase() });
+    } catch (e) {
+      message.error('Failed!');
+      console.log(e);
+    }
+  };
+
   console.log('props', props);
   return (
     <PageLayout>
@@ -46,7 +57,7 @@ const Orders = props => {
       <hr />
       <OrdersFilterView {...props} filter={filter} />
       <hr />
-      <OrdersListView {...props} />
+      <OrdersListView {...props} onState={handleState} />
     </PageLayout>
   );
 };
@@ -117,5 +128,18 @@ export default compose(
   withOrdersOrderByUpdating,
   withUpdateOrdersFilter,
   withOrders,
+  graphql(PATCH_ORDER, {
+    props: ({ mutate }) => ({
+      patchOrder: async values => {
+        console.log('mutation start', values);
+        await mutate({
+          variables: {
+            input: values,
+          },
+        });
+        console.log(values, 'mutation called');
+      },
+    }),
+  }),
   translate('order')
 )(Orders);

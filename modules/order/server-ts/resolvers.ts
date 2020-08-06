@@ -180,7 +180,7 @@ export default (pubsub: any) => ({
           // console.log(input);
           await Order.patchOrder(id, input);
           const order = await Order.order(id);
-          if (order && mailer) {
+          if (input.state.toLowerCase() === 'initiated' && order && mailer) {
             const user = await User.getUser(order.consumerId);
             // async email
             // const encodedToken = Buffer.from(emailToken).toString('base64');
@@ -204,7 +204,7 @@ export default (pubsub: any) => ({
 
           pubsub.publish(ORDERS_SUBSCRIPTION, {
             ordersUpdated: {
-              mutation: 'CREATED',
+              mutation: input.state.toLowerCase() === 'initiated' ? 'CREATED' : 'UPDATED',
               node: order
             }
           });

@@ -3,7 +3,7 @@ import PropTypes from 'prop-types';
 import { DebounceInput } from 'react-debounce-input';
 import { translate } from '@gqlapp/i18n-client-react';
 import { Form, FormItem, Select, Option, Label, Input } from '@gqlapp/look-client-react';
-import STATES from '../constants/order_states_cart';
+import { STATES } from './Constants';
 
 const OrdersFilterView = ({
   filter: { searchText, state, username },
@@ -25,7 +25,7 @@ const OrdersFilterView = ({
     </FormItem>
     &nbsp;
     <FormItem label="State">
-      <Select name="state" defaultValue={state} style={{ width: '100px' }} onChange={e => onStateChange(e)}>
+      <Select name="state" defaultValue={state} style={{ width: '100px' }} onChange={e => onStateChange(e.toUpperCase())}>
         <Option key={1} value="">
           {/* {t('orders.list.item.state.all')} */}
           All
