@@ -306,6 +306,16 @@ class NavBar extends React.Component {
                           </SubMenu>
                         </LoggedIn>
                         {ref.modules.navItems}
+                        <SubMenu
+                            key="pages"
+                            title={
+                              <MenuItem>
+                                <Icon type="file-text" /> Pages
+                              </MenuItem>
+                            }
+                          >
+                            {ref.modules.navItemsPage}
+                          </SubMenu>
                       </Menu>
                     }
                   />

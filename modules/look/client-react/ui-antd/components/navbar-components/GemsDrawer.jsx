@@ -46,6 +46,7 @@ class GemsDrawer extends React.Component {
         <Drawer
           id="gems-drawer"
           placement="left"
+          closable={false}
           onClose={this.onClose}
           visible={this.state.visible}
         >

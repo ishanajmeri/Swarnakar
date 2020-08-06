@@ -10,6 +10,7 @@ exports.up = function(knex) {
           .inTable('user')
           .onDelete('CASCADE');
         table.string('title');
+        table.string('youtube_url');
         table.string('sku');
         table.integer('inventory_count');
         table.boolean('is_featured');

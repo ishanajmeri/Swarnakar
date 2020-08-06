@@ -121,6 +121,14 @@ class ListingFormComponent extends React.Component {
                 label="Listing Sku"
                 value={values.sku}
               />
+               <Field
+                name="youtubeUrl"
+                component={RenderField}
+                placeholder="Listing Sku"
+                type="text"
+                label="Youtube Url"
+                value={values.youtubeUrl}
+              />
               <Field
                 name="inventoryCount"
                 component={RenderField}
@@ -294,6 +302,7 @@ const ListingWithFormik = withFormik({
       title: (propListing && propListing.title) || "",
       description: (propListing && propListing.description) || "",
       sku: (propListing && propListing.sku) || "",
+      youtubeUrl: (propListing && propListing.youtubeUrl) || '',
       inventoryCount: (propListing && propListing.inventoryCount) || 0,
       isFeatured: (propListing && propListing.isFeatured) || false,
       isNew: (propListing && propListing.isNew) || false,

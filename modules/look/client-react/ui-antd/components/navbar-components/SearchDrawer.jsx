@@ -49,7 +49,10 @@ class SearchDrawer extends React.Component {
           placement="top"
           onClose={this.onClose}
           visible={this.state.visible}
-          style={{height:'100px', overflow:'overflow'}}
+          closable={false}
+          maskClosable
+          mask
+          // style={{height:'100px', overflow:'overflow'}}
         >
           <SearchComponent
            history={history}

@@ -37,7 +37,7 @@ const AddToCartCard = ({ currentUser, values, handleSubmit, listing }) => {
       <p>{`SKU: ${listing && listing.sku}`}</p>
       <Divider style={{ margin: '10px 5px' }} />
       <Row>
-        <Col span={8}>
+        <Col lg={8} md={12} xs ={12}>
           {isDailyDeal ? (
             <>
 
@@ -56,7 +56,7 @@ const AddToCartCard = ({ currentUser, values, handleSubmit, listing }) => {
             )}
         </Col>
         {isDailyDeal && (
-          <Col align="center" span={8} >
+          <Col  lg={8} md={12} xs ={12}>
             <Statistic
               title=""
               precision={2}
@@ -68,12 +68,13 @@ const AddToCartCard = ({ currentUser, values, handleSubmit, listing }) => {
           </Col>
         )}
 
-        <Col span={8} align='right'>
+        <Col lg={8}  md={24} xs ={24}>
           <p style={{ fontSize: '16px', marginTop: '5px' }}>
             {`Stock Availability-> ${listing && listing.inventoryCount > 0 ? "Yes" : "No"}`}
           </p>
         </Col>
       </Row>
+      <Divider />
       <Form onSubmit={handleSubmit}>
         {/* <FormItem label="Date">
           <DatePicker placeholder={moment(`${values.date}`, 'YYYY-MM-DD')._i} onChange={onChange} />

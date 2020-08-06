@@ -46,6 +46,7 @@ class GemsDrawer extends React.Component {
           id="cart-drawer"
           placement="bottom"
           onClose={this.onClose}
+          closable={false}
           visible={this.state.visible}
         >
           <NavItemCart />

@@ -19,6 +19,8 @@ export interface ClientModuleShape extends BaseModuleShape {
   navItemAdmin?: Array<React.ReactElement<any>>;
   // Acount specific
   navItemAccount?: Array<React.ReactElement<any>>;
+  // Static Pages
+  navItemPage?: Array<React.ReactElement<any>>;
 }
 
 interface ClientModule extends ClientModuleShape {}
@@ -105,6 +107,17 @@ class ClientModule extends BaseModule {
   get navItemsAccount() {
     return this.navItemAccount
       ? this.navItemAccount.map(
+          (component: React.ReactElement<any>, idx: number, items: Array<React.ReactElement<any>>) =>
+            React.cloneElement(component, {
+              key: component.key || idx + items.length
+            })
+        )
+      : null;
+  }
+
+  get navItemsPage() {
+    return this.navItemPage
+      ? this.navItemPage.map(
           (component: React.ReactElement<any>, idx: number, items: Array<React.ReactElement<any>>) =>
             React.cloneElement(component, {
               key: component.key || idx + items.length

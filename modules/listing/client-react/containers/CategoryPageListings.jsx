@@ -46,7 +46,7 @@ const CategoryPageListings = (props) => {
   onCategoryChange(categoryTitle);
 
  
-  return <>{!loading && !loadingState &&  <CategoryPageListingsComponent onFiltersRemove={onFiltersRemove} {...modifiedProps} />}</>;
+  return <>{!loading && !loadingState &&  <CategoryPageListingsComponent  {...props} />}</>;
 };
 
 CategoryPageListings.propTypes = {
