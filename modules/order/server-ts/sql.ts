@@ -133,7 +133,6 @@ export default class OrderDAO extends Model {
     const allOrder = camelizeKeys(await queryBuilder);
     const total = allOrder.length;
     const res = camelizeKeys(await queryBuilder.limit(limit).offset(after));
-    console.log(OrderDAO.query());
     return { orders: res, total };
   }
 

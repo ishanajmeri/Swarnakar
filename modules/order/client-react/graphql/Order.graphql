@@ -13,6 +13,10 @@ fragment OrderInfo on Order {
   orderDetails {
     id
     cost
+    addRingOrPendant
+    pooja
+    labCertificate
+    ringSize
     quantity
     date
     title

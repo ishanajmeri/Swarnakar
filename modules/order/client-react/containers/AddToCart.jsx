@@ -34,6 +34,10 @@ class AddToCart extends React.Component {
       orderDetail: {
         cost: parseInt(listing.listingCost.cost),
         title: listing.title,
+        addRingOrPendant: values.addRingOrPendant,
+        pooja: values.pooja,
+        ringSize: values.ringSize,
+        labCertificate: values.labCertificate,
         quantity: values.quantity,
         // date:values.date,
         thumbnail:
