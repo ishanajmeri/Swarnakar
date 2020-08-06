@@ -25,11 +25,11 @@ const NavLinkMyOrdersWithI18n = translate('order')(({ t }: { t: TranslateFunctio
   </NavLink>
 ));
 
-const NavLinkMyDeliveriesWithI18n = translate('order')(({ t }: { t: TranslateFunction }) => (
-  <NavLink to="/my-delivery" className="nav-link" activeClassName="active">
-    {'My Deliveries'}
-  </NavLink>
-));
+// const NavLinkMyDeliveriesWithI18n = translate('order')(({ t }: { t: TranslateFunction }) => (
+//   <NavLink to="/my-delivery" className="nav-link" activeClassName="active">
+//     {'My Deliveries'}
+//   </NavLink>
+// ));
 
 export default new ClientModule({
   route: [
@@ -42,7 +42,7 @@ export default new ClientModule({
     />,
     <Route exact path="/order" component={loadable(() => import('./containers/Order').then(c => c.default))} />,
     <Route exact path="/my-orders" component={loadable(() => import('./containers/MyOrder').then(c => c.default))} />,
-    <Route exact path="/my-delivery" component={loadable(() => import('./containers/MyDelivery').then(c => c.default))} />,
+    // <Route exact path="/my-delivery" component={loadable(() => import('./containers/MyDelivery').then(c => c.default))} />,
     <Route
       exact
       path="/checkout-cart"
@@ -82,11 +82,11 @@ export default new ClientModule({
         <NavLinkMyOrdersWithI18n />
       </MenuItem>
     </IfLoggedIn>,
-    <IfLoggedIn key="/my-delivery">
-      <MenuItem>
-        <NavLinkMyDeliveriesWithI18n />
-      </MenuItem>
-    </IfLoggedIn>,
+    // <IfLoggedIn key="/my-delivery">
+    //   <MenuItem>
+    //     <NavLinkMyDeliveriesWithI18n />
+    //   </MenuItem>
+    // </IfLoggedIn>,
   ],
   navItemAdmin: [
     <IfLoggedIn key="/orders" role="admin">
