@@ -1,16 +1,25 @@
+import { pick, isEmpty } from 'lodash';
 import { PubSub, withFilter } from 'graphql-subscriptions';
+import jwt from 'jsonwebtoken';
 import withAuth from 'graphql-auth';
+import { log } from '@gqlapp/core-common';
 // import { knex, returnId, orderedFor } from '@gqlapp/database-server-ts';
 import { Identifier, Order } from './sql';
+import { TotalPrice } from '@gqlapp/order-client-react/components/CheckoutCartView';
 
 // import { withFilter } from 'graphql-subscriptions';
 import moment from 'moment';
-
+import settings from '@gqlapp/config';
 interface Edges {
   cursor: number;
   node: Order & Identifier;
 }
 const ORDERS_SUBSCRIPTION = 'orders_subscription';
+
+const {
+  auth: { secret, certificate, password },
+  app
+} = settings;
 
 export default (pubsub: any) => ({
   Query: {
@@ -162,7 +171,7 @@ export default (pubsub: any) => ({
         return e;
       }
     }),
-    patchOrder: withAuth(async (obj: any, { input }: any, { Order, req: { identity } }) => {
+    patchOrder: withAuth(async (obj: any, { input }: any, { Order, User, req: { identity }, mailer }) => {
       try {
         if (identity && identity.role === 'admin') {
           const id = input.id;
@@ -170,8 +179,29 @@ export default (pubsub: any) => ({
           delete input.id;
           // console.log(input);
           await Order.patchOrder(id, input);
-
           const order = await Order.order(id);
+          if (order && mailer) {
+            const user = await User.getUser(order.consumerId);
+            // async email
+            // const encodedToken = Buffer.from(emailToken).toString('base64');
+            const url = `${__WEBSITE_URL__}/order-detail/${order.id}`;
+            mailer.sendMail({
+              from: `${app.name} <${process.env.EMAIL_SENDER || process.env.EMAIL_USER}>`,
+              to: user.email,
+              subject: `Regarding your ${app.name} order: ${order.id}`,
+              html: `<p>Hi, ${user.username}!</p>
+                <p>We have received your order.</p>
+                <p>Below are your order details. Please click the following link to view the order details</p>
+                <p><a href="${url}">${url}</a></p>
+                <p>Order id: ${order.id}</p>
+                <p>Total cost: ${TotalPrice(order.orderDetails)}</p>
+                <p>This order will be delivered at: ${order.address.streetAddress1}, ${order.address.streetAddress2}, ${
+                order.address.city
+                }, ${order.address.state}, ${order.address.pinCode}</p>`
+            });
+            log.info(`Sent successful order placed email to: ${user.email}`);
+          }
+
           pubsub.publish(ORDERS_SUBSCRIPTION, {
             ordersUpdated: {
               mutation: 'CREATED',
