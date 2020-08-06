@@ -13,16 +13,16 @@ import { RING, POOJA } from './Constants';
 const ButtonGroup = Button.Group;
 
 const AddToCartCardFormSchema = {
-  addRingOrPendant: [required],
-  pooja: [required],
-  labCertificate: [required],
+  // addRingOrPendant: [required],
+  // pooja: [required],
+  // labCertificate: [required],
   quantity: [required],
   // date: [required],
 };
 
 const FormItem = Form.Item;
 
-const AddToCartCard = ({ currentUser, values, handleSubmit, listing }) => {
+const AddToCartCard = ({ currentUser, values, handleSubmit, listing, showForm }) => {
   const onChange = value => {
     // const { values } = this.props;
     values.date = value._d.toDateString();
@@ -45,50 +45,54 @@ const AddToCartCard = ({ currentUser, values, handleSubmit, listing }) => {
         </Col>
       </Row>
       <Form onSubmit={handleSubmit}>
-        <Field
-          name="addRingOrPendant"
-          component={RenderSelect}
-          type="select"
-          label="Add ring or pendant"
-          value={values.addRingOrPendant}
-        >
-          {RING.map((e, idx) => (
-            <Select.Option key={idx} value={e}>
-              {e}
-            </Select.Option>
-          ))}
-        </Field>
-        <Field name="pooja" component={RenderSelect} type="select" label="Pooja" value={values.pooja}>
-          {POOJA.map((e, idx) => (
-            <Select.Option key={idx} value={e}>
-              {e}
-            </Select.Option>
-          ))}
-        </Field>
-        <Field
-          name="labCertificate"
-          component={RenderSelect}
-          type="select"
-          label="Lab certificate"
-          value={values.labCertificate}
-        >
-          {RING.map((e, idx) => (
-            <Select.Option key={idx} value={e}>
-              {e}
-            </Select.Option>
-          ))}
-        </Field>
+        {showForm && (
+          <>
+            <Field
+              name="addRingOrPendant"
+              component={RenderSelect}
+              type="select"
+              label="Add ring or pendant"
+              value={values.addRingOrPendant}
+            >
+              {RING.map((e, idx) => (
+                <Select.Option key={idx} value={e}>
+                  {e}
+                </Select.Option>
+              ))}
+            </Field>
+            <Field name="pooja" component={RenderSelect} type="select" label="Pooja" value={values.pooja}>
+              {POOJA.map((e, idx) => (
+                <Select.Option key={idx} value={e}>
+                  {e}
+                </Select.Option>
+              ))}
+            </Field>
+            <Field
+              name="labCertificate"
+              component={RenderSelect}
+              type="select"
+              label="Lab certificate"
+              value={values.labCertificate}
+            >
+              {RING.map((e, idx) => (
+                <Select.Option key={idx} value={e}>
+                  {e}
+                </Select.Option>
+              ))}
+            </Field>
+            <Field
+              name="ringSize"
+              component={RenderField}
+              placeholder=" "
+              type="text"
+              label="Mention Ring Size or Adjustable (Free Size)"
+              value={values.ringSize}
+            />
+          </>
+        )}
         {/* <FormItem label="Date">
           <DatePicker placeholder={moment(`${values.date}`, 'YYYY-MM-DD')._i} onChange={onChange} />
         </FormItem> */}
-        <Field
-          name="ringSize"
-          component={RenderField}
-          placeholder=" "
-          type="text"
-          label="Mention Ring Size or Adjustable (Free Size)"
-          value={values.ringSize}
-        />
         <Field
           name="quantity"
           component={RenderField}
@@ -133,9 +137,9 @@ AddToCartCard.propTypes = {
 const AddToCartCardWithFormik = withFormik({
   mapPropsToValues: () => {
     return {
-      addRingOrPendant: '-- Please Select --',
-      pooja: '-- Please Select --',
-      labCertificate: '-- Please Select --',
+      addRingOrPendant: '',
+      pooja: '',
+      labCertificate: '',
       ringSize: '',
       quantity: 1,
       // date: '',

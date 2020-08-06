@@ -68,7 +68,7 @@ class AddToCart extends React.Component {
     console.log('props, add to cart', this.props);
     return (
       <>
-        <AddTocartCard onSubmit={this.onSubmit} {...this.props} />
+        <AddTocartCard showForm={true} onSubmit={this.onSubmit} {...this.props} />
       </>
     );
   }
