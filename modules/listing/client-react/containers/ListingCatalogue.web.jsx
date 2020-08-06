@@ -1,15 +1,20 @@
 import React, { useEffect } from 'react';
+import { message } from 'antd';
 import { PropTypes } from 'prop-types';
+import { graphql } from 'react-apollo';
 
 import { compose } from '@gqlapp/core-common';
 import { translate } from '@gqlapp/i18n-client-react';
+import { FormError } from '@gqlapp/forms-client-react';
+
+import ADD_TO_CART from '@gqlapp/order-client-react/graphql/AddToCart.graphql';
 
 import ListingCatalogueView from '../components/ListingCatalogueView.web';
 import { useListingsWithSubscription } from './withSubscriptions';
 import { withListings, updateListingsState, withCurrentUser } from './ListingOperations';
 
 const ListingsCatalogue = props => {
-  const { updateQuery, subscribeToMore, filter } = props;
+  const { updateQuery, subscribeToMore, filter, currentUser } = props;
   const listingsUpdated = useListingsWithSubscription(subscribeToMore, filter);
 
   useEffect(() => {
@@ -18,15 +23,58 @@ const ListingsCatalogue = props => {
     }
   });
 
+  const handleSubmit = async listing => {
+    // Call Mutation
+    const obj = {
+      consumerId: currentUser.id,
+      orderDetail: {
+        cost: parseInt(listing.listingCost.cost),
+        title: listing.title,
+        quantity: 1,
+        // date:values.date,
+        thumbnail:
+          'https://encrypted-tbn0.gstatic.com/images?q=tbn%3AANd9GcQXZ8SesX28HePAR71L995TcEpkx91g6SudGMG9FSC97oCkKkSI&usqp=CAU',
+      },
+    };
+
+    try {
+      await props.addToCart(obj);
+    } catch (e) {
+      message.error('Failed!');
+      console.log(e);
+      throw new FormError('Failed!', e);
+    }
+
+    // Add Message
+    message.success('Success! Complete your Order.');
+  };
+
   console.log('props', props);
-  const pageTitle='All Listings'
-  return <ListingCatalogueView pageTitle={pageTitle} {...props} />;
+  const pageTitle = 'All Listings';
+  return <ListingCatalogueView pageTitle={pageTitle} onSubmit={handleSubmit} {...props} />;
 };
 
 ListingsCatalogue.propTypes = {
   subscribeToMore: PropTypes.func,
   filter: PropTypes.object,
-  updateQuery: PropTypes.func
+  updateQuery: PropTypes.func,
 };
 
-export default compose(withCurrentUser, withListings, translate('listing'))(ListingsCatalogue);
+export default compose(
+  withCurrentUser,
+  withListings,
+  graphql(ADD_TO_CART, {
+    props: ({ mutate }) => ({
+      addToCart: async values => {
+        console.log('mutation start', values);
+        await mutate({
+          variables: {
+            input: values,
+          },
+        });
+        console.log(values, 'mutation called');
+      },
+    }),
+  }),
+  translate('listing')
+)(ListingsCatalogue);

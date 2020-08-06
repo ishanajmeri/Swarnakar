@@ -33,14 +33,12 @@ class RelatedCardComponent extends Component {
 
   render() {
     // To Do: check if it is not present then set as default value
-    const { currentUser, loading } = this.props;
+    const { currentUser, loading, onSubmit } = this.props;
     const componentStyle = this.props.componentStyle;
     let listing = this.props.listing;
     if (!listing) {
       listing = this.props.item;
     }
-
-
 
     const listing_id = listing && listing.id;
     const listing_is_new = listing && listing.isNew;
@@ -95,18 +93,20 @@ class RelatedCardComponent extends Component {
             }
             description={
               <Row>
-                <Col align='left' span={12}>
-                <Statistic title="" value={rent_per_day && rent_per_day.toFixed(2)} prefix={<>&#8377;</>} />
+                <Col align="left" span={12}>
+                  <Statistic title="" value={rent_per_day && rent_per_day.toFixed(2)} prefix={<>&#8377;</>} />
                 </Col>
-                {isDailyDeal && (<Col align='right' span={12}>
-                <Statistic title="" value={dailyDiscount && dailyDiscount.toFixed(2)} prefix={'%'} />                
-                </Col>)}
+                {isDailyDeal && (
+                  <Col align="right" span={12}>
+                    <Statistic title="" value={dailyDiscount && dailyDiscount.toFixed(2)} prefix={'%'} />
+                  </Col>
+                )}
               </Row>
             }
           />
           <div align="center" style={{ marginTop: '20px' }}>
-            <Button type="primary" block>
-              <Icon type="plus-circle" /> Add tO Cart
+            <Button type="primary" block onClick={() => onSubmit(listing)}>
+              <Icon type="plus-circle" /> Add to Cart
             </Button>
           </div>
         </Card>

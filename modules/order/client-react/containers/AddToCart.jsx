@@ -30,7 +30,7 @@ class AddToCart extends React.Component {
     // Call Mutation
 
     const obj = {
-      consumerId: 1,
+      // consumerId: 1,
       orderDetail: {
         cost: parseInt(listing.listingCost.cost),
         title: listing.title,
