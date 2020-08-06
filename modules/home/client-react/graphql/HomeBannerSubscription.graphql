@@ -1,0 +1,11 @@
+subscription onHomeBannerUpdated {
+  homeBannerUpdated {
+    mutation
+    node {
+      id
+      link
+      label
+      imageUrl
+    }
+  }
+}
