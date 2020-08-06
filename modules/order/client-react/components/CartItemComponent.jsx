@@ -6,6 +6,7 @@ import moment from 'moment';
 import { PropTypes } from 'prop-types';
 
 import AddToCartForm from './AddToCartForm';
+import AdditionalDetailsComponent from './AdditionalDetailsComponent';
 
 // const OrderCard = styled(Card)`
 //   margin: 0px 0px 15px 0px !important;
@@ -104,7 +105,8 @@ class CartItemComponent extends Component {
   constructor(props) {
     super(props);
     this.state = {
-      visible: false,
+      visibleEditModal: false,
+      visibleDetailsModal: false,
       myBooks: [],
       modal1Visible: false,
     };
@@ -131,7 +133,7 @@ class CartItemComponent extends Component {
 
   render() {
     const { item, edit, onSubmit } = this.props;
-    console.log('cart item', this.props);
+    console.log('cart item', this.props.item);
     var coverGrid = {
       xs: { span: 24 },
       md: { span: 9 },
@@ -157,7 +159,7 @@ class CartItemComponent extends Component {
           {item.quantity}
         </Ribbon>
         <Ribbon bottom="30px">&#8377; {` ${item.cost * item.quantity}`}</Ribbon>
-
+        {console.log('object', this.props.componentStyle)}
         <Card
           type={this.props.inner && 'inner'}
           style={
@@ -185,20 +187,33 @@ class CartItemComponent extends Component {
                 extra={
                   <Row type="flex" justify="space-around" align="middle" gutter={12}>
                     {edit && (
-                      <Col span={10}>
-                        <Button shape="circle" size="large" onClick={() => this.setState({ visible: true })}>
+                      <Col span={8}>
+                        <Button shape="circle" size="large" onClick={() => this.setState({ visibleDetailsModal: true })}>
+                          <Icon type="info-circle" />
+                        </Button>
+                        <AdditionalDetailsComponent
+                          details={item}
+                          visible={this.state.visibleDetailsModal}
+                          handleVisible={() => this.setState({ visibleDetailsModal: false })}
+                        />
+                      </Col>
+                    )}
+                    {edit && (
+                      <Col span={8}>
+                        <Button shape="circle" size="large" onClick={() => this.setState({ visibleEditModal: true })}>
                           <Icon type="edit" />
                         </Button>
 
                         <AddToCartForm
                           onSubmit={onSubmit}
+                          showForm={true}
                           details={item}
-                          visible={this.state.visible}
-                          handleVisible={() => this.setState({ visible: false })}
+                          visible={this.state.visibleEditModal}
+                          handleVisible={() => this.setState({ visibleEditModal: false })}
                         />
                       </Col>
                     )}
-                    <Col span={10}>
+                    <Col span={8}>
                       {this.props.deleteProduct && (
                         <Popconfirm
                           title="Are you sure to delete this order?"

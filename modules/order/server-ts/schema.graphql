@@ -99,7 +99,7 @@ input AddToCartInput {
 
 input OrderDetailInput {
   id: Int
-  date: String
+  # date: String
   cost: Int
   thumbnail: String
   title: String
