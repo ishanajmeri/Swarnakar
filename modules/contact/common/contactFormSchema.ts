@@ -5,7 +5,7 @@ export const contactFormSchema = {
   email: [required, email],
   phone:[required, minLength(3)],
   gem:[required, minLength(3)],
-  quantity:[required, minLength(3)],
+  quantity:[required, minLength(1)],
   comments:[required, minLength(3)]
 };
 
