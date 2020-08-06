@@ -89,7 +89,7 @@ const AddToCartCardWithFormik = withFormik({
   mapPropsToValues: () => {
     return {
       date: '',
-      quantity: 0,
+      quantity: 1,
     };
   },
   async handleSubmit(values, { setErrors, props: { onSubmit } }) {

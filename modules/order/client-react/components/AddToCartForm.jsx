@@ -54,7 +54,7 @@ const AddToCartWithFormik = withFormik({
       cost: props.details && props.details.cost,
       date: (props.details && props.details.date) || '',
       id: props.details && props.details.id,
-      quantity: (props.details && props.details.quantity) || 0,
+      quantity: (props.details && props.details.quantity) || 1,
       thumbnail: props.details && props.details.thumbnail,
       title: props.details && props.details.title,
     };

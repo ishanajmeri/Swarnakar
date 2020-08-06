@@ -23,8 +23,23 @@ class Home extends React.Component<HomeProps> {
 export default compose(
   withCurrentUser,
   graphql(HOME_BANNERS_QUERY, {
+    options: props => {
+      return {
+        variables: { label: 'Carousel' },
+      };
+    },
     props({ data: { homeBanners, loading } }) {
-      return { homeBanners, loading };
+      return { homeBannersCarousel: homeBanners, loading };
+    },
+  }),
+  graphql(HOME_BANNERS_QUERY, {
+    options: props => {
+      return {
+        variables: { label: 'Gem' },
+      };
+    },
+    props({ data: { homeBanners, loading } }) {
+      return { homeBannersGem: homeBanners, loading };
     },
   }),
   translate('home')

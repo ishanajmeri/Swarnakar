@@ -7,7 +7,7 @@ type HomeBanner {
 }
 
 extend type Query {
-  homeBanners: [HomeBanner]
+  homeBanners(label: String): [HomeBanner]
   homeBanner(id: Int!): HomeBanner
 }
 

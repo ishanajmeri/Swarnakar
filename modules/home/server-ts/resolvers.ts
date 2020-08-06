@@ -1,7 +1,7 @@
 export default (pubsub: any) => ({
   Query: {
-    homeBanners(obj, { }, { Home, req: { identity, t } }) {
-      return Home.homeBanners();
+    homeBanners(obj, { label }, { Home, req: { identity, t } }) {
+      return Home.homeBanners(label);
     },
     homeBanner(obj, { id }, { Home, req: { identity, t } }) {
       return Home.homeBanner(id);
@@ -26,7 +26,6 @@ export default (pubsub: any) => ({
     },
     async deleteHomeBanner(obj, { id }, { Home, req: { identity, t } }) {
       const res = await Home.deleteHomeBanner(id);
-      console.log('res', res);
       if (res) {
         return true;
       } else {
