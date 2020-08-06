@@ -7,7 +7,19 @@
     "field": {
       "name": "Name",
       "email": "Email",
-      "content": "Message"
+      "content": "Message",
+      "phone":"Phone",
+      "gender":"Gender",
+      "purpose":"Purpose",
+      "bodyWeight":"Body Weight",
+      "birthPlace": "Birth Place",
+      "country": "Select Your Country",
+      "chartStyle": "Chart Style",
+      "dob":"Date Of Birth",
+      "tob":"Time Of Birth",
+      "gem": "Gemstone name",
+      "quantity": "Quantity",
+      "comments": "Comments"
     },
     "btnSubmit": "Send"
   },

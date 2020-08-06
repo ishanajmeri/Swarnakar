@@ -22,7 +22,9 @@ export {ContactModal};
 
 export default new ClientModule({
   route: [
-    <Route exact path="/contact" component={loadable(() => import('./containers/Contact').then(c => c.default))} />
+    <Route exact path="/contact" component={loadable(() => import('./containers/Contact').then(c => c.default))} />,
+    <Route exact path="/gems-recommendation" component={loadable(() => import('./containers/GemsRecommendation').then(c => c.default))} />
+
   ],
 
   localization: [{ ns: 'contact', resources }]

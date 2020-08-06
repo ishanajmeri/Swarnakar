@@ -74,13 +74,6 @@ export default new ClientModule({
     />,
     <Route
       exact
-      path="/gems-recommendation"
-      component={loadable(() =>
-        import("./containers/GemsRecommendation").then((c) => c.default)
-      )}
-    />,
-    <Route
-      exact
       path="/daily-deal"
       component={loadable(() =>
         import("./containers/DailyDealListings").then((c) => c.default)

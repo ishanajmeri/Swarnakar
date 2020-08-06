@@ -53,6 +53,8 @@ class ContactModal extends React.Component {
           onCancel={this.handleCancel}
           footer={null}
           title={null}
+          bodyStyle={{padding:'0'}}
+          closable
         >
           <Mutation mutation={CONTACT}>
             {(mutate) => {
