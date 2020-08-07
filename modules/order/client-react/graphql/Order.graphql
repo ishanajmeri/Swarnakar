@@ -1,12 +1,27 @@
 fragment OrderInfo on Order {
+  id
+  state
+  address {
     id
+    userId
+    streetAddress1
+    streetAddress2
+    city
     state
-    orderDetails {
-        id
-        cost
-        quantity
-        date
-        title
-        thumbnail
-    }
+    pinCode
+  }
+  orderDetails {
+    id
+    cost
+    addRingOrPendant
+    pooja
+    labCertificate
+    ringSize
+    quantity
+    # date
+    title
+    thumbnail
+  }
+  createdAt
+  updatedAt
 }

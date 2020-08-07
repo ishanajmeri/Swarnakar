@@ -41,9 +41,9 @@ export async function seed(knex) {
     })
   );
   await Promise.all(
-    [...Array(150).keys()].map(async (iii) => {
+    [...Array(100).keys()].map(async (iii) => {
       return returnId(knex("category_listing")).insert({
-        category_id: Math.round(Math.random() * (140 - 6) + 6),
+        category_id: Math.round(Math.random() * (80 - 6) + 6),
         listing_id: iii + 1,
       });
     })

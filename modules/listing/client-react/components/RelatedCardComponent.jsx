@@ -35,7 +35,7 @@ class RelatedCardComponent extends Component {
 
   render() {
     // To Do: check if it is not present then set as default value
-    const { currentUser, loading } = this.props;
+    const { currentUser, loading, onSubmit } = this.props;
     const componentStyle = this.props.componentStyle;
     let listing = this.props.listing;
     if (!listing) {
@@ -74,7 +74,6 @@ class RelatedCardComponent extends Component {
             bodyStyle={{ margin: "0px" }}
             hoverable
             cover={
-
               <div
                 style={{
                   overflow: "hidden",
@@ -92,7 +91,6 @@ class RelatedCardComponent extends Component {
                   }}
                 />
               </div>
-
             }
           >
             <Meta
@@ -115,15 +113,22 @@ class RelatedCardComponent extends Component {
                       <>
                         <CurrencyDisplay
                           style={{ display: "inline" }}
-                          input={(rent_per_day - (rent_per_day * (dailyDiscount / 100))).toFixed(
-                            2
-                          )}
+                          input={(
+                            rent_per_day -
+                            rent_per_day * (dailyDiscount / 100)
+                          ).toFixed(2)}
                         />
-                        <CurrencyDisplay input={rent_per_day.toFixed(2)} valueStyle={{ textDecoration: "line-through", fontSize:'15px' }} />
+                        <CurrencyDisplay
+                          input={rent_per_day.toFixed(2)}
+                          valueStyle={{
+                            textDecoration: "line-through",
+                            fontSize: "15px",
+                          }}
+                        />
                       </>
                     ) : (
-                        <CurrencyDisplay input={rent_per_day.toFixed(2)} />
-                      )}
+                      <CurrencyDisplay input={rent_per_day.toFixed(2)} />
+                    )}
                   </Col>
                   {isDailyDeal && (
                     <Col align="right" span={12} style={{}}>
@@ -140,12 +145,14 @@ class RelatedCardComponent extends Component {
                 </Row>
               }
             />
+
             <div align="center" style={{ marginTop: "20px" }}>
-              <Button type="primary" block>
-                <Icon type="plus-circle" /> Add tO Cart
-            </Button>
+              <Button type="primary" block onClick={() => onSubmit(listing)}>
+                <Icon type="plus-circle" /> Add to Cart
+              </Button>
             </div>
-          </Card></Link>
+          </Card>
+        </Link>
       </div>
     );
   }

@@ -4,7 +4,7 @@ import styled from 'styled-components';
 import { PageLayout } from '@gqlapp/look-client-react';
 // import { TranslateFunction } from "@gqlapp/i18n-client-react";
 import { Link } from 'react-router-dom';
-import { Row, Col, Button, Card, Icon, Checkbox, Empty, Divider } from 'antd';
+import { Row, Col, Button, Card, Icon, Checkbox, Empty, Divider, Spin } from 'antd';
 // import AvailDiscount from '@gqlapp/discounts-client-react/containers/AvailDiscount';
 import settings from '../../../../settings';
 import CheckoutStepsComponent from './CheckoutStepsComponent';
@@ -89,7 +89,7 @@ export default class CheckoutCartView extends React.Component {
       cartItem: null,
       books: [],
       randomVal: 2000,
-      checkout: true
+      checkout: false,
     };
     this.onChange = this.onChange.bind(this);
   }
@@ -120,7 +120,7 @@ export default class CheckoutCartView extends React.Component {
 
   onChange(e) {
     this.setState({
-      checkout: e.target.checked
+      checkout: e.target.checked,
     });
   }
 
@@ -133,113 +133,139 @@ export default class CheckoutCartView extends React.Component {
   // }
 
   render() {
-    const { history, navigation, onSubmit } = this.props;
+    const { history, navigation, onSubmit, loading } = this.props;
     const getCart = this.props.order;
 
-    const cartLength = getCart && getCart.length;
+    const cartLength = getCart && getCart.orderDetails && getCart.orderDetails.length;
 
     return (
       <PageLayout>
         {renderMetaData()}
-        {console.log('props', this.props)}
         {// !this.props.loading &&
-        getCart.orderDetails.length > 0 ? (
-          <CheckoutDiv>
-            <Row>
-              <Col lg={{ span: 24, offset: 0 }} xs={{ span: 24, offset: 0 }} align="center">
-                <CheckoutStepsComponent step={0} />
-              </Col>
-              <MarginV15 lg={{ span: 23, offset: 1 }} xs={{ span: 24, offset: 0 }}>
-                <Col span={24}>
-                  <font14>
-                    <strong>My cart - </strong>
-                    {cartLength} items
-                  </font14>
-                  <h4>orderId - {getCart.id}</h4>
-                  <div>
-                    Total price: <strong>&#8377; {TotalPrice(getCart.orderDetails)} </strong>
-                  </div>
+        !loading ? (
+          getCart && getCart.orderDetails.length > 0 ? (
+            <CheckoutDiv>
+              <Row>
+                <Col lg={{ span: 24, offset: 0 }} xs={{ span: 24, offset: 0 }} align="center">
+                  <CheckoutStepsComponent step={0} />
                 </Col>
-                <br />
-                <br />
-                <Row gutter={24}>
-                  <Col lg={{ span: 16, offset: 0 }} xs={{ span: 24, offset: 0 }}>
-                    {getCart.orderDetails.map(cartItem => (
-                      <>
-                      <CartItemComponent
-                        item={cartItem}
-                        edit={true}
-                        onSubmit={onSubmit}
-                        // deleteProduct={this.props.deleteProduct}
-                      />
-                      <Divider />
-                      </>
-                    ))}
-                  </Col>
-                  <Col lg={{ span: 8, offset: 0 }} sm={{ span: 24, offset: 0 }} xs={{ span: 24, offset: 0 }}>
-                    <Card>
-                      <MarginV15 span={24}>
-                        <Checkbox onChange={e => this.onChange(e)}>
-                          <Font11h>
-                            <b>{AGREEMENT}</b>
-                          </Font11h>
-                        </Checkbox>
-                      </MarginV15>
-                      {this.state.checkout ? (
-                        <Margin20Button onClick={() => history.push('/checkout-bill/')} type="primary" block>
-                          Next
-                        </Margin20Button>
-                      ) : (
-                        <Margin20Button type="primary" disabled block>
-                          Checkout
-                        </Margin20Button>
-                      )}
-                      <Link className="listing-link" to={`/listing_catalogue`} target="_blank">
-                        <MarginB20btn type="primary" ghost block>
-                          Add more products
-                        </MarginB20btn>
-                      </Link>
-                      <CartSumh2>Cart Summary</CartSumh2>
-                      <Font12>
-                        {getCart.orderDetails.map((item, key) => (
-                          <div key={key}>
-                            <strong>Item {key + 1}:</strong>
-                            <p>
-                              Price{' '}
-                              <Rightfloat>
-                                &#8377;{' '}
-                                {item.cost && item.cost !== '0'
-                                  ? `${item.cost} X ${item.quantity} = ${item.cost * item.quantity}`
-                                  : 'Free'}
-                              </Rightfloat>
-                              <br />
-                            </p>
-                          </div>
+                {!loading ? (
+                  <MarginV15 lg={{ span: 23, offset: 1 }} xs={{ span: 24, offset: 0 }}>
+                    <Col span={24}>
+                      <Col lg={{ span: 8 }} xs={{ span: 24, offset: 0 }}>
+                        <h2>
+                          <Icon type="shopping-cart" />
+                          {' My cart - '} {cartLength} items
+                        </h2>
+                      </Col>
+                      <Col lg={{ span: 8 }} xs={{ span: 24, offset: 0 }}>
+                        <h2>Order id - {getCart.id}</h2>
+                      </Col>
+                      <Col lg={{ span: 8 }} xs={{ span: 24, offset: 0 }}>
+                        <h2>
+                          Total price: <strong>&#8377; {TotalPrice(getCart.orderDetails)} </strong>
+                        </h2>
+                      </Col>
+                      <Col lg={{ span: 8 }} xs={{ span: 24, offset: 0 }}>
+                        <br />
+                      </Col>
+                    </Col>
+                    <br />
+                    <br />
+                    <Row gutter={24}>
+                      <Col lg={{ span: 16, offset: 0 }} xs={{ span: 24, offset: 0 }}>
+                        {getCart.orderDetails.map(cartItem => (
+                          <>
+                            <CartItemComponent
+                              item={cartItem}
+                              edit={true}
+                              onSubmit={onSubmit}
+                              deleteProduct={this.props.deleteOrderDetail}
+                            />
+                            <Divider />
+                          </>
                         ))}
-
-                        <h3>
-                          Total rent amount
-                          <ColorFloat>
-                            &#8377;
-                            {TotalPrice(getCart.orderDetails)}
-                          </ColorFloat>
-                        </h3>
-                      </Font12>
-                    </Card>
-                  </Col>
-                </Row>
-              </MarginV15>
-            </Row>
-          </CheckoutDiv>
+                      </Col>
+                      <Col lg={{ span: 8, offset: 0 }} sm={{ span: 24, offset: 0 }} xs={{ span: 24, offset: 0 }}>
+                        <Card>
+                          <MarginV15 span={24}>
+                            <Checkbox onChange={e => this.onChange(e)}>
+                              <Font11h>
+                                <b>{AGREEMENT}</b>
+                              </Font11h>
+                            </Checkbox>
+                          </MarginV15>
+                          {this.state.checkout ? (
+                            <Margin20Button onClick={() => history.push('/checkout-bill/')} type="primary" block>
+                              Next
+                              <Icon type="arrow-right" />
+                            </Margin20Button>
+                          ) : (
+                            <Margin20Button type="primary" disabled block>
+                              Checkout
+                              <Icon type="arrow-right" />
+                            </Margin20Button>
+                          )}
+                          <Link className="listing-link" to={`/listing_catalogue`} target="_blank">
+                            <MarginB20btn type="primary" ghost block>
+                              <Icon type="plus-circle" />
+                              Add more products
+                            </MarginB20btn>
+                          </Link>
+                          <hr />
+                          <h2>
+                            <u>Cart Summary</u>
+                          </h2>
+                          <br />
+                          <Font12>
+                            {getCart.orderDetails.map((item, key) => (
+                              <div key={key}>
+                                <strong>Item {key + 1}:</strong>
+                                <p>
+                                  Price{' '}
+                                  <Rightfloat>
+                                    &#8377;{' '}
+                                    {item.cost && item.cost !== '0'
+                                      ? `${item.cost} X ${item.quantity} = ${item.cost * item.quantity}`
+                                      : 'Free'}
+                                  </Rightfloat>
+                                  <br />
+                                </p>
+                              </div>
+                            ))}
+                            <hr />
+                            <br />
+                            <h3>
+                              Total amount
+                              <ColorFloat>&#8377; {` ${TotalPrice(getCart.orderDetails)}`}</ColorFloat>
+                            </h3>
+                          </Font12>
+                        </Card>
+                      </Col>
+                    </Row>
+                  </MarginV15>
+                ) : (
+                  <div align="center">
+                    <Spin />
+                  </div>
+                )}
+              </Row>
+            </CheckoutDiv>
+          ) : (
+            <div className="width100 centerAlign marginT30">
+              <Empty description="You have no items in your Cart">
+                <Link to="/listing_catalogue">
+                  <Button style={{ width: 'fit-content' }} type="primary">
+                    <Icon type="plus-circle" />
+                    Add some products
+                  </Button>
+                </Link>
+              </Empty>
+            </div>
+          )
         ) : (
-          <div className="width100 centerAlign marginT30">
-            <Empty description="You have no items in your Cart">
-              <Link to="/listing_catalogue">
-                <Button style={{ width: 'fit-content' }} type="primary">
-                  Add some products
-                </Button>
-              </Link>
-            </Empty>
+          <div align="center">
+            <Spin />
           </div>
         )}
       </PageLayout>

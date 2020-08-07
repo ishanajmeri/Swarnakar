@@ -1,30 +1,89 @@
+import { pick, isEmpty } from 'lodash';
 import { PubSub, withFilter } from 'graphql-subscriptions';
+import jwt from 'jsonwebtoken';
 import withAuth from 'graphql-auth';
+import { log } from '@gqlapp/core-common';
 // import { knex, returnId, orderedFor } from '@gqlapp/database-server-ts';
-import { Identifier } from './sql';
+import { Identifier, Order } from './sql';
+import { TotalPrice } from '@gqlapp/order-client-react/components/CheckoutCartView';
 
 // import { withFilter } from 'graphql-subscriptions';
 import moment from 'moment';
-
+import settings from '@gqlapp/config';
+interface Edges {
+  cursor: number;
+  node: Order & Identifier;
+}
 const ORDERS_SUBSCRIPTION = 'orders_subscription';
+
+const {
+  auth: { secret, certificate, password },
+  app
+} = settings;
 
 export default (pubsub: any) => ({
   Query: {
-    orders(obj, { limit, after, orderBy, filter }, { Order, req: { identity } }) {
+    async orders(obj, { limit, after, orderBy, filter }, { Order, req: { identity } }) {
       if (identity) {
-        return Order.getOrders(limit, after, orderBy, filter);
+        const edgesArray: Edges[] = [];
+        const { orders, total } = await Order.getOrders(limit, after, orderBy, filter);
+        const hasNextPage = total > after + limit;
+
+        orders.map((ord: Order & Identifier, index: number) => {
+          edgesArray.push({
+            cursor: after + index,
+            node: ord
+          });
+        });
+        const endCursor = edgesArray.length > 0 ? edgesArray[edgesArray.length - 1].cursor : 0;
+
+        return {
+          totalCount: total,
+          edges: edgesArray,
+          pageInfo: {
+            endCursor,
+            hasNextPage
+          }
+        };
       } else {
         return null;
       }
     },
-    userOrders(obj, { userId }, { Order, req: { identity } }) {
-      // To Do - Check if admin return with userId or identity.id
+    // userOrders(obj, { userId }, { Order, req: { identity } }) {
+    //   // To Do - Check if admin return with userId or identity.id
 
-      if (identity) {
-        return Order.userOrders(identity.id);
-      } else {
-        return null;
+    //   if (identity) {
+    //     return Order.userOrders(identity.id);
+    //   } else {
+    //     return null;
+    //   }
+    // },
+    async userOrders(obj: any, { userId, limit, after, filter }: any, { Order, req: { identity } }: any) {
+      // To Do - Check if admin return with userId or identity.id
+      if (!userId) {
+        userId = identity.id;
       }
+
+      const edgesArray: Edges[] = [];
+      const { userOrders, total } = await Order.userOrders(userId, limit, after, filter);
+      const hasNextPage = total > after + limit;
+
+      userOrders.map((ord: Order & Identifier, index: number) => {
+        edgesArray.push({
+          cursor: after + index,
+          node: ord
+        });
+      });
+      const endCursor = edgesArray.length > 0 ? edgesArray[edgesArray.length - 1].cursor : 0;
+
+      return {
+        totalCount: total,
+        edges: edgesArray,
+        pageInfo: {
+          endCursor,
+          hasNextPage
+        }
+      };
     },
     userDeliveries(obj, { userId }, { Order, req: { identity } }) {
       // To Do - Check if admin return with userId or identity.id
@@ -102,17 +161,17 @@ export default (pubsub: any) => ({
         await context.Order.editOrder(input);
         const order = await context.Order.order(input.id);
         pubsub.publish(ORDERS_SUBSCRIPTION, {
-            ordersUpdated: {
-              mutation: 'CREATED',
-              node: order
-            }
-          });
+          ordersUpdated: {
+            mutation: 'CREATED',
+            node: order
+          }
+        });
         return order;
       } catch (e) {
         return e;
       }
     }),
-    patchOrder: withAuth(async (obj: any, { input }: any, { Order, req: { identity } }) => {
+    patchOrder: withAuth(async (obj: any, { input }: any, { Order, User, req: { identity }, mailer }) => {
       try {
         if (identity && identity.role === 'admin') {
           const id = input.id;
@@ -120,11 +179,32 @@ export default (pubsub: any) => ({
           delete input.id;
           // console.log(input);
           await Order.patchOrder(id, input);
-
           const order = await Order.order(id);
+          if (input.state.toLowerCase() === 'initiated' && order && mailer) {
+            const user = await User.getUser(order.consumerId);
+            // async email
+            // const encodedToken = Buffer.from(emailToken).toString('base64');
+            const url = `${__WEBSITE_URL__}/order-detail/${order.id}`;
+            mailer.sendMail({
+              from: `${app.name} <${process.env.EMAIL_SENDER || process.env.EMAIL_USER}>`,
+              to: user.email,
+              subject: `Regarding your ${app.name} order: ${order.id}`,
+              html: `<p>Hi, ${user.username}!</p>
+                <p>We have received your order.</p>
+                <p>Below are your order details. Please click the following link to view the order details</p>
+                <p><a href="${url}">${url}</a></p>
+                <p>Order id: ${order.id}</p>
+                <p>Total cost: ${TotalPrice(order.orderDetails)}</p>
+                <p>This order will be delivered at: ${order.address.streetAddress1}, ${order.address.streetAddress2}, ${
+                order.address.city
+                }, ${order.address.state}, ${order.address.pinCode}</p>`
+            });
+            log.info(`Sent successful order placed email to: ${user.email}`);
+          }
+
           pubsub.publish(ORDERS_SUBSCRIPTION, {
             ordersUpdated: {
-              mutation: 'CREATED',
+              mutation: input.state.toLowerCase() === 'initiated' ? 'CREATED' : 'UPDATED',
               node: order
             }
           });
@@ -157,11 +237,39 @@ export default (pubsub: any) => ({
     deleteOrderDetail: withAuth(async (obj: any, { id }: any, context: any) => {
       const isDeleted = await context.Order.deleteOrderDetail(id);
       if (isDeleted) {
+        const orderItem = await context.Order.getCart(context.req.identity.id);
+        pubsub.publish(ORDERS_SUBSCRIPTION, {
+          ordersUpdated: {
+            mutation: 'DELETED',
+            node: orderItem
+          }
+        });
         return true;
       } else {
         throw Error('Failed!');
       }
-    })
+    }),
+    patchAddress: withAuth(async (obj: any, { cartId, id }: any, { Order, req: { identity } }) => {
+      try {
+        if (identity && identity.role === 'admin') {
+          await Order.patchAddress(cartId, id);
+          const orderItem = await Order.order(cartId);
+          console.log('resolver2', orderItem);
+          pubsub.publish(ORDERS_SUBSCRIPTION, {
+            ordersUpdated: {
+              mutation: 'ADDRESS_UPDATED',
+              node: orderItem
+            }
+          });
+          return true;
+        } else {
+          throw new Error("You don't have the rights to do that.");
+        }
+      } catch (e) {
+        return e;
+      }
+    }),
+
   },
   Subscription: {
     ordersUpdated: {

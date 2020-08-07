@@ -1,19 +1,24 @@
-import React, { useEffect } from "react";
-import { compose } from "@gqlapp/core-common";
-import { graphql } from "react-apollo";
-import { Button } from "antd";
-import { Card } from "@gqlapp/look-client-react";
-import { translate } from "@gqlapp/i18n-client-react";
-import CURRENT_USER_QUERY from "@gqlapp/user-client-react/graphql/CurrentUserQuery.graphql";
-import NavItemCart from "./NavItemCart.web";
-import { NavLink } from "react-router-dom";
+import React, { useEffect } from 'react';
+import { compose } from '@gqlapp/core-common';
+import { graphql } from 'react-apollo';
+import { Button } from 'antd';
+import { Icon, Card } from '@gqlapp/look-client-react';
+import { translate } from '@gqlapp/i18n-client-react';
+import CURRENT_USER_QUERY from '@gqlapp/user-client-react/graphql/CurrentUserQuery.graphql';
+import NavItemCart from './NavItemCart.web';
+import { NavLink } from 'react-router-dom';
 
-const NavItemWithUser = (props) => {
-  console.log("props nav", props);
+const NavItemWithUser = props => {
+  console.log('props nav', props);
   return (
     <Card
-      style={{ width: "100%", minWidth: "250px" }}
-      title={"Cart"}
+      style={{ width: '100%', minWidth: '250px' }}
+      title={
+        <>
+          <Icon type="shopping-cart" />
+          {' Cart'}
+        </>
+      }
       extra={
         <>
           {props.currentUser ? (
@@ -28,11 +33,7 @@ const NavItemWithUser = (props) => {
         </>
       }
     >
-      {!props.currentUser ? (
-        "Sign in to add things to cart"
-      ) : (
-        <NavItemCart {...props} />
-      )}
+      {!props.currentUser ? 'Sign in to add things to cart' : <NavItemCart {...props} />}
     </Card>
   );
 };
@@ -47,5 +48,5 @@ export default compose(
       };
     },
   }),
-  translate("order")
+  translate('order')
 )(NavItemWithUser);

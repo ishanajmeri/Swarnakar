@@ -1,193 +1,164 @@
 /* eslint-disable react/display-name */
-
-import React from 'react';
+import React, { Fragment } from 'react';
+import { message, Popconfirm, Icon } from 'antd';
 import PropTypes from 'prop-types';
-import { Card } from 'antd';
+import { Card, Spin } from 'antd';
 import { Link } from 'react-router-dom';
 import { translate } from '@gqlapp/i18n-client-react';
-import { Table, Button, Avatar } from '@gqlapp/look-client-react';
+import { Option, Select, Table, Button, Pagination } from '@gqlapp/look-client-react';
+// import ListingDrawerComponent from '@gqlapp/demo-client-react/components/ListingDrawerComponent';
 import ListingDrawerComponent from './ListingDrawerComponent';
 
+import settings from '../../../../settings';
+import { STATES } from './Constants';
+
+const { itemsNumber, type } = settings.pagination.web;
 const { Meta } = Card;
 
-const OrdersView = ({ deleteOrder, orderBy, onOrderBy, loading, orders, t, toggleFeatured }) => {
-  // const renderOrderByArrow = name => {
-  //   if (orderBy && orderBy.column === name) {
-  //     if (orderBy.order === 'desc') {
-  //       return <span className="badge badge-primary">&#8595;</span>;
-  //     } else {
-  //       return <span className="badge badge-primary">&#8593;</span>;
-  //     }
-  //   } else {
-  //     return <span className="badge badge-secondary">&#8645;</span>;
-  //   }
-  // };
+const NoOrderssMessage = ({ t }) => <div className="text-center">{t('order.noListingsMsg')}</div>;
+NoOrderssMessage.propTypes = { t: PropTypes.func };
 
-  // const handleOrderBy = (e, name) => {
-  //   e.preventDefault();
+const Loading = ({ t }) => <Spin text={t('order.loadMsg')} />;
+Loading.propTypes = { t: PropTypes.func };
 
-  //   let order = 'asc';
-  //   if (orderBy && orderBy.column === name) {
-  //     if (orderBy.order === 'asc') {
-  //       order = 'desc';
-  //     } else if (orderBy.order === 'desc') {
-  //       return onOrderBy({
-  //         column: '',
-  //         order: ''
-  //       });
-  //     }
-  //   }
-
-  //   return onOrderBy({ column: name, order });
-  // };
-  const getName = (firstName, lastName) => {
-    if (firstName && lastName) {
-      return `${firstName} ${lastName}`;
-    } else if (firstName && !lastName) {
-      return firstName;
+const OrdersView = ({ deleteOrder, onOrdersOrderBy, onState, orderBy, loading, orders, t, loadData }) => {
+  const renderOrderByArrow = name => {
+    if (orderBy && orderBy.column === name) {
+      if (orderBy.order === 'desc') {
+        return <span className="badge badge-primary">&#8595;</span>;
+      } else {
+        return <span className="badge badge-primary">&#8593;</span>;
+      }
     } else {
-      return 'Name Not Available';
+      return <span className="badge badge-secondary">&#8645;</span>;
     }
   };
-
+  const handleOrderBy = (e, name) => {
+    e.preventDefault();
+    let order = 'asc';
+    if (orderBy && orderBy.column === name) {
+      if (orderBy.order === 'asc') {
+        order = 'desc';
+      } else if (orderBy.order === 'desc') {
+        return onOrdersOrderBy({
+          column: '',
+          order: '',
+        });
+      }
+    }
+    return onOrdersOrderBy({ column: name, order });
+  };
+  function cancel(e) {
+    console.log(e);
+    message.error('Click on No');
+  }
   const columns = [
     {
       title: (
-        <>
+        <a onClick={e => handleOrderBy(e, 'id')} href="#">
           OrderId
-          {/* <a onClick={e => handleOrderBy(e, 'username')} href="#">
-          {t('orders.column.name')} {renderOrderByArrow('username')}
-        </a> */}
-        </>
+          {renderOrderByArrow('id')}
+        </a>
       ),
       dataIndex: 'id',
       key: 'id',
       render: (text, record) => (
         <>
           {record.id}
-          {console.log(record)}
+          {/* {console.log(record)} */}
         </>
-      )
+      ),
     },
-    // {
-    //   title: (
-    //     <>
-    //       {'title'}
-    //       {/* <a onClick={e => handleOrderBy(e, 'fullName')} href="#">
-    //       {'Name'} {renderOrderByArrow('fullName')}
-    //     </a> */}
-    //     </>
-    //   ),
-    //   dataIndex: 'title',
-    //   key: 'title',
-    //   render: (text, record) => (
-    //     <>
-    //       {record && record.title}
-    //       {text}
-    //     </>
-    //     // <Link className="user-link" to={`/public-profile/${record.user && record.user.id}`}>
-    //     //   <Card style={{ width: 'fit-content', maxWidth: '300px' }} bodyStyle={{ padding: '5px' }}>
-    //     //     <Meta
-    //     //       avatar={<Avatar src={record.user && record.user.profile && record.user.profile.avatar} />}
-    //     //       title={getName(
-    //     //         record.user && record.user.profile && record.user.profile.firstName,
-    //     //         record.user && record.user.profile && record.user.profile.lastName
-    //     //       )}
-    //     //       description={<h4 style={{ marginTop: '-10px' }}>{record.user && record.user.username}</h4>}
-    //     //     />
-    //     //   </Card>
-    //     // </Link>
-    //   )
-    // },
-    // {
-    //   title: (
-    //     <a onClick={e => handleOrderBy(e, 'email')} href="#">
-    //       {t('orders.column.email')} {renderOrderByArrow('email')}
-    //     </a>
-    //   ),
-    //   dataIndex: 'email',
-    //   key: 'email'
-    // },
-    // {
-    //   title: (
-    //     <a onClick={e => handleOrderBy(e, 'role')} href="#">
-    //       {t('orders.column.role')} {renderOrderByArrow('role')}
-    //     </a>
-    //   ),
-    //   dataIndex: 'role',
-    //   key: 'role'
-    // },
-    // {
-    //   title: (
-    //     <a onClick={e => handleOrderBy(e, 'isActive')} href="#">
-    //       {t('orders.column.active')} {renderOrderByArrow('isActive')}
-    //     </a>
-    //   ),
-    //   dataIndex: 'isActive',
-    //   key: 'isActive',
-    //   render: text => text.toString()
-    // },
-    // {
-    //   title: (
-    //     <a
-    //       // onClick={e => handleOrderBy(e, "isActive")}
-    //       href="#"
-    //     >
-    //       Type
-    //     </a>
-    //   ),
-    //   dataIndex: 'profile',
-    //   key: 'profile',
-    //   render: (text, record) => record.profile && record.profile.userType && record.profile.userType.toString()
-    // },
-    // {
-    //   title: (
-    //     <a onClick={e => handleOrderBy(e, 'isFeatured')} href="#">
-    //       {'Is Featured'} {renderOrderByArrow('isFeatured')}
-    //     </a>
-    //   ),
-    //   dataIndex: 'isFeatured',
-    //   key: 'isFeatured',
-    //   render: (text, record) => (
-    //     <Button onClick={() => toggleFeatured(record.id)}>
-    //       {record.profile && record.profile.isFeatured ? 'Featured' : 'UnFeatured'}
-    //     </Button>
-    //   )
-    // },
+    {
+      title: (
+        <a onClick={e => handleOrderBy(e, 'state')} href="#">
+          State
+          {renderOrderByArrow('state')}
+        </a>
+      ),
+      dataIndex: 'state',
+      key: 'state',
+      render: (text, record) => (
+        <>
+          <Select
+            name="state"
+            defaultValue={record.state}
+            style={{ width: '100px' }}
+            onChange={e => onState(record.id, e.toUpperCase())}
+          >
+            {Object.values(STATES).map((item, i) => (
+              <Option key={i + 2} value={item}>
+                {/* {t(`orders.list.item.state.${item}`)} */}
+                {item}
+              </Option>
+            ))}
+          </Select>
+        </>
+      ),
+    },
+    {
+      title: (
+        <a onClick={e => handleOrderBy(e, 'createdAt')} href="#">
+          Created at
+          {renderOrderByArrow('createdAt')}
+        </a>
+      ),
+      dataIndex: 'createdAt',
+      key: 'createdAt',
+      render: (text, record) => <>{record.createdAt}</>,
+    },
     {
       title: 'Actions',
       key: 'actions',
       render: (text, record) => (
         <>
-          {/* <Button color="primary" size="sm" onClick={() => deleteOrder(record.id)}>
-            View
-          </Button> */}
-          <ListingDrawerComponent listing={record.orderDetails} />
-          <Button color="primary" size="sm" onClick={() => deleteOrder(record.id)}>
-            Delete
-          </Button>
+          {record.state !== 'STALE' && <a href={`/order-detail/${record.id}`}>View order details</a>}
+          <br />
+          {/* <ListingDrawerComponent listing={record.orderDetails} /> */}
+          <Popconfirm
+            title="Are you sure to delete this address?"
+            onConfirm={() => deleteOrder(record.id)}
+            onCancel={cancel}
+            okText="Yes"
+            cancelText="No"
+          >
+            <Button type="danger" shape="circle" size="large">
+              <Icon type="delete" />
+            </Button>
+          </Popconfirm>
         </>
-      )
-    }
+      ),
+    },
   ];
+
+  const handlePageChange = (pagination, pageNumber) => {
+    const {
+      pageInfo: { endCursor },
+    } = orders;
+    pagination === 'relay' ? loadData(endCursor + 1, 'add') : loadData((pageNumber - 1) * itemsNumber, 'replace');
+  };
+
+  const RenderOrders = () => (
+    <Fragment>
+      <Table dataSource={orders.edges.map(({ node }) => node)} columns={columns} />
+      <Pagination
+        itemsPerPage={orders.edges.length}
+        handlePageChange={handlePageChange}
+        hasNextPage={orders.pageInfo.hasNextPage}
+        pagination={type}
+        total={orders.totalCount}
+        loadMoreText={t('list.btn.more')}
+        defaultPageSize={itemsNumber}
+      />
+    </Fragment>
+  );
+
   return (
     <>
-      {/* {loading && !orders ? (
-        <div className="text-center">{t('orders.loadMsg')}</div>
-      ) : ( */}
-      <>
-        {/* {errors &&
-          errors.map(error => (
-            <div className="alert alert-danger" role="alert" key={error.field}>
-              {error.message}
-            </div>
-          ))} */}
-        {/* for horizontal table responsive on smaller screens */}
-        <div style={{ overflowX: 'auto' }}>
-          <Table dataSource={orders} columns={columns} />
-        </div>
-      </>
-      {/* )} */}
+      {/* Render loader */}
+      {loading && !orders && <Loading t={t} />}
+      {/* Render main orders content */}
+      {orders && orders.totalCount ? <RenderOrders /> : <NoOrderssMessage t={t} />}
     </>
   );
 };
@@ -198,7 +169,7 @@ OrdersView.propTypes = {
   orderBy: PropTypes.object,
   onOrderBy: PropTypes.func.isRequired,
   deleteUser: PropTypes.func.isRequired,
-  t: PropTypes.func
+  t: PropTypes.func,
 };
 
 export default translate('user')(OrdersView);

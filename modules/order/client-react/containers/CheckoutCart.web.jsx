@@ -9,6 +9,7 @@ import update from 'immutability-helper';
 
 import { FormError } from '@gqlapp/forms-client-react';
 import CURRENT_USER_QUERY from '@gqlapp/user-client-react/graphql/CurrentUserQuery.graphql';
+import DELETE_ORDER from '../graphql/DeleteCartItem.graphql';
 import GET_CART_QUERY from '../graphql/GetCartQuery.graphql';
 import ORDERS_SUBSCRIPTION from '../graphql/OrdersSubscription.graphql';
 import EDIT_ORDER from '../graphql/EditOrder.graphql';
@@ -18,61 +19,47 @@ import CheckoutCartView from '../components/CheckoutCartView';
 const CheckoutCart = props => {
   const { getCart, editOrder } = props;
   useEffect(() => {
-    console.log('use effect', props.subscribeToMore);
     const subscribe = subscribeToOrders(props.subscribeToMore);
+    // console.log('use effect', subscribe);
     props.refetch();
     return () => subscribe();
   });
 
   const handleSubmit = async values => {
-    console.log('props', props, 'values', values);
-    const index = getCart.orderDetails.indexOf(
-      getCart.orderDetails.filter((order, index) => order.id === values.id)[0]
-    );
+    // console.log('props', props, 'values', values);
+    const index = getCart.orderDetails.indexOf(getCart.orderDetails.filter((order, index) => order.id === values.id)[0]);
     getCart.orderDetails[index] = values;
     console.log('value', {
       id: getCart.id,
       state: getCart.state,
-      orderDetails: Object.values(removeTypename(getCart.orderDetails))
+      orderDetails: Object.values(removeTypename(getCart.orderDetails)),
     });
 
     try {
       await editOrder({
         id: getCart.id,
         state: getCart.state,
-        orderDetails: Object.values(removeTypename(getCart.orderDetails))
+        orderDetails: Object.values(removeTypename(getCart.orderDetails)),
       });
     } catch (e) {
       throw Error(e);
     }
   };
-
-  // const onSubmit = async () => {
-  //   const { history, navigation } = props;
-
-  //   // Redirect
-  //   if (history) {
-  //     return history.push('/checkout-bill/');
-  //   }
-  //   if (navigation) {
-  //     return navigation.goBack();
-  //   }
-  // };
-
+  console.log('props', props);
   return (
     <>
-      {props.currentUserLoading || props.cartLoading ? (
+      {/* {props.currentUserLoading || props.cartLoading ? (
         <>Loading...</>
-      ) : (
-        <CheckoutCartView
-          order={props.getCart}
-          onSubmit={handleSubmit}
-          // deleteProduct={deleteProduct}
-          // onSubmit={onSubmit}
-          // cart={props.cart}
-          {...props}
-        />
-      )}
+      ) : ( */}
+      <CheckoutCartView
+        order={props.getCart}
+        onSubmit={handleSubmit}
+        // deleteProduct={deleteProduct}
+        // onSubmit={onSubmit}
+        // cart={props.cart}
+        {...props}
+      />
+      {/* )} */}
     </>
   );
 };
@@ -85,8 +72,8 @@ const onAddOrder = (prev, node) => {
   // }
   return update(prev, {
     getCart: {
-      $set: node
-    }
+      $set: node,
+    },
   });
 };
 
@@ -100,8 +87,8 @@ const onDeleteOrder = (prev, node) => {
 
   return update(prev, {
     getCart: {
-      $set: node
-    }
+      $set: node,
+    },
   });
 };
 
@@ -113,9 +100,9 @@ const subscribeToOrders = subscribeToMore =>
       {
         subscriptionData: {
           data: {
-            ordersUpdated: { mutation, node }
-          }
-        }
+            ordersUpdated: { mutation, node },
+          },
+        },
       }
     ) => {
       console.log('subscribed');
@@ -128,7 +115,7 @@ const subscribeToOrders = subscribeToMore =>
         newResult = onDeleteOrder(prev, node);
       }
       return newResult;
-    }
+    },
   });
 
 export default compose(
@@ -137,9 +124,9 @@ export default compose(
       if (error) throw new Error(error);
       return {
         currentUserLoading: loading,
-        currentUser
+        currentUser,
       };
-    }
+    },
   }),
   graphql(GET_CART_QUERY, {
     props({ data: { loading, error, getCart, subscribeToMore, refetch } }) {
@@ -147,20 +134,54 @@ export default compose(
         throw new Error(error);
       }
       return { cartLoading: loading, getCart, subscribeToMore, refetch };
-    }
+    },
   }),
   graphql(EDIT_ORDER, {
     props: ({ mutate }) => ({
       editOrder: async input => {
         const {
-          data: { editOrder }
+          data: { editOrder },
         } = await mutate({
-          variables: { input }
+          variables: { input },
         });
 
         return editOrder;
-      }
-    })
+      },
+    }),
+  }),
+  graphql(DELETE_ORDER, {
+    props: ({ mutate, ownProps: { currentUser } }) => ({
+      deleteOrderDetail: id => {
+        mutate({
+          variables: { id },
+          optimisticResponse: {
+            __typename: 'Mutation',
+            deleteOrderDetail: {
+              id: id,
+              __typename: 'Order',
+            },
+          },
+          //   update: async store => {
+          //     const prev = store.readQuery({ query: GET_CART_QUERY });
+          //     console.log('cachedFiles', prev);
+          //     prev.getCart.orderDetails = prev.getCart.orderDetails.filter(item => item.id !== id);
+          //     onDeleteOrder(prev, prev);
+          //     // await store.writeQuery({
+          //     //   query: GET_CART_QUERY,
+          //     //   variable: { userId: currentUser && currentUser.id },
+          //     //   data: {
+          //     //     getCart: {
+          //     //       orderDetails: {
+          //     //         $splice: [[index, 1]],
+          //     //       },
+          //     //     },
+          //     //   },
+          //     // });
+          //   },
+        }),
+          message.warning('Order deleted.');
+      },
+    }),
   }),
   translate('orders')
 )(CheckoutCart);

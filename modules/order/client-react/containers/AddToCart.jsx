@@ -17,39 +17,44 @@ class AddToCart extends React.Component {
     this.onSubmit = this.onSubmit.bind(this);
   }
 
-  onSubmit = async (values, redirect=false) => {
-    const { history, navigation, currentUser } = this.props;
+  onSubmit = async (values, redirect = false) => {
+    const { history, listing, navigation, currentUser } = this.props;
 
     // if (!currentUser) {
     //   return history.push("/login/");
     // }
     // Get Values
     console.log(values);
-    console.log("****************");
+    console.log('****************');
     console.log(this.props.listing);
     // Call Mutation
 
     const obj = {
-      consumerId: 1,
+      // consumerId: 1,
       orderDetail: {
-        cost : 491,
-        title : "Listing 50",
-        quantity:values.quantity,
-        date:values.date,
-        thumbnail:"https://encrypted-tbn0.gstatic.com/images?q=tbn%3AANd9GcQXZ8SesX28HePAR71L995TcEpkx91g6SudGMG9FSC97oCkKkSI&usqp=CAU"
-      }
-    }
+        cost: parseInt(listing.listingCost.cost),
+        title: listing.title,
+        addRingOrPendant: values.addRingOrPendant,
+        pooja: values.pooja,
+        ringSize: values.ringSize,
+        labCertificate: values.labCertificate,
+        quantity: values.quantity,
+        // date:values.date,
+        thumbnail:
+          'https://encrypted-tbn0.gstatic.com/images?q=tbn%3AANd9GcQXZ8SesX28HePAR71L995TcEpkx91g6SudGMG9FSC97oCkKkSI&usqp=CAU',
+      },
+    };
 
     try {
       await this.props.addToCart(obj);
     } catch (e) {
-      message.error("Failed!");
+      message.error('Failed!');
       console.log(e);
-      // throw new FormError('Failed!', e);
+      throw new FormError('Failed!', e);
     }
 
     // Add Message
-    message.success("Success! Complete your Order.");
+    message.success('Success! Complete your Order.');
 
     // Redirect
     // if (history || navigation) {
@@ -63,7 +68,7 @@ class AddToCart extends React.Component {
     console.log('props, add to cart', this.props);
     return (
       <>
-        <AddTocartCard onSubmit={this.onSubmit} {...this.props} />
+        <AddTocartCard  onSubmit={this.onSubmit} {...this.props} />
       </>
     );
   }
@@ -76,12 +81,12 @@ export default compose(
         console.log('mutation start', values);
         await mutate({
           variables: {
-            input: values
-          }
+            input: values,
+          },
         });
         console.log(values, 'mutation called');
-      }
-    })
+      },
+    }),
   }),
   translate('orders')
 )(AddToCart);

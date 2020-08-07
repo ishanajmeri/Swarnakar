@@ -1,5 +1,5 @@
 import React from 'react';
-import { Row, Col } from 'antd';
+import { Row, Col, Card, Spin } from 'antd';
 import Helmet from 'react-helmet';
 import PropTypes from 'prop-types';
 import { FieldArray, withFormik } from 'formik';
@@ -26,10 +26,10 @@ class CheckoutBillView extends React.Component {
         days: 4,
         date: {
           start: "04 Jan'19",
-          end: "07 Jan'19"
+          end: "07 Jan'19",
         },
         refund: 5000,
-        totalRent: 1300
+        totalRent: 1300,
       },
       mobile: !this.props.loading && this.props.currentUser && this.props.currentUser.mobile,
       userAddresses:
@@ -39,15 +39,18 @@ class CheckoutBillView extends React.Component {
         this.props.currentUser.profile.addresses &&
         this.props.currentUser.profile.addresses.length !== 0
           ? this.props.currentUser.profile.addresses
-          : null
+          : null,
     };
   }
 
   render() {
     // const addresses = this.getAddresses();
-    const { t, values, onSelect, order } = this.props;
-    const { addresses: address } = values;
-    const addresses = [...address];
+    const { t, values, onSelect, order, deleteAddress, loading } = this.props;
+    // const {
+    //   addresses,
+    // : address
+    // } = values;
+    // const addresses = [...address];
     const getCart = !this.props.loading && this.props.getCart;
 
     return (
@@ -55,42 +58,56 @@ class CheckoutBillView extends React.Component {
         {renderMetaData()}
         {console.log('props', this.props)}
         <div className="checkoutDiv">
-          <Row style={{ alignContent: 'center' }}>
+          <Row type="flex" style={{ alignContent: 'center' }} gutter={24}>
             <Col lg={{ span: 24, offset: 0 }} xs={{ span: 24, offset: 0 }} align="center">
               <CheckoutStepsComponent step={1} />
             </Col>
-            <Col span={24}>
-              <h3 className="billingAddress">Billing Address</h3>
-              <br />
-            </Col>
-            <Col lg={{ span: 12, offset: 0 }} xs={{ span: 24, offset: 0 }}>
-              <FieldArray
-                name="addresses"
-                render={arrayHelpers => (
-                  <RenderAddress
-                    name="addresses"
-                    addresses={addresses}
-                    arrayHelpers={arrayHelpers}
-                    label="addresses"
-                    t={t}
-                    onSubmit={this.props.addOrEditAddresses}
-                    isSelectable={true}
-                    onSelect={onSelect}
-                  />
-                )}
-              />
-            </Col>
-            <Col lg={{ span: 12, offset: 0 }} xs={{ span: 24, offset: 0 }}>
-              <EventCardComponent
-                onSubmit={() => {
-                  console.log('Working!');
-                  this.props.onSubmit();
-                }}
-                getCart={order}
-                paid={false}
-                buttonText={'Continue'}
-              />
-            </Col>
+            {!loading ? (
+              <>
+                <Col lg={{ span: 12, offset: 0 }} xs={{ span: 24, offset: 0 }}>
+                  {this.props.addresses && (
+                    <Card style={{ height: '100%' }}>
+                      <h3 className="billingAddress">Shipping Address</h3>
+                      <hr />
+                      <h4>Select the address you want the order to be delivered at:</h4>
+                      <FieldArray
+                        name="addresses"
+                        render={arrayHelpers => (
+                          <RenderAddress
+                            name="addresses"
+                            addresses={values.addresses}
+                            arrayHelpers={arrayHelpers}
+                            label="addresses"
+                            t={t}
+                            handleDeleteAddress={deleteAddress}
+                            onSubmit={this.props.addOrEditAddresses}
+                            isSelectable={true}
+                            onSelect={onSelect}
+                          />
+                        )}
+                      />
+                    </Card>
+                  )}
+                </Col>
+                <Col lg={{ span: 12, offset: 0 }} xs={{ span: 24, offset: 0 }}>
+                  {getCart && (
+                    <EventCardComponent
+                      onSubmit={() => {
+                        this.props.onSubmit();
+                      }}
+                      getCart={getCart}
+                      showBtn={true}
+                      paid={false}
+                      buttonText={'Continue'}
+                    />
+                  )}
+                </Col>
+              </>
+            ) : (
+              <div align="center">
+                <Spin />
+              </div>
+            )}
           </Row>
         </div>
         <div />
@@ -108,10 +125,11 @@ CheckoutBillView.propTypes = {
   loading: PropTypes.bool,
   t: PropTypes.func,
   onSelect: PropTypes.func,
-  getCart: PropTypes.object
+  getCart: PropTypes.object,
 };
 
 const CheckoutBillWithFormik = withFormik({
+  enableReinitialize: true,
   mapPropsToValues: values => {
     const addresses = values && values.addresses;
 
@@ -122,19 +140,19 @@ const CheckoutBillWithFormik = withFormik({
         streetAddress2: address.streetAddress2,
         city: address.city,
         state: address.state,
-        pinCode: address.pinCode
+        pinCode: address.pinCode,
       };
     }
 
     return {
-      addresses: addresses && addresses.length !== 0 ? addresses.map(getAddresses) : []
+      addresses: addresses && addresses.length !== 0 ? addresses.map(getAddresses) : [],
     };
   },
   async handleSubmit(values, { props: { onSubmit } }) {
     // console.log('values', values);
     // onSubmit();
   },
-  displayName: 'CheckoutBill ' // helps with React DevTools
+  displayName: 'CheckoutBill ', // helps with React DevTools
 });
 
 export default CheckoutBillWithFormik(CheckoutBillView);

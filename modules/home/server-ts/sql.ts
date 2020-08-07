@@ -22,8 +22,12 @@ export default class Home extends Model {
     return knex.select();
   }
 
-  public async homeBanners() {
-    return camelizeKeys(await HomeBanner.query());
+  public async homeBanners(label: string) {
+    if (label) {
+      return camelizeKeys(await HomeBanner.query().where('label', '=', label.toLowerCase()));
+    } else {
+      return camelizeKeys(await HomeBanner.query());
+    }
   }
   public async homeBanner(id: number) {
     return camelizeKeys(await HomeBanner.query().findById(id));

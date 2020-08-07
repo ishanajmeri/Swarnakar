@@ -9,7 +9,7 @@ interface AddressInput {
 export default (pubsub: any) => ({
   Query: {
     async addresses(obj: any, { id }: Identifier, context: any) {
-      const addresses = await context.Addresses.addresses(id);
+      const addresses = await context.Addresses.addresses(id || context.req.identity.id);
       return addresses;
     }
   },

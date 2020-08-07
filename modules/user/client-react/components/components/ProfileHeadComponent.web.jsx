@@ -8,21 +8,21 @@ import { ImgUser } from '../../constants/DefaultImages';
 const ProfileHeadComponent = ({ profile, description }) => {
   return (
     <div align="center" style={{ marginBottom: '10px' }}>
-      <Avatar size={100} src={profile && profile.avatar ? profile.avatar : ImgUser} />
-      <br />
+      {/* <Avatar size={100} src={profile && profile.avatar ? profile.avatar : ImgUser} />
+      <br /> */}
 
       <h2 style={{ textAlign: 'center' }}>
         <Icon type="robot" />{' '}
         {profile && profile.firstName && profile.lastName ? profile.firstName + ' ' + profile.lastName : 'Not Provided'}
       </h2>
 
-      <h4 style={{ textAlign: 'center' }}>({profile && profile.designation ? profile.designation : 'Not Provided'})</h4>
-      <Divider />
+      {/* <h4 style={{ textAlign: 'center' }}>({profile && profile.designation ? profile.designation : 'Not Provided'})</h4> */}
+      {/* <Divider />
       <Row>
         <Col
           span={8}
           style={{
-            align: 'center'
+            align: 'center',
           }}
         >
           <h2>{profile && profile.acceptanceRate ? profile.acceptanceRate : 'Not Available'}</h2>
@@ -33,7 +33,7 @@ const ProfileHeadComponent = ({ profile, description }) => {
         <Col
           span={8}
           style={{
-            align: 'center'
+            align: 'center',
           }}
         >
           <div>
@@ -51,20 +51,20 @@ const ProfileHeadComponent = ({ profile, description }) => {
         <Col
           span={8}
           style={{
-            align: 'center'
+            align: 'center',
           }}
         >
           <h2>{profile && profile.rating ? profile.rating : 'Not Available '}</h2>
           <h4>{description.responseTime}</h4>
         </Col>
-      </Row>
+      </Row> */}
     </div>
   );
 };
 
 ProfileHeadComponent.propTypes = {
   profile: PropTypes.object,
-  description: PropTypes.object
+  description: PropTypes.object,
 };
 
 export default ProfileHeadComponent;

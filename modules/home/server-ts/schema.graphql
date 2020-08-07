@@ -7,7 +7,7 @@ type HomeBanner {
 }
 
 extend type Query {
-  homeBanners: [HomeBanner]
+  homeBanners(label: String): [HomeBanner]
   homeBanner(id: Int!): HomeBanner
 }
 
@@ -31,6 +31,12 @@ input EditHomeBannerInput {
   imageUrl: String!
 }
 
-# extend type Subscription {
-#   subscriptionName: TypeName
-# }
+extend type Subscription {
+  homeBannerUpdated(endCursor: Int): UpdateHomeBannerPayload
+}
+
+type UpdateHomeBannerPayload {
+  mutation: String!
+  id: Int
+  node: HomeBanner
+}

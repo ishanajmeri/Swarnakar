@@ -12,7 +12,7 @@ class SuggestedCardListComponent extends Component {
     this.state = {
       data: this.props.listings,
       loading: false,
-      hasMore: true
+      hasMore: true,
     };
   }
   componentDidMount = () => {
@@ -21,7 +21,7 @@ class SuggestedCardListComponent extends Component {
       this.setState({
         hasMore: listings && listings.pageInfo && listings.pageInfo.hasNextPage,
         loading: false,
-        data: listings
+        data: listings,
       });
   };
 
@@ -39,7 +39,7 @@ class SuggestedCardListComponent extends Component {
       const newData = await this.props.loadData(endCursor + 1, 'add');
       this.setState({
         data: newData.listings,
-        loading: false
+        loading: false,
       });
     }
   }
@@ -47,47 +47,50 @@ class SuggestedCardListComponent extends Component {
   render() {
     return (
       <>
-      {!this.props.loading && (<InfiniteScroll
-        style={{ overflow: 'none' }}
-        dataLength={this.props.listings && this.props.listings.totalCount}
-        next={this.fetchMoreData.bind(this)}
-        hasMore={this.state.hasMore}
-        loader={
-          <div align="center">
-            <Spin />
-          </div>
-        }
-        endMessage={
-          <Divider>
-            <p style={{ textAlign: 'center', marginTop: '25px' }}>
-              <b>End Of Listings</b>
-            </p>
-          </Divider>
-        }
-      >
-        <List
-          grid={{
-            gutter: 24,
-            xs: 1,
-            sm: 2,
-            md: 2,
-            lg: 3,
-            xl: 4,
-            xxl: 4
-          }}
-          dataSource={this.state.data && this.state.data.edges}
-          renderItem={item => (
-            <List.Item key={item.node.id}>
-              <RelatedCardComponent
-                key={item.node.id}
-                listing={item.node}
-                history={this.props.history}
-                currentUser={this.props.currentUser}
-              />
-            </List.Item>
-          )}
-        />
-      </InfiniteScroll>)}
+        {!this.props.loading && (
+          <InfiniteScroll
+            style={{ overflow: 'none' }}
+            dataLength={this.props.listings && this.props.listings.totalCount}
+            next={this.fetchMoreData.bind(this)}
+            hasMore={this.state.hasMore}
+            loader={
+              <div align="center">
+                <Spin />
+              </div>
+            }
+            endMessage={
+              <Divider>
+                <p style={{ textAlign: 'center', marginTop: '25px' }}>
+                  <b>End Of Listings</b>
+                </p>
+              </Divider>
+            }
+          >
+            <List
+              grid={{
+                gutter: 24,
+                xs: 1,
+                sm: 2,
+                md: 2,
+                lg: 3,
+                xl: 4,
+                xxl: 4,
+              }}
+              dataSource={this.state.data && this.state.data.edges}
+              renderItem={item => (
+                <List.Item key={item.node.id}>
+                  <RelatedCardComponent
+                    onSubmit={this.props.onSubmit}
+                    key={item.node.id}
+                    listing={item.node}
+                    history={this.props.history}
+                    currentUser={this.props.currentUser}
+                  />
+                </List.Item>
+              )}
+            />
+          </InfiniteScroll>
+        )}
       </>
     );
   }
@@ -98,7 +101,7 @@ SuggestedCardListComponent.propTypes = {
   loading: PropTypes.bool,
   currentUser: PropTypes.object,
   history: PropTypes.object,
-  loadData: PropTypes.func
+  loadData: PropTypes.func,
 };
 
 export default SuggestedCardListComponent;

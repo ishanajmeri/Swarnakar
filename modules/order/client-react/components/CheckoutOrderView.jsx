@@ -2,7 +2,7 @@ import React from 'react';
 import Helmet from 'react-helmet';
 import { PageLayout } from '@gqlapp/look-client-react';
 // import { TranslateFunction } from "@gqlapp/i18n-client-react";
-import { Row, Col, message } from 'antd';
+import { Row, Col, Card, Divider } from 'antd';
 
 import AddressView from '@gqlapp/addresses-client-react/components/AddressView';
 import settings from '../../../../settings';
@@ -53,7 +53,7 @@ export default class CheckoutOrderView extends React.Component {
         //     check: "11 Dec'18"
         //   }
       },
-      completed: 3
+      completed: 3,
     };
   }
 
@@ -119,24 +119,42 @@ export default class CheckoutOrderView extends React.Component {
               <Row gutter={24}>
                 <Col lg={{ span: 10, offset: 0 }} xs={{ span: 24, offset: 0 }} className="margin20">
                   <Row>
-                    <OrderTrackCardComponent
-                      orderStatus={this.props.order.state}
-                      // status={this.state.status}
-                      completed={this.state.completed}
-                    />
-                    <Col lg={{ span: 12, offset: 0 }} sm={{ span: 24, offset: 0 }} xs={{ span: 24, offset: 0 }}>
-                      <AddressView addresses={this.props.addresses} addressId={this.props.addresses[0].id} />
-                    </Col>
+                    {this.props.getCart && this.props.getCart.address && (
+                      <>
+                        <OrderTrackCardComponent
+                          orderStatus={this.props.getCart.state}
+                          // status={this.state.status}
+                          completed={this.state.completed}
+                        />
+                        <Divider />
+                        <Col lg={{ span: 24, offset: 0 }} sm={{ span: 24, offset: 0 }} xs={{ span: 24, offset: 0 }}>
+                          {/* <div style={{ marginTop: "200px" }} /> */}
+                          <Card className="boxShadowTheme borderRadius9">
+                            <h4>The order will be delivered to the address below:</h4>
+                            <hr />
+                            <Row type="flex" justify="center" align="middle">
+                              <AddressView
+                                addresses={this.props.getCart.address}
+                                addressId={this.props.getCart.address.id}
+                              />
+                            </Row>
+                          </Card>
+                        </Col>
+                      </>
+                    )}
                   </Row>
                 </Col>
                 <Col lg={{ span: 14, offset: 0 }} xs={{ span: 24, offset: 0 }} className="marginT20">
-                  <CheckoutCardComponent
-                    onSubmit={this.props.onSubmit}
-                    getCart={this.props.order}
-                    product={this.state.product}
-                    paid={true}
-                    buttonText={'View All Orders'}
-                  />
+                  {this.props.getCart && (
+                    <CheckoutCardComponent
+                      onSubmit={this.props.onSubmit}
+                      getCart={this.props.getCart}
+                      product={this.state.product}
+                      showBtn={true}
+                      paid={true}
+                      buttonText={'View All Orders'}
+                    />
+                  )}
                 </Col>
               </Row>
             </Col>

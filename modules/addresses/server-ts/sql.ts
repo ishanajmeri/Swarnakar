@@ -2,6 +2,8 @@ import { knex } from '@gqlapp/database-server-ts';
 import { Model } from 'objection';
 import { camelizeKeys, decamelizeKeys } from 'humps';
 
+import OrderDAO from '@gqlapp/order-server-ts/sql';
+
 // Give the knex object to objection.
 Model.knex(knex);
 
@@ -27,6 +29,20 @@ export default class Addresses extends Model {
   static get idColumn() {
     return 'id';
   }
+
+  static get relationMappings() {
+    return {
+      order: {
+        relation: Model.BelongsToOneRelation,
+        modelClass: OrderDAO,
+        join: {
+          from: 'user_address.id',
+          to: 'order.address_id'
+        }
+      }
+    };
+  }
+
   public async addresses(id: number) {
     return camelizeKeys(await Addresses.query().where('user_id', '=', id));
   }

@@ -1,27 +1,30 @@
 import React, { useEffect } from 'react';
+import { message } from 'antd';
 import PropTypes from 'prop-types';
 import Helmet from 'react-helmet';
+import update from 'immutability-helper';
 import { Link } from 'react-router-dom';
 import { graphql } from 'react-apollo';
 
 import { compose } from '@gqlapp/core-common';
 import { translate } from '@gqlapp/i18n-client-react';
 import { Button, PageLayout } from '@gqlapp/look-client-react';
-
 import settings from '@gqlapp/config';
+import { withOrdersOrderByUpdating, withOrdersStateQuery, withUpdateOrdersFilter, withOrders } from './OrdersOperations';
+import PATCH_ORDER from '../graphql/PatchOrder.graphql';
+import ORDERS_SUBSCRIPTION from '../graphql/OrdersSubscription.graphql';
+
 import OrdersListView from '../components/OrdersListView';
-import ORDERS_QUERY from '../graphql/OrdersQuery.graphql';
+import OrdersFilterView from '../components/OrdersFilterView';
 
 const Orders = props => {
-  // const { t, updateQuery, subscribeToMore } = props;
-  // const filter = { isActive: true };
-  // const usersUpdated = useUsersWithSubscription(subscribeToMore, filter);
-  // console.log('users', props);
-  // useEffect(() => {
-  //   if (usersUpdated) {
-  //     updateUsersState(usersUpdated, updateQuery);
-  //   }
-  // });
+  const filter = {};
+  useEffect(() => {
+    console.log('use effect', props.subscribeToMore);
+    const subscribe = subscribeToOrders(props.subscribeToMore);
+    props.refetch();
+    return () => subscribe();
+  });
 
   const renderMetaData = () => (
     <Helmet
@@ -29,12 +32,21 @@ const Orders = props => {
       meta={[
         {
           name: 'description',
-          content: `${settings.app.name} - ${'View and edit Orders'}`
-        }
+          content: `${settings.app.name} - ${'View and edit Orders'}`,
+        },
       ]}
     />
   );
-  console.log('admin blog', props);
+  const handleState = async (id, state) => {
+    try {
+      await props.patchOrder({ id, state: state.toUpperCase() });
+    } catch (e) {
+      message.error('Failed!');
+      console.log(e);
+    }
+  };
+
+  console.log('props', props);
   return (
     <PageLayout>
       {renderMetaData()}
@@ -43,9 +55,9 @@ const Orders = props => {
         <Button color="primary">{t('users.btn.add')}</Button>
       </Link> */}
       <hr />
-      {/* <UsersFilterView {...props} filter={filter} />
-      <hr /> */}
-      <OrdersListView {...props} />
+      <OrdersFilterView {...props} filter={filter} />
+      <hr />
+      <OrdersListView {...props} onState={handleState} />
     </PageLayout>
   );
 };
@@ -58,17 +70,76 @@ const Orders = props => {
 //   filter: PropTypes.object
 // };
 
-export default compose(graphql(ORDERS_QUERY, {
-  options: ({ orderBy, filter }) => {
-    return {
-      variables: { limit: 20, after: 0 },
-      fetchPolicy: 'network-only'
-    };
-  },
-  props({ data: { loading, error, orders } }) {
-    if (error) {
-      throw new Error(error);
-    }
-    return { loading, orders };
+const onAddOrder = (prev, node) => {
+  console.log('subscription add', prev, node);
+  // ignore if duplicate
+  // if (prev.blogs.some(item => node.id === item.id)) {
+  //   return prev;
+  // }
+  return update(prev, {
+    orders: {
+      $set: node,
+    },
+  });
+};
+
+const onDeleteOrder = (prev, node) => {
+  console.log('subscription deleted');
+
+  // ignore if not found
+  if (prev.id !== node.id) {
+    return prev;
   }
-}),translate('order'))(Orders);
+
+  return update(prev, {
+    orders: {
+      $set: node,
+    },
+  });
+};
+
+const subscribeToOrders = subscribeToMore =>
+  subscribeToMore({
+    document: ORDERS_SUBSCRIPTION,
+    updateQuery: (
+      prev,
+      {
+        subscriptionData: {
+          data: {
+            ordersUpdated: { mutation, node },
+          },
+        },
+      }
+    ) => {
+      console.log('subscribed');
+      let newResult = prev;
+      if (mutation === 'CREATED') {
+        newResult = onAddOrder(prev, node);
+      } else if (mutation === 'UPDATED') {
+        newResult = onAddOrder(prev, node);
+      } else if (mutation === 'DELETED') {
+        newResult = onDeleteOrder(prev, node);
+      }
+      return newResult;
+    },
+  });
+export default compose(
+  withOrdersStateQuery,
+  withOrdersOrderByUpdating,
+  withUpdateOrdersFilter,
+  withOrders,
+  graphql(PATCH_ORDER, {
+    props: ({ mutate }) => ({
+      patchOrder: async values => {
+        console.log('mutation start', values);
+        await mutate({
+          variables: {
+            input: values,
+          },
+        });
+        console.log(values, 'mutation called');
+      },
+    }),
+  }),
+  translate('order')
+)(Orders);

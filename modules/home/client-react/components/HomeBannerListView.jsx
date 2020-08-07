@@ -29,6 +29,12 @@ const HomeBannerListView = ({ deleteHomeBanner, homeBanners }) => {
       ),
     },
     {
+      title: <>Label</>,
+      dataIndex: 'label',
+      key: 'label',
+      render: (text, record) => <>{record.label}</>,
+    },
+    {
       title: <>Link</>,
       dataIndex: 'link',
       key: 'link',

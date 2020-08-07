@@ -17,7 +17,7 @@ import {
 import { withCategories } from "@gqlapp/category-client-react/containers/CategoryOperations";
 
 const ListingsCatalogue = (props) => {
-  const { updateQuery, subscribeToMore, filter, onSearchTextChange, location,      history
+  const { updateQuery, subscribeToMore, filter, onSearchTextChange, location,      history, currentUser
   } = props;
   const listingsUpdated = useListingsWithSubscription(subscribeToMore, filter);
 
@@ -42,8 +42,6 @@ const ListingsCatalogue = (props) => {
     const searchT = location.search.substring(1);
     onSearchTextChange(searchT);
   }
-  console.log("props catalogue listings", props);
-  const pageTitle = "All Listings";
 
 
   const onFiltersRemove = (filtersss) =>{
@@ -54,7 +52,35 @@ const ListingsCatalogue = (props) => {
       search:''
     })
   }
-  return <ListingCatalogueView pageTitle={pageTitle} {...props} onFiltersRemove={onFiltersRemove} />;
+  const handleSubmit = async listing => {
+    // Call Mutation
+    const obj = {
+      consumerId: currentUser.id,
+      orderDetail: {
+        cost: parseInt(listing.listingCost.cost),
+        title: listing.title,
+        quantity: 1,
+        // date:values.date,
+        thumbnail:
+        'https://encrypted-tbn0.gstatic.com/images?q=tbn%3AANd9GcQXZ8SesX28HePAR71L995TcEpkx91g6SudGMG9FSC97oCkKkSI&usqp=CAU',
+      },
+    };
+    
+    try {
+      await props.addToCart(obj);
+    } catch (e) {
+      message.error('Failed!');
+      console.log(e);
+      throw new FormError('Failed!', e);
+    }
+    
+    // Add Message
+    message.success('Success! Complete your Order.');
+  };
+
+  console.log('props', props);
+  const pageTitle = 'All Listings';
+  return <ListingCatalogueView pageTitle={pageTitle} onSubmit={handleSubmit} {...props} onFiltersRemove={onFiltersRemove}/>;
 };
 
 ListingsCatalogue.propTypes = {
@@ -70,5 +96,18 @@ export default compose(
   withFilterUpdating,
   withOrderByUpdating,
   withCategories,
-  translate("listing")
+  graphql(ADD_TO_CART, {
+    props: ({ mutate }) => ({
+      addToCart: async values => {
+        console.log('mutation start', values);
+        await mutate({
+          variables: {
+            input: values,
+          },
+        });
+        console.log(values, 'mutation called');
+      },
+    }),
+  }),
+  translate('listing')
 )(ListingsCatalogue);
