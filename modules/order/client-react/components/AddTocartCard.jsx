@@ -22,12 +22,12 @@ const AddToCartCardFormSchema = {
 
 const FormItem = Form.Item;
 
-const AddToCartCard = ({ currentUser, values, handleSubmit, listing, showForm }) => {
+const AddToCartCard = ({ currentUser, values, handleSubmit, listing, showForm, onSubmit }) => {
   const onChange = value => {
     // const { values } = this.props;
     values.date = value._d.toDateString();
   };
-  console.log('values', values);
+  // console.log('values', values);
   const price = listing && listing.listingCost && listing.listingCost.cost;
   return (
     <>
@@ -106,7 +106,7 @@ const AddToCartCard = ({ currentUser, values, handleSubmit, listing, showForm })
             <Button
               size="large"
               // block
-              onClick={handleSubmit}
+              onClick={() => onSubmit(values, true)}
               // disabled={!bookNowValidation}
             >
               BOOK NOW

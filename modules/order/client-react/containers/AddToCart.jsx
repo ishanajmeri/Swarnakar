@@ -58,9 +58,9 @@ class AddToCart extends React.Component {
 
     // Redirect
     // if (history || navigation) {
-    //   if (history && redirect) {
-    //     return history.push("/checkout-cart/");
-    //   }
+    if (history && redirect) {
+      return history.push('/checkout-cart/');
+    }
     // }
   };
 

@@ -132,8 +132,8 @@ class CartItemComponent extends Component {
   // }
 
   render() {
-    const { item, edit, onSubmit } = this.props;
-    console.log('cart item', this.props.item);
+    const { item, edit, onSubmit, showForm } = this.props;
+    // console.log('cart item', this.props.item);
     var coverGrid = {
       xs: { span: 24 },
       md: { span: 9 },
@@ -159,7 +159,7 @@ class CartItemComponent extends Component {
           {item.quantity}
         </Ribbon>
         <Ribbon bottom="30px">&#8377; {` ${item.cost * item.quantity}`}</Ribbon>
-        {console.log('object', this.props.componentStyle)}
+        {/* {console.log('object', this.props.componentStyle)} */}
         <Card
           type={this.props.inner && 'inner'}
           style={
@@ -186,7 +186,7 @@ class CartItemComponent extends Component {
                 // }}
                 extra={
                   <Row type="flex" justify="space-around" align="middle" gutter={12}>
-                    {edit && (
+                    {showForm && (
                       <Col span={8}>
                         <Button shape="circle" size="large" onClick={() => this.setState({ visibleDetailsModal: true })}>
                           <Icon type="info-circle" />
