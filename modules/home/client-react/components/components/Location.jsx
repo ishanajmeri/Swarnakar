@@ -36,6 +36,7 @@ class Content10 extends React.PureComponent {
     this.state = {
       showInfo: props.isMobile,
     };
+    this.myRef = React.createRef();
   }
 
   onClick = () => {
@@ -59,7 +60,7 @@ class Content10 extends React.PureComponent {
     const dataSource = Contact00DataSource;
     delete props.isMobile;
     return (
-      <div {...props} {...dataSource.wrapper}>
+      <div {...props} {...dataSource.wrapper} ref={this.myRef}>
         <iframe
           src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d227748.382561951!2d75.65046950088119!3d26.885447918213902!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x396c4adf4c57e281%3A0xce1c63a0cf22e09!2sJaipur%2C%20Rajasthan!5e0!3m2!1sen!2sin!4v1594123392423!5m2!1sen!2sin"
           width="100%"

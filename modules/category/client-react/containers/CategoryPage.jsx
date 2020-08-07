@@ -11,7 +11,7 @@ const CategoryPage = (props) => {
     console.log("category page", props);
     return (
         <PageLayout>
-            {props.loading ? <Loader /> : (<CategoryPageView {...props}/>)}
+            {props.loading ? <div align='center'><Loader /></div> : (<CategoryPageView {...props}/>)}
         </PageLayout>
     );
 };

@@ -2,12 +2,17 @@ import React from "react";
 import { Select, Row, Col, Slider } from "antd";
 import { WeightTableColumn } from "@gqlapp/listing-common";
 import SliderControlled from "./FIlterSliderControlledComponent";
+import { filter } from "lodash";
 const { Option } = Select;
 
 export default class WeightCategoryFilter extends React.Component {
   constructor(props) {
     super(props);
-    this.state = { filterValue: props.filterValue };
+    var {filterValue} = props;
+    if(filterValue.weightCategory === '' ){
+      filterValue.weightCategory = WeightTableColumn.GRAM;
+    }
+    this.state = { filterValue: filterValue };
     this.onDropDownChange = this.onDropDownChange.bind(this);
     this.handleChangeSlider = this.handleChangeSlider.bind(this);
   }
@@ -17,6 +22,7 @@ export default class WeightCategoryFilter extends React.Component {
       this.setState({ filterValue: this.props.filterValue });
     }
   }
+  
 
   onDropDownChange = (value) => {
     var filterValue = this.state.filterValue;
@@ -59,28 +65,27 @@ export default class WeightCategoryFilter extends React.Component {
       [`${maxWeightRangeValues}`]: maxWeightRangeValues,
     };
 
+    const { style } = this.props;
     const { lowerWeight, upperWeight, weightCategory } = this.state.filterValue;
+    var {filterValue} = this.state;
     return (
-      <>
-        <div>
-          <h5 style={{ fontSize: "14px" }}>Weight type:</h5>
+      <Row>
+        <Col xs={24} md={8} lg={6}>
+          <h5 style={{ fontSize: "14px", height:'39px', marginBottom:'0', paddingTop:'9px' }}>Weight type:</h5>
           <Select
-            defaultValue=""
+            defaultValue={WeightTableColumn.GRAM}
             value={
               this.props.filterValue && this.props.filterValue.weightCategory
             }
             style={{ width: 120 }}
             onChange={this.onDropDownChange}
           >
-            <Option value={""}>All</Option>
             <Option value={WeightTableColumn.CARET}>Caret</Option>
             <Option value={WeightTableColumn.RATTI}>Ratti</Option>
             <Option value={WeightTableColumn.GRAM}>Gram</Option>
           </Select>
-        </div>
-        <br />
-        {weightCategory && weightCategory !== "" && (
-          <div>
+        </Col>
+          <Col xs={24} md={16} lg={18}>
             <h5 style={{ fontSize: "14px" }}>Select Weight Range</h5>
             <SliderControlled
               style={{
@@ -94,9 +99,8 @@ export default class WeightCategoryFilter extends React.Component {
               value={[lowerWeight, upperWeight]}
               handleSliderChange={(e) => this.handleChangeSlider(e)}
             />
-          </div>
-        )}
-      </>
+          </Col>
+      </Row>
     );
   }
 }

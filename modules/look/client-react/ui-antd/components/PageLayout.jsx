@@ -46,7 +46,12 @@ class PageLayout extends React.Component {
   }
 
   componentDidMount() {
-    // 适配手机屏幕;
+    if (document) {
+      if (document.body) {
+        document.body.scrollTop = 0;
+        document.documentElement.scrollTop = 0;
+      }
+    }
     enquireScreen(b => {
       this.setState({ isMobile: !!b });
     });
@@ -83,8 +88,10 @@ class PageLayout extends React.Component {
           </Helmet>
         )}
         {renderContent()}
+        <Tooltip title='Add To Homescreen'><Button shape='circle' id='install-button' style={{display:'none'}} size="large" type='primary' icon='plus'/></Tooltip>
+
         <div className='whatsapp-icon'>
-          <Button href='https://wa.me/0000000000' target="_blank" type="primary" shape="circle-outline" size="large" style={{ background: 'transparent', border: '0' }}>
+          <Button href='https://wa.me/+919784595403' target="_blank" type="primary" shape="circle-outline" size="large" style={{ background: 'transparent', border: '0' }}>
 
             <img src="https://res.cloudinary.com/dpvrqxttb/image/upload/v1594450879/nodejs-starterkit/gsgjeuomzm87ohn7hj1e.png" alt="" style={{ width: '40px', height: '40px', boxShadow: '3px 5px 5px rgba(0, 0, 0, 0.3)', borderRadius: '50%' }} />
           </Button>

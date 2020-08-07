@@ -1,6 +1,7 @@
 import React, { Component } from "react";
 import Helmet from "react-helmet";
 import PropTypes from "prop-types";
+import { NavLink } from "react-router-dom";
 import {
   Row,
   Col,
@@ -16,15 +17,16 @@ import {
   Tooltip,
   Tabs,
 } from "antd";
-
+import { UrlMethod } from "@gqlapp/core-client-react";
 import { translate } from "@gqlapp/i18n-client-react";
 import { PageLayout, Button } from "@gqlapp/look-client-react";
 import AddToCart from "@gqlapp/order-client-react/containers/AddToCart";
 import BookmarkComponent from "./BookmarkComponent";
-
 import settings from "../../../../settings";
+
 const { TabPane } = Tabs;
 const { Meta } = Card;
+const BreadCrumbItem = Breadcrumb.Item;
 
 const AVATAR =
   "https://zos.alipayobjects.com/rmsportal/ODTLcjxAfvqbxHnVXCYX.png";
@@ -67,25 +69,25 @@ class ListingDetailView extends Component {
 
   render() {
     const {
+      categories,
       listing,
       loading,
-      user,
       history,
       navigation,
       currentUser,
       handleBookmark,
       listingBookmarkStatus,
     } = this.props;
+    const youtubeUrl = listing && listing.youtubeUrl;
     const images =
       listing &&
       listing.listingImages &&
       listing.listingImages.length !== 0 &&
       listing.listingImages;
+    const user = listing && listing.user;
     const getName = () => {
-      const firstName =
-        user && user.user && user.user.profile && user.user.profile.firstName;
-      const lastName =
-        user && user.user && user.user.profile && user.user.profile.lastName;
+      const firstName = user && user.profile && user.profile.firstName;
+      const lastName = user && user && user.profile && user.profile.lastName;
       if (firstName && lastName) {
         return `${firstName} ${lastName}`;
       } else if (firstName && !lastName) {
@@ -94,19 +96,62 @@ class ListingDetailView extends Component {
         return "Name Not Available";
       }
     };
-
+    const currentCategoryId =
+      listing && listing.categoryItem && listing.categoryItem.categoryId;
+    var currentCate;
+    var currentSubCate;
+    var currentSubSubCate;
+    const currentCategory =
+      categories &&
+      categories.find((caT) => {
+        if (caT && caT.id == currentCategoryId) {
+          currentCate = caT;
+          return caT;
+        } else {
+          return (
+            caT &&
+            caT.subCategories &&
+            caT.subCategories.find((subCaT) => {
+              if (subCaT && subCaT.id == currentCategoryId) {
+                currentCate = caT;
+                currentSubCate = subCaT;
+                return subCaT;
+              } else {
+                return (
+                  subCaT &&
+                  subCaT.subCategories &&
+                  subCaT.subCategories.find((subSubCat) => {
+                    if (subSubCat && subSubCat.id == currentCategoryId) {
+                      currentCate = caT;
+                      currentSubCate = subCaT;
+                      currentSubSubCate = subSubCat;
+                      return subSubCat;
+                    }
+                  })
+                );
+              }
+            })
+          );
+        }
+      });
     const status = {
       customPaging: function(i) {
         return (
           <a>
             <img
-              src={images[i].imageUrl}
+              src={
+                (images &&
+                  images.length !== 0 &&
+                  images[i] &&
+                  images[i].imageUrl) ||
+                "https://res.cloudinary.com/approxyma/image/upload/v1596703877/3721679-youtube_108064_ratbaa.png"
+              }
               style={{ width: "30px", height: "30px", zIndex: "10" }}
             />
           </a>
         );
       },
-
+      autoplay: true,
       infinite: true,
       speed: 500,
       slidesToShow: 1,
@@ -116,29 +161,87 @@ class ListingDetailView extends Component {
       // nextArrow: <SampleNextArrow />,
       // prevArrow: <SamplePrevArrow />
     };
+
+    const getYoutubeUrl = (url) => {
+      const newUrl = url.replace("watch?v=", "embed/");
+
+      return newUrl;
+    };
     return (
       <PageLayout>
         {this.renderMetaData()}
         {!loading && !listing && <h3>{"Listing not found!"}</h3>}
         {loading && !listing ? (
-          <Spin />
+          <div align="center">
+            <Spin />
+          </div>
         ) : (
           listing &&
-          user && (
+          currentCategory && (
             <>
               <Row gutter={24}>
                 <Breadcrumb
                   separator=">"
                   style={{
-                    padding: "0px 0 0 10px",
-                    marginTop: "5px",
                     marginBottom: "5px",
                   }}
                 >
-                  <Breadcrumb.Item>{listing.title}</Breadcrumb.Item>
-                  <Breadcrumb.Item>{`Listing ${listing.id}`}</Breadcrumb.Item>
+                  <BreadCrumbItem key="home">
+                    <NavLink to="/">
+                      <Icon type="home" />
+                    </NavLink>
+                  </BreadCrumbItem>
+                  {currentCate && (
+                    <BreadCrumbItem key="category">
+                      <NavLink
+                        to={`/category-item/${currentCate.id}/${UrlMethod(
+                          currentCate.title
+                        )}`}
+                      >
+                        {currentCate.title}
+                      </NavLink>
+                    </BreadCrumbItem>
+                  )}
+                  {currentCate && currentSubCate && (
+                    <BreadCrumbItem key="sub-cateogry">
+                      <NavLink
+                        to={`/category-item/${currentCate.id}/${UrlMethod(
+                          currentCate.title
+                        )}/${currentSubCate.id}/${UrlMethod(
+                          currentSubCate.title
+                        )}`}
+                      >
+                        {currentSubCate.title}
+                      </NavLink>
+                    </BreadCrumbItem>
+                  )}
+                  {currentCate && currentSubCate && currentSubSubCate && (
+                    <BreadCrumbItem key="sub-sub-category">
+                      <NavLink
+                        to={`/category-item/${currentCate.id}/${UrlMethod(
+                          currentCate.title
+                        )}/${currentSubCate.id}/${UrlMethod(
+                          currentSubCate.title
+                        )}/${currentSubSubCate.id}/${UrlMethod(
+                          currentSubSubCate.title
+                        )}`}
+                      >
+                        {currentSubSubCate.title}
+                      </NavLink>
+                    </BreadCrumbItem>
+                  )}
+
+                  <BreadCrumbItem key="listing-title">
+                    {listing && listing.title}
+                  </BreadCrumbItem>
                 </Breadcrumb>
-                <Col xl={10} lg={10} md={13} sm={24} style={{marginBottom:'30px'}}>
+                <Col
+                  xl={10}
+                  lg={10}
+                  md={13}
+                  sm={24}
+                  style={{ marginBottom: "30px" }}
+                >
                   <div
                     style={{ height: "50vh", paddingTop: "10px" }}
                     align="center"
@@ -189,6 +292,18 @@ class ListingDetailView extends Component {
                               />
                             </div>
                           ))}
+                        {youtubeUrl && (
+                          <div key="video">
+                            <iframe
+                              width="100%"
+                              height="300px"
+                              src={getYoutubeUrl(youtubeUrl)}
+                              frameborder="0"
+                              allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture"
+                              allowfullscreen
+                            ></iframe>
+                          </div>
+                        )}
                       </Carousel>
                       <div
                         className="carousel-arrow carousel-arrow-right"
@@ -212,7 +327,7 @@ class ListingDetailView extends Component {
                   <AddToCart listing={listing} />
                 </Col>
               </Row>
-              <Divider style={{ marginBottom:'0'}} />
+              <Divider style={{ marginBottom: "0" }} />
               <div>
                 <Tabs defaultActiveKey="1">
                   <TabPane tab="Additional Info" key="1">

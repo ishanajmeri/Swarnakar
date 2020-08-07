@@ -14,6 +14,9 @@ import {
 import FilterCategoryTreeSelect from "./form-component/FilterCategoryTreeSelect";
 import WeightFilterComponent from "./form-component/WeightFilterComponent";
 import SliderControlled from './form-component/FIlterSliderControlledComponent';
+
+
+
 const ListingsFilterComponent = (props) => {
 
   console.log("listings filter component", props);
@@ -104,7 +107,6 @@ const ListingsFilterComponent = (props) => {
           <Button type='primary' onClick={handleFiltersRemove}>Reset Filters</Button>
         </FormItem>
         <Divider />
-        <div style={{ display: "block" }}>
           <WeightFilterComponent
             filterValue={{
               weightCategory: weightCategory,
@@ -114,7 +116,6 @@ const ListingsFilterComponent = (props) => {
             onWeightChange={onWeightChange}
             rangeValues={rangeValues}
           />
-        </div>
         <Divider />
         <div style={{ display: "block" }}>
           <h5 style={{ fontSize: "" }}>Cost Filter</h5>

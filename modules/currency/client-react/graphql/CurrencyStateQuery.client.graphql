@@ -1,0 +1,7 @@
+#import "./CurrencyState.client.graphql"
+
+query CurrencyState {
+  currencyState @client {
+    ...CurrencyStateInfo
+  }
+}

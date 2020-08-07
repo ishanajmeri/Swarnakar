@@ -29,8 +29,8 @@ const limit =
 
 const withListingsState = Component =>
   graphql(LISTINGS_STATE_QUERY, {
-    props({ data: { listingsState } }) {
-      return removeTypename(listingsState);
+    props({ data: { listingsState, loading } }) {
+      return {...removeTypename(listingsState), loadingState:loading};
     },
   })(Component);
 

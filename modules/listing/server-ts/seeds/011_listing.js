@@ -20,7 +20,7 @@ exports.seed = async function(knex) {
         is_new: Boolean(Math.round(Math.random())),
         description: `This is listing ${ii + 1}`,
         is_active: Math.random() < 0.6 ? false : true,
-        is_daily_deal: Math.random() < 0.6 ? false : true,
+        is_daily_deal: ii % 2 == 0 ? true : false,
       });
       await Promise.all(
         [...Array(3).keys()].map(async () => {
@@ -46,7 +46,7 @@ exports.seed = async function(knex) {
       await returnId(knex("listing_cost")).insert({
         listing_id: listing[0],
         cost: Math.random() * (999 - 100 + 1) + 100,
-        daily_discount: ii,
+        daily_discount: ii % 2 == 0 ? (Math.random() * (60 - 2) + 2): null,
       });
       (Math.random() < 0.6 ? false : true) &&
         (await returnId(knex("listing_bookmark")).insert({

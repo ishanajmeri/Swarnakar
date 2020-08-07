@@ -15,15 +15,38 @@ import {
 } from "./ListingOperations";
 
 const CategoryPageListings = (props) => {
-  const { updateQuery, subscribeToMore, categoryTitle, filter, onCategoryChange } = props;
+  const {
+    updateQuery,
+    subscribeToMore,
+    categoryTitle,
+    filter,
+    onCategoryChange,
+    loading,
+    loadingState,
+  } = props;
   const listingsUpdated = useListingsWithSubscription(subscribeToMore, filter);
   useEffect(() => {
     if (listingsUpdated) {
       updateListingsState(listingsUpdated, updateQuery);
     }
   });
+  if(filter){
+    const filterss  = {
+      searchText: "",
+      category: "",
+      lowerCost: 0,
+      upperCost: 0,
+      isActive: false,
+      weightCategory: "",
+      lowerWeight: 0,
+      upperWeight: 0,
+    };
+    props.onFiltersRemove(filterss);
+  }
   onCategoryChange(categoryTitle);
-  return <CategoryPageListingsComponent {...props} />;
+
+ 
+  return <>{!loading && !loadingState &&  <CategoryPageListingsComponent  {...props} />}</>;
 };
 
 CategoryPageListings.propTypes = {

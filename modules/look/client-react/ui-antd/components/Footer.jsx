@@ -122,8 +122,12 @@ const Footer10DataSource = {
         title: { children: "Contact Us" },
         childWrapper: {
           children: [
-            { href: "/contact", name: "link0", children: "Contact Us" },
-            { href: "#", name: "link1", children: "Email" },
+            {  name: "link0", children: "GemsPremium Partaniyon ka Rasta, Johri Bazar, jaipur, rajasthan, india 302003." },
+            {  name: "link1", children: "--------------" },
+
+            {  name: "link2", children: "gemspremiumoffice@gmail.com" },
+            {  name: "link3", children: "--------------" },
+            {  name: "link4", children: "(M) +91 9588845793 ( whats app )" },
           ],
         },
       },
@@ -212,11 +216,11 @@ class Footer extends React.Component {
               <Row style={{ fontSize: "25px", color: "white" }}>
                 {" "}
                 <Col md={3} xs={6} >
-                  <a href="/" target="_blank">
+                  <a href="https://twitter.com/GemsPremium" target="_blank">
                     <Icon type="twitter" /> {"  "}
                   </a>
                 </Col>
-                <Col md={3} xs={6} >
+                {/* <Col md={3} xs={6} >
                   <a href="/" target="_blank">
                     <Icon type="linkedin" />
                   </a>
@@ -225,11 +229,23 @@ class Footer extends React.Component {
                   <a href="/" target="_blank">
                     {"  "} <Icon type="youtube" />
                   </a>
-                </Col>
+                </Col> */}
                 <Col md={3} xs={6} >
-                  <a href="/" target="_blank">
+                  <a href="https://www.facebook.com/GemsPremiumcom-110814334060833" target="_blank">
                     {"  "}
                     <Icon type="facebook" />
+                  </a>
+                </Col>
+                <Col md={3} xs={6} >
+                  <a href="https://www.instagram.com/gemspremium_/" target="_blank">
+                    {"  "}
+                    <Icon type="instagram" />
+                  </a>
+                </Col>
+                <Col md={3} xs={6} >
+                  <a href="https://www.youtube.com/channel/UCmdN6W15MB9sGz_ZWht9n3Q" target="_blank">
+                    {"  "}
+                    <Icon type="youtube" />
                   </a>
                 </Col>
               </Row>
