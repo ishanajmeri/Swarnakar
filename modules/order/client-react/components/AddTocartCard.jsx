@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import moment from 'moment';
 import { PropTypes } from 'prop-types';
 import { Select, Button, Icon, Tooltip, Form, DatePicker, Divider, Statistic, Row, Col } from 'antd';
@@ -8,8 +8,8 @@ import { withFormik } from 'formik';
 import { FieldAdapter as Field } from '@gqlapp/forms-client-react';
 import { required, validate } from '@gqlapp/validation-common-react';
 import CurrencyDisplay from '@gqlapp/currency-client-react/containers/CurrencyDisplay';
-import { RenderSelect, RenderField } from '@gqlapp/look-client-react';
-import { RING, POOJA } from './Constants';
+import { RenderField } from '@gqlapp/look-client-react';
+import { RING, POOJA, LAB_CERTIFICATE } from './Constants';
 
 const ButtonGroup = Button.Group;
 
@@ -17,18 +17,36 @@ const AddToCartCardFormSchema = {
   // addRingOrPendant: [required],
   // pooja: [required],
   // labCertificate: [required],
-  quantity: [required]
+  quantity: [required],
   // date: [required],
 };
 
 const FormItem = Form.Item;
 
-const AddToCartCard = ({ currentUser, values, handleSubmit, listing, onSubmit }) => {
-  const onChange = value => {
-    // const { values } = this.props;
-    values.date = value._d.toDateString();
+const AddToCartCard = ({ currentUser, values, handleSubmit, listing, setFieldValue, onSubmit }) => {
+  const [addRingPrice, setAddRingPrice] = useState(0);
+  const [addPoojaPrice, setAddPoojaPrice] = useState(0);
+  const [labPrice, setLabPrice] = useState(0);
+
+  const handleChange = (field, value) => {
+    const { addOnPrice } = values;
+    field === 'addRingOrPendant' &&
+      (setFieldValue(field, value),
+      setAddRingPrice(RING.filter(r => r.title === value)[0].price),
+      setFieldValue('addOnPrice', addOnPrice - addRingPrice + RING.filter(r => r.title === value)[0].price));
+    field === 'pooja' &&
+      (setFieldValue(field, value),
+      setAddPoojaPrice(POOJA.filter(r => r.title === value)[0].price),
+      setFieldValue('addOnPrice', addOnPrice - addPoojaPrice + POOJA.filter(r => r.title === value)[0].price));
+    field === 'labCertificate' &&
+      (setFieldValue(field, value),
+      setLabPrice(LAB_CERTIFICATE.filter(r => r.title === value)[0].price),
+      setFieldValue('addOnPrice', addOnPrice - labPrice + LAB_CERTIFICATE.filter(r => r.title === value)[0].price));
   };
-  // console.log('values', values);
+  // const onChange = value => {
+  //   // const { values } = this.props;
+  //   values.date = value._d.toDateString();
+  // };
   const price = listing && listing.listingCost && listing.listingCost.cost;
   const dailyDiscount = listing && listing.listingCost && listing.listingCost.dailyDiscount;
   const isDailyDeal = listing && listing.isDailyDeal;
@@ -44,13 +62,15 @@ const AddToCartCard = ({ currentUser, values, handleSubmit, listing, onSubmit })
             <>
               <CurrencyDisplay
                 style={{ display: 'inline' }}
-                input={(price - price * (dailyDiscount / 100)).toFixed(2)}
+                input={(price - price * (dailyDiscount / 100) + addRingPrice + addPoojaPrice + labPrice).toFixed(2)}
               />
 
               <CurrencyDisplay input={price.toFixed(2)} valueStyle={{ textDecoration: 'line-through' }} />
             </>
           ) : (
-            <CurrencyDisplay input={price.toFixed(2)} />
+            <>
+              <CurrencyDisplay input={price.toFixed(2) + addRingPrice + addPoojaPrice + labPrice} />
+            </>
           )}
         </Col>
         {isDailyDeal && (
@@ -74,51 +94,94 @@ const AddToCartCard = ({ currentUser, values, handleSubmit, listing, onSubmit })
       </Row>
       <Divider />
       <Form onSubmit={handleSubmit}>
-        {isOrderOptions && (
-          <>
-            <Field
+        {/* {isOrderOptions && ( */}
+        <>
+          {/* <Field
+            name="addRingOrPendant"
+            component={RenderSelect}
+            type="select"
+            label="Add ring or pendant"
+            value={values.addRingOrPendant}
+            onChange={e => console.log('changed', e)}
+          >
+            {RING.map(r => r.title).map((e, idx) => (
+              <Select.Option key={idx} value={e}>
+                {e}
+              </Select.Option>
+            ))}
+          </Field> */}
+          <FormItem label={'Add ring or pendant'}>
+            <Select
               name="addRingOrPendant"
-              component={RenderSelect}
-              type="select"
-              label="Add ring or pendant"
-              value={values.addRingOrPendant}
+              defaultValue={'-- Please select --'}
+              style={{ width: '100%' }}
+              onChange={e => handleChange('addRingOrPendant', e)}
             >
               {RING.map((e, idx) => (
-                <Select.Option key={idx} value={e}>
-                  {e}
+                <Select.Option key={idx} value={e.title}>
+                  {e.title}
                 </Select.Option>
               ))}
-            </Field>
-            <Field name="pooja" component={RenderSelect} type="select" label="Pooja" value={values.pooja}>
+            </Select>
+          </FormItem>
+          <FormItem label={'Pooja'}>
+            <Select
+              name="pooja"
+              defaultValue={'-- Please select --'}
+              style={{ width: '100%' }}
+              onChange={e => handleChange('pooja', e)}
+            >
               {POOJA.map((e, idx) => (
-                <Select.Option key={idx} value={e}>
-                  {e}
+                <Select.Option key={idx} value={e.title}>
+                  {e.title}
                 </Select.Option>
               ))}
-            </Field>
-            <Field
+            </Select>
+          </FormItem>
+          {/* <Field name="pooja" component={RenderSelect} type="select" label="Pooja" value={values.pooja}>
+            {POOJA.map(r => r.title).map((e, idx) => (
+              <Select.Option key={idx} value={e}>
+                {e}
+              </Select.Option>
+            ))}
+          </Field> */}
+          {/* <Field
+            name="labCertificate"
+            component={RenderSelect}
+            type="select"
+            label="Lab certificate"
+            value={values.labCertificate}
+          >
+            {LAB_CERTIFICATE.map(r => r.title).map((e, idx) => (
+              <Select.Option key={idx} value={e}>
+                {e}
+              </Select.Option>
+            ))}
+          </Field> */}
+          <FormItem label={'Lab certificate'}>
+            <Select
               name="labCertificate"
-              component={RenderSelect}
-              type="select"
-              label="Lab certificate"
-              value={values.labCertificate}
+              defaultValue={'-- Please select --'}
+              style={{ width: '100%' }}
+              onChange={e => handleChange('labCertificate', e)}
             >
-              {RING.map((e, idx) => (
-                <Select.Option key={idx} value={e}>
-                  {e}
+              {LAB_CERTIFICATE.map((e, idx) => (
+                <Select.Option key={idx} value={e.title}>
+                  {e.title}
                 </Select.Option>
               ))}
-            </Field>
-            <Field
-              name="ringSize"
-              component={RenderField}
-              placeholder=" "
-              type="text"
-              label="Mention Ring Size or Adjustable (Free Size)"
-              value={values.ringSize}
-            />
-          </>
-        )}
+            </Select>
+          </FormItem>
+          <Field
+            name="ringSize"
+            component={RenderField}
+            placeholder=" "
+            type="text"
+            label="Mention Ring Size or Adjustable (Free Size)"
+            value={values.ringSize}
+          />
+        </>
+        {/* )} */}
         {/* <FormItem label="Date">
           <DatePicker placeholder={moment(`${values.date}`, 'YYYY-MM-DD')._i} onChange={onChange} />
         </FormItem> */}
@@ -160,7 +223,7 @@ AddToCartCard.propTypes = {
   onSubmit: PropTypes.func,
   currentUser: PropTypes.object,
   values: PropTypes.object,
-  handleSubmit: PropTypes.func
+  handleSubmit: PropTypes.func,
 };
 
 const AddToCartCardWithFormik = withFormik({
@@ -170,13 +233,14 @@ const AddToCartCardWithFormik = withFormik({
       pooja: '',
       labCertificate: '',
       ringSize: '',
-      quantity: 1
+      quantity: 1,
+      addOnPrice: 0,
       // date: '',
     };
   },
   async handleSubmit(values, { setErrors, props: { onSubmit } }) {
     // console.log('on submit called', values);
-    console.log('hey there this is a test!', values);
+    // console.log('hey there this is a test!', values);
     await onSubmit(values);
     // .catch(e => {
     //   if (isFormError(e)) {
@@ -187,7 +251,7 @@ const AddToCartCardWithFormik = withFormik({
     // });
   },
   validate: values => validate(values, AddToCartCardFormSchema),
-  displayName: 'AddToCart Form' // helps with React DevTools
+  displayName: 'AddToCart Form', // helps with React DevTools
 });
 
 export default AddToCartCardWithFormik(AddToCartCard);

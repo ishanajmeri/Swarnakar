@@ -31,39 +31,39 @@ const dataStones = [
     items: [
       {
         key: 'Alexandrite',
-        text: 'ALEXANDRITE'
+        text: 'ALEXANDRITE',
       },
       {
         key: 'Alexandrite',
-        text: 'ALEXANDRITE'
-      }
-    ]
-  }
+        text: 'ALEXANDRITE',
+      },
+    ],
+  },
 ];
 
 class NavBar extends React.Component {
   constructor(props) {
     super(props);
     this.state = {
-      current: '/'
+      current: '/',
     };
   }
 
   handleClick = e => {
     this.setState({
-      current: e.key
+      current: e.key,
     });
   };
 
   showDrawer = () => {
     this.setState({
-      visible: true
+      visible: true,
     });
   };
 
   onClose = () => {
     this.setState({
-      visible: false
+      visible: false,
     });
   };
 
@@ -77,7 +77,7 @@ class NavBar extends React.Component {
         animation={{
           y: '-88px',
           boxShadow: '0  1px 6px 0 rgba(32, 33, 36, 0.28)',
-          playScale: [1, 1.3]
+          playScale: [1, 1.3],
         }}
         style={{ transform: 'translateY(0px)', boxShadow: '0' }}
       >
@@ -117,7 +117,7 @@ class NavBar extends React.Component {
                         overflowedIndicator={'See More'}
                         style={{
                           lineHeight: '25px',
-                          background: '#f7f7f7'
+                          background: '#f7f7f7',
                         }}
                       >
                         {__DEV__ && (
@@ -182,11 +182,7 @@ class NavBar extends React.Component {
                   </NavLink>
                 </Col> */}
                 <Col xs={0} md={0} lg={2} align="left">
-                  <Parallax
-                    location="page-layout"
-                    animation={{ opacity: 1, playScale: [1, 1.3] }}
-                    style={{ opacity: 0 }}
-                  >
+                  <Parallax location="page-layout" animation={{ opacity: 1, playScale: [1, 1.3] }} style={{ opacity: 0 }}>
                     <NavLink to="/" className="nav-link">
                       <img
                         height="35px"
@@ -231,7 +227,7 @@ class NavBar extends React.Component {
                     trigger={['hover']}
                     content={
                       <>
-                        <Icon type="shopping-cart" style={{ marginRight: '5px' }} />
+                        <Icon type="shopping" style={{ marginRight: '5px' }} />
                         {'Cart '}
                       </>
                     }
@@ -310,7 +306,7 @@ class NavBar extends React.Component {
 
 NavBar.propTypes = {
   location: PropTypes.object.isRequired,
-  isMobile: PropTypes.bool
+  isMobile: PropTypes.bool,
 };
 
 export default withRouter(NavBar);

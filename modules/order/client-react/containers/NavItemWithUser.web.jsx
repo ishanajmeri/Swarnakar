@@ -15,7 +15,7 @@ const NavItemWithUser = props => {
       style={{ width: '100%', minWidth: '250px' }}
       title={
         <>
-          <Icon type="shopping-cart" />
+          <Icon type="shopping" />
           {' Cart'}
         </>
       }

@@ -78,7 +78,7 @@ class MyListingsView extends Component {
                   {`${MYORDERS} `}
                 </Button>
                 <Button onClick={() => this.FilterItems(CANCELLED)} type={this.classNamesgroup(CANCELLED)}>
-                  <Icon type="shop" />
+                  <Icon type="delete" />
                   {`${CANCELLED} `}
                 </Button>
               </ButtonGroup>

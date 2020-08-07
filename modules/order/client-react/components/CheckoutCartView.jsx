@@ -154,7 +154,7 @@ export default class CheckoutCartView extends React.Component {
                     <Col span={24}>
                       <Col lg={{ span: 8 }} xs={{ span: 24, offset: 0 }}>
                         <h2>
-                          <Icon type="shopping-cart" />
+                          <Icon type="shopping" />
                           {' My cart - '} {cartLength} items
                         </h2>
                       </Col>
