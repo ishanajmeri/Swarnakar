@@ -19,6 +19,7 @@ type OrderDetail {
   cost: Int
   title: String
   thumbnail: String
+  isOrderOptions: Boolean
   addRingOrPendant: String
   pooja: String
   labCertificate: String
@@ -43,10 +44,20 @@ type Orders {
 }
 
 extend type Query {
-  orders(limit: Int!, after: Int!, orderBy: OrderByListInput, filter: FilterOrderInput): Orders
+  orders(
+    limit: Int!
+    after: Int!
+    orderBy: OrderByListInput
+    filter: FilterOrderInput
+  ): Orders
 
   # userOrders(userId: Int): [Order]
-  userOrders(userId: Int, limit: Int!, after: Int!, filter: FilterOrderInput): Orders
+  userOrders(
+    userId: Int
+    limit: Int!
+    after: Int!
+    filter: FilterOrderInput
+  ): Orders
   userDeliveries(userId: Int): [Order]
   order(id: Int!): Order
   getCart(userId: Int): Order
@@ -103,6 +114,7 @@ input OrderDetailInput {
   cost: Int
   thumbnail: String
   title: String
+  isOrderOptions: Boolean
   addRingOrPendant: String
   pooja: String
   labCertificate: String

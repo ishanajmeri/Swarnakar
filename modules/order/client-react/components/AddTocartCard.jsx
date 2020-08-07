@@ -17,7 +17,7 @@ const AddToCartCardFormSchema = {
   // addRingOrPendant: [required],
   // pooja: [required],
   // labCertificate: [required],
-  quantity: [required],
+  quantity: [required]
   // date: [required],
 };
 
@@ -95,70 +95,70 @@ const AddToCartCard = ({ currentUser, values, handleSubmit, listing, setFieldVal
       <Divider />
       <Form onSubmit={handleSubmit}>
         <Row type="flex">
-          {/* {isOrderOptions && ( */}
-          <>
-            <Col span={10}>
-              <FormItem label={'Add ring or pendant'}>
-                <Select
-                  name="addRingOrPendant"
-                  defaultValue={'-- Please select --'}
-                  style={{ width: '100%' }}
-                  onChange={e => handleChange('addRingOrPendant', e)}
-                >
-                  {RING.map((e, idx) => (
-                    <Select.Option key={idx} value={e.title}>
-                      {e.title}
-                    </Select.Option>
-                  ))}
-                </Select>
-              </FormItem>
-            </Col>
-            <Col span={2} />
-            <Col span={10}>
-              <FormItem label={'Pooja'}>
-                <Select
-                  name="pooja"
-                  defaultValue={'-- Please select --'}
-                  style={{ width: '100%' }}
-                  onChange={e => handleChange('pooja', e)}
-                >
-                  {POOJA.map((e, idx) => (
-                    <Select.Option key={idx} value={e.title}>
-                      {e.title}
-                    </Select.Option>
-                  ))}
-                </Select>
-              </FormItem>
-            </Col>
-            <Col span={10}>
-              <FormItem label={'Lab certificate'}>
-                <Select
-                  name="labCertificate"
-                  defaultValue={'-- Please select --'}
-                  style={{ width: '100%' }}
-                  onChange={e => handleChange('labCertificate', e)}
-                >
-                  {LAB_CERTIFICATE.map((e, idx) => (
-                    <Select.Option key={idx} value={e.title}>
-                      {e.title}
-                    </Select.Option>
-                  ))}
-                </Select>
-              </FormItem>
-            </Col>
-            <Col span={2} />
-            <Col span={10}>
-              <Field
-                name="ringSize"
-                component={RenderField}
-                placeholder=" "
-                type="text"
-                label="Mention Ring Size or Adjustable (Free Size)"
-                value={values.ringSize}
-              />
-            </Col>
-          </>
-          {/* )} */}
+          {isOrderOptions && (
+            <>
+              <Col span={10}>
+                <FormItem label={'Add ring or pendant'}>
+                  <Select
+                    name="addRingOrPendant"
+                    defaultValue={'-- Please select --'}
+                    style={{ width: '100%' }}
+                    onChange={e => handleChange('addRingOrPendant', e)}
+                  >
+                    {RING.map((e, idx) => (
+                      <Select.Option key={idx} value={e.title}>
+                        {e.title}
+                      </Select.Option>
+                    ))}
+                  </Select>
+                </FormItem>
+              </Col>
+              <Col span={2} />
+              <Col span={10}>
+                <FormItem label={'Pooja'}>
+                  <Select
+                    name="pooja"
+                    defaultValue={'-- Please select --'}
+                    style={{ width: '100%' }}
+                    onChange={e => handleChange('pooja', e)}
+                  >
+                    {POOJA.map((e, idx) => (
+                      <Select.Option key={idx} value={e.title}>
+                        {e.title}
+                      </Select.Option>
+                    ))}
+                  </Select>
+                </FormItem>
+              </Col>
+              <Col span={10}>
+                <FormItem label={'Lab certificate'}>
+                  <Select
+                    name="labCertificate"
+                    defaultValue={'-- Please select --'}
+                    style={{ width: '100%' }}
+                    onChange={e => handleChange('labCertificate', e)}
+                  >
+                    {LAB_CERTIFICATE.map((e, idx) => (
+                      <Select.Option key={idx} value={e.title}>
+                        {e.title}
+                      </Select.Option>
+                    ))}
+                  </Select>
+                </FormItem>
+              </Col>
+              <Col span={2} />
+              <Col span={10}>
+                <Field
+                  name="ringSize"
+                  component={RenderField}
+                  placeholder=" "
+                  type="text"
+                  label="Mention Ring Size or Adjustable (Free Size)"
+                  value={values.ringSize}
+                />
+              </Col>
+            </>
+          )}
           {/* <FormItem label="Date">
           <DatePicker placeholder={moment(`${values.date}`, 'YYYY-MM-DD')._i} onChange={onChange} />
         </FormItem> */}
@@ -208,7 +208,7 @@ AddToCartCard.propTypes = {
   onSubmit: PropTypes.func,
   currentUser: PropTypes.object,
   values: PropTypes.object,
-  handleSubmit: PropTypes.func,
+  handleSubmit: PropTypes.func
 };
 
 const AddToCartCardWithFormik = withFormik({
@@ -219,7 +219,7 @@ const AddToCartCardWithFormik = withFormik({
       labCertificate: '',
       ringSize: '',
       quantity: 1,
-      addOnPrice: 0,
+      addOnPrice: 0
       // date: '',
     };
   },
@@ -236,7 +236,7 @@ const AddToCartCardWithFormik = withFormik({
     // });
   },
   validate: values => validate(values, AddToCartCardFormSchema),
-  displayName: 'AddToCart Form', // helps with React DevTools
+  displayName: 'AddToCart Form' // helps with React DevTools
 });
 
 export default AddToCartCardWithFormik(AddToCartCard);

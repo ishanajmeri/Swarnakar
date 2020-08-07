@@ -20,7 +20,7 @@ class AddToCart extends React.Component {
   onSubmit = async (values, redirect = false) => {
     const {
       history,
-      listing: { title, listingCost, isDailyDeal },
+      listing: { title, listingCost, isDailyDeal, isOrderOptions },
       navigation,
       currentUser
     } = this.props;
@@ -40,6 +40,7 @@ class AddToCart extends React.Component {
         cost: isDailyDeal
           ? parseInt(listingCost.cost - listingCost.cost * (listingCost.dailyDiscount / 100)) + values.addOnPrice
           : parseInt(listingCost.cost) + values.addOnPrice,
+        isOrderOptions: isOrderOptions,
         title: title,
         addRingOrPendant: values.addRingOrPendant,
         pooja: values.pooja,

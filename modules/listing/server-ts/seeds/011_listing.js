@@ -14,8 +14,9 @@ exports.seed = async function(knex) {
         is_featured: Boolean(Math.round(Math.random())),
         is_new: Boolean(Math.round(Math.random())),
         description: `This is listing ${ii + 1}`,
-        is_active: Math.random() < 0.6 ? false : true,
-        is_daily_deal: ii % 2 == 0 ? true : false
+        is_active: Math.random() < 0.6 ? true : false,
+        is_daily_deal: ii % 2 == 0 ? true : false,
+        is_order_options: Math.random() < 0.6 ? false : true
       });
       await Promise.all(
         [...Array(3).keys()].map(async () => {

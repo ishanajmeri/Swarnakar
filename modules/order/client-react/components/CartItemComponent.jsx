@@ -191,7 +191,7 @@ class CartItemComponent extends Component {
                 // }}
                 extra={
                   <Row type="flex" justify="space-around" align="middle" gutter={12}>
-                    {showForm && (
+                    {item.isOrderOptions && (
                       <Col span={8}>
                         <Button
                           shape="circle"
@@ -207,21 +207,21 @@ class CartItemComponent extends Component {
                         />
                       </Col>
                     )}
-                    {edit && (
-                      <Col span={8}>
-                        <Button shape="circle" size="large" onClick={() => this.setState({ visibleEditModal: true })}>
-                          <Icon type="edit" />
-                        </Button>
 
-                        <AddToCartForm
-                          onSubmit={onSubmit}
-                          showForm={true}
-                          details={item}
-                          visible={this.state.visibleEditModal}
-                          handleVisible={() => this.setState({ visibleEditModal: false })}
-                        />
-                      </Col>
-                    )}
+                    <Col span={8}>
+                      <Button shape="circle" size="large" onClick={() => this.setState({ visibleEditModal: true })}>
+                        <Icon type="edit" />
+                      </Button>
+
+                      <AddToCartForm
+                        onSubmit={onSubmit}
+                        showForm={item.isOrderOptions}
+                        details={item}
+                        visible={this.state.visibleEditModal}
+                        handleVisible={() => this.setState({ visibleEditModal: false })}
+                      />
+                    </Col>
+
                     <Col span={8}>
                       {this.props.deleteProduct && (
                         <Popconfirm
