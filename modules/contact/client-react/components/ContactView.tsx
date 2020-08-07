@@ -1,6 +1,7 @@
 import React from 'react';
 import Grid from 'hedron';
 import Helmet from 'react-helmet';
+import {Typography} from 'antd';
 
 import { TranslateFunction } from '@gqlapp/i18n-client-react';
 import { LayoutCenter, PageLayout, Card, CardTitle, Icon } from '@gqlapp/look-client-react';
@@ -8,6 +9,8 @@ import settings from '@gqlapp/config';
 
 import ContactForm from './ContactForm';
 import { ContactForm as IContactForm } from '../types';
+
+const {Title} = Typography; 
 
 interface ContactViewProps {
   t: TranslateFunction;
@@ -18,9 +21,9 @@ const ContactView = (props: ContactViewProps) => {
   const { t } = props;
   const renderContent = () => (
     <Card>
-      <CardTitle>
+      <Title level={2}>
         <Icon type="global" /> {t('form.title')}
-      </CardTitle>
+      </Title>
       <ContactForm {...props} />
     </Card>
   );

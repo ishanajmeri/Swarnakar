@@ -1,0 +1,4 @@
+fragment CurrencyStateInfo on CurrencyState {
+  currency
+  value
+}

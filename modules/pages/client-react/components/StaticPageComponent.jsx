@@ -1,5 +1,5 @@
 import React from "react";
-import { Button, Icon, Card, Row, Col } from "@gqlapp/look-client-react";
+import { Button, Icon, Card, Row, Col, Divider } from "@gqlapp/look-client-react";
 import QueueAnim from "rc-queue-anim";
 // import { } from 'antd';
 
@@ -45,6 +45,8 @@ const dataSourceT = [
 class Banner extends React.PureComponent {
   render() {
     const { ...currentProps } = this.props;
+    const {children} = this.props;
+    console.log('static page', children)
     const dataSource = Banner00DataSource;
     delete currentProps.isMobile;
     return (
@@ -95,6 +97,11 @@ class Banner extends React.PureComponent {
               </div>
             </div>
           </QueueAnim>
+        </div>
+        <Divider />
+        <div style={{maxWidth:'1200px', margin:'auto', paddingTop:'30px'}}>
+        {children}
+
         </div>
       </div>
     );

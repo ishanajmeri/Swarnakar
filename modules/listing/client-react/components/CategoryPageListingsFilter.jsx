@@ -1,6 +1,6 @@
 import React from "react";
 import PropTypes from "prop-types";
-import { Divider, Button, Select } from "antd";
+import { Divider, Button, Select, Row, Col } from "antd";
 import { translate } from "@gqlapp/i18n-client-react";
 import { Form, FormItem } from "@gqlapp/look-client-react";
 import WeightFilterComponent from "./form-component/WeightFilterComponent";
@@ -80,53 +80,56 @@ const ListingsFilterComponent = (props) => {
   return (
     <>
       <Form layout="inline">
-        <FormItem label='Order By'>
-          <Select
-            defaultValue={orderBy.column}
-            value={orderBy.column}
-            style={{ width: 120 }}
-            onChange={onDropDownChange}
-          >
-            <Option value={""}>All</Option>
-            <Option value={"title"}>Name</Option>
-            <Option value={"listing_cost.cost"}>Price</Option>
-            <Option value={"listing_info.color"}>Color</Option>
-            <Option value={"listing_info.mantra"}>Mantra</Option>
-            <Option value={"listing_info.weight_in_ratti"}>Ratti</Option>
-          </Select>
-        </FormItem>
-
-        {orderBy && orderBy.order !== "" && (
-          <FormItem>
-            <Button
-              shape="circle"
-              style={{ fontSize: "20px" }}
-              icon={orderBy.order === "asc" ? "arrow-up" : "arrow-down"}
-              onClick={() =>
-                handleOrderByOrder(orderBy.order === "asc" ? "desc" : "asc")
-              }
+        <Row>
+          <Col xs={24} md={8} lg={4}>
+            <FormItem label="Order By">
+              <Select
+                defaultValue={orderBy.column}
+                value={orderBy.column}
+                style={{ width: 120 }}
+                onChange={onDropDownChange}
+              >
+                <Option value={""}>All</Option>
+                <Option value={"title"}>Name</Option>
+                <Option value={"listing_cost.cost"}>Price</Option>
+                <Option value={"listing_info.color"}>Color</Option>
+                <Option value={"listing_info.mantra"}>Mantra</Option>
+                <Option value={"listing_info.weight_in_ratti"}>Ratti</Option>
+              </Select>
+              {orderBy && orderBy.order !== "" && (
+                <FormItem>
+                  <Button
+                    shape="circle"
+                    style={{ fontSize: "20px" }}
+                    icon={orderBy.order === "asc" ? "arrow-up" : "arrow-down"}
+                    onClick={() =>
+                      handleOrderByOrder(
+                        orderBy.order === "asc" ? "desc" : "asc"
+                      )
+                    }
+                  />
+                </FormItem>
+              )}
+            </FormItem>
+          </Col>
+          <Col xs={24} md={16} lg={20}>
+            <WeightFilterComponent
+              style={{ display: "inline" }}
+              filterValue={{
+                weightCategory: weightCategory,
+                lowerWeight: lowerWeight,
+                upperWeight: upperWeight,
+              }}
+              onWeightChange={onWeightChange}
+              rangeValues={rangeValues}
             />
-          </FormItem>
-        )}
-        <FormItem>
-          <Button type="primary" onClick={handleFiltersRemove}>
-            Reset Filters
-          </Button>
-        </FormItem>
+          </Col>
+          
+        </Row>
+
         <Divider />
-        <div style={{ display: "block" }}>
-          <WeightFilterComponent
-            filterValue={{
-              weightCategory: weightCategory,
-              lowerWeight: lowerWeight,
-              upperWeight: upperWeight,
-            }}
-            onWeightChange={onWeightChange}
-            rangeValues={rangeValues}
-          />
-        </div>
-        <Divider />
-        <div style={{ display: "block" }}>
+        <Row style={{ display: "block" }} gutter={35}>
+          <Col xs={24} md={18} lg={18}>
           <h5 style={{ fontSize: "" }}>Cost Filter</h5>
           <SliderControlled
             style={{
@@ -142,7 +145,16 @@ const ListingsFilterComponent = (props) => {
             // disabled={false}
             handleSliderChange={(e) => handleChangeSlider(e)}
           />
-        </div>
+          </Col>
+          <Col xs={24} md={4} lg={4}>
+            <FormItem>
+              <Button type="primary" onClick={handleFiltersRemove}>
+                Reset Filters
+              </Button>
+            </FormItem>
+          </Col>
+          
+        </Row>
       </Form>
     </>
   );

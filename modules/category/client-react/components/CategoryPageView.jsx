@@ -1,5 +1,5 @@
 import React from "react";
-import { Typography, Breadcrumb, Divider } from "antd";
+import { Typography, Breadcrumb, Divider, Icon } from "antd";
 import { NavLink } from "react-router-dom";
 import { UrlMethod } from "@gqlapp/core-client-react";
 import CategoryPageListings from "@gqlapp/listing-client-react/containers/CategoryPageListings";
@@ -27,7 +27,7 @@ const CategoryPageView = (props) => {
     <>
       <Breadcrumb>
         <BreadCrumbItem>
-          <NavLink to="/">Home</NavLink>
+          <NavLink to="/"><Icon type="home" /></NavLink>
         </BreadCrumbItem>
         {category && (
           <BreadCrumbItem>

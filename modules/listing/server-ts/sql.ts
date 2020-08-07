@@ -1,7 +1,7 @@
 import { has } from "lodash";
 import { Model, raw } from "objection";
 import { camelizeKeys, decamelizeKeys, decamelize } from "humps";
-
+import {User} from '@gqlapp/user-server-ts/sql';
 import { knex, returnId } from "@gqlapp/database-server-ts";
 import { CategoryListing } from "@gqlapp/category-server-ts/sql";
 
@@ -48,7 +48,7 @@ export interface Identifier {
 }
 
 const eager =
-  "[listing_images, listing_cost, listing_info, category_item.[category]]";
+  "[user, listing_images, listing_cost, listing_info, category_item.[category]]";
 
 export default class ListingDAO extends Model {
   private id: any;
@@ -63,14 +63,14 @@ export default class ListingDAO extends Model {
 
   static get relationMappings() {
     return {
-      // user: {
-      //   relation: Model.BelongsToOneRelation,
-      //   modelClass: User,
-      //   join: {
-      //     from: 'listing.user_id',
-      //     to: 'user.id'
-      //   }
-      // },
+      user: {
+        relation: Model.BelongsToOneRelation,
+        modelClass: User,
+        join: {
+          from: 'listing.user_id',
+          to: 'user.id'
+        }
+      },
       listing_images: {
         relation: Model.HasManyRelation,
         modelClass: ListingImage,

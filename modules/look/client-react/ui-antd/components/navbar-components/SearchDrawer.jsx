@@ -3,7 +3,7 @@ import PropTypes from "prop-types";
 import { withRouter } from "react-router-dom";
 import { Drawer, Icon, Menu, Input } from "antd";
 import MenuItem from "../MenuItem";
-import NavItemCart from "@gqlapp/order-client-react/containers/NavItemWithUser";
+import SearchComponent from '@gqlapp/listing-client-react/containers/SearchComponent';
 
 const { SubMenu } = Menu;
 const { Search } = Input;
@@ -37,6 +37,7 @@ class SearchDrawer extends React.Component {
 
   render() {
     const children = this.props.childrenItems;
+    const {history} = this.props;
     return (
       <div className='navbar-search-drawer'>
         <div onClick={this.showDrawer} className="navbar-drawer-logo">
@@ -48,13 +49,13 @@ class SearchDrawer extends React.Component {
           placement="top"
           onClose={this.onClose}
           visible={this.state.visible}
-          style={{height:'100px', overflow:'overflow'}}
+          closable={false}
+          maskClosable
+          mask
+          // style={{height:'100px', overflow:'overflow'}}
         >
-          <Search
-            className="navbar-search"
-            placeholder="input search text"
-            onSearch={(value) => console.log(value)}
-            style={{ width: "100%", borderRadius: "40px" }}
+          <SearchComponent
+           history={history}
           />{" "}
         </Drawer>
       </div>

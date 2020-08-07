@@ -12,7 +12,7 @@
 }
 
 .ant-layout{
-  background:#f0f2f5 !important; 
+  background:white !important; 
   // background:white !important; 
 }
 .content-layout {
@@ -63,6 +63,14 @@
   right: 100px;
   bottom: 50px;
 }
+
+#install-button{
+  position: fixed;
+  z-index: 10;
+  left: 100px;
+  bottom: 100px;
+}
+
 .whatsapp-icon {
   position: fixed;
   z-index: 10;
@@ -74,6 +82,9 @@
   .whatsapp-icon {
     left: 60px;
   }
+  #install-button{
+    left: 60px;
+  }
   .layout-contact-modal{
     right: 60px;
   }
@@ -81,6 +92,9 @@
 
 @media screen and (max-width: 480px) {
   .whatsapp-icon {
+    left: 20px;
+  }
+  #install-button{
     left: 20px;
   }
   .layout-contact-modal{

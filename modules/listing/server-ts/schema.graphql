@@ -7,9 +7,12 @@ type Listing {
   isActive: Boolean
   sku: String
   inventoryCount: Int
+  user: User
   isFeatured: Boolean
   isNew: Boolean
+  isOrderOptions: Boolean
   isDailyDeal: Boolean
+  youtubeUrl: String
   listingInfo: ListingInfo
   listingImages: [ListingImages]
   listingCost: ListingCost
@@ -140,9 +143,11 @@ input AddListingInput {
   isActive: Boolean
   sku: String
   inventoryCount: Int
+  isOrderOptions: Boolean
   isFeatured: Boolean
   isNew: Boolean
   isDailyDeal: Boolean
+  youtubeUrl: String
   listingImages: [ListingImagesInput]
   listingCost: ListingCostInput
   categoryItem: CategoryItemInput
@@ -190,6 +195,8 @@ input EditListingInput {
   title: String
   description: String
   isActive: Boolean
+  youtubeUrl: String
+  isOrderOptions: Boolean
   sku: String
   inventoryCount: Int
   isFeatured: Boolean

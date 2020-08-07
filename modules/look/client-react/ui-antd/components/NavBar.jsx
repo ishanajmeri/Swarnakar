@@ -1,18 +1,20 @@
-import React from 'react';
-import PropTypes from 'prop-types';
-import { withRouter, NavLink } from 'react-router-dom';
-import { Drawer, Menu, Icon, Row, Col, Layout, Input, Divider } from 'antd';
-import UserAvatar from '@gqlapp/user-client-react/containers/UserAvatar';
-import { Parallax } from 'rc-scroll-anim';
-import MenuItem from './MenuItem';
-import LoggedIn from '../auth/LoggedIn';
-import DropDown from './Dropdown';
-import NavItemCart from '@gqlapp/order-client-react/containers/NavItemWithUser';
-import AccountDrawer from './navbar-components/AccountDrawer';
-import GemsDrawer from './navbar-components/GemsDrawer';
-import CartDrawer from './navbar-components/CartDrawer';
-import SearchDrawer from './navbar-components/SearchDrawer';
+import React from "react";
+import PropTypes from "prop-types";
+import { withRouter, NavLink } from "react-router-dom";
+import { Drawer, Menu, Icon, Row, Col, Layout, Input, Divider } from "antd";
+import UserAvatar from "@gqlapp/user-client-react/containers/UserAvatar";
+import { Parallax } from "rc-scroll-anim";
+import MenuItem from "./MenuItem";
+import LoggedIn from "../auth/LoggedIn";
+import DropDown from "./Dropdown";
+import NavItemCart from "@gqlapp/order-client-react/containers/NavItemWithUser";
+import AccountDrawer from "./navbar-components/AccountDrawer";
+import GemsDrawer from "./navbar-components/GemsDrawer";
+import CartDrawer from "./navbar-components/CartDrawer";
+import SearchDrawer from "./navbar-components/SearchDrawer";
+import SearchComponent from '@gqlapp/listing-client-react/containers/SearchComponent';
 import CategoriesNavbarItem from '@gqlapp/category-client-react/containers/CategoriesNavbarItem.web';
+import CurrencyDropDown from '@gqlapp/currency-client-react/containers/CurrencyDropDown';
 const { SubMenu } = Menu;
 const { Search } = Input;
 
@@ -66,6 +68,7 @@ class NavBar extends React.Component {
 
   render() {
     const isMobile = this.props && this.props.isMobile;
+    const {history, location, match} = this.props;
     return (
       <Parallax
         location="page-layout"
@@ -84,17 +87,8 @@ class NavBar extends React.Component {
                 <Row style={{ lineHeight: '70px' }}>
                   <Col xs={1} md={2} lg={0} align="left"></Col>
                   <Col xs={5} md={4} lg={8} align="left">
-                    <div style={{ position: 'relative' }}>
-                      <DropDown content={<>&#8377;{` INR${' '}`}</>} style={{ position: 'absolute', top: 0, left: 0 }}>
-                        <Menu
-                        // onClick={this.handleClick}
-                        // selectedKeys={[this.props.location.pathname]}
-                        >
-                          <MenuItem key="rupee">&#8377; INR</MenuItem>
-                          <MenuItem key="doller">$ USD</MenuItem>
-                          <MenuItem key="pound">&#163; POUND</MenuItem>
-                        </Menu>
-                      </DropDown>
+                    <div style={{ position: "relative" }}>
+                      <CurrencyDropDown />
                     </div>
                   </Col>
                   <Col xs={12} md={12} lg={8} align="center">
@@ -103,7 +97,7 @@ class NavBar extends React.Component {
                         <img
                           height="65px"
                           src={
-                            'https://res.cloudinary.com/www-lenshood-in/image/upload/v1580224348/nodejs-starterkit/untitled_5.svg'
+                            "https://res.cloudinary.com/approxyma/image/upload/v1596304728/rsz_logo_final-0-removebg-preview_biq5n2.png"
                           }
                           alt="Mountain"
                         />
@@ -111,13 +105,11 @@ class NavBar extends React.Component {
                     </NavLink>
                   </Col>
                   <Col xs={0} md={0} lg={8} align="left">
-                    <Col span={24} style={{ lineHeight: '40px', paddingTop: '5px' }}>
-                      <Search
-                        className="navbar-search"
-                        placeholder="input search text"
-                        onSearch={value => console.log(value)}
-                        style={{ width: '100%', borderRadius: '40px' }}
-                      />
+                    <Col
+                      span={24}
+                      style={{ lineHeight: "40px", paddingTop: "5px" }}
+                    >
+                      <SearchComponent history={history}/>
                     </Col>
                     <Col span={24} style={{ lineHeight: '25px' }}>
                       <Menu
@@ -184,7 +176,7 @@ class NavBar extends React.Component {
                     <img
                       height="40px"
                       src={
-                        "https://res.cloudinary.com/www-lenshood-in/image/upload/v1580224348/nodejs-starterkit/untitled_5.svg"
+                        "https://res.cloudinary.com/approxyma/image/upload/v1596304728/rsz_logo_final-0-removebg-preview_biq5n2.png"
                       }
                       className="navbar-logo-img"
                       alt="Mountain"
@@ -197,7 +189,7 @@ class NavBar extends React.Component {
                       <img
                         height="35px"
                         src={
-                          'https://res.cloudinary.com/www-lenshood-in/image/upload/v1580224348/nodejs-starterkit/untitled_5.svg'
+                          "https://res.cloudinary.com/approxyma/image/upload/v1596304728/rsz_logo_final-0-removebg-preview_biq5n2.png"
                         }
                         // className="navbar-logo-img"
                         style={{ marginTop: '-25px' }}
@@ -206,21 +198,39 @@ class NavBar extends React.Component {
                     </NavLink>
                   </Parallax>
                 </Col>
-                <Col xs={0} md={0} lg={18} align="center">
-                  <CategoriesNavbarItem mobile={false} />
+                 <Col xs={0} md={0} lg={18} align="center">
+                  <CategoriesNavbarItem location={location} match={match} history={history}  mobile={false}/>
                 </Col>
-                <Col xs={6} md={6} lg={0} align="center" style={{ lineHeight: '40px' }}>
-                  <GemsDrawer />
+                <Col
+                  xs={6}
+                  md={6}
+                  lg={0}
+                  align="center"
+                  style={{ lineHeight: "40px" }}
+                >
+                  <GemsDrawer location={location} match={match} history={history} />
                 </Col>
-                <Col xs={6} md={6} lg={0} align="center" style={{ lineHeight: '40px' }}>
-                  <SearchDrawer />
+                <Col
+                  xs={6}
+                  md={6}
+                  lg={0}
+                  align="center"
+                  style={{ lineHeight: "40px" }}
+                >
+                  <SearchDrawer history={history} />
                 </Col>
                 <Col xs={6} md={6} lg={0} style={{ lineHeight: '40px' }}>
                   <CartDrawer />
                 </Col>
-                <Col xs={0} md={0} lg={4} align="right" style={{ lineHeight: '40px', overflow: 'hidden' }}>
-                  <span style={{ paddingRight: '10px' }}>
-                    <a href="/">
+                <Col
+                  xs={0}
+                  md={0}
+                  lg={4}
+                  align="right"
+                  style={{ lineHeight: "40px", overflow: "hidden" }}
+                >
+                  <span style={{ paddingRight: "10px" }}>
+                    <a href="/#Location_0">
                       <img
                         src="https://res.cloudinary.com/dpvrqxttb/image/upload/v1594545516/nodejs-starterkit/izczhjnnfnkjvxnzphwl.svg"
                         alt=""
@@ -291,6 +301,16 @@ class NavBar extends React.Component {
                           </SubMenu>
                         </LoggedIn>
                         {ref.modules.navItems}
+                        <SubMenu
+                            key="pages"
+                            title={
+                              <MenuItem>
+                                <Icon type="file-text" /> Pages
+                              </MenuItem>
+                            }
+                          >
+                            {ref.modules.navItemsPage}
+                          </SubMenu>
                       </Menu>
                     }
                   />

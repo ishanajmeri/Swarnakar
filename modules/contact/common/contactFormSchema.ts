@@ -1,7 +1,24 @@
-import { email, minLength, required } from '@gqlapp/validation-common-react';
+import { email, minLength, required, number } from '@gqlapp/validation-common-react';
 
 export const contactFormSchema = {
   name: [required, minLength(3)],
   email: [required, email],
-  content: [required, minLength(10)]
+  phone:[required, minLength(3)],
+  gem:[required, minLength(3)],
+  quantity:[required, minLength(1)],
+  comments:[required, minLength(3)]
+};
+
+export const gemsRecommendationFormSchema = {
+  name: [required, minLength(3)],
+  email: [required, email],
+  phone: [required, minLength(8)],
+  gender:[required, minLength(2)],
+  purpose: [required, minLength(2)],
+  bodyWeight: [required, number],
+  birthPlace: [required, minLength(4)],
+  country: [required, minLength(1)],
+  chartStyle: [required, minLength(2)],
+  dob: [required, minLength(2)],
+  tob: [required, minLength(2)]
 };

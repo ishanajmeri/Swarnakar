@@ -1,15 +1,15 @@
-import React from 'react';
-import { Icon } from 'antd';
-import { CookiesProvider } from 'react-cookie';
+import React from "react";
+import { Icon } from "antd";
+import { CookiesProvider } from "react-cookie";
 
 import ClientModule from '@gqlapp/module-client-react';
 import { translate, TranslateFunction } from '@gqlapp/i18n-client-react';
 import loadable from '@loadable/component';
 
-import { Route, NavLink } from 'react-router-dom';
-import { MenuItem } from '@gqlapp/look-client-react';
-import { IfLoggedIn, AuthRoute } from '@gqlapp/user-client-react/';
-import resolvers from './resolvers';
+import { Route, NavLink } from "react-router-dom";
+import { MenuItem } from "@gqlapp/look-client-react";
+import { IfLoggedIn, AuthRoute } from "@gqlapp/user-client-react/";
+import resolvers from "./resolvers";
 
 import resources from './locales';
 // const MyListingsNavItemAccount = () => {
@@ -136,6 +136,13 @@ export default new ClientModule({
   ],
   resolver: [resolvers],
 
-  localization: [{ ns: 'listing', resources }],
-  rootComponentFactory: [req => (req ? <CookiesProvider cookies={req.universalCookies} /> : <CookiesProvider />)],
+  localization: [{ ns: "listing", resources }],
+  rootComponentFactory: [
+    (req) =>
+      req ? (
+        <CookiesProvider cookies={req.universalCookies} />
+      ) : (
+        <CookiesProvider />
+      ),
+  ],
 });

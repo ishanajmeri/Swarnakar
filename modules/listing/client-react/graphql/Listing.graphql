@@ -12,11 +12,24 @@ fragment ListingInfo on Listing {
   createdAt
   updatedAt
   isActive
+  youtubeUrl
+  isOrderOptions
+  user {
+    id
+    username
+    role
+    isActive
+    profile {
+      firstName
+      lastName
+      fullName
+    }
+  }
   listingImages {
     id
     imageUrl
   }
-  listingInfo{
+  listingInfo {
     id
     listingId
     weightInRatti
@@ -35,11 +48,11 @@ fragment ListingInfo on Listing {
     cost
     dailyDiscount
   }
-  categoryItem{
+  categoryItem {
     id
     listingId
     categoryId
-    category{
+    category {
       id
       title
       avatar

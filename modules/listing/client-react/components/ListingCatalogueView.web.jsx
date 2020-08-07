@@ -8,6 +8,7 @@ import { PageLayout } from '@gqlapp/look-client-react';
 
 // import { Row, Col, Divider } from 'antd';
 import SuggestedCardListComponent from './SuggestedCardListComponent';
+import ListingsFilter from '../containers/ListingsFilter';
 import settings from '../../../../settings';
 
 // const { itemsNumber, type } = settings.pagination.web;
@@ -16,7 +17,7 @@ import settings from '../../../../settings';
 // Loading.propTypes = { t: PropTypes.func };
 
 const ListingCatalogueView = props => {
-  const { t, loading, listings, pageTitle } = props;
+  const { t, loading, listings, pageTitle, Nofilters } = props;
 
   const RenderListings = () => (
     <div>
@@ -24,7 +25,8 @@ const ListingCatalogueView = props => {
         <strong>{pageTitle}</strong>
       </h2>
       <Divider style={{ margin: '5px 0px 10px' }} />
-      <SuggestedCardListComponent {...props} />
+      {!props.loading && !Nofilters && (<ListingsFilter {...props} />)}
+      {listings && listings.totalCount ? <SuggestedCardListComponent {...props} /> : <NoListingsMessage t={t} />}
     </div>
   );
 
@@ -40,7 +42,7 @@ const ListingCatalogueView = props => {
         ]}
       />
       {loading && <div align='center'><Spin /></div>}
-      {listings && listings.totalCount ? <RenderListings /> : !loading ? <NoListingsMessage t={t} /> : null}
+      {listings && <RenderListings />}
     </PageLayout>
   );
 };

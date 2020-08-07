@@ -41,6 +41,7 @@ class AccountDrawer extends React.Component {
         <Drawer
           id="account-drawer"
           placement="right"
+          closable={false}
           onClose={this.onClose}
           visible={this.state.visible}
         >
