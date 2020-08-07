@@ -17,7 +17,7 @@ const AddToCartCardFormSchema = {
   // addRingOrPendant: [required],
   // pooja: [required],
   // labCertificate: [required],
-  quantity: [required],
+  quantity: [required]
   // date: [required],
 };
 
@@ -223,7 +223,7 @@ AddToCartCard.propTypes = {
   onSubmit: PropTypes.func,
   currentUser: PropTypes.object,
   values: PropTypes.object,
-  handleSubmit: PropTypes.func,
+  handleSubmit: PropTypes.func
 };
 
 const AddToCartCardWithFormik = withFormik({
@@ -234,7 +234,7 @@ const AddToCartCardWithFormik = withFormik({
       labCertificate: '',
       ringSize: '',
       quantity: 1,
-      addOnPrice: 0,
+      addOnPrice: 0
       // date: '',
     };
   },
@@ -251,7 +251,7 @@ const AddToCartCardWithFormik = withFormik({
     // });
   },
   validate: values => validate(values, AddToCartCardFormSchema),
-  displayName: 'AddToCart Form', // helps with React DevTools
+  displayName: 'AddToCart Form' // helps with React DevTools
 });
 
 export default AddToCartCardWithFormik(AddToCartCard);

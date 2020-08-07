@@ -12,25 +12,25 @@ class GemsDrawer extends React.Component {
     super(props);
     this.state = {
       current: '/',
-      visible: false,
+      visible: false
     };
   }
 
   handleClick = e => {
     this.setState({
-      current: e.key,
+      current: e.key
     });
   };
 
   showDrawer = () => {
     this.setState({
-      visible: true,
+      visible: true
     });
   };
 
   onClose = () => {
     this.setState({
-      visible: false,
+      visible: false
     });
   };
 
@@ -42,7 +42,13 @@ class GemsDrawer extends React.Component {
           <Icon type="shopping" className="navbar-drawer-icon" />
         </div>
 
-        <Drawer id="cart-drawer" placement="bottom" onClose={this.onClose} closable={false} visible={this.state.visible}>
+        <Drawer
+          id="cart-drawer"
+          placement="bottom"
+          onClose={this.onClose}
+          closable={false}
+          visible={this.state.visible}
+        >
           <NavItemCart />
         </Drawer>
       </>
@@ -52,7 +58,7 @@ class GemsDrawer extends React.Component {
 
 GemsDrawer.propTypes = {
   location: PropTypes.object.isRequired,
-  isMobile: PropTypes.bool,
+  isMobile: PropTypes.bool
 };
 
 export default withRouter(GemsDrawer);

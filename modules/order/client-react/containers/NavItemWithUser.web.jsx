@@ -5,8 +5,8 @@ import { Button } from 'antd';
 import { Icon, Card } from '@gqlapp/look-client-react';
 import { translate } from '@gqlapp/i18n-client-react';
 import CURRENT_USER_QUERY from '@gqlapp/user-client-react/graphql/CurrentUserQuery.graphql';
-import NavItemCart from './NavItemCart.web';
 import { NavLink } from 'react-router-dom';
+import NavItemCart from './NavItemCart.web';
 
 const NavItemWithUser = props => {
   console.log('props nav', props);
@@ -44,9 +44,9 @@ export default compose(
       if (error) throw new Error(error);
       return {
         currentUserLoading: loading,
-        currentUser,
+        currentUser
       };
-    },
+    }
   }),
   translate('order')
 )(NavItemWithUser);

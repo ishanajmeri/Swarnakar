@@ -89,7 +89,7 @@ export default class CheckoutCartView extends React.Component {
       cartItem: null,
       books: [],
       randomVal: 2000,
-      checkout: false,
+      checkout: false
     };
     this.onChange = this.onChange.bind(this);
   }
@@ -120,7 +120,7 @@ export default class CheckoutCartView extends React.Component {
 
   onChange(e) {
     this.setState({
-      checkout: e.target.checked,
+      checkout: e.target.checked
     });
   }
 

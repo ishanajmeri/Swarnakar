@@ -22,7 +22,7 @@ class AddToCart extends React.Component {
       history,
       listing: { title, listingCost, isDailyDeal },
       navigation,
-      currentUser,
+      currentUser
     } = this.props;
 
     // if (!currentUser) {
@@ -48,8 +48,8 @@ class AddToCart extends React.Component {
         quantity: values.quantity,
         // date:values.date,
         thumbnail:
-          'https://encrypted-tbn0.gstatic.com/images?q=tbn%3AANd9GcQXZ8SesX28HePAR71L995TcEpkx91g6SudGMG9FSC97oCkKkSI&usqp=CAU',
-      },
+          'https://encrypted-tbn0.gstatic.com/images?q=tbn%3AANd9GcQXZ8SesX28HePAR71L995TcEpkx91g6SudGMG9FSC97oCkKkSI&usqp=CAU'
+      }
     };
 
     try {
@@ -88,12 +88,12 @@ export default compose(
         console.log('mutation start', values);
         await mutate({
           variables: {
-            input: values,
-          },
+            input: values
+          }
         });
         console.log(values, 'mutation called');
-      },
-    }),
+      }
+    })
   }),
   translate('orders')
 )(AddToCart);
