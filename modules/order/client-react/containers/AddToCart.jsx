@@ -41,8 +41,8 @@ class AddToCart extends React.Component {
         quantity: values.quantity,
         // date:values.date,
         thumbnail:
-          'https://encrypted-tbn0.gstatic.com/images?q=tbn%3AANd9GcQXZ8SesX28HePAR71L995TcEpkx91g6SudGMG9FSC97oCkKkSI&usqp=CAU',
-      },
+          'https://encrypted-tbn0.gstatic.com/images?q=tbn%3AANd9GcQXZ8SesX28HePAR71L995TcEpkx91g6SudGMG9FSC97oCkKkSI&usqp=CAU'
+      }
     };
 
     try {
@@ -68,7 +68,7 @@ class AddToCart extends React.Component {
     console.log('props, add to cart', this.props);
     return (
       <>
-        <AddTocartCard  onSubmit={this.onSubmit} {...this.props} />
+        <AddTocartCard onSubmit={this.onSubmit} {...this.props} />
       </>
     );
   }
@@ -81,12 +81,12 @@ export default compose(
         console.log('mutation start', values);
         await mutate({
           variables: {
-            input: values,
-          },
+            input: values
+          }
         });
         console.log(values, 'mutation called');
-      },
-    }),
+      }
+    })
   }),
   translate('orders')
 )(AddToCart);

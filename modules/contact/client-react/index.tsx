@@ -13,7 +13,7 @@ import ClientModule from '@gqlapp/module-client-react';
 import resources from './locales';
 import ContactModal from './containers/ContactModal';
 
-export {ContactModal};
+export { ContactModal };
 // const NavLinkWithI18n = translate('contact')(({ t }: { t: TranslateFunction }) => (
 //   <NavLink to="/contact" className="nav-link" activeClassName="active">
 //     <Icon type="contacts" /> {t('navLink')}
@@ -23,8 +23,11 @@ export {ContactModal};
 export default new ClientModule({
   route: [
     <Route exact path="/contact" component={loadable(() => import('./containers/Contact').then(c => c.default))} />,
-    <Route exact path="/gems-recommendation" component={loadable(() => import('./containers/GemsRecommendation').then(c => c.default))} />
-
+    <Route
+      exact
+      path="/gems-recommendation"
+      component={loadable(() => import('./containers/GemsRecommendation').then(c => c.default))}
+    />
   ],
 
   localization: [{ ns: 'contact', resources }]

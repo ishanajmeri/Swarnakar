@@ -3,7 +3,7 @@ import PropTypes from 'prop-types';
 import { graphql } from 'react-apollo';
 import { compose } from '@gqlapp/core-common';
 
-import {withCategories} from "@gqlapp/category-client-react/containers/CategoryOperations";
+import { withCategories } from '@gqlapp/category-client-react/containers/CategoryOperations';
 
 import {
   withListing,
@@ -47,9 +47,4 @@ ListingDetail.propTypes = {
   addOrRemoveListingBookmark: PropTypes.func
 };
 
-export default compose(
-  withCurrentUser,
-  withListing,
-  withToogleListingBookmark,
-  withCategories,
-)(ListingDetail);
+export default compose(withCurrentUser, withListing, withToogleListingBookmark, withCategories)(ListingDetail);

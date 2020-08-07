@@ -7,7 +7,7 @@ import loadable from '@loadable/component';
 import { Route, NavLink } from 'react-router-dom';
 import { MenuItem } from '@gqlapp/look-client-react';
 import resources from './locales';
-import resolvers from "./resolvers";
+import resolvers from './resolvers';
 
 // const NavLinkWithI18n = translate('currency')(({ t }: { t: TranslateFunction }) => (
 //   <NavLink to="/currency" className="nav-link" activeClassName="active">

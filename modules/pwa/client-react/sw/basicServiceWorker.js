@@ -2,18 +2,15 @@
 /*eslint no-undef: "error"*/
 
 const CACHE_NAME = 'ausk-v1';
-let assetsToCache = [
-  '/',
-];
-
-
+let assetsToCache = ['/'];
 
 // Install a service worker
 self.addEventListener('install', event => {
   // Perform install steps
   console.log('installll', event);
   event.waitUntil(
-    caches.open(CACHE_NAME)
+    caches
+      .open(CACHE_NAME)
       .then(cache => {
         console.log('Opened cache');
         cache.addAll(assetsToCache);
@@ -24,18 +21,19 @@ self.addEventListener('install', event => {
 
 // Cache and return requests
 self.addEventListener('fetch', event => {
-  event && event.respondWith(
-    // caching urls while fetching
-    fetch( event && event.request)
-      .then(res => {
-        const resClone = res.clone();
-        caches.open(CACHE_NAME).then(cache => {
-          cache.put(event && event.request, resClone);
-        });
-        return res;
-      })
-      .catch(() => caches.match(event.request).then(res => res))
-  );
+  event &&
+    event.respondWith(
+      // caching urls while fetching
+      fetch(event && event.request)
+        .then(res => {
+          const resClone = res.clone();
+          caches.open(CACHE_NAME).then(cache => {
+            cache.put(event && event.request, resClone);
+          });
+          return res;
+        })
+        .catch(() => caches.match(event.request).then(res => res))
+    );
 });
 
 // Update a service worker
@@ -53,5 +51,3 @@ self.addEventListener('activate', event => {
     })
   );
 });
-
-

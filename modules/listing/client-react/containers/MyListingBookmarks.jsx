@@ -29,7 +29,7 @@ MyListingsBookmark.propTypes = {
   subscribeToMore: PropTypes.func,
   myListingsBookmark: PropTypes.object,
   filter: PropTypes.object,
-  updateQuery: PropTypes.func,
+  updateQuery: PropTypes.func
 };
 
 export default compose(withCurrentUser, withMyListingsBookmark, translate('listing'))(MyListingsBookmark);

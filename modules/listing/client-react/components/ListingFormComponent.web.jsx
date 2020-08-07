@@ -1,43 +1,37 @@
-import React from "react";
-import { PropTypes } from "prop-types";
-import { Form, Card, Row, Col, Divider, Typography } from "antd";
-import { withFormik, FieldArray } from "formik";
-import { removeTypename } from "@gqlapp/core-common";
+import React from 'react';
+import { PropTypes } from 'prop-types';
+import { Form, Card, Row, Col, Divider, Typography } from 'antd';
+import { withFormik, FieldArray } from 'formik';
+import { removeTypename } from '@gqlapp/core-common';
 
-import { isFormError, FieldAdapter as Field } from "@gqlapp/forms-client-react";
-import { minLength, required, validate } from "@gqlapp/validation-common-react";
-import {
-  RenderField,
-  RenderUploadMultiple,
-  Button,
-  RenderUpload,
-  RenderCheckBox,
-} from "@gqlapp/look-client-react";
-import RenderFieldNumber from "@gqlapp/look-client-react/ui-antd/components/RenderNumberFIeld";
-import TreeSelectCategory from "../containers/TreeSelectCategory";
+import { isFormError, FieldAdapter as Field } from '@gqlapp/forms-client-react';
+import { minLength, required, validate } from '@gqlapp/validation-common-react';
+import { RenderField, RenderUploadMultiple, Button, RenderUpload, RenderCheckBox } from '@gqlapp/look-client-react';
+import RenderFieldNumber from '@gqlapp/look-client-react/ui-antd/components/RenderNumberFIeld';
+import TreeSelectCategory from '../containers/TreeSelectCategory';
 
 const { Title } = Typography;
 
 const ListingFormSchema = {
   title: [required, minLength(3)],
-  description: [required, minLength(10)],
+  description: [required, minLength(10)]
 };
 
 class ListingFormComponent extends React.Component {
   state = {
-    load: false,
+    load: false
   };
   render() {
     const { cardTitle, values, handleSubmit, formik } = this.props;
 
     // console.log('load', load);
 
-    console.log("props form component", this.props.values);
+    console.log('props form component', this.props.values);
     return (
       <Form onSubmit={handleSubmit}>
         <Card
           title={
-            <Title style={{ marginBottom: "0" }} level={2}>
+            <Title style={{ marginBottom: '0' }} level={2}>
               {cardTitle}
             </Title>
           }
@@ -72,14 +66,14 @@ class ListingFormComponent extends React.Component {
                   name="isActive"
                   component={RenderCheckBox}
                   type="checkbox"
-                  label={"Is Active"}
+                  label={'Is Active'}
                   checked={values.isActive}
                 />
                 <Field
                   name="isFeatured"
                   component={RenderCheckBox}
                   type="checkbox"
-                  label={"Is Featured"}
+                  label={'Is Featured'}
                   checked={values.isFeatured}
                 />
               </Col>
@@ -88,21 +82,21 @@ class ListingFormComponent extends React.Component {
                   name="isNew"
                   component={RenderCheckBox}
                   type="checkbox"
-                  label={"Is New"}
+                  label={'Is New'}
                   checked={values.isNew}
                 />
                 <Field
                   name="isDailyDeal"
                   component={RenderCheckBox}
                   type="checkbox"
-                  label={"Is Daily Deal"}
+                  label={'Is Daily Deal'}
                   checked={values.isDailyDeal}
                 />
                 <Field
                   name="isOrderOptions"
                   component={RenderCheckBox}
                   type="checkbox"
-                  label={"Is Order Options"}
+                  label={'Is Order Options'}
                   checked={values.isOrderOptions}
                 />
               </Col>
@@ -128,7 +122,7 @@ class ListingFormComponent extends React.Component {
                 label="Listing Sku"
                 value={values.sku}
               />
-               <Field
+              <Field
                 name="youtubeUrl"
                 component={RenderField}
                 placeholder="Youtube Url"
@@ -262,10 +256,10 @@ class ListingFormComponent extends React.Component {
           </Row>
           <FieldArray
             name="listingImages"
-            label={"Listing Image"}
-            render={(arrayHelpers) => (
+            label={'Listing Image'}
+            render={arrayHelpers => (
               <RenderUploadMultiple
-                setload={(load) => this.setState({ load: load })}
+                setload={load => this.setState({ load: load })}
                 arrayHelpers={arrayHelpers}
                 values={values.listingImages}
                 dictKey="imageUrl"
@@ -285,31 +279,28 @@ ListingFormComponent.propTypes = {
   cardTitle: PropTypes.string,
   t: PropTypes.func,
   handleSubmit: PropTypes.func,
-  values: PropTypes.object,
+  values: PropTypes.object
 };
 
 const ListingWithFormik = withFormik({
   enableReinitialize: true,
-  mapPropsToValues: (props) => {
+  mapPropsToValues: props => {
     const propListing = props.listing;
     function getListingImage(listingImg) {
       return {
         id: (listingImg && listingImg.id) || null,
-        imageUrl: (listingImg && listingImg.imageUrl) || "",
+        imageUrl: (listingImg && listingImg.imageUrl) || ''
       };
     }
 
     return {
       id: (propListing && propListing.id) || null,
-      userId:
-        (propListing && propListing.userId) ||
-        (props.currentUser && props.currentUser.id) ||
-        null,
+      userId: (propListing && propListing.userId) || (props.currentUser && props.currentUser.id) || null,
       isActive: (propListing && propListing.isActive) || false,
-      title: (propListing && propListing.title) || "",
-      description: (propListing && propListing.description) || "",
-      sku: (propListing && propListing.sku) || "",
-      youtubeUrl: (propListing && propListing.youtubeUrl) || '',  
+      title: (propListing && propListing.title) || '',
+      description: (propListing && propListing.description) || '',
+      sku: (propListing && propListing.sku) || '',
+      youtubeUrl: (propListing && propListing.youtubeUrl) || '',
       inventoryCount: (propListing && propListing.inventoryCount) || 0,
       isFeatured: (propListing && propListing.isFeatured) || false,
       isOrderOptions: (propListing && propListing.isOrderOptions) || false,
@@ -320,18 +311,18 @@ const ListingWithFormik = withFormik({
           id: propListing.listingCost.id,
           listingId: propListing.listingCost.listingId,
           cost: propListing.listingCost.cost,
-          dailyDiscount: propListing.listingCost.dailyDiscount,
+          dailyDiscount: propListing.listingCost.dailyDiscount
         }) || {
         cost: 0,
-        dailyDiscount: 0,
+        dailyDiscount: 0
       },
       categoryItem: (propListing &&
         propListing.categoryItem && {
           id: propListing.categoryItem.id,
           listingId: propListing.categoryItem.listingId,
-          categoryId: propListing.categoryItem.categoryId,
+          categoryId: propListing.categoryItem.categoryId
         }) || {
-        categoryId: null,
+        categoryId: null
       },
 
       listingInfo: (propListing &&
@@ -347,29 +338,25 @@ const ListingWithFormik = withFormik({
           shape: propListing.listingInfo.shape,
           mantra: propListing.listingInfo.mantra,
           size: propListing.listingInfo.size,
-          origin: propListing.listingInfo.origin,
+          origin: propListing.listingInfo.origin
         }) || {
         weightInCaret: 0,
         weightInRatti: 0,
         weightInGram: 0,
-        color: "",
-        benefits: "",
-        quality: "",
-        shape: "",
-        mantra: "",
-        size: "",
-        origin: "",
+        color: '',
+        benefits: '',
+        quality: '',
+        shape: '',
+        mantra: '',
+        size: '',
+        origin: ''
       },
-      listingImages:
-        (propListing &&
-          propListing.listingImages &&
-          propListing.listingImages.map(getListingImage)) ||
-        [],
+      listingImages: (propListing && propListing.listingImages && propListing.listingImages.map(getListingImage)) || []
     };
   },
   async handleSubmit(values, { setErrors, props: { onSubmit } }) {
-    console.log("on submit called");
-    await onSubmit(values).catch((e) => {
+    console.log('on submit called');
+    await onSubmit(values).catch(e => {
       if (isFormError(e)) {
         setErrors(e.errors);
       } else {
@@ -377,8 +364,8 @@ const ListingWithFormik = withFormik({
       }
     });
   },
-  validate: (values) => validate(values, ListingFormSchema),
-  displayName: "Listing Form", // helps with React DevTools
+  validate: values => validate(values, ListingFormSchema),
+  displayName: 'Listing Form' // helps with React DevTools
 });
 
 export default ListingWithFormik(ListingFormComponent);

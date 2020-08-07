@@ -1,30 +1,28 @@
-import React from "react";
-import QueueAnim from "rc-queue-anim";
-import TweenOne from "rc-tween-one";
-import { Row, Col, Button } from "@gqlapp/look-client-react";
-import OverPack from "rc-scroll-anim/lib/ScrollOverPack";
+import React from 'react';
+import QueueAnim from 'rc-queue-anim';
+import TweenOne from 'rc-tween-one';
+import { Row, Col, Button } from '@gqlapp/look-client-react';
+import OverPack from 'rc-scroll-anim/lib/ScrollOverPack';
 
 const Feature10DataSource = {
-  wrapper: { className: "home-page-wrapper current-content1-wrapper" },
-  OverPack: { className: "home-page current-content1", playScale: 0.3 },
-  imgWrapper: { className: "current-content1-img", md: 11, xs: 24 },
+  wrapper: { className: 'home-page-wrapper current-content1-wrapper' },
+  OverPack: { className: 'home-page current-content1', playScale: 0.3 },
+  imgWrapper: { className: 'current-content1-img', md: 11, xs: 24 },
   img1: {
-    children:
-      "https://rashiratanjaipur.net/media/wysiwyg/home_page/buying-guide.jpg",
-    className: "current-content1-img-wrapper",
+    children: 'https://rashiratanjaipur.net/media/wysiwyg/home_page/buying-guide.jpg',
+    className: 'current-content1-img-wrapper'
   },
   img2: {
-    children:
-      "https://rashiratanjaipur.net/media/wysiwyg/home_page/gem-recommendation.jpg",
-    className: "current-content1-img-wrapper",
+    children: 'https://rashiratanjaipur.net/media/wysiwyg/home_page/gem-recommendation.jpg',
+    className: 'current-content1-img-wrapper'
   },
-  textWrapper: { className: "current-content1-text", md: 14, xs: 24 },
-  title: { className: "current-content1-title", children: "企业资源管理" },
+  textWrapper: { className: 'current-content1-text', md: 14, xs: 24 },
+  title: { className: 'current-content1-title', children: '企业资源管理' },
   content: {
-    className: "current-content1-content",
+    className: 'current-content1-content',
     children:
-      "云资源集中编排、弹性伸缩、持续发布和部署，高可用及容灾。云资源集中编排、弹性伸缩、持续发布和部署，高可用及容灾。云资源集中编排、弹性伸缩、持续发布和部署，高可用及容灾。",
-  },
+      '云资源集中编排、弹性伸缩、持续发布和部署，高可用及容灾。云资源集中编排、弹性伸缩、持续发布和部署，高可用及容灾。云资源集中编排、弹性伸缩、持续发布和部署，高可用及容灾。'
+  }
 };
 
 function Content1(props) {
@@ -33,33 +31,33 @@ function Content1(props) {
   const dataSource = Feature10DataSource;
   delete tagProps.isMobile;
   const animType = {
-    queue: isMobile ? "bottom" : "right",
+    queue: isMobile ? 'bottom' : 'right',
     one: isMobile
       ? {
-          scaleY: "+=0.3",
+          scaleY: '+=0.3',
           opacity: 0,
-          type: "from",
-          ease: "easeOutQuad",
+          type: 'from',
+          ease: 'easeOutQuad'
         }
       : {
-          x: "-=30",
+          x: '-=30',
           opacity: 0,
-          type: "from",
-          ease: "easeOutQuad",
+          type: 'from',
+          ease: 'easeOutQuad'
         },
     two: isMobile
       ? {
-          scaleY: "+=0.3",
+          scaleY: '+=0.3',
           opacity: 0,
-          type: "from",
-          ease: "easeOutQuad",
+          type: 'from',
+          ease: 'easeOutQuad'
         }
       : {
-          x: "+=30",
+          x: '+=30',
           opacity: 0,
-          type: "from",
-          ease: "easeOutQuad",
-        },
+          type: 'from',
+          ease: 'easeOutQuad'
+        }
   };
   return (
     <div {...tagProps} {...dataSource.wrapper}>
@@ -73,7 +71,7 @@ function Content1(props) {
           componentProps={{
             md: dataSource.imgWrapper.md,
             xs: dataSource.imgWrapper.xs,
-            style: { padding: 0, overflow: "hidden" },
+            style: { padding: 0, overflow: 'hidden' }
           }}
         >
           <div className={dataSource.img1.className}>
@@ -83,32 +81,27 @@ function Content1(props) {
               <div
                 align="left"
                 style={{
-                  fontSize: "10px",
-                  marginTop: "10px",
-                  fontWeight: "normal",
+                  fontSize: '10px',
+                  marginTop: '10px',
+                  fontWeight: 'normal'
                 }}
               >
                 WHAT GEMSTONE SHOULD YOU WEAR?
               </div>
-              <div style={{ marginTop: "20px", width: "200px" }}>
+              <div style={{ marginTop: '20px', width: '200px' }}>
                 <Button
                   className="current-content1-img-left-button"
-                  style={{ background: "rgba(0, 0, 0, 0.7)", color:'white' }}
+                  style={{ background: 'rgba(0, 0, 0, 0.7)', color: 'white' }}
                   block
                   type="primary"
                   align="center"
-                  href='/gems-recommendation'
+                  href="/gems-recommendation"
                 >
                   View Detail
                 </Button>
               </div>
             </h3>
-            <img
-              className="current-content1-images"
-              src={dataSource.img1.children}
-              height="100%"
-              alt="img"
-            />
+            <img className="current-content1-images" src={dataSource.img1.children} height="100%" alt="img" />
           </div>
         </TweenOne>
         <Col xs={0} md={2}></Col>
@@ -121,31 +114,29 @@ function Content1(props) {
           componentProps={{
             md: dataSource.imgWrapper.md,
             xs: dataSource.imgWrapper.xs,
-            style: { padding: 0, overflow: "hidden" },
+            style: { padding: 0, overflow: 'hidden' }
           }}
         >
           <div className={dataSource.img1.className}>
             <div className="current-content1-right-circle">
               <h3
                 style={{
-                  textAlign: "center",
-                  fontSize: "20px",
-                  marginTop: "40px",
-                  fontWeight: "bold",
+                  textAlign: 'center',
+                  fontSize: '20px',
+                  marginTop: '40px',
+                  fontWeight: 'bold'
                 }}
               >
                 Daily Offers
               </h3>
-              <h5 style={{ textAlign: "center" }}>
-                BUY GEMSTONES WITH FLAT DISCOUNT
-              </h5>
-              <div style={{ textAlign: "center" }}>
+              <h5 style={{ textAlign: 'center' }}>BUY GEMSTONES WITH FLAT DISCOUNT</h5>
+              <div style={{ textAlign: 'center' }}>
                 <Button
-                  href='/daily-deal'
+                  href="/daily-deal"
                   style={{
-                    background: "rgba(0, 0, 0, 0.7)",
-                    margin: "15px auto",
-                    color:'white'
+                    background: 'rgba(0, 0, 0, 0.7)',
+                    margin: '15px auto',
+                    color: 'white'
                   }}
                   type="primary"
                   align="center"
@@ -154,12 +145,7 @@ function Content1(props) {
                 </Button>
               </div>
             </div>
-            <img
-              className="current-content1-images"
-              src={dataSource.img2.children}
-              height="100%"
-              alt="img"
-            />
+            <img className="current-content1-images" src={dataSource.img2.children} height="100%" alt="img" />
           </div>
         </TweenOne>
         {/* <QueueAnim

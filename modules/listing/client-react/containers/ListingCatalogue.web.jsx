@@ -17,7 +17,7 @@ import {
   withFilterUpdating,
   withOrderByUpdating,
   withListingsState,
-  withCurrentUser,
+  withCurrentUser
 } from './ListingOperations';
 
 const ListingsCatalogue = props => {
@@ -38,7 +38,7 @@ const ListingsCatalogue = props => {
     isActive: false,
     weightCategory: '',
     lowerWeight: 0,
-    upperWeight: 0,
+    upperWeight: 0
   };
   props.onFiltersRemove(filterss);
   if (location && location.search && location.search !== '') {
@@ -52,7 +52,7 @@ const ListingsCatalogue = props => {
 
     history &&
       history.replace('/listing_catalogue', {
-        search: '',
+        search: ''
       });
   };
   const handleSubmit = async listing => {
@@ -65,8 +65,8 @@ const ListingsCatalogue = props => {
         quantity: 1,
         // date:values.date,
         thumbnail:
-          'https://encrypted-tbn0.gstatic.com/images?q=tbn%3AANd9GcQXZ8SesX28HePAR71L995TcEpkx91g6SudGMG9FSC97oCkKkSI&usqp=CAU',
-      },
+          'https://encrypted-tbn0.gstatic.com/images?q=tbn%3AANd9GcQXZ8SesX28HePAR71L995TcEpkx91g6SudGMG9FSC97oCkKkSI&usqp=CAU'
+      }
     };
 
     try {
@@ -83,13 +83,15 @@ const ListingsCatalogue = props => {
 
   console.log('props', props);
   const pageTitle = 'All Listings';
-  return <ListingCatalogueView pageTitle={pageTitle} onSubmit={handleSubmit} {...props} onFiltersRemove={onFiltersRemove} />;
+  return (
+    <ListingCatalogueView pageTitle={pageTitle} onSubmit={handleSubmit} {...props} onFiltersRemove={onFiltersRemove} />
+  );
 };
 
 ListingsCatalogue.propTypes = {
   subscribeToMore: PropTypes.func,
   filter: PropTypes.object,
-  updateQuery: PropTypes.func,
+  updateQuery: PropTypes.func
 };
 
 export default compose(
@@ -105,12 +107,12 @@ export default compose(
         console.log('mutation start', values);
         await mutate({
           variables: {
-            input: values,
-          },
+            input: values
+          }
         });
         console.log(values, 'mutation called');
-      },
-    }),
+      }
+    })
   }),
   translate('listing')
 )(ListingsCatalogue);

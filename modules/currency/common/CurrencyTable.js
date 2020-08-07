@@ -1,5 +1,5 @@
 module.exports = Object.freeze({
-    INR: "INR",
-    USD: "USD",
-    GBP: "GBP",
-  });
+  INR: 'INR',
+  USD: 'USD',
+  GBP: 'GBP'
+});

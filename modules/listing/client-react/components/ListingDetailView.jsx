@@ -15,7 +15,7 @@ import {
   Carousel,
   Icon,
   Tooltip,
-  Tabs,
+  Tabs
 } from 'antd';
 import { UrlMethod } from '@gqlapp/core-client-react';
 import { translate } from '@gqlapp/i18n-client-react';
@@ -44,8 +44,8 @@ class ListingDetailView extends Component {
       meta={[
         {
           name: 'description',
-          content: this.props.t('listingDetail.meta'),
-        },
+          content: this.props.t('listingDetail.meta')
+        }
       ]}
     />
   );
@@ -75,7 +75,7 @@ class ListingDetailView extends Component {
       navigation,
       currentUser,
       handleBookmark,
-      listingBookmarkStatus,
+      listingBookmarkStatus
     } = this.props;
     const youtubeUrl = listing && listing.youtubeUrl;
     const images = listing && listing.listingImages && listing.listingImages.length !== 0 && listing.listingImages;
@@ -147,7 +147,7 @@ class ListingDetailView extends Component {
       speed: 500,
       slidesToShow: 1,
       slidesToScroll: 1,
-      dots: true,
+      dots: true
 
       // nextArrow: <SampleNextArrow />,
       // prevArrow: <SamplePrevArrow />
@@ -174,7 +174,7 @@ class ListingDetailView extends Component {
                 <Breadcrumb
                   separator=">"
                   style={{
-                    marginBottom: '5px',
+                    marginBottom: '5px'
                   }}
                 >
                   <BreadCrumbItem key="home">
@@ -205,7 +205,9 @@ class ListingDetailView extends Component {
                       <NavLink
                         to={`/category-item/${currentCate.id}/${UrlMethod(currentCate.title)}/${
                           currentSubCate.id
-                        }/${UrlMethod(currentSubCate.title)}/${currentSubSubCate.id}/${UrlMethod(currentSubSubCate.title)}`}
+                        }/${UrlMethod(currentSubCate.title)}/${currentSubSubCate.id}/${UrlMethod(
+                          currentSubSubCate.title
+                        )}`}
                       >
                         {currentSubSubCate.title}
                       </NavLink>
@@ -220,7 +222,7 @@ class ListingDetailView extends Component {
                       style={{
                         height: '300px',
                         position: 'relative',
-                        marginBottom: '30px',
+                        marginBottom: '30px'
                       }}
                     >
                       <div
@@ -228,7 +230,7 @@ class ListingDetailView extends Component {
                           position: 'absolute',
                           top: '5',
                           right: '0',
-                          zIndex: '100',
+                          zIndex: '100'
                         }}
                       >
                         {!(typeof listingBookmarkStatus == 'undefined') && (
@@ -254,9 +256,9 @@ class ListingDetailView extends Component {
                               width="100%"
                               height="300px"
                               src={getYoutubeUrl(youtubeUrl)}
-                              frameborder="0"
+                              frameBorder="0"
                               allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture"
-                              allowfullscreen
+                              allowFullScreen
                             ></iframe>
                           </div>
                         )}
@@ -286,10 +288,14 @@ class ListingDetailView extends Component {
                   <TabPane tab="Additional Info" key="1">
                     <Descriptions layout="horizontal" bordered column={1} size="small">
                       {listing && listing.listingInfo && listing.listingInfo.weightInCaret && (
-                        <Descriptions.Item label="Weight in Caret">{listing.listingInfo.weightInCaret}</Descriptions.Item>
+                        <Descriptions.Item label="Weight in Caret">
+                          {listing.listingInfo.weightInCaret}
+                        </Descriptions.Item>
                       )}
                       {listing && listing.listingInfo && listing.listingInfo.weightInRatti && (
-                        <Descriptions.Item label="Weight in Ratti">{listing.listingInfo.weightInRatti}</Descriptions.Item>
+                        <Descriptions.Item label="Weight in Ratti">
+                          {listing.listingInfo.weightInRatti}
+                        </Descriptions.Item>
                       )}
                       {listing && listing.listingInfo && listing.listingInfo.weightInGram && (
                         <Descriptions.Item label="Weight in Gram">{listing.listingInfo.weightInGram}</Descriptions.Item>
@@ -341,7 +347,7 @@ ListingDetailView.propTypes = {
   currentUser: PropTypes.object,
   handleBookmark: PropTypes.func,
   listingBookmarkStatus: PropTypes.bool,
-  listingBookmarkStatusLoading: PropTypes.bool,
+  listingBookmarkStatusLoading: PropTypes.bool
 };
 
 export default translate('listing')(ListingDetailView);

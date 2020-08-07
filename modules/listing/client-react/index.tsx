@@ -1,15 +1,15 @@
-import React from "react";
-import { Icon } from "antd";
-import { CookiesProvider } from "react-cookie";
+import React from 'react';
+import { Icon } from 'antd';
+import { CookiesProvider } from 'react-cookie';
 
 import ClientModule from '@gqlapp/module-client-react';
 import { translate, TranslateFunction } from '@gqlapp/i18n-client-react';
 import loadable from '@loadable/component';
 
-import { Route, NavLink } from "react-router-dom";
-import { MenuItem } from "@gqlapp/look-client-react";
-import { IfLoggedIn, AuthRoute } from "@gqlapp/user-client-react/";
-import resolvers from "./resolvers";
+import { Route, NavLink } from 'react-router-dom';
+import { MenuItem } from '@gqlapp/look-client-react';
+import { IfLoggedIn, AuthRoute } from '@gqlapp/user-client-react/';
+import resolvers from './resolvers';
 
 import resources from './locales';
 // const MyListingsNavItemAccount = () => {
@@ -99,19 +99,19 @@ export default new ClientModule({
       exact
       path="/my-listings-bookmark"
       component={loadable(() => import('./containers/MyListingBookmarks').then(c => c.default))}
-    />,
+    />
   ],
   navItemAdmin: [
     <IfLoggedIn>
       <MenuItem key="/listings">
         <NavLinkAdminWithI18n />
       </MenuItem>
-    </IfLoggedIn>,
+    </IfLoggedIn>
   ],
   navItemTest: [
     <MenuItem key="/listing_catalogue">
       <NavLinkTestWithI18n />
-    </MenuItem>,
+    </MenuItem>
   ],
   // navItemUser: [
   //   <IfLoggedIn key="/my-listings">
@@ -125,24 +125,17 @@ export default new ClientModule({
       <MenuItem>
         <NavLinkMyListingsWithI18n />
       </MenuItem>
-    </IfLoggedIn>,
+    </IfLoggedIn>
   ],
   navItemRight: [
     <IfLoggedIn key="/my-listings-bookmark">
       <MenuItem>
         <NavLinkMyListingsBookmark />
       </MenuItem>
-    </IfLoggedIn>,
+    </IfLoggedIn>
   ],
   resolver: [resolvers],
 
-  localization: [{ ns: "listing", resources }],
-  rootComponentFactory: [
-    (req) =>
-      req ? (
-        <CookiesProvider cookies={req.universalCookies} />
-      ) : (
-        <CookiesProvider />
-      ),
-  ],
+  localization: [{ ns: 'listing', resources }],
+  rootComponentFactory: [req => (req ? <CookiesProvider cookies={req.universalCookies} /> : <CookiesProvider />)]
 });

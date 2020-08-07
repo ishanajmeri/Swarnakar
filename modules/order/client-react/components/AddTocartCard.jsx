@@ -17,7 +17,7 @@ const AddToCartCardFormSchema = {
   // addRingOrPendant: [required],
   // pooja: [required],
   // labCertificate: [required],
-  quantity: [required],
+  quantity: [required]
   // date: [required],
 };
 
@@ -42,7 +42,10 @@ const AddToCartCard = ({ currentUser, values, handleSubmit, listing, onSubmit })
         <Col lg={8} md={12} xs={12}>
           {isDailyDeal ? (
             <>
-              <CurrencyDisplay style={{ display: 'inline' }} input={(price - price * (dailyDiscount / 100)).toFixed(2)} />
+              <CurrencyDisplay
+                style={{ display: 'inline' }}
+                input={(price - price * (dailyDiscount / 100)).toFixed(2)}
+              />
 
               <CurrencyDisplay input={price.toFixed(2)} valueStyle={{ textDecoration: 'line-through' }} />
             </>
@@ -157,7 +160,7 @@ AddToCartCard.propTypes = {
   onSubmit: PropTypes.func,
   currentUser: PropTypes.object,
   values: PropTypes.object,
-  handleSubmit: PropTypes.func,
+  handleSubmit: PropTypes.func
 };
 
 const AddToCartCardWithFormik = withFormik({
@@ -167,7 +170,7 @@ const AddToCartCardWithFormik = withFormik({
       pooja: '',
       labCertificate: '',
       ringSize: '',
-      quantity: 1,
+      quantity: 1
       // date: '',
     };
   },
@@ -184,7 +187,7 @@ const AddToCartCardWithFormik = withFormik({
     // });
   },
   validate: values => validate(values, AddToCartCardFormSchema),
-  displayName: 'AddToCart Form', // helps with React DevTools
+  displayName: 'AddToCart Form' // helps with React DevTools
 });
 
 export default AddToCartCardWithFormik(AddToCartCard);

@@ -1,50 +1,57 @@
-import React from "react";
-import { Modal } from "@gqlapp/look-client-react";
-import { Button, Icon } from "antd";
-import { Mutation, FetchResult, MutationFn } from "react-apollo";
-import { FormError } from "@gqlapp/forms-client-react";
-import { translate, TranslateFunction } from "@gqlapp/i18n-client-react";
-import ContactModalComponent from "../components/ContactModalComponent";
-import CONTACT from "../graphql/Contact.graphql";
-import { ContactForm } from "../types";
+import React from 'react';
+import { Modal } from '@gqlapp/look-client-react';
+import { Button, Icon } from 'antd';
+import { Mutation, FetchResult, MutationFn } from 'react-apollo';
+import { FormError } from '@gqlapp/forms-client-react';
+import { translate, TranslateFunction } from '@gqlapp/i18n-client-react';
+import ContactModalComponent from '../components/ContactModalComponent';
+import CONTACT from '../graphql/Contact.graphql';
+import { ContactForm } from '../types';
 
 class ContactModal extends React.Component {
   state = { visible: false };
 
   showModal = () => {
     this.setState({
-      visible: true,
+      visible: true
     });
   };
 
-  handleOk = (e) => {
+  handleOk = e => {
     console.log(e);
     this.setState({
-      visible: false,
+      visible: false
     });
   };
 
-  handleCancel = (e) => {
+  handleCancel = e => {
     console.log(e);
     this.setState({
-      visible: false,
+      visible: false
     });
   };
 
   render() {
-    const onSubmit = (sendContact) => async (values) => {
+    const onSubmit = sendContact => async values => {
       const { t } = this.props;
 
       try {
         await sendContact(values);
       } catch (e) {
-        throw new FormError(t("serverError"), e);
+        throw new FormError(t('serverError'), e);
       }
     };
 
     return (
       <div>
-        <Button size='large' icon='mail' className='layout-contact-modal' type="primary" onClick={this.showModal} shape='circle' />
+        <Button
+          size="large"
+          icon="mail"
+          className="layout-contact-modal"
+          type="primary"
+          onClick={this.showModal}
+          shape="circle"
+        />
         <Modal
           centered={true}
           title="Basic Modal"
@@ -53,23 +60,18 @@ class ContactModal extends React.Component {
           onCancel={this.handleCancel}
           footer={null}
           title={null}
-          bodyStyle={{padding:'0'}}
+          bodyStyle={{ padding: '0' }}
           closable
         >
           <Mutation mutation={CONTACT}>
-            {(mutate) => {
-              const sendContact = async (values) => {
+            {mutate => {
+              const sendContact = async values => {
                 const {
-                  data: { contact },
+                  data: { contact }
                 } = await mutate({ variables: { input: values } });
                 return contact;
               };
-              return (
-                <ContactModalComponent
-                  {...this.props}
-                  onSubmit={onSubmit(sendContact)}
-                />
-              );
+              return <ContactModalComponent {...this.props} onSubmit={onSubmit(sendContact)} />;
             }}
           </Mutation>
         </Modal>
@@ -78,4 +80,4 @@ class ContactModal extends React.Component {
   }
 }
 
-export default translate("contact")(ContactModal);
+export default translate('contact')(ContactModal);
