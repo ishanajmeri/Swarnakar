@@ -23,7 +23,8 @@ const AddToCartCardFormSchema = {
 
 const FormItem = Form.Item;
 
-const AddToCartCard = ({ currentUser, values, handleSubmit, listing, showForm }) => {
+const AddToCartCard = ({ currentUser, values, handleSubmit, listing }) => {
+  console.log('addtocartcard', listing);
   const onChange = value => {
     // const { values } = this.props;
     values.date = value._d.toDateString();
@@ -33,7 +34,7 @@ const AddToCartCard = ({ currentUser, values, handleSubmit, listing, showForm })
   const dailyDiscount =
     listing && listing.listingCost && listing.listingCost.dailyDiscount;
   const isDailyDeal = listing && listing.isDailyDeal;
-
+  const isOrderOptions = listing && listing.isOrderOptions; 
   return (
     <>
       <h1 style={{ fontSize: '25px' }}>{listing && listing.title}</h1>
@@ -79,7 +80,7 @@ const AddToCartCard = ({ currentUser, values, handleSubmit, listing, showForm })
       </Row>
       <Divider />
       <Form onSubmit={handleSubmit}>
-        {showForm && (
+        {isOrderOptions && (
           <>
             <Field
               name="addRingOrPendant"

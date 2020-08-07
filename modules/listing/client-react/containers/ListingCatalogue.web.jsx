@@ -42,8 +42,6 @@ const ListingsCatalogue = (props) => {
     const searchT = location.search.substring(1);
     onSearchTextChange(searchT);
   }
-  console.log("props catalogue listings", props);
-  const pageTitle = "All Listings";
 
 
   const onFiltersRemove = (filtersss) =>{
