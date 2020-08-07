@@ -8,9 +8,10 @@ const AddressCardComponent = ({ address, subTitle, index }) => {
     <div
       style={{
         backgroundColor: '#c1f7ed',
-        // padding: '10% 10% 5% 10%',
+        padding: '20px',
         // marginBottom: '2%',
-        height: '150px'
+        borderRadius: '8px',
+        height: '150px',
       }}
       align="center"
     >
@@ -27,7 +28,7 @@ const AddressCardComponent = ({ address, subTitle, index }) => {
 AddressCardComponent.propTypes = {
   address: PropTypes.object,
   subTitle: PropTypes.string,
-  index: PropTypes.number
+  index: PropTypes.number,
 };
 
 export default AddressCardComponent;

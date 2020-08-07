@@ -1,6 +1,7 @@
 query homeBanner($id: Int!) {
   homeBanner(id: $id) {
     id
+    label
     link
     imageUrl
   }

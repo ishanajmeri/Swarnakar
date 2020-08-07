@@ -58,24 +58,17 @@ const withFeaturedListings = Component =>
     },
   })(Component);
 
-  const withDailyDealListings = (Component) =>
+const withDailyDealListings = Component =>
   graphql(LISTINGS_QUERY, {
     options: ({ orderBy, filter }) => {
-      var newFilter={isDailyDeal:true}
+      var newFilter = { isDailyDeal: true };
       return {
-        fetchPolicy: "network-only",
-        variables: { limit: limit, after: 0, orderBy, filter:newFilter },
+        fetchPolicy: 'network-only',
+        variables: { limit: limit, after: 0, orderBy, filter: newFilter },
       };
     },
     props: ({ data }) => {
-      const {
-        loading,
-        error,
-        listings,
-        fetchMore,
-        subscribeToMore,
-        updateQuery,
-      } = data;
+      const { loading, error, listings, fetchMore, subscribeToMore, updateQuery } = data;
       const loadData = (after, dataDelivery) => {
         return fetchMore({
           variables: {
@@ -85,10 +78,7 @@ const withFeaturedListings = Component =>
             const totalCount = fetchMoreResult.listings.totalCount;
             const newEdges = fetchMoreResult.listings.edges;
             const pageInfo = fetchMoreResult.listings.pageInfo;
-            const displayedEdges =
-              dataDelivery === "add"
-                ? [...previousResult.listings.edges, ...newEdges]
-                : newEdges;
+            const displayedEdges = dataDelivery === 'add' ? [...previousResult.listings.edges, ...newEdges] : newEdges;
 
             return {
               // By returning `cursor` here, we update the `fetchMore` function
@@ -97,7 +87,7 @@ const withFeaturedListings = Component =>
                 totalCount,
                 edges: displayedEdges,
                 pageInfo,
-                __typename: "Listings",
+                __typename: 'Listings',
               },
             };
           },
@@ -114,7 +104,7 @@ const withFeaturedListings = Component =>
     },
   })(Component);
 
-const withListings = (Component) =>
+const withListings = Component =>
   graphql(LISTINGS_QUERY, {
     options: ({ orderBy, filter }) => {
       return {
@@ -651,7 +641,7 @@ const withListingBookmarkStatus = Component =>
       return {
         variables: {
           listingId: Number(id),
-          userId: props.currentUser && props.currentUser.id,
+          userId: props.currentUser ? props.currentUser.id : null,
         },
         fetchPolicy: 'network-only',
       };

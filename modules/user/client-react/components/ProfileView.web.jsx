@@ -9,7 +9,7 @@ import {
   //  CardGroup,
   CardText,
   //  CardTitle,
-  PageLayout
+  PageLayout,
 } from '@gqlapp/look-client-react';
 import { Row, Col, Divider, Icon, Button, Spin as Loader } from 'antd';
 // import UserVerificationsComponent from './verification/UserVerificationsComponent';
@@ -40,14 +40,14 @@ class ProfileView extends React.Component {
           meta={[
             {
               name: 'description',
-              content: `${settings.app.name} - ${t('profile.meta')}`
-            }
+              content: `${settings.app.name} - ${t('profile.meta')}`,
+            },
           ]}
         />
       );
     };
     const { t } = this.props;
-    const { currentUser, currentUserLoading } = this.props;
+    const { currentUser, currentUserLoading, addresses } = this.props;
 
     console.log('bleh', currentUser.profile && currentUser.profile);
     if (currentUserLoading && !currentUser) {
@@ -71,7 +71,7 @@ class ProfileView extends React.Component {
                     fontWeight: 'bold',
                     height: '61px',
                     marginBottom: '0px',
-                    position: 'relative'
+                    position: 'relative',
                   }}
                 >
                   <Icon type="user" /> My Profile
@@ -92,12 +92,18 @@ class ProfileView extends React.Component {
                 <Row type="flex" justify="space-around" align="middle">
                   <Col align="left" style={{ borderRight: '2px solid #23B195' }} span={12}>
                     <div>
+                      {/* <Col span={24}> */}
                       <h2>
                         <Icon type="user" /> {t('profile.card.group.name')}:
                       </h2>
+                      {/* </Col> */}
+                      {/* <Col span={20}>
+                        <Row type="flex" justify="end"> */}
                       <CardText>{currentUser.username}</CardText>
+                      {/* </Row>
+                      </Col> */}
                     </div>
-                    <div>
+                    {/* <div>
                       <h2>
                         <Icon type="solution" /> {t('profile.card.group.about')}:
                       </h2>
@@ -105,18 +111,18 @@ class ProfileView extends React.Component {
                       <CardText>
                         {currentUser.profile && currentUser.profile.about ? currentUser.profile.about : 'Not Provided'}
                       </CardText>
-                    </div>
+                    </div> */}
 
-                    <div>
+                    {/* <div>
                       <h2>
                         <Icon type="team" /> {t('profile.card.group.role')}:
                       </h2>
 
                       <CardText>{currentUser.role ? currentUser.role : 'Not Provided'}</CardText>
-                    </div>
+                    </div> */}
 
                     {/* Portfolios */}
-                    <h2>
+                    {/* <h2>
                       <Icon type="paper-clip" /> {t('profile.card.group.portfolios.title')}
                     </h2>
                     {currentUser.portfolios && currentUser.portfolios.length !== 0
@@ -127,7 +133,7 @@ class ProfileView extends React.Component {
                             </CardText>
                           </div>
                         ))
-                      : 'Not Provided'}
+                      : 'Not Provided'} */}
                   </Col>
                   <Col align="right" span={12}>
                     <div>
@@ -143,9 +149,7 @@ class ProfileView extends React.Component {
                         <Icon type="shake" /> Mobile
                       </h2>
                       <CardText>
-                        {currentUser.profile && currentUser.profile.mobile
-                          ? currentUser.profile.mobile
-                          : 'Not Provided'}
+                        {currentUser.profile && currentUser.profile.mobile ? currentUser.profile.mobile : 'Not Provided'}
                       </CardText>
                     </div>
                   </Col>
@@ -155,8 +159,8 @@ class ProfileView extends React.Component {
                   <Icon type="contacts" /> {t('profile.card.group.addresses.title')}
                 </h2>
                 <Row gutter={10}>
-                  {currentUser.addresses && currentUser.addresses.length !== 0
-                    ? currentUser.addresses.map((address, key) => (
+                  {addresses && addresses.length !== 0
+                    ? addresses.map((address, key) => (
                         <Col xs={{ span: 24 }} md={{ span: 12 }} key={key}>
                           <AddressCardComponent
                             address={address}
@@ -204,6 +208,6 @@ ProfileView.propTypes = {
   currentUser: PropTypes.object,
   t: PropTypes.func,
   match: PropTypes.object,
-  navigation: PropTypes.object
+  navigation: PropTypes.object,
 };
 export default translate('user')(ProfileView);

@@ -1,7 +1,17 @@
 #import "./Order.graphql"
 
-query userOrders {
-  userOrders {
+query userOrders($userId: Int, $limit: Int!, $after: Int!, $filter: FilterOrderInput) {
+  userOrders(userId: $userId, limit: $limit, after: $after, filter: $filter) {
+    totalCount
+    edges {
+      cursor
+      node {
         ...OrderInfo
+      }
+    }
+    pageInfo {
+      endCursor
+      hasNextPage
+    }
   }
 }

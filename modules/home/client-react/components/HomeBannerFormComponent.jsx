@@ -1,15 +1,17 @@
 import React from 'react';
 import { PropTypes } from 'prop-types';
-import { Form, Card } from 'antd';
+import { Form, Card, Select } from 'antd';
 import { withFormik } from 'formik';
 
 import { isFormError, FieldAdapter as Field } from '@gqlapp/forms-client-react';
 import { required, validate } from '@gqlapp/validation-common-react';
-import { RenderField, Button, RenderUpload } from '@gqlapp/look-client-react';
+import { RenderSelect, RenderField, Button, RenderUpload } from '@gqlapp/look-client-react';
 
 const HomeBannerFormSchema = {
   imageUrl: [required],
 };
+
+const LABEL = ['Carousel', 'Gem'];
 
 class HomeBannerFormComponent extends React.Component {
   state = {
@@ -18,9 +20,6 @@ class HomeBannerFormComponent extends React.Component {
   render() {
     const { cardTitle, values, handleSubmit } = this.props;
 
-    // console.log('load', load);
-
-    console.log('props form component', this.props.values);
     return (
       <Card
         title={
@@ -30,7 +29,14 @@ class HomeBannerFormComponent extends React.Component {
         }
       >
         <Form onSubmit={handleSubmit}>
-          <Field name="label" component={RenderField} placeholder="Label" type="text" label="Label" value={values.label} />
+          <Field name="label" component={RenderSelect} type="select" label="Label" value={values.label}>
+            {LABEL.map((e, idx) => (
+              <Select.Option key={idx} value={e}>
+                {e}
+              </Select.Option>
+            ))}
+          </Field>
+          {/* <Field name="label" component={RenderField} placeholder="Label" type="text" label="Label" value={values.label} /> */}
           <Field name="link" component={RenderField} placeholder="Link" type="text" label="Link" value={values.link} />
           <Field
             name="imageUrl"
@@ -66,7 +72,7 @@ const HomeBannerWithFormik = withFormik({
   }),
 
   async handleSubmit(values, { setErrors, props: { onSubmit } }) {
-    console.log('on submit called', values);
+    // console.log('on submit called', values);
     await onSubmit(values).catch(e => {
       if (isFormError(e)) {
         setErrors(e.errors);

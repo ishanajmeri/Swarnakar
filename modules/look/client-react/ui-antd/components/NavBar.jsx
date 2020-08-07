@@ -22,19 +22,19 @@ const ref = { modules: null };
 
 const { Header } = Layout;
 
-export const onAppCreate = async (modules) => (ref.modules = modules);
+export const onAppCreate = async modules => (ref.modules = modules);
 
 const dataStones = [
   {
-    label: "GEMSTONES",
+    label: 'GEMSTONES',
     items: [
       {
-        key: "Alexandrite",
-        text: "ALEXANDRITE",
+        key: 'Alexandrite',
+        text: 'ALEXANDRITE',
       },
       {
-        key: "Alexandrite",
-        text: "ALEXANDRITE",
+        key: 'Alexandrite',
+        text: 'ALEXANDRITE',
       },
     ],
   },
@@ -44,11 +44,11 @@ class NavBar extends React.Component {
   constructor(props) {
     super(props);
     this.state = {
-      current: "/",
+      current: '/',
     };
   }
 
-  handleClick = (e) => {
+  handleClick = e => {
     this.setState({
       current: e.key,
     });
@@ -74,17 +74,17 @@ class NavBar extends React.Component {
         location="page-layout"
         className="navbar-parallex"
         animation={{
-          y: "-88px",
-          boxShadow: "0  1px 6px 0 rgba(32, 33, 36, 0.28)",
+          y: '-88px',
+          boxShadow: '0  1px 6px 0 rgba(32, 33, 36, 0.28)',
           playScale: [1, 1.3],
         }}
-        style={{ transform: "translateY(0px)", boxShadow: "0" }}
+        style={{ transform: 'translateY(0px)', boxShadow: '0' }}
       >
         <Header className="no-print">
           <Row className="navbar-wrapper">
             <Col span={24}>
               <div align="right" className="navbar-contact-menu">
-                <Row style={{ lineHeight: "70px" }}>
+                <Row style={{ lineHeight: '70px' }}>
                   <Col xs={1} md={2} lg={0} align="left"></Col>
                   <Col xs={5} md={4} lg={8} align="left">
                     <div style={{ position: "relative" }}>
@@ -93,7 +93,7 @@ class NavBar extends React.Component {
                   </Col>
                   <Col xs={12} md={12} lg={8} align="center">
                     <NavLink to="/">
-                      <div style={{ height: "75" }} className="navbar-logo-img">
+                      <div style={{ height: '75' }} className="navbar-logo-img">
                         <img
                           height="65px"
                           src={
@@ -111,15 +111,15 @@ class NavBar extends React.Component {
                     >
                       <SearchComponent history={history}/>
                     </Col>
-                    <Col span={24} style={{ lineHeight: "25px" }}>
+                    <Col span={24} style={{ lineHeight: '25px' }}>
                       <Menu
                         onClick={this.handleClick}
                         selectedKeys={[this.props.location.pathname]}
                         mode="horizontal"
-                        overflowedIndicator={"See More"}
+                        overflowedIndicator={'See More'}
                         style={{
-                          lineHeight: "25px",
-                          background: "#f7f7f7",
+                          lineHeight: '25px',
+                          background: '#f7f7f7',
                         }}
                       >
                         {__DEV__ && (
@@ -136,16 +136,14 @@ class NavBar extends React.Component {
 
                         <LoggedIn role="admin">
                           <MenuItem key="admin">
-                            <DropDown type="safety-certificate">
-                              {ref.modules.navItemsAdmin}
-                            </DropDown>
+                            <DropDown type="safety-certificate">{ref.modules.navItemsAdmin}</DropDown>
                           </MenuItem>
                         </LoggedIn>
                         <LoggedIn role="admin">
                           <Divider type="vertical" />
                         </LoggedIn>
                         <SubMenu
-                          key='account-menu'
+                          key="account-menu"
                           title={
                             <>
                               <Icon type="user" /> Account
@@ -156,7 +154,11 @@ class NavBar extends React.Component {
                         </SubMenu>
                         <Divider type="vertical" />
                         {/* <MenuItem key="account">Account</MenuItem> */}
-                        <MenuItem key="/daily-deal"><NavLink to='/daily-deal'><Icon type="schedule" />{' '} Daily deal</NavLink></MenuItem>
+                        <MenuItem key="/daily-deal">
+                          <NavLink to="/daily-deal">
+                            <Icon type="schedule" /> Daily deal
+                          </NavLink>
+                        </MenuItem>
                         <Divider type="vertical" />
                         {ref.modules.navItemsRight}
 
@@ -182,11 +184,7 @@ class NavBar extends React.Component {
                   </NavLink>
                 </Col> */}
                 <Col xs={0} md={0} lg={2} align="left">
-                  <Parallax
-                    location="page-layout"
-                    animation={{ opacity: 1, playScale: [1, 1.3] }}
-                    style={{ opacity: 0 }}
-                  >
+                  <Parallax location="page-layout" animation={{ opacity: 1, playScale: [1, 1.3] }} style={{ opacity: 0 }}>
                     <NavLink to="/" className="nav-link">
                       <img
                         height="35px"
@@ -194,7 +192,7 @@ class NavBar extends React.Component {
                           "https://res.cloudinary.com/approxyma/image/upload/v1596304728/rsz_logo_final-0-removebg-preview_biq5n2.png"
                         }
                         // className="navbar-logo-img"
-                        style={{ marginTop: "-25px" }}
+                        style={{ marginTop: '-25px' }}
                         alt="Mountain"
                       />
                     </NavLink>
@@ -221,7 +219,7 @@ class NavBar extends React.Component {
                 >
                   <SearchDrawer history={history} />
                 </Col>
-                <Col xs={6} md={6} lg={0} style={{ lineHeight: "40px" }}>
+                <Col xs={6} md={6} lg={0} style={{ lineHeight: '40px' }}>
                   <CartDrawer />
                 </Col>
                 <Col
@@ -244,33 +242,30 @@ class NavBar extends React.Component {
                   <DropDown
                     id="navbar-cart-dropdown"
                     placement="bottomRight"
-                    style={{ width: "400px" }}
+                    style={{ width: '400px' }}
                     noMenu={true}
-                    trigger={["hover"]}
+                    trigger={['hover']}
                     content={
                       <>
-                        <Icon
-                          type="shopping-cart"
-                          style={{ marginRight: "5px" }}
-                        />
-                        {"Cart "}
+                        <Icon type="shopping-cart" style={{ marginRight: '5px' }} />
+                        {'Cart '}
                       </>
                     }
                   >
                     <NavItemCart />
                   </DropDown>
                 </Col>
-                <Col xs={6} md={6} lg={0} style={{ lineHeight: "40px" }}>
+                <Col xs={6} md={6} lg={0} style={{ lineHeight: '40px' }}>
                   <AccountDrawer
                     childrenItems={
                       <Menu
                         mode="inline"
                         selectedKeys={[this.props.location.pathname]}
                         theme="light"
-                        style={{ lineHeight: "50px" }}
+                        style={{ lineHeight: '50px' }}
                       >
                         <LoggedIn>
-                          <div style={{ height: "100px" }} align="center">
+                          <div style={{ height: '100px' }} align="center">
                             <UserAvatar shape="square" size={100} />
                           </div>
                         </LoggedIn>
@@ -280,7 +275,7 @@ class NavBar extends React.Component {
                         {__DEV__ && (
                           <SubMenu
                             key="test"
-                            style={{ color: "black !important" }}
+                            style={{ color: 'black !important' }}
                             title={
                               <MenuItem>
                                 <Icon type="deployment-unit" /> Dev
@@ -323,7 +318,7 @@ class NavBar extends React.Component {
               </Row>
             </Col>
           </Row>
-        </Header>{" "}
+        </Header>{' '}
       </Parallax>
     );
   }

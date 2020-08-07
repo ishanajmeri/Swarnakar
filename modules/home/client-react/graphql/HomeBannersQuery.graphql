@@ -1,6 +1,7 @@
-query homeBanners {
-  homeBanners {
+query homeBanners($label: String) {
+  homeBanners(label: $label) {
     id
+    label
     link
     imageUrl
   }

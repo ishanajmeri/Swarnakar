@@ -11,10 +11,11 @@ import { Button, PageLayout } from '@gqlapp/look-client-react';
 import settings from '@gqlapp/config';
 import MyOrdersListView from '../components/MyOrdersListView';
 
-import MY_ORDERS_QUERY from '../graphql/MyOrdersQuery.graphql';
 import ORDERS_SUBSCRIPTION from '../graphql/OrdersSubscription.graphql';
+import { withOrdersStateQuery, withUpdateOrdersFilter, withUserOrders } from './OrdersOperations';
 
 const MyOrders = props => {
+  const filter = {};
   useEffect(() => {
     console.log('use effect', props.subscribeToMore);
     const subscribe = subscribeToOrders(props.subscribeToMore);
@@ -28,16 +29,16 @@ const MyOrders = props => {
       meta={[
         {
           name: 'description',
-          content: `${settings.app.name} - ${''}`
-        }
+          content: `${settings.app.name} - ${''}`,
+        },
       ]}
     />
   );
+  console.log('props', props);
   return (
     <PageLayout>
       {renderMetaData()}
-
-      {props.loading ? <>Loading...</> : <MyOrdersListView orders={props.userOrders} {...props} />}
+      {props.loading ? <>Loading...</> : <MyOrdersListView filter={filter} orders={props.userOrders} {...props} />}
     </PageLayout>
   );
 };
@@ -50,8 +51,8 @@ const onAddOrder = (prev, node) => {
   // }
   return update(prev, {
     userOrders: {
-      $push: [node]
-    }
+      $push: [node],
+    },
   });
 };
 
@@ -65,8 +66,8 @@ const onDeleteOrder = (prev, node) => {
 
   return update(prev, {
     getCart: {
-      $set: node
-    }
+      $set: node,
+    },
   });
 };
 
@@ -78,9 +79,9 @@ const subscribeToOrders = subscribeToMore =>
       {
         subscriptionData: {
           data: {
-            ordersUpdated: { mutation, node }
-          }
-        }
+            ordersUpdated: { mutation, node },
+          },
+        },
       }
     ) => {
       console.log('subscribed');
@@ -93,7 +94,7 @@ const subscribeToOrders = subscribeToMore =>
         newResult = onDeleteOrder(prev, node);
       }
       return newResult;
-    }
+    },
   });
 
 // Orders.propTypes = {
@@ -105,13 +106,17 @@ const subscribeToOrders = subscribeToMore =>
 // };
 
 export default compose(
-  graphql(MY_ORDERS_QUERY, {
-    props({ data: { loading, error, userOrders, subscribeToMore, refetch } }) {
-      if (error) {
-        throw new Error(error);
-      }
-      return { loading, userOrders, subscribeToMore, refetch };
-    }
-  }),
+  withOrdersStateQuery,
+
+  withUpdateOrdersFilter,
+  withUserOrders,
+  // graphql(MY_ORDERS_QUERY, {
+  //   props({ data: { loading, error, userOrders, subscribeToMore, refetch } }) {
+  //     if (error) {
+  //       throw new Error(error);
+  //     }
+  //     return { loading, userOrders, subscribeToMore, refetch };
+  //   },
+  // }),
   translate('order')
 )(MyOrders);

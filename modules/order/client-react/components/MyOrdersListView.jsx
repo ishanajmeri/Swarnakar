@@ -1,46 +1,48 @@
 import React, { Component } from 'react';
 import Helmet from 'react-helmet';
 import PropTypes from 'prop-types';
-import { Spin, Row, Col, Button, Icon, Divider } from 'antd';
+import { List, Spin, Row, Col, Button, Empty, Icon, Divider } from 'antd';
 
 import { PageLayout } from '@gqlapp/look-client-react';
 
 import settings from '../../../../settings';
-import ListingItemComponent from './CartItemComponent';
+import OrderCardComponent from './OrderItemComponent';
+import SuggestedListComponent from './SuggestedListComponent';
 
 const ButtonGroup = Button.Group;
 
-const ALL = 'All';
-const MYLISTING = 'My Delivery';
-const MYORDERS = 'My orders';
+const ALL = '';
+const MYLISTING = 'Completed';
+const MYORDERS = 'Initiated';
+const CANCELLED = 'Cancelled';
 
 class MyListingsView extends Component {
   state = {
-    status: ALL
+    status: this.props.filter.state,
   };
 
   FilterItems(e) {
     this.setState({ status: e });
+    this.props.onStateChange(e.toUpperCase());
   }
 
   classNamesgroup(e) {
-    if (this.state.status === e) {
-      return 'btnActive';
+    if (this.state.status === e.toUpperCase()) {
+      return 'primary';
     } else {
-      return 'btn';
+      return '';
     }
   }
   render() {
-    const { orders, loading, deleteListing, history, currentUser } = this.props;
+    const { userOrders, loading, deleteListing, history, currentUser } = this.props;
     const { status } = this.state;
-    const delListing = async id => {
-      try {
-        await await deleteListing(id);
-      } catch (e) {
-        throw e;
-      }
-    };
 
+    const renderFunc = (key, item) => <OrderCardComponent key={key} order={item} />;
+    const RenderOrders = () => (
+      <div>
+        <SuggestedListComponent items={userOrders} {...this.props} renderFunc={renderFunc} />
+      </div>
+    );
     return (
       <>
         <Helmet
@@ -48,8 +50,8 @@ class MyListingsView extends Component {
           meta={[
             {
               name: 'description',
-              content: `${settings.app.name} - My Listings)}`
-            }
+              content: `${settings.app.name} - My Listings)}`,
+            },
           ]}
         />
         {/* {loading && !orders ? (
@@ -61,38 +63,36 @@ class MyListingsView extends Component {
               <h2 className="MyListHead">My Orders</h2>
               <br />
             </Col>
-            {/* <Col md={{ span: 14 }} sm={{ span: 17 }} xs={{ span: 24 }}>
+            <Col md={{ span: 14 }} sm={{ span: 17 }} xs={{ span: 24 }}>
               <ButtonGroup className="width100">
-                <Button onClick={() => this.FilterItems(ALL)} className={this.classNamesgroup(ALL)}>
+                <Button onClick={() => this.FilterItems(ALL)} type={this.classNamesgroup(ALL)}>
                   <Icon type="appstore" />
-                  {`${ALL} (${orders ? orders.length : 0})`}
+                  {`${ALL === '' && 'ALL'}`}
                 </Button>
-                <Button onClick={() => this.FilterItems(MYLISTING)} className={this.classNamesgroup(MYLISTING)}>
+                <Button onClick={() => this.FilterItems(MYLISTING)} type={this.classNamesgroup(MYLISTING)}>
                   <Icon type="hdd" />
-                  {`${MYLISTING} (${orders ? orders.map(item => ).delivery.length : 0})`}
+                  {`${MYLISTING} `}
                 </Button>
-                <Button onClick={() => this.FilterItems(MYORDERS)} className={this.classNamesgroup(MYORDERS)}>
+                <Button onClick={() => this.FilterItems(MYORDERS)} type={this.classNamesgroup(MYORDERS)}>
                   <Icon type="shop" />
-                  {`${MYORDERS} (${orders.orderDetails ? orders.orderDetails.length : 0})`}
+                  {`${MYORDERS} `}
+                </Button>
+                <Button onClick={() => this.FilterItems(CANCELLED)} type={this.classNamesgroup(CANCELLED)}>
+                  <Icon type="shop" />
+                  {`${CANCELLED} `}
                 </Button>
               </ButtonGroup>
-            </Col> */}
+            </Col>
           </Row>
-          {console.log('orders', orders)}
-          {orders &&
-            orders.map(order =>
-              order.orderDetails.map(item => (
-                <>
-                <ListingItemComponent
-                  history={history}
-                  item={item}
-                  deleteProduct={delListing}
-                  currentUser={currentUser}
-                />
-                <Divider />
-                </>
-              ))
-            )}
+          {loading ? (
+            <div align="center">
+              <Spin />
+            </div>
+          ) : userOrders && userOrders.totalCount > 0 ? (
+            <RenderOrders />
+          ) : (
+            <Empty />
+          )}
         </>
         {/* )} */}
       </>
@@ -105,7 +105,7 @@ MyListingsView.propTypes = {
   loading: PropTypes.bool,
   deleteListing: PropTypes.func,
   currentUser: PropTypes.object,
-  history: PropTypes.object
+  history: PropTypes.object,
 };
 
 export default MyListingsView;

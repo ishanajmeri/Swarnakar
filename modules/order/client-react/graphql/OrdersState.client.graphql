@@ -1,0 +1,11 @@
+fragment OrdersStateInfo on OrdersState {
+  orderBy {
+    column
+    order
+  }
+  filter {
+    searchText
+    username
+    state
+  }
+}

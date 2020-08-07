@@ -50,7 +50,7 @@ class HomeView extends React.Component {
   }
 
   render() {
-    const { loading, currentUser, homeBanners } = this.props;
+    const { loading, currentUser, homeBannersCarousel, homeBannersGem } = this.props;
     // const renderMetaData = t => (
     //   <Helmet
     //     title={`${settings.app.name} - ${t('title')}`}
@@ -58,8 +58,10 @@ class HomeView extends React.Component {
     //   />
     // );
     const children = [
-      homeBanners && <Banner1 id="Banner1_0" key="Banner1_0" data={homeBanners} isMobile={this.state.isMobile} />,
-      <Feature0 id="Feature0_0" key="Feature0_0" isMobile={this.state.isMobile} />,
+      homeBannersCarousel && (
+        <Banner1 id="Banner1_0" key="Banner1_0" data={homeBannersCarousel} isMobile={this.state.isMobile} />
+      ),
+      homeBannersGem && <Feature0 id="Feature0_0" data={homeBannersGem} key="Feature0_0" isMobile={this.state.isMobile} />,
       <Feature2 id="Feature2_0" key="Feature2_0" isMobile={this.state.isMobile} />,
       <FeaturedListing
         currentUserLoading={loading}
