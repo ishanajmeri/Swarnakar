@@ -94,126 +94,111 @@ const AddToCartCard = ({ currentUser, values, handleSubmit, listing, setFieldVal
       </Row>
       <Divider />
       <Form onSubmit={handleSubmit}>
-        {/* {isOrderOptions && ( */}
-        <>
-          {/* <Field
-            name="addRingOrPendant"
-            component={RenderSelect}
-            type="select"
-            label="Add ring or pendant"
-            value={values.addRingOrPendant}
-            onChange={e => console.log('changed', e)}
-          >
-            {RING.map(r => r.title).map((e, idx) => (
-              <Select.Option key={idx} value={e}>
-                {e}
-              </Select.Option>
-            ))}
-          </Field> */}
-          <FormItem label={'Add ring or pendant'}>
-            <Select
-              name="addRingOrPendant"
-              defaultValue={'-- Please select --'}
-              style={{ width: '100%' }}
-              onChange={e => handleChange('addRingOrPendant', e)}
-            >
-              {RING.map((e, idx) => (
-                <Select.Option key={idx} value={e.title}>
-                  {e.title}
-                </Select.Option>
-              ))}
-            </Select>
-          </FormItem>
-          <FormItem label={'Pooja'}>
-            <Select
-              name="pooja"
-              defaultValue={'-- Please select --'}
-              style={{ width: '100%' }}
-              onChange={e => handleChange('pooja', e)}
-            >
-              {POOJA.map((e, idx) => (
-                <Select.Option key={idx} value={e.title}>
-                  {e.title}
-                </Select.Option>
-              ))}
-            </Select>
-          </FormItem>
-          {/* <Field name="pooja" component={RenderSelect} type="select" label="Pooja" value={values.pooja}>
-            {POOJA.map(r => r.title).map((e, idx) => (
-              <Select.Option key={idx} value={e}>
-                {e}
-              </Select.Option>
-            ))}
-          </Field> */}
-          {/* <Field
-            name="labCertificate"
-            component={RenderSelect}
-            type="select"
-            label="Lab certificate"
-            value={values.labCertificate}
-          >
-            {LAB_CERTIFICATE.map(r => r.title).map((e, idx) => (
-              <Select.Option key={idx} value={e}>
-                {e}
-              </Select.Option>
-            ))}
-          </Field> */}
-          <FormItem label={'Lab certificate'}>
-            <Select
-              name="labCertificate"
-              defaultValue={'-- Please select --'}
-              style={{ width: '100%' }}
-              onChange={e => handleChange('labCertificate', e)}
-            >
-              {LAB_CERTIFICATE.map((e, idx) => (
-                <Select.Option key={idx} value={e.title}>
-                  {e.title}
-                </Select.Option>
-              ))}
-            </Select>
-          </FormItem>
-          <Field
-            name="ringSize"
-            component={RenderField}
-            placeholder=" "
-            type="text"
-            label="Mention Ring Size or Adjustable (Free Size)"
-            value={values.ringSize}
-          />
-        </>
-        {/* )} */}
-        {/* <FormItem label="Date">
+        <Row type="flex">
+          {isOrderOptions && (
+            <>
+              <Col span={10}>
+                <FormItem label={'Add ring or pendant'}>
+                  <Select
+                    name="addRingOrPendant"
+                    defaultValue={'-- Please select --'}
+                    style={{ width: '100%' }}
+                    onChange={e => handleChange('addRingOrPendant', e)}
+                  >
+                    {RING.map((e, idx) => (
+                      <Select.Option key={idx} value={e.title}>
+                        {e.title}
+                      </Select.Option>
+                    ))}
+                  </Select>
+                </FormItem>
+              </Col>
+              <Col span={2} />
+              <Col span={10}>
+                <FormItem label={'Pooja'}>
+                  <Select
+                    name="pooja"
+                    defaultValue={'-- Please select --'}
+                    style={{ width: '100%' }}
+                    onChange={e => handleChange('pooja', e)}
+                  >
+                    {POOJA.map((e, idx) => (
+                      <Select.Option key={idx} value={e.title}>
+                        {e.title}
+                      </Select.Option>
+                    ))}
+                  </Select>
+                </FormItem>
+              </Col>
+              <Col span={10}>
+                <FormItem label={'Lab certificate'}>
+                  <Select
+                    name="labCertificate"
+                    defaultValue={'-- Please select --'}
+                    style={{ width: '100%' }}
+                    onChange={e => handleChange('labCertificate', e)}
+                  >
+                    {LAB_CERTIFICATE.map((e, idx) => (
+                      <Select.Option key={idx} value={e.title}>
+                        {e.title}
+                      </Select.Option>
+                    ))}
+                  </Select>
+                </FormItem>
+              </Col>
+              <Col span={2} />
+              <Col span={10}>
+                <Field
+                  name="ringSize"
+                  component={RenderField}
+                  placeholder=" "
+                  type="text"
+                  label="Mention Ring Size or Adjustable (Free Size)"
+                  value={values.ringSize}
+                />
+              </Col>
+            </>
+          )}
+          {/* <FormItem label="Date">
           <DatePicker placeholder={moment(`${values.date}`, 'YYYY-MM-DD')._i} onChange={onChange} />
         </FormItem> */}
-        <Field
-          name="quantity"
-          component={RenderField}
-          placeholder="Quantity"
-          type="number"
-          label="Quantity"
-          value={values.quantity}
-        />
-        <Tooltip title={!currentUser ? 'SignIn To Continue' : 'Continue to Booking'}>
-          <ButtonGroup>
-            <Button
-              size="large"
-              // block
-              onClick={() => onSubmit(values, true)}
-              // disabled={!bookNowValidation}
-            >
-              BOOK NOW
-            </Button>
-            <Button
-              type="primary"
-              size="large"
-              // block
-              onClick={handleSubmit}
-              // disabled={!bookNowValidation}
-            >
-              ADD TO CART <Icon type="shopping" />
-            </Button>
-          </ButtonGroup>
-        </Tooltip>
+          <Col span={10}>
+            <Field
+              name="quantity"
+              component={RenderField}
+              placeholder="Quantity"
+              type="number"
+              label="Quantity"
+              value={values.quantity}
+            />
+          </Col>
+          <Col span={2} />
+          <Col span={12}>
+            <br />
+            <br />
+            <Tooltip title={!currentUser ? 'SignIn To Continue' : 'Continue to Booking'}>
+              <ButtonGroup>
+                <Button
+                  size="large"
+                  // block
+                  onClick={() => onSubmit(values, true)}
+                  // disabled={!bookNowValidation}
+                >
+                  BOOK NOW
+                </Button>
+                <Button
+                  type="primary"
+                  size="large"
+                  // block
+                  onClick={handleSubmit}
+                  // disabled={!bookNowValidation}
+                >
+                  ADD TO CART <Icon type="shopping" />
+                </Button>
+              </ButtonGroup>
+            </Tooltip>
+          </Col>
+        </Row>
       </Form>
     </>
   );

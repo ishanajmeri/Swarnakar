@@ -62,6 +62,11 @@ class RelatedCardComponent extends Component {
           />
         </IfLoggedIn>
         {listing_is_new && <NewLabel />}
+        <div align="center" style={{ padding: '20px', zIndex: 1, position: 'absolute', bottom: 0, width: '100%' }}>
+          <Button type="primary" block onClick={() => onSubmit(listing)}>
+            <Icon type="plus-circle" /> Add to Cart
+          </Button>
+        </div>
         <Link className="listing-link" to={`/listing-detail/${listing_id}`}>
           <Card
             style={{ width: '100%' }}
@@ -136,12 +141,6 @@ class RelatedCardComponent extends Component {
                 </Row>
               }
             />
-
-            <div align="center" style={{ marginTop: '20px' }}>
-              <Button type="primary" block onClick={() => onSubmit(listing)}>
-                <Icon type="plus-circle" /> Add to Cart
-              </Button>
-            </div>
           </Card>
         </Link>
       </div>
