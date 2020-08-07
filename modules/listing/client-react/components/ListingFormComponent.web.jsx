@@ -98,6 +98,13 @@ class ListingFormComponent extends React.Component {
                   label={"Is Daily Deal"}
                   checked={values.isDailyDeal}
                 />
+                <Field
+                  name="isOrderOptions"
+                  component={RenderCheckBox}
+                  type="checkbox"
+                  label={"Is Order Options"}
+                  checked={values.isOrderOptions}
+                />
               </Col>
             </Col>
           </Row>
@@ -124,7 +131,7 @@ class ListingFormComponent extends React.Component {
                <Field
                 name="youtubeUrl"
                 component={RenderField}
-                placeholder="Listing Sku"
+                placeholder="Youtube Url"
                 type="text"
                 label="Youtube Url"
                 value={values.youtubeUrl}
@@ -302,9 +309,10 @@ const ListingWithFormik = withFormik({
       title: (propListing && propListing.title) || "",
       description: (propListing && propListing.description) || "",
       sku: (propListing && propListing.sku) || "",
-      youtubeUrl: (propListing && propListing.youtubeUrl) || '',
+      youtubeUrl: (propListing && propListing.youtubeUrl) || '',  
       inventoryCount: (propListing && propListing.inventoryCount) || 0,
       isFeatured: (propListing && propListing.isFeatured) || false,
+      isOrderOptions: (propListing && propListing.isOrderOptions) || false,
       isNew: (propListing && propListing.isNew) || false,
       isDailyDeal: (propListing && propListing.isDailyDeal) || false,
       listingCost: (propListing &&

@@ -70,7 +70,7 @@ const AddToCartCard = ({ currentUser, values, handleSubmit, listing }) => {
 
         <Col lg={8}  md={24} xs ={24}>
           <p style={{ fontSize: '16px', marginTop: '5px' }}>
-            {`Stock Availability-> ${listing && listing.inventoryCount > 0 ? "Yes" : "No"}`}
+            {`Availability: ${listing && listing.inventoryCount > 0 ? "In Stock" : "Out of Stock"}`}
           </p>
         </Col>
       </Row>

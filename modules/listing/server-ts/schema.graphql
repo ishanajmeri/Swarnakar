@@ -10,6 +10,7 @@ type Listing {
   user: User
   isFeatured: Boolean
   isNew: Boolean
+  isOrderOptions: Boolean
   isDailyDeal: Boolean
   youtubeUrl: String
   listingInfo: ListingInfo
@@ -142,6 +143,7 @@ input AddListingInput {
   isActive: Boolean
   sku: String
   inventoryCount: Int
+  isOrderOptions: Boolean
   isFeatured: Boolean
   isNew: Boolean
   isDailyDeal: Boolean
@@ -194,7 +196,7 @@ input EditListingInput {
   description: String
   isActive: Boolean
   youtubeUrl: String
-
+  isOrderOptions: Boolean
   sku: String
   inventoryCount: Int
   isFeatured: Boolean

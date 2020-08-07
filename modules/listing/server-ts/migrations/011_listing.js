@@ -15,6 +15,7 @@ exports.up = function(knex) {
         table.integer('inventory_count');
         table.boolean('is_featured');
         table.boolean('is_daily_deal');
+        table.boolean('is_order_options').defaultTo(false);
         table.boolean('is_new');
         table.string('description');
         table.boolean('is_active').defaultTo(true);

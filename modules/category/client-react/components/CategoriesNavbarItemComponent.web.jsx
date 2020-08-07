@@ -74,7 +74,7 @@ const CategoriesNavbarItemComponent = ({
                                   caT.title
                                 )}/${caTT.id}/${UrlMethod(caTT.title)}`}
                               >
-                                <h3>{caTT.title}</h3>
+                                <h3 className='navbar-subcategory-title'>{caTT.title}</h3>
                               </NavLink>
                               <br />
                               {caTT.subCategories &&
@@ -87,7 +87,7 @@ const CategoriesNavbarItemComponent = ({
                                       caTTT.id
                                       }/${UrlMethod(caTTT.title)}`}
                                   >
-                                    <h4 key={caTTTI}>{caTTT.title}</h4>
+                                    <h4 className='navbar-subcategory-title' key={caTTTI}>{caTTT.title}</h4>
                                   </NavLink>
                                 ))}
                               <Divider />
@@ -100,7 +100,7 @@ const CategoriesNavbarItemComponent = ({
                                     caT.title
                                   )}/${caTT.id}/${UrlMethod(caTT.title)}`}
                                 >
-                                  <h3>{caTT.title}</h3>
+                                  <h3 className='navbar-subcategory-title'>{caTT.title}</h3>
                                 </NavLink>
                               </Col>
                             )}

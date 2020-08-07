@@ -13,6 +13,7 @@ fragment ListingInfo on Listing {
   updatedAt
   isActive
   youtubeUrl
+  isOrderOptions
   user {
     id
     username
