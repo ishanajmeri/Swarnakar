@@ -1,4 +1,5 @@
 import React from 'react';
+import { Spin } from 'antd';
 // import Helmet from 'react-helmet';
 
 import { PageLayout } from '@gqlapp/look-client-react';
@@ -29,7 +30,7 @@ class HomeView extends React.Component {
     super(props);
     this.state = {
       isMobile,
-      show: true, //!location.port, ToDo - find a better approach this
+      show: true //!location.port, ToDo - find a better approach this
     };
   }
 
@@ -43,7 +44,7 @@ class HomeView extends React.Component {
 
     setTimeout(() => {
       this.setState({
-        show: true,
+        show: true
       });
     }, 500);
     // }
@@ -58,10 +59,20 @@ class HomeView extends React.Component {
     //   />
     // );
     const children = [
-      homeBannersCarousel && (
+      homeBannersCarousel ? (
         <Banner1 id="Banner1_0" key="Banner1_0" data={homeBannersCarousel} isMobile={this.state.isMobile} />
+      ) : (
+        <div align="center">
+          <Spin />
+        </div>
       ),
-      homeBannersGem && <Feature0 id="Feature0_0" data={homeBannersGem} key="Feature0_0" isMobile={this.state.isMobile} />,
+      homeBannersGem ? (
+        <Feature0 id="Feature0_0" data={homeBannersGem} key="Feature0_0" isMobile={this.state.isMobile} />
+      ) : (
+        <div align="center">
+          <Spin />
+        </div>
+      ),
       <Feature2 id="Feature2_0" key="Feature2_0" isMobile={this.state.isMobile} />,
       <FeaturedListing
         currentUserLoading={loading}
@@ -82,7 +93,7 @@ class HomeView extends React.Component {
       <YVideo id="YVideo_0" key="YVideo_0" isMobile={this.state.isMobile} />,
       // <WhyUs id="WhyUs_0" key="WhyUs_0" isMobile={this.state.isMobile} />,
       <Affiliation id="Affiliation_0" key="Affiliation_0" isMobile={this.state.isMobile} />,
-      <Location id="Location_0" key="Location_0" isMobile={this.state.isMobile} />,
+      <Location id="Location_0" key="Location_0" isMobile={this.state.isMobile} />
     ];
     return (
       <PageLayout type="home">

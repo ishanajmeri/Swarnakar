@@ -5,6 +5,7 @@ import { FormError } from '@gqlapp/forms-client-react';
 
 import { compose } from '@gqlapp/core-common';
 import { translate } from '@gqlapp/i18n-client-react';
+import { withCurrentUser } from '@gqlapp/listing-client-react/containers/ListingOperations';
 
 import ADD_TO_CART from '../graphql/AddToCart.graphql';
 
@@ -20,7 +21,7 @@ class AddToCart extends React.Component {
   onSubmit = async (values, redirect = false) => {
     const {
       history,
-      listing: { title, listingCost, isDailyDeal, isOrderOptions },
+      listing: { title, listingCost, isDailyDeal, isOrderOptions, listingImages },
       navigation,
       currentUser
     } = this.props;
@@ -35,7 +36,7 @@ class AddToCart extends React.Component {
     // Call Mutation
 
     const obj = {
-      // consumerId: 1,
+      consumerId: currentUser.id,
       orderDetail: {
         cost: isDailyDeal
           ? parseInt(listingCost.cost - listingCost.cost * (listingCost.dailyDiscount / 100)) + values.addOnPrice
@@ -48,8 +49,7 @@ class AddToCart extends React.Component {
         labCertificate: values.labCertificate,
         quantity: values.quantity,
         // date:values.date,
-        thumbnail:
-          'https://encrypted-tbn0.gstatic.com/images?q=tbn%3AANd9GcQXZ8SesX28HePAR71L995TcEpkx91g6SudGMG9FSC97oCkKkSI&usqp=CAU'
+        thumbnail: listingImages[0].imageUrl
       }
     };
 
@@ -83,6 +83,7 @@ class AddToCart extends React.Component {
 }
 
 export default compose(
+  withCurrentUser,
   graphql(ADD_TO_CART, {
     props: ({ mutate }) => ({
       addToCart: async values => {

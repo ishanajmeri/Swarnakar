@@ -182,7 +182,7 @@ const AddToCartCard = ({ currentUser, values, handleSubmit, listing, setFieldVal
                   size="large"
                   // block
                   onClick={() => onSubmit(values, true)}
-                  // disabled={!bookNowValidation}
+                  disabled={!listing || !(listing.inventoryCount > 0) || !currentUser}
                 >
                   BOOK NOW
                 </Button>
@@ -191,7 +191,7 @@ const AddToCartCard = ({ currentUser, values, handleSubmit, listing, setFieldVal
                   size="large"
                   // block
                   onClick={handleSubmit}
-                  // disabled={!bookNowValidation}
+                  disabled={!listing || !(listing.inventoryCount > 0) || !currentUser}
                 >
                   ADD TO CART <Icon type="shopping" />
                 </Button>
