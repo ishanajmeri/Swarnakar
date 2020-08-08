@@ -182,7 +182,7 @@ export default compose(
           //     // });
           //   },
         }),
-          message.warning('Order deleted.');
+          message.error('Order deleted.');
       }
     })
   }),

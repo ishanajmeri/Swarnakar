@@ -132,7 +132,7 @@ class CartItemComponent extends Component {
   // }
 
   render() {
-    const { item, edit, onSubmit, showForm } = this.props;
+    const { item, onEditItem, showForm } = this.props;
     // console.log('cart item', this.props.item);
 
     var coverGrid = {
@@ -208,19 +208,21 @@ class CartItemComponent extends Component {
                       </Col>
                     )}
 
-                    <Col span={8}>
-                      <Button shape="circle" size="large" onClick={() => this.setState({ visibleEditModal: true })}>
-                        <Icon type="edit" />
-                      </Button>
+                    {onEditItem && (
+                      <Col span={8}>
+                        <Button shape="circle" size="large" onClick={() => this.setState({ visibleEditModal: true })}>
+                          <Icon type="edit" />
+                        </Button>
 
-                      <AddToCartForm
-                        onSubmit={onSubmit}
-                        showForm={item.isOrderOptions}
-                        details={item}
-                        visible={this.state.visibleEditModal}
-                        handleVisible={() => this.setState({ visibleEditModal: false })}
-                      />
-                    </Col>
+                        <AddToCartForm
+                          onSubmit={onEditItem}
+                          showForm={item.isOrderOptions}
+                          details={item}
+                          visible={this.state.visibleEditModal}
+                          handleVisible={() => this.setState({ visibleEditModal: false })}
+                        />
+                      </Col>
+                    )}
 
                     <Col span={8}>
                       {this.props.deleteProduct && (

@@ -178,8 +178,7 @@ export default class CheckoutCartView extends React.Component {
                           <>
                             <CartItemComponent
                               item={cartItem}
-                              edit={true}
-                              onSubmit={onSubmit}
+                              onEditItem={onSubmit}
                               deleteProduct={this.props.deleteOrderDetail}
                             />
                             <Divider />

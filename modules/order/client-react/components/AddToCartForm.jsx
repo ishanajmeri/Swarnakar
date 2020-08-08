@@ -149,6 +149,7 @@ const AddToCartWithFormik = withFormik({
       labCertificate: (props.details && props.details.labCertificate) || '',
       ringSize: (props.details && props.details.ringSize) || '',
       cost: (props.details && props.details.cost) || 0,
+      isOrderOptions: (props.details && props.details.isOrderOptions) || false,
       // date: (props.details && props.details.date) || '',
       id: props.details && props.details.id,
       quantity: (props.details && props.details.quantity) || 1,
