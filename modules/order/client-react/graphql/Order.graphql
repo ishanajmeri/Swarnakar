@@ -1,5 +1,6 @@
 fragment OrderInfo on Order {
   id
+  consumerId
   state
   address {
     id

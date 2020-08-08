@@ -1,8 +1,8 @@
 /* eslint-disable react/display-name */
 import React, { Fragment } from 'react';
-import { message, Popconfirm, Icon } from 'antd';
+import { message, Popconfirm, Icon, Card, Spin } from 'antd';
 import PropTypes from 'prop-types';
-import { Card, Spin } from 'antd';
+
 import { Link } from 'react-router-dom';
 import { translate } from '@gqlapp/i18n-client-react';
 import { Option, Select, Table, Button, Pagination } from '@gqlapp/look-client-react';
@@ -42,7 +42,7 @@ const OrdersView = ({ deleteOrder, onOrdersOrderBy, onState, orderBy, loading, o
       } else if (orderBy.order === 'desc') {
         return onOrdersOrderBy({
           column: '',
-          order: '',
+          order: ''
         });
       }
     }
@@ -67,7 +67,23 @@ const OrdersView = ({ deleteOrder, onOrdersOrderBy, onState, orderBy, loading, o
           {record.id}
           {/* {console.log(record)} */}
         </>
+      )
+    },
+    {
+      title: (
+        <a onClick={e => handleOrderBy(e, 'User')} href="#">
+          OrderId
+          {renderOrderByArrow('User')}
+        </a>
       ),
+      dataIndex: 'User',
+      key: 'User',
+      render: (text, record) => (
+        <a href={`/public-profile/${record.consumerId}`} target="_blank">
+          Public profile
+          {/* {console.log(record)} */}
+        </a>
+      )
     },
     {
       title: (
@@ -94,7 +110,7 @@ const OrdersView = ({ deleteOrder, onOrdersOrderBy, onState, orderBy, loading, o
             ))}
           </Select>
         </>
-      ),
+      )
     },
     {
       title: (
@@ -105,7 +121,7 @@ const OrdersView = ({ deleteOrder, onOrdersOrderBy, onState, orderBy, loading, o
       ),
       dataIndex: 'createdAt',
       key: 'createdAt',
-      render: (text, record) => <>{record.createdAt}</>,
+      render: (text, record) => <>{record.createdAt}</>
     },
     {
       title: 'Actions',
@@ -127,13 +143,13 @@ const OrdersView = ({ deleteOrder, onOrdersOrderBy, onState, orderBy, loading, o
             </Button>
           </Popconfirm>
         </>
-      ),
-    },
+      )
+    }
   ];
 
   const handlePageChange = (pagination, pageNumber) => {
     const {
-      pageInfo: { endCursor },
+      pageInfo: { endCursor }
     } = orders;
     pagination === 'relay' ? loadData(endCursor + 1, 'add') : loadData((pageNumber - 1) * itemsNumber, 'replace');
   };
@@ -169,7 +185,7 @@ OrdersView.propTypes = {
   orderBy: PropTypes.object,
   onOrderBy: PropTypes.func.isRequired,
   deleteUser: PropTypes.func.isRequired,
-  t: PropTypes.func,
+  t: PropTypes.func
 };
 
 export default translate('user')(OrdersView);

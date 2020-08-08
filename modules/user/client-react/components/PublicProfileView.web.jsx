@@ -1,14 +1,16 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 import PropTypes from 'prop-types';
 import Helmet from 'react-helmet';
 import { translate } from '@gqlapp/i18n-client-react';
-import { Card, PageLayout } from '@gqlapp/look-client-react';
-import { Row, Col, Divider, Icon } from 'antd';
+import { Card, CardText, PageLayout } from '@gqlapp/look-client-react';
+import { Row, Col, Divider, Icon, Button } from 'antd';
 
 import UserListings from '@gqlapp/listing-client-react/containers/UserListings';
 import ProfileHeadComponent from './components/ProfileHeadComponent';
 import userCardData from '../helpers/userCardData';
 import settings from '../../../../settings';
+import AddressCardComponent from './components/AddressCardComponent';
 
 class ProfileView extends React.Component {
   getUserId = () => {
@@ -35,14 +37,12 @@ class ProfileView extends React.Component {
   };
 
   render() {
-    const { t, user, history } = this.props;
-    const { profile } = user.user;
-    console.log('bleh', profile && profile);
-    if (profile) {
+    const { t, user: users, history, addresses } = this.props;
+    const user = users && users.user;
+    if (user) {
       return (
         <PageLayout select="/profile">
           {this.renderMetaData(t)}
-
           <Row gutter={5}>
             <Col xs={{ span: 24 }} lg={{ span: 24 }}>
               <Card style={{ display: 'block' }}>
@@ -55,14 +55,58 @@ class ProfileView extends React.Component {
                     position: 'relative'
                   }}
                 >
-                  <Icon type="user" /> {user.user.username}
+                  <Icon type="user" /> Public profile
                 </h2>
+
                 <ProfileHeadComponent
-                  profile={profile && profile}
+                  profile={user.profile && user.profile}
                   description={userCardData(t, user, this.getUserId()).profileHead}
                 />
                 <Divider />
-                <UserListings user={user.user} history={history} />
+                <Row type="flex" justify="space-around" align="middle">
+                  <Col align="left" style={{ borderRight: '2px solid #23B195' }} span={12}>
+                    <div>
+                      <h2>
+                        <Icon type="user" /> {t('profile.card.group.name')}:
+                      </h2>
+
+                      <CardText>{user.username}</CardText>
+                    </div>
+                  </Col>
+                  <Col align="right" span={12}>
+                    <div>
+                      <h2>
+                        <Icon type="mail" /> {t('profile.card.group.email')}:
+                      </h2>
+
+                      <CardText>{user.email ? user.email : 'Not Provided'}</CardText>
+                    </div>
+
+                    <div>
+                      <h2>
+                        <Icon type="shake" /> Mobile
+                      </h2>
+                      <CardText>{user.profile && user.profile.mobile ? user.profile.mobile : 'Not Provided'}</CardText>
+                    </div>
+                  </Col>
+                </Row>
+                <Divider />
+                <h2>
+                  <Icon type="contacts" /> {t('profile.card.group.addresses.title')}
+                </h2>
+                <Row gutter={10}>
+                  {addresses && addresses.length !== 0
+                    ? addresses.map((address, key) => (
+                        <Col xs={{ span: 24 }} md={{ span: 12 }} key={key}>
+                          <AddressCardComponent
+                            address={address}
+                            subTitle={t('profile.card.group.addresses.subTitle')}
+                            index={key}
+                          />
+                        </Col>
+                      ))
+                    : 'Not Provided'}
+                </Row>
               </Card>
             </Col>
           </Row>

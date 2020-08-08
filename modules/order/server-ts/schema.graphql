@@ -4,6 +4,7 @@ type Order {
   # User module
   # consumer: User
   # vendor: User
+  consumerId: Int
   address: Address
   state: String
   orderDetails: [OrderDetail]
