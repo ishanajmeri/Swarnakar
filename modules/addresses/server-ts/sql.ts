@@ -1,4 +1,4 @@
-import { knex } from '@gqlapp/database-server-ts';
+import { knex, returnId } from '@gqlapp/database-server-ts';
 import { Model } from 'objection';
 import { camelizeKeys, decamelizeKeys } from 'humps';
 
@@ -43,23 +43,27 @@ export default class Addresses extends Model {
     };
   }
 
+  public async address(id: number) {
+    return camelizeKeys(await Addresses.query().findById(id));
+  }
   public async addresses(id: number) {
     return camelizeKeys(await Addresses.query().where('user_id', '=', id));
   }
 
   public async addAddress(params: Address) {
-    return Addresses.query().insertGraph(decamelizeKeys(params));
+    const res = returnId(await Addresses.query().insertGraph(decamelizeKeys(params)));
+    return this.address(res.id);
   }
 
   public async addOrEditAddress(params: Address) {
     if (params.id) {
       // const status = await this.addressStatus(params);
-      await Addresses.query().upsertGraph(decamelizeKeys(params));
-      return 'Address edited';
+      const res = returnId(await Addresses.query().upsertGraph(decamelizeKeys(params)));
+      return this.address(res.id);
     } else {
       // perform address add
-      await Addresses.query().insertGraph(decamelizeKeys(params));
-      return 'Address added';
+      const res = returnId(await Addresses.query().insertGraph(decamelizeKeys(params)));
+      return this.address(res.id);
     }
   }
 

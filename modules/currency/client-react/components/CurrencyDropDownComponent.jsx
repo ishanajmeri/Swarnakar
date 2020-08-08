@@ -6,7 +6,7 @@ import { CurrencyTable } from '@gqlapp/currency-common';
 const MenuItem = Menu.Item;
 
 const CurrencyDropDownComponent = props => {
-  console.log('currency dropdown', CurrencyTable);
+  // console.log('currency dropdown', CurrencyTable);
   const { currency, value, onStateChange } = props;
 
   const handleClick = e => {

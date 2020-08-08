@@ -20,9 +20,9 @@ const CategoriesNavbarItemComponent = ({
   navigation,
   match
 }) => {
-  console.log('history history', history, navigation, match);
+  // console.log('history history', history, navigation, match);
   const handleClick = e => {
-    console.log('click ', e);
+    // console.log('click ', e);
   };
 
   return (

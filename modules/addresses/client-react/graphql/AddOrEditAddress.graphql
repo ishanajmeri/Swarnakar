@@ -1,3 +1,11 @@
 mutation addOrEditAddress($input: AddressInput!) {
-  addOrEditAddress(input: $input)
+  addOrEditAddress(input: $input) {
+    id
+    userId
+    streetAddress1
+    streetAddress2
+    city
+    state
+    pinCode
+  }
 }

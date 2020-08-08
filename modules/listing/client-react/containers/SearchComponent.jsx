@@ -16,12 +16,12 @@ class SearchComponent extends React.Component {
   }
 
   handleChange = e => {
-    console.log(e);
+    // console.log(e);
     this.setState({ text: e.target.value });
   };
 
   componentDidUpdate(prevProps, prevState) {
-    console.log('componentDidUpdate', this.props);
+    // console.log('componentDidUpdate', this.props);
     if (prevProps !== this.props) {
       this.setState({ text: this.props.filter && this.props.filter.searchText });
     }
@@ -29,12 +29,12 @@ class SearchComponent extends React.Component {
 
   handleSearch(e) {
     const { history } = this.props;
-    console.log('handle search', e);
+    // console.log('handle search', e);
     history.push(`/listing_catalogue?${e}`);
   }
 
   render() {
-    console.log('searchComponent ', this.props);
+    // console.log('searchComponent ', this.props);
     return (
       <Search
         className="navbar-search"

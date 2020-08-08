@@ -65,7 +65,7 @@ const ColorFloat = styled.strong`
 
 export function TotalPrice(cartArray) {
   var totalCartPrice = 0;
-  console.log('cart array', cartArray);
+  // console.log('cart array', cartArray);
   cartArray &&
     cartArray.map((item, key) => {
       totalCartPrice += item.cost * item.quantity;

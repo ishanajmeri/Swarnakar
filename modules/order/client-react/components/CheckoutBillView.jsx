@@ -26,10 +26,10 @@ class CheckoutBillView extends React.Component {
         days: 4,
         date: {
           start: "04 Jan'19",
-          end: "07 Jan'19",
+          end: "07 Jan'19"
         },
         refund: 5000,
-        totalRent: 1300,
+        totalRent: 1300
       },
       mobile: !this.props.loading && this.props.currentUser && this.props.currentUser.mobile,
       userAddresses:
@@ -39,7 +39,7 @@ class CheckoutBillView extends React.Component {
         this.props.currentUser.profile.addresses &&
         this.props.currentUser.profile.addresses.length !== 0
           ? this.props.currentUser.profile.addresses
-          : null,
+          : null
     };
   }
 
@@ -56,7 +56,7 @@ class CheckoutBillView extends React.Component {
     return (
       <PageLayout>
         {renderMetaData()}
-        {console.log('props', this.props)}
+        {/* {console.log('props', this.props)} */}
         <div className="checkoutDiv">
           <Row type="flex" style={{ alignContent: 'center' }} gutter={24}>
             <Col lg={{ span: 24, offset: 0 }} xs={{ span: 24, offset: 0 }} align="center">
@@ -125,7 +125,7 @@ CheckoutBillView.propTypes = {
   loading: PropTypes.bool,
   t: PropTypes.func,
   onSelect: PropTypes.func,
-  getCart: PropTypes.object,
+  getCart: PropTypes.object
 };
 
 const CheckoutBillWithFormik = withFormik({
@@ -140,19 +140,19 @@ const CheckoutBillWithFormik = withFormik({
         streetAddress2: address.streetAddress2,
         city: address.city,
         state: address.state,
-        pinCode: address.pinCode,
+        pinCode: address.pinCode
       };
     }
 
     return {
-      addresses: addresses && addresses.length !== 0 ? addresses.map(getAddresses) : [],
+      addresses: addresses && addresses.length !== 0 ? addresses.map(getAddresses) : []
     };
   },
   async handleSubmit(values, { props: { onSubmit } }) {
     // console.log('values', values);
     // onSubmit();
   },
-  displayName: 'CheckoutBill ', // helps with React DevTools
+  displayName: 'CheckoutBill ' // helps with React DevTools
 });
 
 export default CheckoutBillWithFormik(CheckoutBillView);
