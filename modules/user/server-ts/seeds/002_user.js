@@ -14,6 +14,7 @@ export async function seed(knex) {
   const id = await returnId(knex('user')).insert({
     username: 'admin',
     email: 'admin@example.com',
+    mobile: '+91-9085626859',
     password_hash: await bcrypt.hash('admin123', 12),
     role: 'admin',
     is_active: true
@@ -29,6 +30,7 @@ export async function seed(knex) {
   await returnId(knex('user')).insert({
     username: 'user',
     email: 'user@example.com',
+    mobile: '+91-9085626859',
     password_hash: await bcrypt.hash('user1234', 12),
     role: 'user',
     is_active: true

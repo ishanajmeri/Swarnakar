@@ -15,6 +15,7 @@ type AuthPayload {
 
 input RegisterUserInput {
   # username: String!
+  mobile: String!
   email: String!
   password: String!
 }

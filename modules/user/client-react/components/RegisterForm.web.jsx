@@ -10,9 +10,10 @@ import settings from '@gqlapp/config';
 
 const registerFormSchema = {
   // username: [required, minLength(3)],
+  mobile: [required, minLength(10)],
   email: [required, email],
   password: [required, minLength(settings.auth.password.minLength)],
-  passwordConfirmation: [match('password'), required, minLength(settings.auth.password.minLength)],
+  passwordConfirmation: [match('password'), required, minLength(settings.auth.password.minLength)]
 };
 
 const RegisterForm = ({ values, handleSubmit, submitting, errors, t }) => {
@@ -26,6 +27,7 @@ const RegisterForm = ({ values, handleSubmit, submitting, errors, t }) => {
         value={values.username}
       /> */}
       <Field name="email" component={RenderField} type="text" label={t('reg.form.field.email')} value={values.email} />
+      <Field name="mobile" component={RenderField} type="text" label={'Mobile'} value={values.mobile} />
       <Field
         name="password"
         component={RenderField}
@@ -55,15 +57,16 @@ RegisterForm.propTypes = {
   submitting: PropTypes.bool,
   errors: PropTypes.object,
   values: PropTypes.object,
-  t: PropTypes.func,
+  t: PropTypes.func
 };
 
 const RegisterFormWithFormik = withFormik({
   mapPropsToValues: () => ({
     // username: '',
     email: '',
+    mobile: '',
     password: '',
-    passwordConfirmation: '',
+    passwordConfirmation: ''
   }),
   validate: values => validate(values, registerFormSchema),
   async handleSubmit(values, { setErrors, props: { onSubmit } }) {
@@ -76,7 +79,7 @@ const RegisterFormWithFormik = withFormik({
     });
   },
   enableReinitialize: true,
-  displayName: 'SignUpForm', // helps with React DevTools
+  displayName: 'SignUpForm' // helps with React DevTools
 });
 
 export default translate('user')(RegisterFormWithFormik(RegisterForm));
