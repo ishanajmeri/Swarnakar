@@ -2,8 +2,8 @@ import React, { useState } from 'react';
 import { Modal, Button, Icon, Form } from 'antd';
 import { withFormik } from 'formik';
 
-import { isFormError, FieldAdapter as Field } from '@gqlapp/forms-client-react';
-import { RenderSelect, RenderField, RenderUpload } from '@gqlapp/look-client-react';
+import { FieldAdapter as Field } from '@gqlapp/forms-client-react';
+import { RenderField } from '@gqlapp/look-client-react';
 
 const MailCompletedView = props => {
   const [visible, setVisible] = useState(false);
@@ -17,7 +17,7 @@ const MailCompletedView = props => {
         title={`Mail details for order id: ${props.orderId}`}
         // visible={true}
         visible={visible}
-        onOk={handleSubmit}
+        onOk={() => handleSubmit() || setVisible(false)}
         onCancel={() => setVisible(false)}
       >
         <Form onSubmit={handleSubmit}>
