@@ -1,0 +1,3 @@
+mutation completedMail($orderId: Int, $note: String) {
+  completedMail(orderId: $orderId, note: $note)
+}

@@ -33,5 +33,6 @@ const LAB_CERTIFICATE = [
 ];
 
 const STATES = ['Stale', 'Completed', 'Initiated', 'Cancelled'];
+const LABEL = ['carousel', 'gem'];
 
-export { RING, POOJA, LAB_CERTIFICATE, STATES };
+export { RING, POOJA, LAB_CERTIFICATE, STATES, LABEL };

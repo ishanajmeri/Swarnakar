@@ -1,13 +1,14 @@
 /* eslint-disable react/display-name */
 import React, { Fragment } from 'react';
-import { message, Popconfirm, Icon, Card, Spin } from 'antd';
+import { Row, Col, message, Popconfirm, Icon, Card, Spin } from 'antd';
 import PropTypes from 'prop-types';
 
 import { Link } from 'react-router-dom';
 import { translate } from '@gqlapp/i18n-client-react';
 import { Option, Select, Table, Button, Pagination } from '@gqlapp/look-client-react';
 // import ListingDrawerComponent from '@gqlapp/demo-client-react/components/ListingDrawerComponent';
-import ListingDrawerComponent from './ListingDrawerComponent';
+// // import ListingDrawerComponent from './ListingDrawerComponent';
+import MailCompleted from '../containers/MailCompleted';
 
 import settings from '../../../../settings';
 import { STATES } from './Constants';
@@ -127,22 +128,33 @@ const OrdersView = ({ deleteOrder, onOrdersOrderBy, onState, orderBy, loading, o
       title: 'Actions',
       key: 'actions',
       render: (text, record) => (
-        <>
-          {record.state !== 'STALE' && <a href={`/order-detail/${record.id}`}>View order details</a>}
-          <br />
+        <Row>
+          <Col span={8}>
+            {record.state !== 'STALE' && (
+              <a href={`/order-detail/${record.id}`}>
+                <Button shape="circle" size="large">
+                  <Icon type="eye" />
+                </Button>
+              </a>
+            )}
+          </Col>
+          {/* <br /> */}
           {/* <ListingDrawerComponent listing={record.orderDetails} /> */}
-          <Popconfirm
-            title="Are you sure to delete this address?"
-            onConfirm={() => deleteOrder(record.id)}
-            onCancel={cancel}
-            okText="Yes"
-            cancelText="No"
-          >
-            <Button type="danger" shape="circle" size="large">
-              <Icon type="delete" />
-            </Button>
-          </Popconfirm>
-        </>
+          <Col span={8}>{record.state === 'COMPLETED' && <MailCompleted orderId={record.id} />}</Col>
+          <Col span={8}>
+            <Popconfirm
+              title="Are you sure to delete this address?"
+              onConfirm={() => deleteOrder(record.id)}
+              onCancel={cancel}
+              okText="Yes"
+              cancelText="No"
+            >
+              <Button type="danger" shape="circle" size="large">
+                <Icon type="delete" />
+              </Button>
+            </Popconfirm>
+          </Col>
+        </Row>
       )
     }
   ];

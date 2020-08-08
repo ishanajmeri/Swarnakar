@@ -95,6 +95,7 @@ extend type Mutation {
   deleteOrderDetail(id: Int!): Boolean
 
   patchAddress(cartId: Int, id: Int): Boolean
+  completedMail(orderId: Int, note: String): Boolean
 }
 
 input ChangeDateInCartInput {
