@@ -1,9 +1,9 @@
-import React from "react";
-import PropTypes from "prop-types";
-import { withRouter } from "react-router-dom";
-import { Drawer, Icon, Menu, Input } from "antd";
-import MenuItem from "../MenuItem";
+import React from 'react';
+import PropTypes from 'prop-types';
+import { withRouter } from 'react-router-dom';
+import { Drawer, Icon, Menu, Input } from 'antd';
 import SearchComponent from '@gqlapp/listing-client-react/containers/SearchComponent';
+import MenuItem from '../MenuItem';
 
 const { SubMenu } = Menu;
 const { Search } = Input;
@@ -12,34 +12,34 @@ class SearchDrawer extends React.Component {
   constructor(props) {
     super(props);
     this.state = {
-      current: "/",
-      visible: false,
+      current: '/',
+      visible: false
     };
   }
 
-  handleClick = (e) => {
+  handleClick = e => {
     this.setState({
-      current: e.key,
+      current: e.key
     });
   };
 
   showDrawer = () => {
     this.setState({
-      visible: true,
+      visible: true
     });
   };
 
   onClose = () => {
     this.setState({
-      visible: false,
+      visible: false
     });
   };
 
   render() {
     const children = this.props.childrenItems;
-    const {history} = this.props;
+    const { history } = this.props;
     return (
-      <div className='navbar-search-drawer'>
+      <div className="navbar-search-drawer">
         <div onClick={this.showDrawer} className="navbar-drawer-logo">
           <Icon type="search" className="navbar-drawer-icon" />
         </div>
@@ -54,9 +54,7 @@ class SearchDrawer extends React.Component {
           mask
           // style={{height:'100px', overflow:'overflow'}}
         >
-          <SearchComponent
-           history={history}
-          />{" "}
+          <SearchComponent history={history} />{' '}
         </Drawer>
       </div>
     );
@@ -65,7 +63,7 @@ class SearchDrawer extends React.Component {
 
 SearchDrawer.propTypes = {
   location: PropTypes.object.isRequired,
-  isMobile: PropTypes.bool,
+  isMobile: PropTypes.bool
 };
 
 export default withRouter(SearchDrawer);

@@ -1,32 +1,32 @@
-import React from "react";
-import PropTypes from "prop-types";
-import { withRouter } from "react-router-dom";
-import { Drawer, Icon } from "antd";
+import React from 'react';
+import PropTypes from 'prop-types';
+import { withRouter } from 'react-router-dom';
+import { Drawer, Icon } from 'antd';
 
 class AccountDrawer extends React.Component {
   constructor(props) {
     super(props);
     this.state = {
-      current: "/",
-      visible: false,
+      current: '/',
+      visible: false
     };
   }
 
-  handleClick = (e) => {
+  handleClick = e => {
     this.setState({
-      current: e.key,
+      current: e.key
     });
   };
 
   showDrawer = () => {
     this.setState({
-      visible: true,
+      visible: true
     });
   };
 
   onClose = () => {
     this.setState({
-      visible: false,
+      visible: false
     });
   };
 
@@ -54,7 +54,7 @@ class AccountDrawer extends React.Component {
 
 AccountDrawer.propTypes = {
   location: PropTypes.object.isRequired,
-  isMobile: PropTypes.bool,
+  isMobile: PropTypes.bool
 };
 
 export default withRouter(AccountDrawer);

@@ -1,22 +1,18 @@
-import React from "react";
-import PropTypes from "prop-types";
-import { Spin, Divider, Empty } from "antd";
-import { translate } from "@gqlapp/i18n-client-react";
-import SuggestedCardListComponent from "./SuggestedCardListComponent";
-import CategoryPageListingsFilter from "./CategoryPageListingsFilter";
+import React from 'react';
+import PropTypes from 'prop-types';
+import { Spin, Divider, Empty } from 'antd';
+import { translate } from '@gqlapp/i18n-client-react';
+import SuggestedCardListComponent from './SuggestedCardListComponent';
+import CategoryPageListingsFilter from './CategoryPageListingsFilter';
 
-const CategoryPageListingsComponent = (props) => {
+const CategoryPageListingsComponent = props => {
   const { t, loading, listings } = props;
 
   const RenderListings = () => (
     <div>
       <CategoryPageListingsFilter {...props} />
       <Divider />
-      {listings && listings.totalCount ? (
-        <SuggestedCardListComponent {...props} />
-      ) : (
-        <NoListingsMessage t={t} />
-      )}
+      {listings && listings.totalCount ? <SuggestedCardListComponent {...props} /> : <NoListingsMessage t={t} />}
     </div>
   );
 
@@ -24,7 +20,7 @@ const CategoryPageListingsComponent = (props) => {
     <>
       {loading ? (
         <div align="center">
-          {" "}
+          {' '}
           <Spin />
         </div>
       ) : (
@@ -37,12 +33,14 @@ const CategoryPageListingsComponent = (props) => {
 CategoryPageListingsComponent.propTypes = {
   t: PropTypes.func,
   loading: PropTypes.bool,
-  listings: PropTypes.object,
+  listings: PropTypes.object
 };
 
-export default translate("listing")(CategoryPageListingsComponent);
+export default translate('listing')(CategoryPageListingsComponent);
 
 const NoListingsMessage = ({ t }) => (
-  <div className="text-center"><Empty description='No Listings' /></div>
+  <div className="text-center">
+    <Empty description="No Listings" />
+  </div>
 );
 NoListingsMessage.propTypes = { t: PropTypes.func };

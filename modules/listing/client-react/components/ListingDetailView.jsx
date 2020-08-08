@@ -1,7 +1,7 @@
-import React, { Component } from "react";
-import Helmet from "react-helmet";
-import PropTypes from "prop-types";
-import { NavLink } from "react-router-dom";
+import React, { Component } from 'react';
+import Helmet from 'react-helmet';
+import PropTypes from 'prop-types';
+import { NavLink } from 'react-router-dom';
 import {
   Row,
   Col,
@@ -15,21 +15,20 @@ import {
   Carousel,
   Icon,
   Tooltip,
-  Tabs,
-} from "antd";
-import { UrlMethod } from "@gqlapp/core-client-react";
-import { translate } from "@gqlapp/i18n-client-react";
-import { PageLayout, Button } from "@gqlapp/look-client-react";
-import AddToCart from "@gqlapp/order-client-react/containers/AddToCart";
-import BookmarkComponent from "./BookmarkComponent";
-import settings from "../../../../settings";
+  Tabs
+} from 'antd';
+import { UrlMethod } from '@gqlapp/core-client-react';
+import { translate } from '@gqlapp/i18n-client-react';
+import { PageLayout, Button } from '@gqlapp/look-client-react';
+import AddToCart from '@gqlapp/order-client-react/containers/AddToCart';
+import BookmarkComponent from './BookmarkComponent';
+import settings from '../../../../settings';
 
 const { TabPane } = Tabs;
 const { Meta } = Card;
 const BreadCrumbItem = Breadcrumb.Item;
 
-const AVATAR =
-  "https://zos.alipayobjects.com/rmsportal/ODTLcjxAfvqbxHnVXCYX.png";
+const AVATAR = 'https://zos.alipayobjects.com/rmsportal/ODTLcjxAfvqbxHnVXCYX.png';
 
 class ListingDetailView extends Component {
   constructor(props) {
@@ -41,12 +40,12 @@ class ListingDetailView extends Component {
 
   renderMetaData = () => (
     <Helmet
-      title={`${settings.app.name} - ${this.props.t("listingDetail.title")}`}
+      title={`${settings.app.name} - ${this.props.t('listingDetail.title')}`}
       meta={[
         {
-          name: "description",
-          content: this.props.t("listingDetail.meta"),
-        },
+          name: 'description',
+          content: this.props.t('listingDetail.meta')
+        }
       ]}
     />
   );
@@ -76,14 +75,10 @@ class ListingDetailView extends Component {
       navigation,
       currentUser,
       handleBookmark,
-      listingBookmarkStatus,
+      listingBookmarkStatus
     } = this.props;
     const youtubeUrl = listing && listing.youtubeUrl;
-    const images =
-      listing &&
-      listing.listingImages &&
-      listing.listingImages.length !== 0 &&
-      listing.listingImages;
+    const images = listing && listing.listingImages && listing.listingImages.length !== 0 && listing.listingImages;
     const user = listing && listing.user;
     const getName = () => {
       const firstName = user && user.profile && user.profile.firstName;
@@ -93,17 +88,16 @@ class ListingDetailView extends Component {
       } else if (firstName && !lastName) {
         return firstName;
       } else {
-        return "Name Not Available";
+        return 'Name Not Available';
       }
     };
-    const currentCategoryId =
-      listing && listing.categoryItem && listing.categoryItem.categoryId;
+    const currentCategoryId = listing && listing.categoryItem && listing.categoryItem.categoryId;
     var currentCate;
     var currentSubCate;
     var currentSubSubCate;
     const currentCategory =
       categories &&
-      categories.find((caT) => {
+      categories.find(caT => {
         if (caT && caT.id == currentCategoryId) {
           currentCate = caT;
           return caT;
@@ -111,7 +105,7 @@ class ListingDetailView extends Component {
           return (
             caT &&
             caT.subCategories &&
-            caT.subCategories.find((subCaT) => {
+            caT.subCategories.find(subCaT => {
               if (subCaT && subCaT.id == currentCategoryId) {
                 currentCate = caT;
                 currentSubCate = subCaT;
@@ -120,7 +114,7 @@ class ListingDetailView extends Component {
                 return (
                   subCaT &&
                   subCaT.subCategories &&
-                  subCaT.subCategories.find((subSubCat) => {
+                  subCaT.subCategories.find(subSubCat => {
                     if (subSubCat && subSubCat.id == currentCategoryId) {
                       currentCate = caT;
                       currentSubCate = subCaT;
@@ -140,13 +134,10 @@ class ListingDetailView extends Component {
           <a>
             <img
               src={
-                (images &&
-                  images.length !== 0 &&
-                  images[i] &&
-                  images[i].imageUrl) ||
-                "https://res.cloudinary.com/approxyma/image/upload/v1596703877/3721679-youtube_108064_ratbaa.png"
+                (images && images.length !== 0 && images[i] && images[i].imageUrl) ||
+                'https://res.cloudinary.com/approxyma/image/upload/v1596703877/3721679-youtube_108064_ratbaa.png'
               }
-              style={{ width: "30px", height: "30px", zIndex: "10" }}
+              style={{ width: '30px', height: '30px', zIndex: '10' }}
             />
           </a>
         );
@@ -156,21 +147,21 @@ class ListingDetailView extends Component {
       speed: 500,
       slidesToShow: 1,
       slidesToScroll: 1,
-      dots: true,
+      dots: true
 
       // nextArrow: <SampleNextArrow />,
       // prevArrow: <SamplePrevArrow />
     };
 
-    const getYoutubeUrl = (url) => {
-      const newUrl = url.replace("watch?v=", "embed/");
+    const getYoutubeUrl = url => {
+      const newUrl = url.replace('watch?v=', 'embed/');
 
       return newUrl;
     };
     return (
       <PageLayout>
         {this.renderMetaData()}
-        {!loading && !listing && <h3>{"Listing not found!"}</h3>}
+        {!loading && !listing && <h3>{'Listing not found!'}</h3>}
         {loading && !listing ? (
           <div align="center">
             <Spin />
@@ -183,7 +174,7 @@ class ListingDetailView extends Component {
                 <Breadcrumb
                   separator=">"
                   style={{
-                    marginBottom: "5px",
+                    marginBottom: '5px'
                   }}
                 >
                   <BreadCrumbItem key="home">
@@ -193,11 +184,7 @@ class ListingDetailView extends Component {
                   </BreadCrumbItem>
                   {currentCate && (
                     <BreadCrumbItem key="category">
-                      <NavLink
-                        to={`/category-item/${currentCate.id}/${UrlMethod(
-                          currentCate.title
-                        )}`}
-                      >
+                      <NavLink to={`/category-item/${currentCate.id}/${UrlMethod(currentCate.title)}`}>
                         {currentCate.title}
                       </NavLink>
                     </BreadCrumbItem>
@@ -205,11 +192,9 @@ class ListingDetailView extends Component {
                   {currentCate && currentSubCate && (
                     <BreadCrumbItem key="sub-cateogry">
                       <NavLink
-                        to={`/category-item/${currentCate.id}/${UrlMethod(
-                          currentCate.title
-                        )}/${currentSubCate.id}/${UrlMethod(
-                          currentSubCate.title
-                        )}`}
+                        to={`/category-item/${currentCate.id}/${UrlMethod(currentCate.title)}/${
+                          currentSubCate.id
+                        }/${UrlMethod(currentSubCate.title)}`}
                       >
                         {currentSubCate.title}
                       </NavLink>
@@ -218,11 +203,9 @@ class ListingDetailView extends Component {
                   {currentCate && currentSubCate && currentSubSubCate && (
                     <BreadCrumbItem key="sub-sub-category">
                       <NavLink
-                        to={`/category-item/${currentCate.id}/${UrlMethod(
-                          currentCate.title
-                        )}/${currentSubCate.id}/${UrlMethod(
-                          currentSubCate.title
-                        )}/${currentSubSubCate.id}/${UrlMethod(
+                        to={`/category-item/${currentCate.id}/${UrlMethod(currentCate.title)}/${
+                          currentSubCate.id
+                        }/${UrlMethod(currentSubCate.title)}/${currentSubSubCate.id}/${UrlMethod(
                           currentSubSubCate.title
                         )}`}
                       >
@@ -231,65 +214,40 @@ class ListingDetailView extends Component {
                     </BreadCrumbItem>
                   )}
 
-                  <BreadCrumbItem key="listing-title">
-                    {listing && listing.title}
-                  </BreadCrumbItem>
+                  <BreadCrumbItem key="listing-title">{listing && listing.title}</BreadCrumbItem>
                 </Breadcrumb>
-                <Col
-                  xl={10}
-                  lg={10}
-                  md={13}
-                  sm={24}
-                  style={{ marginBottom: "30px" }}
-                >
-                  <div
-                    style={{ height: "50vh", paddingTop: "10px" }}
-                    align="center"
-                  >
+                <Col xl={10} lg={10} md={13} sm={24} style={{ marginBottom: '30px' }}>
+                  <div style={{ height: '50vh', paddingTop: '10px' }} align="center">
                     <div
                       style={{
-                        height: "300px",
-                        position: "relative",
-                        marginBottom: "30px",
+                        height: '300px',
+                        position: 'relative',
+                        marginBottom: '30px'
                       }}
                     >
                       <div
                         style={{
-                          position: "absolute",
-                          top: "5",
-                          right: "0",
-                          zIndex: "100",
+                          position: 'absolute',
+                          top: '5',
+                          right: '0',
+                          zIndex: '100'
                         }}
                       >
-                        {!(typeof listingBookmarkStatus == "undefined") && (
+                        {!(typeof listingBookmarkStatus == 'undefined') && (
                           <BookmarkComponent
-                            handleBookmark={() =>
-                              handleBookmark(listing.id, listing.userId)
-                            }
-                            bookmarkStatus={
-                              listingBookmarkStatus && listingBookmarkStatus
-                            }
+                            handleBookmark={() => handleBookmark(listing.id, listing.userId)}
+                            bookmarkStatus={listingBookmarkStatus && listingBookmarkStatus}
                           />
                         )}
                       </div>
-                      <div
-                        className="carousel-arrow carousel-arrow-left"
-                        onClick={this.prevSlide}
-                      >
+                      <div className="carousel-arrow carousel-arrow-left" onClick={this.prevSlide}>
                         <Icon type="left" className="carousel-arrow-icon" />
                       </div>
-                      <Carousel
-                        className="listing-detail-carousel"
-                        ref={(node) => (this.carousel = node)}
-                        {...status}
-                      >
+                      <Carousel className="listing-detail-carousel" ref={node => (this.carousel = node)} {...status}>
                         {images &&
                           images.map((item, id) => (
                             <div key={id} align="center">
-                              <img
-                                src={item.imageUrl}
-                                style={{ height: "300px" }}
-                              />
+                              <img src={item.imageUrl} style={{ height: '300px' }} />
                             </div>
                           ))}
                         {youtubeUrl && (
@@ -298,17 +256,14 @@ class ListingDetailView extends Component {
                               width="100%"
                               height="300px"
                               src={getYoutubeUrl(youtubeUrl)}
-                              frameborder="0"
+                              frameBorder="0"
                               allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture"
-                              allowfullscreen
+                              allowFullScreen
                             ></iframe>
                           </div>
                         )}
                       </Carousel>
-                      <div
-                        className="carousel-arrow carousel-arrow-right"
-                        onClick={this.nextSlide}
-                      >
+                      <div className="carousel-arrow carousel-arrow-right" onClick={this.nextSlide}>
                         <Icon type="right" className="carousel-arrow-icon" />
                       </div>
                     </div>
@@ -324,82 +279,45 @@ class ListingDetailView extends Component {
                   </Row>
                 </Col>
                 <Col xl={14} lg={14} md={11} sm={24}>
-                  <AddToCart listing={listing} />
+                  <AddToCart listing={listing} history={history} />
                 </Col>
               </Row>
-              <Divider style={{ marginBottom: "0" }} />
+              <Divider style={{ marginBottom: '0' }} />
               <div>
                 <Tabs defaultActiveKey="1">
                   <TabPane tab="Additional Info" key="1">
-                    <Descriptions
-                      layout="horizontal"
-                      bordered
-                      column={1}
-                      size="small"
-                    >
-                      {listing &&
-                        listing.listingInfo &&
-                        listing.listingInfo.weightInCaret && (
-                          <Descriptions.Item label="Weight in Caret">
-                            {listing.listingInfo.weightInCaret}
-                          </Descriptions.Item>
-                        )}
-                      {listing &&
-                        listing.listingInfo &&
-                        listing.listingInfo.weightInRatti && (
-                          <Descriptions.Item label="Weight in Ratti">
-                            {listing.listingInfo.weightInRatti}
-                          </Descriptions.Item>
-                        )}
-                      {listing &&
-                        listing.listingInfo &&
-                        listing.listingInfo.weightInGram && (
-                          <Descriptions.Item label="Weight in Gram">
-                            {listing.listingInfo.weightInGram}
-                          </Descriptions.Item>
-                        )}
-                      {listing &&
-                        listing.listingInfo &&
-                        listing.listingInfo.color && (
-                          <Descriptions.Item label="Color">
-                            {listing.listingInfo.color}
-                          </Descriptions.Item>
-                        )}
-                      {listing &&
-                        listing.listingInfo &&
-                        listing.listingInfo.benefits && (
-                          <Descriptions.Item label="Benefits">
-                            {listing.listingInfo.benefits}
-                          </Descriptions.Item>
-                        )}
-                      {listing &&
-                        listing.listingInfo &&
-                        listing.listingInfo.quality && (
-                          <Descriptions.Item label="Quality">
-                            {listing.listingInfo.quality}
-                          </Descriptions.Item>
-                        )}
-                      {listing &&
-                        listing.listingInfo &&
-                        listing.listingInfo.shape && (
-                          <Descriptions.Item label="Shape">
-                            {listing.listingInfo.shape}
-                          </Descriptions.Item>
-                        )}
-                      {listing &&
-                        listing.listingInfo &&
-                        listing.listingInfo.mantra && (
-                          <Descriptions.Item label="Mantra">
-                            {listing.listingInfo.mantra}
-                          </Descriptions.Item>
-                        )}
-                      {listing &&
-                        listing.listingInfo &&
-                        listing.listingInfo.size && (
-                          <Descriptions.Item label="Size">
-                            {listing.listingInfo.size}
-                          </Descriptions.Item>
-                        )}
+                    <Descriptions layout="horizontal" bordered column={1} size="small">
+                      {listing && listing.listingInfo && listing.listingInfo.weightInCaret && (
+                        <Descriptions.Item label="Weight in Caret">
+                          {listing.listingInfo.weightInCaret}
+                        </Descriptions.Item>
+                      )}
+                      {listing && listing.listingInfo && listing.listingInfo.weightInRatti && (
+                        <Descriptions.Item label="Weight in Ratti">
+                          {listing.listingInfo.weightInRatti}
+                        </Descriptions.Item>
+                      )}
+                      {listing && listing.listingInfo && listing.listingInfo.weightInGram && (
+                        <Descriptions.Item label="Weight in Gram">{listing.listingInfo.weightInGram}</Descriptions.Item>
+                      )}
+                      {listing && listing.listingInfo && listing.listingInfo.color && (
+                        <Descriptions.Item label="Color">{listing.listingInfo.color}</Descriptions.Item>
+                      )}
+                      {listing && listing.listingInfo && listing.listingInfo.benefits && (
+                        <Descriptions.Item label="Benefits">{listing.listingInfo.benefits}</Descriptions.Item>
+                      )}
+                      {listing && listing.listingInfo && listing.listingInfo.quality && (
+                        <Descriptions.Item label="Quality">{listing.listingInfo.quality}</Descriptions.Item>
+                      )}
+                      {listing && listing.listingInfo && listing.listingInfo.shape && (
+                        <Descriptions.Item label="Shape">{listing.listingInfo.shape}</Descriptions.Item>
+                      )}
+                      {listing && listing.listingInfo && listing.listingInfo.mantra && (
+                        <Descriptions.Item label="Mantra">{listing.listingInfo.mantra}</Descriptions.Item>
+                      )}
+                      {listing && listing.listingInfo && listing.listingInfo.size && (
+                        <Descriptions.Item label="Size">{listing.listingInfo.size}</Descriptions.Item>
+                      )}
                       {/* {<Descriptions.Item label="Is Active">{listing.isActive}</Descriptions.Item>} */}
                     </Descriptions>
                   </TabPane>
@@ -429,7 +347,7 @@ ListingDetailView.propTypes = {
   currentUser: PropTypes.object,
   handleBookmark: PropTypes.func,
   listingBookmarkStatus: PropTypes.bool,
-  listingBookmarkStatusLoading: PropTypes.bool,
+  listingBookmarkStatusLoading: PropTypes.bool
 };
 
-export default translate("listing")(ListingDetailView);
+export default translate('listing')(ListingDetailView);

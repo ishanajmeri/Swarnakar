@@ -1,16 +1,16 @@
-import React from "react";
-import { Statistic } from "antd";
-import { compose } from "@gqlapp/core-common";
-import { translate } from "@gqlapp/i18n-client-react";
-import { withCurrencyState } from "./CurrencyOperations";
+import React from 'react';
+import { Statistic } from 'antd';
+import { compose } from '@gqlapp/core-common';
+import { translate } from '@gqlapp/i18n-client-react';
+import { withCurrencyState } from './CurrencyOperations';
 
 const symbols = {
   INR: <>&#8377;</>,
-  USD: "$",
-  GBP: <>&#163;</>,
+  USD: '$',
+  GBP: <>&#163;</>
 };
 
-const currencyDisplayComponent = (props) => {
+const currencyDisplayComponent = props => {
   const { value, input, valueStyle, currency, style } = props;
 
   const displayAmount = input * value;
@@ -23,12 +23,10 @@ const currencyDisplayComponent = (props) => {
       valueStyle={valueStyle}
       value={displayAmount}
       prefix={currentCurrency}
-      suffix={"/-"}
-      style={{ display: "inline" }}
+      suffix={'/-'}
+      style={{ display: 'inline' }}
     />
   );
 };
 
-export default compose(withCurrencyState)(
-  translate("currency")(currencyDisplayComponent)
-);
+export default compose(withCurrencyState)(translate('currency')(currencyDisplayComponent));

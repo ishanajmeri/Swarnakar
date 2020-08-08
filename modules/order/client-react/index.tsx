@@ -5,7 +5,7 @@ import { translate, TranslateFunction } from '@gqlapp/i18n-client-react';
 import loadable from '@loadable/component';
 
 import { Route, NavLink } from 'react-router-dom';
-import { MenuItem } from '@gqlapp/look-client-react';
+import { MenuItem, Icon } from '@gqlapp/look-client-react';
 import { AuthRoute, IfLoggedIn } from '@gqlapp/user-client-react';
 import resolvers from './resolvers';
 import resources from './locales';
@@ -21,6 +21,8 @@ const NavLinkOrdersWithI18n = translate('order')(({ t }: { t: TranslateFunction 
 
 const NavLinkMyOrdersWithI18n = translate('order')(({ t }: { t: TranslateFunction }) => (
   <NavLink to="/my-orders" className="nav-link" activeClassName="active">
+    <Icon type="appstore" />
+    {/* <Icon type="container" /> */}
     {'My Orders'}
   </NavLink>
 ));
@@ -67,7 +69,7 @@ export default new ClientModule({
       exact
       path="/order-detail/:id"
       component={loadable(() => import('./containers/OrderDetails.web').then(c => c.default))}
-    />,
+    />
   ],
   // navItem: [
   //   <MenuItem key="/checkout-cart">
@@ -81,7 +83,7 @@ export default new ClientModule({
       <MenuItem>
         <NavLinkMyOrdersWithI18n />
       </MenuItem>
-    </IfLoggedIn>,
+    </IfLoggedIn>
     // <IfLoggedIn key="/my-delivery">
     //   <MenuItem>
     //     <NavLinkMyDeliveriesWithI18n />
@@ -93,8 +95,8 @@ export default new ClientModule({
       <MenuItem>
         <NavLinkOrdersWithI18n />
       </MenuItem>
-    </IfLoggedIn>,
+    </IfLoggedIn>
   ],
   resolver: [resolvers],
-  localization: [{ ns: 'order', resources }],
+  localization: [{ ns: 'order', resources }]
 });

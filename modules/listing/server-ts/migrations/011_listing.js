@@ -40,16 +40,16 @@ exports.up = function(knex) {
           .references('id')
           .inTable('listing')
           .onDelete('CASCADE');
-          table.string('origin');
-          table.float('weight_in_caret');
-          table.float('weight_in_ratti');
-          table.float('weight_in_gram');
-          table.string('color');
-          table.string('benefits');
-          table.string('quality');
-          table.string('shape');
-          table.string('mantra');
-          table.string('size');
+        table.string('origin');
+        table.float('weight_in_caret');
+        table.float('weight_in_ratti');
+        table.float('weight_in_gram');
+        table.string('color');
+        table.string('benefits');
+        table.string('quality');
+        table.string('shape');
+        table.string('mantra');
+        table.string('size');
         table.timestamps(false, true);
       })
       .createTable('listing_cost', table => {
@@ -89,6 +89,5 @@ exports.down = function(knex) {
     knex.schema.dropTable('listing_cost'),
     knex.schema.dropTable('listing_bookmark'),
     knex.schema.dropTable('listing_info')
-
   ]);
 };

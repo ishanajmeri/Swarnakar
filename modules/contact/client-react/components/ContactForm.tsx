@@ -1,5 +1,5 @@
 import React from 'react';
-import {Row, Col} from 'antd';
+import { Row, Col } from 'antd';
 import { withFormik, FormikProps } from 'formik';
 import { isFormError } from '@gqlapp/forms-client-react';
 import { contactFormSchema } from '@gqlapp/contact-common';
@@ -23,52 +23,36 @@ const BaseContactForm = ({
   errors
 }: FormikProps<ContactForm> & ContactFormProps & { errors: { errorMsg: string } }) => (
   <Form name="contact" onSubmit={handleSubmit}>
-
     {status && status.sent && <Alert color="success">{t('successMsg')}</Alert>}
     <Row gutter={24}>
       <Col md={12} xs={24}>
-      <Field name="name" component={RenderField} type="text" label={t('form.field.name')} value={values.name} />
-
+        <Field name="name" component={RenderField} type="text" label={t('form.field.name')} value={values.name} />
       </Col>
       <Col md={12} xs={24}>
-      <Field name="email" component={RenderField} type="text" label={t('form.field.email')} value={values.email} />
-
+        <Field name="email" component={RenderField} type="text" label={t('form.field.email')} value={values.email} />
       </Col>
     </Row>
     <Row gutter={24}>
       <Col md={12} xs={24}>
-      <Field
-      name="phone"
-      component={RenderField}
-      type="text"
-      label={t("form.field.phone")}
-      value={values.phone}
-    />
+        <Field name="phone" component={RenderField} type="text" label={t('form.field.phone')} value={values.phone} />
       </Col>
       <Col md={12} xs={24}>
-      <Field
-      name="gem"
-      component={RenderField}
-      type="text"
-      label={t("form.field.gem")}
-      value={values.gem}
-    />
+        <Field name="gem" component={RenderField} type="text" label={t('form.field.gem')} value={values.gem} />
       </Col>
     </Row>
- 
-    
+
     <Field
       name="quantity"
       component={RenderField}
       type="text"
-      label={t("form.field.quantity")}
+      label={t('form.field.quantity')}
       value={values.quantity}
     />
     <Field
       name="comments"
       component={RenderField}
       type="textarea"
-      label={t("form.field.comments")}
+      label={t('form.field.comments')}
       value={values.comments}
     />
     <div className="text-center">

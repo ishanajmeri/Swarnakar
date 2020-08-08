@@ -35,6 +35,7 @@ exports.up = function(knex, Promise) {
       table.string('pooja');
       table.string('ring_size');
       table.string('lab_certificate');
+      table.bool('is_order_options');
       table.integer('quantity');
 
       table.string('title');
@@ -48,7 +49,7 @@ exports.up = function(knex, Promise) {
         .inTable('order')
         .onDelete('CASCADE');
       table.timestamps(false, true);
-    }),
+    })
 
     // Order Delivery Table
   ]);

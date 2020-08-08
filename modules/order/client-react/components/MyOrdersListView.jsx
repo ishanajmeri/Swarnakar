@@ -18,7 +18,7 @@ const CANCELLED = 'Cancelled';
 
 class MyListingsView extends Component {
   state = {
-    status: this.props.filter.state,
+    status: this.props.filter.state
   };
 
   FilterItems(e) {
@@ -50,8 +50,8 @@ class MyListingsView extends Component {
           meta={[
             {
               name: 'description',
-              content: `${settings.app.name} - My Listings)}`,
-            },
+              content: `${settings.app.name} - My Listings)}`
+            }
           ]}
         />
         {/* {loading && !orders ? (
@@ -78,7 +78,7 @@ class MyListingsView extends Component {
                   {`${MYORDERS} `}
                 </Button>
                 <Button onClick={() => this.FilterItems(CANCELLED)} type={this.classNamesgroup(CANCELLED)}>
-                  <Icon type="shop" />
+                  <Icon type="delete" />
                   {`${CANCELLED} `}
                 </Button>
               </ButtonGroup>
@@ -105,7 +105,7 @@ MyListingsView.propTypes = {
   loading: PropTypes.bool,
   deleteListing: PropTypes.func,
   currentUser: PropTypes.object,
-  history: PropTypes.object,
+  history: PropTypes.object
 };
 
 export default MyListingsView;

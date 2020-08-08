@@ -1,9 +1,9 @@
-import React from "react";
-import PropTypes from "prop-types";
-import { withRouter } from "react-router-dom";
-import { compose } from "@gqlapp/core-common";
-import { Input } from "antd";
-import { withListingsState } from "./ListingOperations";
+import React from 'react';
+import PropTypes from 'prop-types';
+import { withRouter } from 'react-router-dom';
+import { compose } from '@gqlapp/core-common';
+import { Input } from 'antd';
+import { withListingsState } from './ListingOperations';
 
 const { Search } = Input;
 
@@ -11,14 +11,14 @@ class SearchComponent extends React.Component {
   constructor(props) {
     super(props);
     this.state = {
-      text:''
+      text: ''
     };
   }
 
-  handleChange=(e)=>{
+  handleChange = e => {
     console.log(e);
     this.setState({ text: e.target.value });
-  }
+  };
 
   componentDidUpdate(prevProps, prevState) {
     console.log('componentDidUpdate', this.props);
@@ -27,11 +27,11 @@ class SearchComponent extends React.Component {
     }
   }
 
-  handleSearch(e){
+  handleSearch(e) {
     const { history } = this.props;
-    console.log("handle search", e);
+    console.log('handle search', e);
     history.push(`/listing_catalogue?${e}`);
-  };
+  }
 
   render() {
     console.log('searchComponent ', this.props);
@@ -41,8 +41,8 @@ class SearchComponent extends React.Component {
         value={this.state.text}
         onChange={this.handleChange}
         placeholder="Search entire store here..."
-        onSearch={(value) => this.handleSearch(value)}
-        style={{ width: "100%", borderRadius: "40px" }}
+        onSearch={value => this.handleSearch(value)}
+        style={{ width: '100%', borderRadius: '40px' }}
       />
     );
   }
@@ -50,7 +50,7 @@ class SearchComponent extends React.Component {
 
 SearchComponent.propTypes = {
   location: PropTypes.object.isRequired,
-  isMobile: PropTypes.bool,
+  isMobile: PropTypes.bool
 };
 
 export default compose(withListingsState)(SearchComponent);

@@ -10,7 +10,7 @@ export async function seed(knex, Promise) {
   const order_stale = await returnId(knex('order')).insert({
     consumer_id: 1,
     vendor_id: 1,
-    state: STATES.STALE,
+    state: STATES.STALE
   });
 
   // 2 items in cart
@@ -23,12 +23,13 @@ export async function seed(knex, Promise) {
         add_ring_or_pendant: 'Pach Dhatu Ring +Rs.500.00',
         pooja: 'Basic Pooja',
         ring_size: '3.5',
-        lab_certificate: 'Vedic Pooja +Rs.1,100.00',
+        lab_certificate: 'Gemological Research Station Jaipur (GRS) +Rs.400.00d',
+        is_order_options: true,
         quantity: 5,
         title: 'some listing',
         thumbnail:
           'https://encrypted-tbn0.gstatic.com/images?q=tbn%3AANd9GcQXZ8SesX28HePAR71L995TcEpkx91g6SudGMG9FSC97oCkKkSI&usqp=CAU',
-        date: '14 march',
+        date: '14 march'
       });
     })
   );
@@ -39,7 +40,7 @@ export async function seed(knex, Promise) {
     consumer_id: 1,
     vendor_id: 1,
     address_id: 1,
-    state: STATES.INITIATED,
+    state: STATES.INITIATED
   });
 
   // 2 items in INITIATED
@@ -50,14 +51,15 @@ export async function seed(knex, Promise) {
         order_id: order_initiated[0],
         cost: 1234,
         add_ring_or_pendant: 'Pach Dhatu Ring +Rs.500.00',
+        is_order_options: true,
         pooja: 'Basic Pooja',
         ring_size: '3.5',
-        lab_certificate: 'Vedic Pooja +Rs.1,100.00',
+        lab_certificate: 'Gemological Research Station Jaipur (GRS) +Rs.400.00d',
         quantity: 5,
         title: 'some listing',
         thumbnail:
           'https://encrypted-tbn0.gstatic.com/images?q=tbn%3AANd9GcQXZ8SesX28HePAR71L995TcEpkx91g6SudGMG9FSC97oCkKkSI&usqp=CAU',
-        date: '14 march',
+        date: '14 march'
       });
     })
   );

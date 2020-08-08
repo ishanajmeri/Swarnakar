@@ -25,13 +25,15 @@ import UPDATE_LISTING_FILTER from '../graphql/UpdateListingFilter.client.graphql
 import settings from '../../../../settings';
 
 const limit =
-  PLATFORM === 'web' || PLATFORM === 'server' ? settings.pagination.web.itemsNumber : settings.pagination.mobile.itemsNumber;
+  PLATFORM === 'web' || PLATFORM === 'server'
+    ? settings.pagination.web.itemsNumber
+    : settings.pagination.mobile.itemsNumber;
 
 const withListingsState = Component =>
   graphql(LISTINGS_STATE_QUERY, {
     props({ data: { listingsState, loading } }) {
-      return {...removeTypename(listingsState), loadingState:loading};
-    },
+      return { ...removeTypename(listingsState), loadingState: loading };
+    }
   })(Component);
 
 const withCurrentUser = Component =>
@@ -39,7 +41,7 @@ const withCurrentUser = Component =>
     props({ data: { loading, error, currentUser } }) {
       if (error) throw new Error(error);
       return { currentUserLoading: loading, currentUser };
-    },
+    }
   })(Component);
 
 const withFeaturedListings = Component =>
@@ -47,7 +49,7 @@ const withFeaturedListings = Component =>
     options: ({ orderBy, filter }) => {
       return {
         variables: { limit: 10, after: 0, orderBy, filter },
-        fetchPolicy: 'network-only',
+        fetchPolicy: 'network-only'
       };
     },
     props: ({ data }) => {
@@ -55,7 +57,7 @@ const withFeaturedListings = Component =>
 
       if (error) throw new Error(error);
       return { loadingFeaturedListing: loading, listings };
-    },
+    }
   })(Component);
 
 const withDailyDealListings = Component =>
@@ -64,7 +66,7 @@ const withDailyDealListings = Component =>
       var newFilter = { isDailyDeal: true };
       return {
         fetchPolicy: 'network-only',
-        variables: { limit: limit, after: 0, orderBy, filter: newFilter },
+        variables: { limit: limit, after: 0, orderBy, filter: newFilter }
       };
     },
     props: ({ data }) => {
@@ -72,7 +74,7 @@ const withDailyDealListings = Component =>
       const loadData = (after, dataDelivery) => {
         return fetchMore({
           variables: {
-            after: after,
+            after: after
           },
           updateQuery: (previousResult, { fetchMoreResult }) => {
             const totalCount = fetchMoreResult.listings.totalCount;
@@ -87,10 +89,10 @@ const withDailyDealListings = Component =>
                 totalCount,
                 edges: displayedEdges,
                 pageInfo,
-                __typename: 'Listings',
-              },
+                __typename: 'Listings'
+              }
             };
-          },
+          }
         });
       };
       if (error) throw new Error(error);
@@ -99,9 +101,9 @@ const withDailyDealListings = Component =>
         listings,
         subscribeToMore,
         loadData,
-        updateQueryListings: updateQuery,
+        updateQueryListings: updateQuery
       };
-    },
+    }
   })(Component);
 
 const withListings = Component =>
@@ -109,7 +111,7 @@ const withListings = Component =>
     options: ({ orderBy, filter }) => {
       return {
         fetchPolicy: 'network-only',
-        variables: { limit: limit, after: 0, orderBy, filter },
+        variables: { limit: limit, after: 0, orderBy, filter }
       };
     },
     props: ({ data }) => {
@@ -117,7 +119,7 @@ const withListings = Component =>
       const loadData = (after, dataDelivery) => {
         return fetchMore({
           variables: {
-            after: after,
+            after: after
           },
           updateQuery: (previousResult, { fetchMoreResult }) => {
             const totalCount = fetchMoreResult.listings.totalCount;
@@ -132,10 +134,10 @@ const withListings = Component =>
                 totalCount,
                 edges: displayedEdges,
                 pageInfo,
-                __typename: 'Listings',
-              },
+                __typename: 'Listings'
+              }
             };
-          },
+          }
         });
       };
       if (error) throw new Error(error);
@@ -144,9 +146,9 @@ const withListings = Component =>
         listings,
         subscribeToMore,
         loadData,
-        updateQueryListings: updateQuery,
+        updateQueryListings: updateQuery
       };
-    },
+    }
   })(Component);
 
 const withOrderByUpdating = Component =>
@@ -155,8 +157,8 @@ const withOrderByUpdating = Component =>
       onOrderBy: orderBy => {
         // console.log('orderby', mutate);
         mutate({ variables: { orderBy } });
-      },
-    }),
+      }
+    })
   })(Component);
 
 const withFilterUpdating = Component =>
@@ -195,17 +197,17 @@ const withFilterUpdating = Component =>
         //   upperWeight
         // );
         mutate({
-          variables: { filter: { weightCategory, lowerWeight, upperWeight } },
+          variables: { filter: { weightCategory, lowerWeight, upperWeight } }
         });
       },
       onFiltersRemove(filter) {
         mutate({
           variables: {
-            filter,
-          },
+            filter
+          }
         });
-      },
-    }),
+      }
+    })
   })(Component);
 
 const updateListingsState = (ListingsUpdated, updateQuery) => {
@@ -234,8 +236,8 @@ function onAddListings(prev, node) {
 
   return update(prev, {
     listings: {
-      $set: [...prev.listings, node],
-    },
+      $set: [...prev.listings, node]
+    }
   });
 }
 
@@ -250,12 +252,12 @@ const onDeleteListings = (prev, id) => {
   return update(prev, {
     listings: {
       totalCount: {
-        $set: prev.listings.totalCount - 1,
+        $set: prev.listings.totalCount - 1
       },
       edges: {
-        $splice: [[index, 1]],
-      },
-    },
+        $splice: [[index, 1]]
+      }
+    }
   });
 };
 
@@ -283,8 +285,8 @@ const onAddMyListing = (prev, node) => {
   }
   return update(prev, {
     userListings: {
-      $set: [node, ...prev.userListings],
-    },
+      $set: [node, ...prev.userListings]
+    }
   });
 };
 
@@ -298,8 +300,8 @@ const onDeleteMyListing = (prev, id) => {
 
   return update(prev, {
     userListings: {
-      $splice: [[index, 1]],
-    },
+      $splice: [[index, 1]]
+    }
   });
 };
 
@@ -322,8 +324,8 @@ function onAddListing(prev, node) {
 
   return update(prev, {
     listing: {
-      $set: node,
-    },
+      $set: node
+    }
   });
 }
 const onDeleteListing = history => {
@@ -361,19 +363,19 @@ const onAddMyListingsBookmark = (prev, node) => {
     myListingsBookmark: {
       pageInfo: {
         endCursor: {
-          $set: prev.myListingsBookmark.pageInfo.endCursor + 1,
-        },
+          $set: prev.myListingsBookmark.pageInfo.endCursor + 1
+        }
       },
       edges: {
         $push: [
           {
             cursor: prev.myListingsBookmark.pageInfo.endCursor + 1,
             node,
-            __typename: 'ListingEdges',
-          },
-        ],
-      },
-    },
+            __typename: 'ListingEdges'
+          }
+        ]
+      }
+    }
   });
 };
 
@@ -388,12 +390,12 @@ const onDeleteMyListingBookmark = (prev, id) => {
   return update(prev, {
     myListingsBookmark: {
       totalCount: {
-        $set: prev.myListingsBookmark.totalCount - 1,
+        $set: prev.myListingsBookmark.totalCount - 1
       },
       edges: {
-        $splice: [[index, 1]],
-      },
-    },
+        $splice: [[index, 1]]
+      }
+    }
   });
 };
 const withListingsDeleting = Component =>
@@ -406,13 +408,13 @@ const withListingsDeleting = Component =>
             __typename: 'Mutation',
             deleteListing: {
               id: id,
-              __typename: 'Listing',
-            },
-          },
+              __typename: 'Listing'
+            }
+          }
         }),
           message.warning('Listing deleted.');
-      },
-    }),
+      }
+    })
   })(Component);
 
 const withToogleListingActive = Component =>
@@ -423,9 +425,9 @@ const withToogleListingActive = Component =>
         try {
           message.destroy();
           const {
-            data: { toggleListingIsActive },
+            data: { toggleListingIsActive }
           } = await mutate({
-            variables: { id },
+            variables: { id }
           });
 
           if (toggleListingIsActive.errors) {
@@ -437,8 +439,8 @@ const withToogleListingActive = Component =>
           message.error("Couldn't perform the action");
           throw Error(e);
         }
-      },
-    }),
+      }
+    })
   })(Component);
 
 const withMyListing = Component =>
@@ -446,7 +448,7 @@ const withMyListing = Component =>
     props({ data: { loading, error, userListings, subscribeToMore, updateQuery, refetch } }) {
       if (error) throw new Error(error);
       return { loading, userListings, subscribeToMore, updateQuery, refetch };
-    },
+    }
   })(Component);
 
 const withAddListing = Component =>
@@ -459,15 +461,15 @@ const withAddListing = Component =>
         try {
           await mutate({
             variables: {
-              input: values,
+              input: values
             },
             optimisticResponse: {
               __typename: 'Mutation',
               addListing: {
                 __typename: 'Listing',
-                ...values,
-              },
-            },
+                ...values
+              }
+            }
           });
 
           message.destroy();
@@ -478,8 +480,8 @@ const withAddListing = Component =>
           message.error("Couldn't perform the action");
           console.error(e);
         }
-      },
-    }),
+      }
+    })
   })(Component);
 
 const withListing = Component =>
@@ -494,13 +496,13 @@ const withListing = Component =>
       }
 
       return {
-        variables: { id: Number(id) },
+        variables: { id: Number(id) }
       };
     },
     props({ data: { loading, error, listing, subscribeToMore, updateQuery } }) {
       if (error) throw new Error(error);
       return { loading, listing, subscribeToMore, updateQuery };
-    },
+    }
   })(Component);
 
 const withEditListing = Component =>
@@ -509,9 +511,9 @@ const withEditListing = Component =>
       ownProps: {
         history,
         navigation,
-        currentUser: { role },
+        currentUser: { role }
       },
-      mutate,
+      mutate
     }) => ({
       editListing: async values => {
         message.destroy();
@@ -524,8 +526,8 @@ const withEditListing = Component =>
           // console.log('input', input);
           await mutate({
             variables: {
-              input: input,
-            },
+              input: input
+            }
           });
           message.destroy();
           message.success('Changes Saved.');
@@ -542,21 +544,21 @@ const withEditListing = Component =>
           message.error("Couldn't perform the action");
           console.error(e);
         }
-      },
-    }),
+      }
+    })
   })(Component);
 
 const withUserListing = Component =>
   graphql(USER_LISTINGS, {
     options: props => {
       return {
-        variables: { userId: props.user && props.user.id },
+        variables: { userId: props.user && props.user.id }
       };
     },
     props({ data: { loading, error, userListings, updateQuery, subscribeToMore } }) {
       if (error) throw new Error(error);
       return { loading, userListings, updateQuery, subscribeToMore };
-    },
+    }
   })(Component);
 
 const withMyListingsBookmark = Component =>
@@ -567,9 +569,9 @@ const withMyListingsBookmark = Component =>
         variables: {
           userId: props.currentUser && props.currentUser.id,
           limit: limit,
-          after: 0,
+          after: 0
         },
-        fetchPolicy: 'network-only',
+        fetchPolicy: 'network-only'
       };
     },
     props: ({ data }) => {
@@ -577,18 +579,19 @@ const withMyListingsBookmark = Component =>
       const loadData = (after, dataDelivery) => {
         return fetchMore({
           variables: {
-            after: after,
+            after: after
           },
           updateQuery: (previousResult, { fetchMoreResult }) => {
             const newEdges = fetchMoreResult.myListingsBookmark;
-            const displayedEdges = dataDelivery === 'add' ? [...previousResult.myListingsBookmark, ...newEdges] : newEdges;
+            const displayedEdges =
+              dataDelivery === 'add' ? [...previousResult.myListingsBookmark, ...newEdges] : newEdges;
 
             return {
               // By returning `cursor` here, we update the `fetchMore` function
               // to the new cursor.
-              myListingsBookmark: displayedEdges,
+              myListingsBookmark: displayedEdges
             };
-          },
+          }
         });
       };
       if (error) throw new Error(error);
@@ -597,9 +600,9 @@ const withMyListingsBookmark = Component =>
         myListingsBookmark,
         subscribeToMore,
         loadData,
-        updateQuery,
+        updateQuery
       };
-    },
+    }
   })(Component);
 
 const withToogleListingBookmark = Component =>
@@ -610,9 +613,9 @@ const withToogleListingBookmark = Component =>
         message.loading('Please wait...', 0);
         try {
           const {
-            data: { addOrRemoveListingBookmark },
+            data: { addOrRemoveListingBookmark }
           } = await mutate({
-            variables: { listingId, userId },
+            variables: { listingId, userId }
           });
 
           message.destroy();
@@ -622,8 +625,8 @@ const withToogleListingBookmark = Component =>
           message.error("Couldn't perform the action");
           console.error(e);
         }
-      },
-    }),
+      }
+    })
   })(Component);
 
 const withListingBookmarkStatus = Component =>
@@ -641,15 +644,15 @@ const withListingBookmarkStatus = Component =>
       return {
         variables: {
           listingId: Number(id),
-          userId: props.currentUser ? props.currentUser.id : null,
+          userId: props.currentUser ? props.currentUser.id : null
         },
-        fetchPolicy: 'network-only',
+        fetchPolicy: 'network-only'
       };
     },
     props({ data: { loading, error, listingBookmarkStatus } }) {
       if (error) throw new Error(error);
       return { loading, listingBookmarkStatus };
-    },
+    }
   })(Component);
 
 export {
@@ -673,5 +676,5 @@ export {
   withToogleListingBookmark,
   withListingBookmarkStatus,
   withFeaturedListings,
-  withDailyDealListings,
+  withDailyDealListings
 };

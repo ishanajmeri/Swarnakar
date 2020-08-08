@@ -18,22 +18,30 @@ class AddToCart extends React.Component {
   }
 
   onSubmit = async (values, redirect = false) => {
-    const { history, listing, navigation, currentUser } = this.props;
+    const {
+      history,
+      listing: { title, listingCost, isDailyDeal, isOrderOptions },
+      navigation,
+      currentUser
+    } = this.props;
 
     // if (!currentUser) {
     //   return history.push("/login/");
     // }
     // Get Values
     console.log(values);
-    console.log('****************');
+    console.log('****************', values.addOnPrice);
     console.log(this.props.listing);
     // Call Mutation
 
     const obj = {
       // consumerId: 1,
       orderDetail: {
-        cost: parseInt(listing.listingCost.cost),
-        title: listing.title,
+        cost: isDailyDeal
+          ? parseInt(listingCost.cost - listingCost.cost * (listingCost.dailyDiscount / 100)) + values.addOnPrice
+          : parseInt(listingCost.cost) + values.addOnPrice,
+        isOrderOptions: isOrderOptions,
+        title: title,
         addRingOrPendant: values.addRingOrPendant,
         pooja: values.pooja,
         ringSize: values.ringSize,
@@ -41,8 +49,8 @@ class AddToCart extends React.Component {
         quantity: values.quantity,
         // date:values.date,
         thumbnail:
-          'https://encrypted-tbn0.gstatic.com/images?q=tbn%3AANd9GcQXZ8SesX28HePAR71L995TcEpkx91g6SudGMG9FSC97oCkKkSI&usqp=CAU',
-      },
+          'https://encrypted-tbn0.gstatic.com/images?q=tbn%3AANd9GcQXZ8SesX28HePAR71L995TcEpkx91g6SudGMG9FSC97oCkKkSI&usqp=CAU'
+      }
     };
 
     try {
@@ -58,9 +66,9 @@ class AddToCart extends React.Component {
 
     // Redirect
     // if (history || navigation) {
-    //   if (history && redirect) {
-    //     return history.push("/checkout-cart/");
-    //   }
+    if (history && redirect) {
+      return history.push('/checkout-cart/');
+    }
     // }
   };
 
@@ -68,7 +76,7 @@ class AddToCart extends React.Component {
     console.log('props, add to cart', this.props);
     return (
       <>
-        <AddTocartCard  onSubmit={this.onSubmit} {...this.props} />
+        <AddTocartCard onSubmit={this.onSubmit} {...this.props} />
       </>
     );
   }
@@ -81,12 +89,12 @@ export default compose(
         console.log('mutation start', values);
         await mutate({
           variables: {
-            input: values,
-          },
+            input: values
+          }
         });
         console.log(values, 'mutation called');
-      },
-    }),
+      }
+    })
   }),
   translate('orders')
 )(AddToCart);

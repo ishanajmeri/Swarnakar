@@ -108,7 +108,7 @@ class CartItemComponent extends Component {
       visibleEditModal: false,
       visibleDetailsModal: false,
       myBooks: [],
-      modal1Visible: false,
+      modal1Visible: false
     };
   }
 
@@ -132,18 +132,19 @@ class CartItemComponent extends Component {
   // }
 
   render() {
-    const { item, edit, onSubmit } = this.props;
-    console.log('cart item', this.props.item);
+    const { item, edit, onSubmit, showForm } = this.props;
+    // console.log('cart item', this.props.item);
+
     var coverGrid = {
       xs: { span: 24 },
       md: { span: 9 },
-      xxl: { span: 6 },
+      xxl: { span: 6 }
     };
 
     var infoGrid = {
       xs: { span: 24 },
       md: { span: 15 },
-      xxl: { span: 18 },
+      xxl: { span: 18 }
     };
 
     if (this.props.mobile) {
@@ -155,40 +156,48 @@ class CartItemComponent extends Component {
 
     return (
       <Col span={24} style={{ paddingRight: '10px' }}>
-        <Ribbon bottom="105px" width="120px" color="#df0303">
+        <Ribbon bottom={this.props.mobile ? '70px' : '105px'} width="120px" color="#df0303">
           {item.quantity}
         </Ribbon>
-        <Ribbon bottom="30px">&#8377; {` ${item.cost * item.quantity}`}</Ribbon>
-        {console.log('object', this.props.componentStyle)}
+        <Ribbon bottom={this.props.mobile ? '15px' : '30px'}>&#8377; {` ${item.cost * item.quantity}`}</Ribbon>
+        {/* {console.log('object', this.props.componentStyle)} */}
         <Card
           type={this.props.inner && 'inner'}
           style={
             (this.props.componentStyle && this.props.componentStyle) || {
-              boxShadow: '0px 1px 24px rgba(0, 0, 0, 0.12)',
+              boxShadow: '0px 1px 24px rgba(0, 0, 0, 0.12)'
               // maxHeight: '250px',
             }
           }
           // className="order-cart-item"
           bodyStyle={{
-            padding: '0px',
+            padding: '0px'
           }}
         >
           <Row>
-            <Col {...coverGrid} align="center" style={{ maxHeight: '250px', overflow: 'hidden' }}>
+            <Col
+              {...coverGrid}
+              align="center"
+              style={{ maxHeight: this.props.mobile ? '130px' : '250px', overflow: 'hidden' }}
+            >
               <img alt="" src={item.thumbnail} width="100%" />
             </Col>
             <Col {...infoGrid}>
               <Card
-                style={{ height: '250px', borderWidth: '0px' }}
+                style={{ height: this.props.mobile ? '180px' : '250px', borderWidth: '0px' }}
                 title={<h3>{item.title}</h3>}
                 // bodyStyle={{
                 //   padding: "40px 20px 20px 20px",
                 // }}
                 extra={
                   <Row type="flex" justify="space-around" align="middle" gutter={12}>
-                    {edit && (
+                    {item.isOrderOptions && (
                       <Col span={8}>
-                        <Button shape="circle" size="large" onClick={() => this.setState({ visibleDetailsModal: true })}>
+                        <Button
+                          shape="circle"
+                          size="large"
+                          onClick={() => this.setState({ visibleDetailsModal: true })}
+                        >
                           <Icon type="info-circle" />
                         </Button>
                         <AdditionalDetailsComponent
@@ -198,21 +207,21 @@ class CartItemComponent extends Component {
                         />
                       </Col>
                     )}
-                    {edit && (
-                      <Col span={8}>
-                        <Button shape="circle" size="large" onClick={() => this.setState({ visibleEditModal: true })}>
-                          <Icon type="edit" />
-                        </Button>
 
-                        <AddToCartForm
-                          onSubmit={onSubmit}
-                          showForm={true}
-                          details={item}
-                          visible={this.state.visibleEditModal}
-                          handleVisible={() => this.setState({ visibleEditModal: false })}
-                        />
-                      </Col>
-                    )}
+                    <Col span={8}>
+                      <Button shape="circle" size="large" onClick={() => this.setState({ visibleEditModal: true })}>
+                        <Icon type="edit" />
+                      </Button>
+
+                      <AddToCartForm
+                        onSubmit={onSubmit}
+                        showForm={item.isOrderOptions}
+                        details={item}
+                        visible={this.state.visibleEditModal}
+                        handleVisible={() => this.setState({ visibleEditModal: false })}
+                      />
+                    </Col>
+
                     <Col span={8}>
                       {this.props.deleteProduct && (
                         <Popconfirm
@@ -233,14 +242,14 @@ class CartItemComponent extends Component {
               >
                 <br />
                 <h3>
-                  <Position bottom="110">
+                  <Position bottom={this.props.mobile ? '70' : '110'}>
                     <span>Quatity: </span>
                   </Position>
                 </h3>
 
                 <br />
                 <br />
-                <Position bottom="30">
+                <Position bottom={this.props.mobile ? '15' : '30'}>
                   <strong>
                     <span>Amount</span> &#8377; {`${item.cost} X ${item.quantity}`}
                   </strong>
@@ -256,7 +265,7 @@ class CartItemComponent extends Component {
 
 CartItemComponent.propTypes = {
   item: PropTypes.object,
-  deleteProduct: PropTypes.func,
+  deleteProduct: PropTypes.func
 };
 
 export default // compose(

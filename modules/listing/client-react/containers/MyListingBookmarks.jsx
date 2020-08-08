@@ -22,7 +22,7 @@ const MyListingsBookmark = props => {
   });
 
   console.log('props', props);
-  return <ListingCatalogueView listings={props.myListingsBookmark} {...props} />;
+  return <ListingCatalogueView Nofilters={true} listings={props.myListingsBookmark} {...props} />;
 };
 
 MyListingsBookmark.propTypes = {

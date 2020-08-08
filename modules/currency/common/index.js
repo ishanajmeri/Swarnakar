@@ -1,3 +1,3 @@
 import CurrencyTable from './CurrencyTable';
 
-export {CurrencyTable};
+export { CurrencyTable };

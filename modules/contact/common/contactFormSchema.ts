@@ -3,17 +3,17 @@ import { email, minLength, required, number } from '@gqlapp/validation-common-re
 export const contactFormSchema = {
   name: [required, minLength(3)],
   email: [required, email],
-  phone:[required, minLength(3)],
-  gem:[required, minLength(3)],
-  quantity:[required, minLength(1)],
-  comments:[required, minLength(3)]
+  phone: [required, minLength(3)],
+  gem: [required, minLength(3)],
+  quantity: [required, minLength(1)],
+  comments: [required, minLength(3)]
 };
 
 export const gemsRecommendationFormSchema = {
   name: [required, minLength(3)],
   email: [required, email],
   phone: [required, minLength(8)],
-  gender:[required, minLength(2)],
+  gender: [required, minLength(2)],
   purpose: [required, minLength(2)],
   bodyWeight: [required, number],
   birthPlace: [required, minLength(4)],

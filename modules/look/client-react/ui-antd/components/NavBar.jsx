@@ -1,20 +1,21 @@
-import React from "react";
-import PropTypes from "prop-types";
-import { withRouter, NavLink } from "react-router-dom";
-import { Drawer, Menu, Icon, Row, Col, Layout, Input, Divider } from "antd";
-import UserAvatar from "@gqlapp/user-client-react/containers/UserAvatar";
-import { Parallax } from "rc-scroll-anim";
-import MenuItem from "./MenuItem";
-import LoggedIn from "../auth/LoggedIn";
-import DropDown from "./Dropdown";
-import NavItemCart from "@gqlapp/order-client-react/containers/NavItemWithUser";
-import AccountDrawer from "./navbar-components/AccountDrawer";
-import GemsDrawer from "./navbar-components/GemsDrawer";
-import CartDrawer from "./navbar-components/CartDrawer";
-import SearchDrawer from "./navbar-components/SearchDrawer";
+import React from 'react';
+import PropTypes from 'prop-types';
+import { withRouter, NavLink } from 'react-router-dom';
+import { Drawer, Menu, Icon, Row, Col, Layout, Input, Divider } from 'antd';
+import UserAvatar from '@gqlapp/user-client-react/containers/UserAvatar';
+import { Parallax } from 'rc-scroll-anim';
+import NavItemCart from '@gqlapp/order-client-react/containers/NavItemWithUser';
 import SearchComponent from '@gqlapp/listing-client-react/containers/SearchComponent';
 import CategoriesNavbarItem from '@gqlapp/category-client-react/containers/CategoriesNavbarItem.web';
 import CurrencyDropDown from '@gqlapp/currency-client-react/containers/CurrencyDropDown';
+import MenuItem from './MenuItem';
+import LoggedIn from '../auth/LoggedIn';
+import DropDown from './Dropdown';
+import AccountDrawer from './navbar-components/AccountDrawer';
+import GemsDrawer from './navbar-components/GemsDrawer';
+import CartDrawer from './navbar-components/CartDrawer';
+import SearchDrawer from './navbar-components/SearchDrawer';
+
 const { SubMenu } = Menu;
 const { Search } = Input;
 
@@ -30,45 +31,45 @@ const dataStones = [
     items: [
       {
         key: 'Alexandrite',
-        text: 'ALEXANDRITE',
+        text: 'ALEXANDRITE'
       },
       {
         key: 'Alexandrite',
-        text: 'ALEXANDRITE',
-      },
-    ],
-  },
+        text: 'ALEXANDRITE'
+      }
+    ]
+  }
 ];
 
 class NavBar extends React.Component {
   constructor(props) {
     super(props);
     this.state = {
-      current: '/',
+      current: '/'
     };
   }
 
   handleClick = e => {
     this.setState({
-      current: e.key,
+      current: e.key
     });
   };
 
   showDrawer = () => {
     this.setState({
-      visible: true,
+      visible: true
     });
   };
 
   onClose = () => {
     this.setState({
-      visible: false,
+      visible: false
     });
   };
 
   render() {
     const isMobile = this.props && this.props.isMobile;
-    const {history, location, match} = this.props;
+    const { history, location, match } = this.props;
     return (
       <Parallax
         location="page-layout"
@@ -76,7 +77,7 @@ class NavBar extends React.Component {
         animation={{
           y: '-88px',
           boxShadow: '0  1px 6px 0 rgba(32, 33, 36, 0.28)',
-          playScale: [1, 1.3],
+          playScale: [1, 1.3]
         }}
         style={{ transform: 'translateY(0px)', boxShadow: '0' }}
       >
@@ -87,7 +88,7 @@ class NavBar extends React.Component {
                 <Row style={{ lineHeight: '70px' }}>
                   <Col xs={1} md={2} lg={0} align="left"></Col>
                   <Col xs={5} md={4} lg={8} align="left">
-                    <div style={{ position: "relative" }}>
+                    <div style={{ position: 'relative' }}>
                       <CurrencyDropDown />
                     </div>
                   </Col>
@@ -97,7 +98,7 @@ class NavBar extends React.Component {
                         <img
                           height="65px"
                           src={
-                            "https://res.cloudinary.com/approxyma/image/upload/v1596304728/rsz_logo_final-0-removebg-preview_biq5n2.png"
+                            'https://res.cloudinary.com/approxyma/image/upload/v1596304728/rsz_logo_final-0-removebg-preview_biq5n2.png'
                           }
                           alt="Mountain"
                         />
@@ -105,11 +106,8 @@ class NavBar extends React.Component {
                     </NavLink>
                   </Col>
                   <Col xs={0} md={0} lg={8} align="left">
-                    <Col
-                      span={24}
-                      style={{ lineHeight: "40px", paddingTop: "5px" }}
-                    >
-                      <SearchComponent history={history}/>
+                    <Col span={24} style={{ lineHeight: '40px', paddingTop: '5px' }}>
+                      <SearchComponent history={history} />
                     </Col>
                     <Col span={24} style={{ lineHeight: '25px' }}>
                       <Menu
@@ -119,7 +117,7 @@ class NavBar extends React.Component {
                         overflowedIndicator={'See More'}
                         style={{
                           lineHeight: '25px',
-                          background: '#f7f7f7',
+                          background: '#f7f7f7'
                         }}
                       >
                         {__DEV__ && (
@@ -184,12 +182,16 @@ class NavBar extends React.Component {
                   </NavLink>
                 </Col> */}
                 <Col xs={0} md={0} lg={2} align="left">
-                  <Parallax location="page-layout" animation={{ opacity: 1, playScale: [1, 1.3] }} style={{ opacity: 0 }}>
+                  <Parallax
+                    location="page-layout"
+                    animation={{ opacity: 1, playScale: [1, 1.3] }}
+                    style={{ opacity: 0 }}
+                  >
                     <NavLink to="/" className="nav-link">
                       <img
                         height="35px"
                         src={
-                          "https://res.cloudinary.com/approxyma/image/upload/v1596304728/rsz_logo_final-0-removebg-preview_biq5n2.png"
+                          'https://res.cloudinary.com/approxyma/image/upload/v1596304728/rsz_logo_final-0-removebg-preview_biq5n2.png'
                         }
                         // className="navbar-logo-img"
                         style={{ marginTop: '-25px' }}
@@ -198,38 +200,20 @@ class NavBar extends React.Component {
                     </NavLink>
                   </Parallax>
                 </Col>
-                 <Col xs={0} md={0} lg={18} align="center">
-                  <CategoriesNavbarItem location={location} match={match} history={history}  mobile={false}/>
+                <Col xs={0} md={0} lg={18} align="center">
+                  <CategoriesNavbarItem location={location} match={match} history={history} mobile={false} />
                 </Col>
-                <Col
-                  xs={6}
-                  md={6}
-                  lg={0}
-                  align="center"
-                  style={{ lineHeight: "40px" }}
-                >
+                <Col xs={6} md={6} lg={0} align="center" style={{ lineHeight: '40px' }}>
                   <GemsDrawer location={location} match={match} history={history} />
                 </Col>
-                <Col
-                  xs={6}
-                  md={6}
-                  lg={0}
-                  align="center"
-                  style={{ lineHeight: "40px" }}
-                >
+                <Col xs={6} md={6} lg={0} align="center" style={{ lineHeight: '40px' }}>
                   <SearchDrawer history={history} />
                 </Col>
                 <Col xs={6} md={6} lg={0} style={{ lineHeight: '40px' }}>
                   <CartDrawer />
                 </Col>
-                <Col
-                  xs={0}
-                  md={0}
-                  lg={4}
-                  align="right"
-                  style={{ lineHeight: "40px", overflow: "hidden" }}
-                >
-                  <span style={{ paddingRight: "10px" }}>
+                <Col xs={0} md={0} lg={4} align="right" style={{ lineHeight: '40px', overflow: 'hidden' }}>
+                  <span style={{ paddingRight: '10px' }}>
                     <a href="/#Location_0">
                       <img
                         src="https://res.cloudinary.com/dpvrqxttb/image/upload/v1594545516/nodejs-starterkit/izczhjnnfnkjvxnzphwl.svg"
@@ -247,7 +231,7 @@ class NavBar extends React.Component {
                     trigger={['hover']}
                     content={
                       <>
-                        <Icon type="shopping-cart" style={{ marginRight: '5px' }} />
+                        <Icon type="shopping" style={{ marginRight: '5px' }} />
                         {'Cart '}
                       </>
                     }
@@ -302,15 +286,15 @@ class NavBar extends React.Component {
                         </LoggedIn>
                         {ref.modules.navItems}
                         <SubMenu
-                            key="pages"
-                            title={
-                              <MenuItem>
-                                <Icon type="file-text" /> Pages
-                              </MenuItem>
-                            }
-                          >
-                            {ref.modules.navItemsPage}
-                          </SubMenu>
+                          key="pages"
+                          title={
+                            <MenuItem>
+                              <Icon type="file-text" /> Pages
+                            </MenuItem>
+                          }
+                        >
+                          {ref.modules.navItemsPage}
+                        </SubMenu>
                       </Menu>
                     }
                   />
@@ -326,7 +310,7 @@ class NavBar extends React.Component {
 
 NavBar.propTypes = {
   location: PropTypes.object.isRequired,
-  isMobile: PropTypes.bool,
+  isMobile: PropTypes.bool
 };
 
 export default withRouter(NavBar);

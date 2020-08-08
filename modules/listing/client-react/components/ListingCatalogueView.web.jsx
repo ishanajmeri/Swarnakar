@@ -25,7 +25,7 @@ const ListingCatalogueView = props => {
         <strong>{pageTitle}</strong>
       </h2>
       <Divider style={{ margin: '5px 0px 10px' }} />
-      {!props.loading && !Nofilters && (<ListingsFilter {...props} />)}
+      {!props.loading && !Nofilters && <ListingsFilter {...props} />}
       {listings && listings.totalCount ? <SuggestedCardListComponent {...props} /> : <NoListingsMessage t={t} />}
     </div>
   );
@@ -41,7 +41,11 @@ const ListingCatalogueView = props => {
           }
         ]}
       />
-      {loading && <div align='center'><Spin /></div>}
+      {loading && (
+        <div align="center">
+          <Spin />
+        </div>
+      )}
       {listings && <RenderListings />}
     </PageLayout>
   );

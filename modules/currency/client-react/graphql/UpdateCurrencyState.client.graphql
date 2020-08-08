@@ -1,5 +1,5 @@
 #import "./CurrencyState.client.graphql"
 
-mutation updateCurrencyState($currency:string, $value:float) {
-  updateCurrencyState(currency:$currency, value:$value ) @client
+mutation updateCurrencyState($currency: string, $value: float) {
+  updateCurrencyState(currency: $currency, value: $value) @client
 }

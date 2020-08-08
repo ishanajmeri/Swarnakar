@@ -12,29 +12,25 @@ import UPDATE_CURRENCY_STATE from '../graphql/UpdateCurrencyState.client.graphql
 import settings from '../../../../settings';
 
 const limit =
-  PLATFORM === 'web' || PLATFORM === 'server' ? settings.pagination.web.itemsNumber : settings.pagination.mobile.itemsNumber;
+  PLATFORM === 'web' || PLATFORM === 'server'
+    ? settings.pagination.web.itemsNumber
+    : settings.pagination.mobile.itemsNumber;
 
 const withCurrencyState = Component =>
   graphql(CURRENCY_STATE_QUERY, {
     props({ data: { currencyState, loading } }) {
-      return {...removeTypename(currencyState), loadingCurrencyState:loading};
-    },
+      return { ...removeTypename(currencyState), loadingCurrencyState: loading };
+    }
   })(Component);
-
 
 const withUpdatingState = Component =>
   graphql(UPDATE_CURRENCY_STATE, {
     props: ({ mutate }) => ({
       onStateChange(input) {
         // console.log("searchtext", searchText);
-        mutate({ variables: {...input } });
-      },
-      
-    }),
+        mutate({ variables: { ...input } });
+      }
+    })
   })(Component);
 
-
-export {
-  withCurrencyState,
-  withUpdatingState
-};
+export { withCurrencyState, withUpdatingState };
