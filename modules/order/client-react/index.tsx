@@ -55,11 +55,11 @@ export default new ClientModule({
       path="/checkout-bill"
       component={loadable(() => import('./containers/CheckoutBill.web').then(c => c.default))}
     />,
-    <Route
-      exact
-      path="/checkout-pay"
-      component={loadable(() => import('./containers/CheckoutPay.web').then(c => c.default))}
-    />,
+    // <Route
+    //   exact
+    //   path="/checkout-pay"
+    //   component={loadable(() => import('./containers/CheckoutPay.web').then(c => c.default))}
+    // />,
     <Route
       exact
       path="/checkout-order/:id"

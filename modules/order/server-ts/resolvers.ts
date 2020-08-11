@@ -1,4 +1,5 @@
 import { pick, isEmpty } from 'lodash';
+import STATES from './constants/order_states';
 import { PubSub, withFilter } from 'graphql-subscriptions';
 import jwt from 'jsonwebtoken';
 import withAuth from 'graphql-auth';
@@ -10,6 +11,14 @@ import { TotalPrice } from '@gqlapp/order-client-react/components/CheckoutCartVi
 // import { withFilter } from 'graphql-subscriptions';
 import moment from 'moment';
 import settings from '@gqlapp/config';
+
+const Razorpay = require('razorpay');
+
+const instance = new Razorpay({
+  key_id: 'rzp_live_ASoNitZS9QEx70',
+  key_secret: 'tnWMStfALrkFzIowuGysqrGt'
+});
+
 interface Edges {
   cursor: number;
   node: Order & Identifier;
@@ -104,6 +113,52 @@ export default (pubsub: any) => ({
       // const res = Order.getCart(userId);
 
       return res;
+    },
+    async orderPayment(obj, input, { Order, req: { identity } }) {
+      if (identity) {
+        // get order id from razorpay
+        const cart = await Order.getCart(identity.id);
+        const orderId = cart.id;
+
+        const orderDetails = cart.orderDetails;
+
+        // Total Rent
+        const amount = TotalPrice(orderDetails);
+        console.log(amount);
+
+        // const amount = 100000;
+        const currency = 'INR';
+        const receipt = `receipt-${orderId}`;
+        const paymentCapture = 1;
+        // const notes = 'some notes';
+        // const rpInstance = await instance.orders.create({
+        //   amount,
+        //   currency,
+        //   receipt,
+        //   payment_capture
+        // });
+        const rpInstance = await instance.orders.create({
+          amount,
+          currency,
+          receipt,
+          payment_capture: paymentCapture
+        });
+        console.log(rpInstance);
+
+        const objFinal = {
+          order_id: orderId,
+          razorpay_transaction_amount: rpInstance.amount,
+          currency: rpInstance.currency,
+          razorpay_order_id: rpInstance.id,
+          status: rpInstance.status
+        };
+        const res = Order.addPayment(objFinal);
+        console.log(res);
+
+        return res;
+      } else {
+        return null;
+      }
     }
   },
   Mutation: {
@@ -295,6 +350,43 @@ export default (pubsub: any) => ({
         } else {
           throw new Error("You don't have the rights to do that.");
         }
+        return true;
+      } catch (e) {
+        return e;
+      }
+    }),
+    patchOrderPayment: withAuth(async (obj: any, { input }: any, context: any) => {
+      try {
+        // console.log(input);
+
+        const finalObj = {
+          id: input.id,
+          razorpay_order_id: input.razorpayOrderId,
+          razorpay_payment_id: input.razorpayPaymentId,
+          razorpay_signature: input.razorpaySignature,
+          status: input.status
+        };
+        const payment = await context.Order.patchOrderPayment(finalObj);
+        const orderPayment = await context.Order.getOrderPayment(input.id);
+        const orderUpdated = await context.Order.patchOrder(orderPayment.orderId, { state: STATES.INITIATED });
+        // console.log('***********');
+        // console.log(orderUpdated);
+        // publish for order list
+        // pubsub.publish(ORDERS_SUBSCRIPTION, {
+        //   ordersUpdated: {
+        //     mutation: 'UPDATED',
+        //     id: order.id,
+        //     node: order
+        //   }
+        // });
+        // publish for edit order page
+        // pubsub.publish(ORDER_SUBSCRIPTION, {
+        //   orderUpdated: {
+        //     mutation: 'UPDATED',
+        //     id: order.id,
+        //     node: order
+        //   }
+        // });
         return true;
       } catch (e) {
         return e;

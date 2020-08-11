@@ -21,7 +21,6 @@ interface OrderDetail {
   thumbnail: string;
 }
 
-
 export interface Order {
   id: number;
   userId: number;
@@ -38,8 +37,7 @@ const eager_od = '[order]';
 // const eager =
 //   '[user.[profile], user_address, order_details.[extension.[order_detail], listing.[user.[profile], listing_images,  listing_detail.damages, listing_rental, listing_content]], order_payment, cards]';
 
-const eager =
-  '[order_details, address]';
+const eager = '[order_details, address]';
 
 export default class OrderDAO extends Model {
   // private id: any;
@@ -77,6 +75,14 @@ export default class OrderDAO extends Model {
           from: 'order.address_id',
           to: 'user_address.id'
         }
+      },
+      order_payment: {
+        relation: Model.HasOneRelation,
+        modelClass: OrderPayment,
+        join: {
+          from: 'order.id',
+          to: 'order_payment.order_id'
+        }
       }
     };
   }
@@ -101,16 +107,15 @@ export default class OrderDAO extends Model {
 
     if (filter) {
       if (has(filter, 'state') && filter.state !== '') {
-        queryBuilder.where(function () {
+        queryBuilder.where(function() {
           this.where('state', filter.state);
         });
       }
       if (has(filter, 'username') && filter.username !== '') {
-        queryBuilder
-          .where(function () {
-            // console.log('object', this.where('consumer_id', ))
-            this.where(raw('LOWER(??) LIKE LOWER(?)', ['user.username', `%${filter.username}%`]));
-          });
+        queryBuilder.where(function() {
+          // console.log('object', this.where('consumer_id', ))
+          this.where(raw('LOWER(??) LIKE LOWER(?)', ['user.username', `%${filter.username}%`]));
+        });
       }
 
       // if (has(filter, 'searchText') && filter.searchText !== '') {
@@ -128,7 +133,7 @@ export default class OrderDAO extends Model {
     queryBuilder
       .from('order')
       .leftJoin('user', 'user.id', 'order.consumer_id')
-      .groupBy("order.id");
+      .groupBy('order.id');
 
     const allOrder = camelizeKeys(await queryBuilder);
     const total = allOrder.length;
@@ -148,7 +153,6 @@ export default class OrderDAO extends Model {
     return res;
   }
 
-
   // public async userOrders(userId) {
   //   const res = camelizeKeys(
   //     await OrderDAO.query()
@@ -165,7 +169,7 @@ export default class OrderDAO extends Model {
 
     if (filter) {
       if (has(filter, 'state') && filter.state !== '') {
-        queryBuilder.where(function () {
+        queryBuilder.where(function() {
           this.where('state', filter.state);
         });
       }
@@ -227,7 +231,9 @@ export default class OrderDAO extends Model {
         consumer_id: input.consumerId,
         state: STATES.STALE
       });
-    } else input.orderDetail.orderId = cart.id;
+    } else {
+      input.orderDetail.orderId = cart.id;
+    }
 
     console.log(input);
     const newOrderDetail = camelizeKeys(await OrderDetail.query().insert(decamelizeKeys(input.orderDetail)));
@@ -346,6 +352,27 @@ export default class OrderDAO extends Model {
         .update({ address_id: id })
     );
   }
+
+  public async addPayment(params) {
+    const res = camelizeKeys(await OrderPayment.query().insert(params));
+    // console.log(res);
+    return res;
+  }
+
+  public async patchOrderPayment(params) {
+    const id = params.id;
+    delete params.id;
+    const payment = await OrderPayment.query()
+      .patch(params)
+      .findById(id);
+    return camelizeKeys(payment);
+  }
+
+  public async getOrderPayment(id) {
+    const res = camelizeKeys(await OrderPayment.query().findById(id));
+    // console.log(res);
+    return res;
+  }
 }
 
 // OrderDetail model.
@@ -373,3 +400,27 @@ class OrderDetail extends Model {
 }
 
 export const OrderDetailDAO = new OrderDetail();
+
+// OrderPayment model.
+class OrderPayment extends Model {
+  static get tableName() {
+    return 'order_payment';
+  }
+
+  static get idColumn() {
+    return 'id';
+  }
+
+  static get relationMappings() {
+    return {
+      order: {
+        relation: Model.BelongsToOneRelation,
+        modelClass: OrderDAO,
+        join: {
+          from: 'order_payment.order_id',
+          to: 'order.id'
+        }
+      }
+    };
+  }
+}
