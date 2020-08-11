@@ -40,7 +40,8 @@ const CheckoutOrder = props => {
       currency: 'INR',
       name: 'Gems Premium',
       description: 'Payment for your order.',
-      image: 'https://res.cloudinary.com/approxyma/image/upload/v1596304728/rsz_logo_final-0-removebg-preview_biq5n2.png',
+      image:
+        'https://res.cloudinary.com/approxyma/image/upload/v1596304728/rsz_logo_final-0-removebg-preview_biq5n2.png',
       // order_id: razorpayOrderId, //This is a sample Order ID. Create an Order using Orders API. (https://razorpay.com/docs/payment-gateway/orders/integration/#step-1-create-an-order). Refer the Checkout form table given below
       handler: function handler(response) {
         console.log(response);
@@ -54,12 +55,12 @@ const CheckoutOrder = props => {
       //   email: 'harshil@razorpay.com'
       // },
       notes: {
-        address: 'note value',
+        address: 'note value'
       },
 
       theme: {
-        color: '#df0303',
-      },
+        color: '#df0303'
+      }
     };
 
     let rzp = new window.Razorpay(options);
@@ -80,7 +81,7 @@ const CheckoutOrder = props => {
       razorpaySignature,
       razorpayPaymentId,
       razorpayOrderId,
-      status: 'completed',
+      status: 'completed'
     };
     console.log('paymmmmmmm', finalObj);
 
@@ -132,9 +133,9 @@ const onAddOrder = (prev, node) => {
   return update(prev, {
     getCart: {
       orderDetails: {
-        $push: [node],
-      },
-    },
+        $push: [node]
+      }
+    }
   });
 };
 
@@ -145,8 +146,8 @@ const onAddressUpdate = (prev, node) => {
   // }
   return update(prev, {
     getCart: {
-      $set: [node],
-    },
+      $set: [node]
+    }
   });
 };
 
@@ -158,8 +159,8 @@ const onDeleteOrder = (prev, node) => {
 
   return update(prev, {
     getCart: {
-      $set: node,
-    },
+      $set: node
+    }
   });
 };
 const subscribeToOrders = subscribeToMore =>
@@ -170,9 +171,9 @@ const subscribeToOrders = subscribeToMore =>
       {
         subscriptionData: {
           data: {
-            ordersUpdated: { mutation, node },
-          },
-        },
+            ordersUpdated: { mutation, node }
+          }
+        }
       }
     ) => {
       let newResult = prev;
@@ -186,7 +187,7 @@ const subscribeToOrders = subscribeToMore =>
         newResult = onAddressUpdate(prev, node);
       }
       return newResult;
-    },
+    }
   });
 
 export default compose(
@@ -194,7 +195,7 @@ export default compose(
     props({ data: { loading, error, currentUser } }) {
       if (error) throw new Error(error);
       return { currentUserLoading: loading, currentUser };
-    },
+    }
   }),
   graphql(GET_CART_QUERY, {
     props({ data: { loading, error, getCart, subscribeToMore, refetch } }) {
@@ -202,7 +203,7 @@ export default compose(
         throw new Error(error);
       }
       return { cartLoading: loading, getCart, subscribeToMore, refetch };
-    },
+    }
   }),
   // graphql(ORDER_TRACK_QUERY, {
   //   options: props => {
@@ -220,7 +221,7 @@ export default compose(
       if (error) throw new Error(error);
       console.log(orderPayment);
       return { loading, orderPayment, orderPaymentRefetch: refetch };
-    },
+    }
   }),
   graphql(PATCH_ORDER_PAYMENT, {
     props: ({ ownProps: { history, navigation }, mutate }) => ({
@@ -228,11 +229,11 @@ export default compose(
         console.log('mutation called in container', values);
         await mutate({
           variables: {
-            input: values,
-          },
+            input: values
+          }
         });
-      },
-    }),
+      }
+    })
   }),
   graphql(PATCH_ORDER, {
     props: ({ mutate }) => ({
@@ -240,11 +241,11 @@ export default compose(
         console.log('mutation start', values);
         await mutate({
           variables: {
-            input: values,
-          },
+            input: values
+          }
         });
         console.log(values, 'mutation called');
-      },
-    }),
+      }
+    })
   })
 )(CheckoutOrder);

@@ -54,7 +54,7 @@ export default class CheckoutOrderView extends React.Component {
         //     check: "11 Dec'18"
         //   }
       },
-      completed: 3,
+      completed: 3
     };
   }
 

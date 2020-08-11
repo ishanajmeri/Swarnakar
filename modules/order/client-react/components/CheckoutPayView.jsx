@@ -27,7 +27,7 @@ const ORDER = {
       title: 'Listing 1',
       cost: 322,
       date: 'Wed May 20 2020',
-      quantity: 4,
+      quantity: 4
     },
     {
       id: 2,
@@ -35,9 +35,9 @@ const ORDER = {
       title: 'Listing 2',
       cost: 322,
       date: 'Wed May 20 2020',
-      quantity: 3,
-    },
-  ],
+      quantity: 3
+    }
+  ]
   // , delivery: {
 
   // }
