@@ -132,7 +132,7 @@ class SocialAccounts extends React.PureComponent {
           {/* <div {...item.children.wrapper}> */}
           <div align="center">
             <SAHoverStyle>
-              <a href={item.children.div.children}>
+              <a href={item.children.div.children} target="_blank">
                 <img
                   src={ICONS.filter(i => i.title === item.children.div.type)[0].icon}
                   // style={{ fontSize: '70px' }}

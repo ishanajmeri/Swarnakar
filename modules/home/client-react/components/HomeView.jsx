@@ -20,6 +20,7 @@ import YVideo from './components/YVideo';
 import WhyUs from './components/WhyUs';
 import Affiliation from './components/Affiliation';
 import Location from './components/Location';
+import YouVideo from './components/YouVideo';
 
 let isMobile;
 enquireScreen(b => {
@@ -67,6 +68,7 @@ class HomeView extends React.Component {
           <Spin />
         </div>
       ),
+      <YouVideo id="YouVideo_0" key="YouVideo_0" isMobile={this.state.isMobile} />,
       <Feature2 id="Feature2_0" key="Feature2_0" isMobile={this.state.isMobile} />,
       <MidBanner id="MidBanner_0" key="MidBanner_0" isMobile={this.state.isMobile} />,
       <FeaturedListing

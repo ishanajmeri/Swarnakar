@@ -118,6 +118,8 @@ class NavBar extends React.Component {
                       <NavLink className="navbar-link" to="/about-us">
                         <AboutUs>About us</AboutUs>
                       </NavLink>
+                      &nbsp; &nbsp;
+                      <CheckableTag checked={true}>Since 2005</CheckableTag>
                     </div>
                   </Col>
                   <Col xs={12} md={12} lg={8} align="center">
@@ -136,8 +138,6 @@ class NavBar extends React.Component {
                   <Col xs={0} md={0} lg={8} align="left">
                     <Col span={24} style={{ lineHeight: '40px', paddingTop: '5px' }}>
                       <SearchComponent history={history} />
-                      &nbsp;
-                      <CheckableTag checked={true}>Since 2005</CheckableTag>
                       {/* <span style={{ color: '#676767', marginLeft: '5px' }}>Since 2005</span> */}
                     </Col>
                     <Col span={24} style={{ lineHeight: '25px' }}>

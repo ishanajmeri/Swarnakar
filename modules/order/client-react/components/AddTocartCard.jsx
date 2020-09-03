@@ -64,12 +64,19 @@ const AddToCartCard = ({ currentUser, values, handleSubmit, listing, setFieldVal
                 style={{ display: 'inline' }}
                 input={(price - price * (dailyDiscount / 100) + addRingPrice + addPoojaPrice + labPrice).toFixed(2)}
               />
-
+              <span>
+                *Including GST
+                <br /> *free shipping
+              </span>
               <CurrencyDisplay input={price.toFixed(2)} valueStyle={{ textDecoration: 'line-through' }} />
             </>
           ) : (
             <>
               <CurrencyDisplay input={(price + addRingPrice + addPoojaPrice + labPrice).toFixed(2)} />
+              <span>
+                *Including GST
+                <br /> *free shipping
+              </span>
             </>
           )}
         </Col>
