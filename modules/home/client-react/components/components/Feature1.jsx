@@ -60,95 +60,96 @@ function Content1(props) {
         }
   };
   return (
-    <div {...tagProps} {...dataSource.wrapper}>
-      <OverPack {...dataSource.OverPack} component={Row}>
-        <TweenOne
-          key="img"
-          animation={animType.one}
-          resetStyle
-          {...dataSource.imgWrapper}
-          component={Col}
-          componentProps={{
-            md: dataSource.imgWrapper.md,
-            xs: dataSource.imgWrapper.xs,
-            style: { padding: 0, overflow: 'hidden' }
-          }}
-        >
-          <div className={dataSource.img1.className}>
-            <h3 className="current-content1-img-title-left">
-              <div align="left">Gem</div>
-              <div>Recommendations!</div>
-              <div
-                align="left"
-                style={{
-                  fontSize: '10px',
-                  marginTop: '10px',
-                  fontWeight: 'normal'
-                }}
-              >
-                WHAT GEMSTONE SHOULD YOU WEAR?
-              </div>
-              <div style={{ marginTop: '20px', width: '200px' }}>
-                <Button
-                  className="current-content1-img-left-button"
-                  style={{ background: 'rgba(0, 0, 0, 0.7)', color: 'white' }}
-                  block
-                  type="primary"
-                  align="center"
-                  href="/gems-recommendation"
-                >
-                  View Detail
-                </Button>
-              </div>
-            </h3>
-            <img className="current-content1-images" src={dataSource.img1.children} height="100%" alt="img" />
-          </div>
-        </TweenOne>
-        <Col xs={0} md={2}></Col>
-        <TweenOne
-          key="img"
-          animation={animType.two}
-          resetStyle
-          {...dataSource.imgWrapper}
-          component={Col}
-          componentProps={{
-            md: dataSource.imgWrapper.md,
-            xs: dataSource.imgWrapper.xs,
-            style: { padding: 0, overflow: 'hidden' }
-          }}
-        >
-          <div className={dataSource.img1.className}>
-            <div className="current-content1-right-circle">
-              <h3
-                style={{
-                  textAlign: 'center',
-                  fontSize: '20px',
-                  marginTop: '40px',
-                  fontWeight: 'bold'
-                }}
-              >
-                Daily Offers
-              </h3>
-              <h5 style={{ textAlign: 'center' }}>BUY GEMSTONES WITH FLAT DISCOUNT</h5>
-              <div style={{ textAlign: 'center' }}>
-                <Button
-                  href="/daily-deal"
+    <>
+      <div {...tagProps} {...dataSource.wrapper}>
+        <OverPack {...dataSource.OverPack} component={Row}>
+          <TweenOne
+            key="img"
+            animation={animType.one}
+            resetStyle
+            {...dataSource.imgWrapper}
+            component={Col}
+            componentProps={{
+              md: dataSource.imgWrapper.md,
+              xs: dataSource.imgWrapper.xs,
+              style: { padding: 0, overflow: 'hidden' }
+            }}
+          >
+            <div className={dataSource.img1.className}>
+              <h3 className="current-content1-img-title-left">
+                <div align="left">Gem</div>
+                <div>Recommendations!</div>
+                <div
+                  align="left"
                   style={{
-                    background: 'rgba(0, 0, 0, 0.7)',
-                    margin: '15px auto',
-                    color: 'white'
+                    fontSize: '10px',
+                    marginTop: '10px',
+                    fontWeight: 'normal'
                   }}
-                  type="primary"
-                  align="center"
                 >
-                  Get It Now
-                </Button>
-              </div>
+                  WHAT GEMSTONE SHOULD YOU WEAR?
+                </div>
+                <div style={{ marginTop: '20px', width: '200px' }}>
+                  <Button
+                    className="current-content1-img-left-button"
+                    style={{ background: 'rgba(0, 0, 0, 0.7)', color: 'white' }}
+                    block
+                    type="primary"
+                    align="center"
+                    href="/gems-recommendation"
+                  >
+                    View Detail
+                  </Button>
+                </div>
+              </h3>
+              <img className="current-content1-images" src={dataSource.img1.children} height="100%" alt="img" />
             </div>
-            <img className="current-content1-images" src={dataSource.img2.children} height="100%" alt="img" />
-          </div>
-        </TweenOne>
-        {/* <QueueAnim
+          </TweenOne>
+          <Col xs={0} md={2}></Col>
+          <TweenOne
+            key="img"
+            animation={animType.two}
+            resetStyle
+            {...dataSource.imgWrapper}
+            component={Col}
+            componentProps={{
+              md: dataSource.imgWrapper.md,
+              xs: dataSource.imgWrapper.xs,
+              style: { padding: 0, overflow: 'hidden' }
+            }}
+          >
+            <div className={dataSource.img1.className}>
+              <div className="current-content1-right-circle">
+                <h3
+                  style={{
+                    textAlign: 'center',
+                    fontSize: '20px',
+                    marginTop: '40px',
+                    fontWeight: 'bold'
+                  }}
+                >
+                  Daily Offers
+                </h3>
+                <h5 style={{ textAlign: 'center' }}>BUY GEMSTONES WITH FLAT DISCOUNT</h5>
+                <div style={{ textAlign: 'center' }}>
+                  <Button
+                    href="/daily-deal"
+                    style={{
+                      background: 'rgba(0, 0, 0, 0.7)',
+                      margin: '15px auto',
+                      color: 'white'
+                    }}
+                    type="primary"
+                    align="center"
+                  >
+                    Get It Now
+                  </Button>
+                </div>
+              </div>
+              <img className="current-content1-images" src={dataSource.img2.children} height="100%" alt="img" />
+            </div>
+          </TweenOne>
+          {/* <QueueAnim
           key="text"
           type={animType.queue}
           leaveReverse
@@ -167,8 +168,12 @@ function Content1(props) {
             {dataSource.content.children}
           </div>
         </QueueAnim> */}
-      </OverPack>
-    </div>
+        </OverPack>
+      </div>
+      <br />
+      <br />
+      <br />
+    </>
   );
 }
 

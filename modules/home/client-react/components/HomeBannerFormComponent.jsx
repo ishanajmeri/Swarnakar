@@ -35,8 +35,16 @@ class HomeBannerFormComponent extends React.Component {
               </Select.Option>
             ))}
           </Field>
+          <Field
+            name="title"
+            component={RenderField}
+            placeholder="Title"
+            type="text"
+            label="Title"
+            value={values.title}
+          />
           {/* <Field name="label" component={RenderField} placeholder="Label" type="text" label="Label" value={values.label} /> */}
-          <Field name="link" component={RenderField} placeholder="Link" type="text" label="Link" value={values.link} />
+          <Field name="link" component={RenderField} placeholder="Link" type="url" label="Link" value={values.link} />
           <Field
             name="imageUrl"
             component={RenderUpload}
@@ -65,6 +73,7 @@ const HomeBannerWithFormik = withFormik({
   enableReinitialize: true,
   mapPropsToValues: props => ({
     id: (props.homeBanner && props.homeBanner.id) || null,
+    title: (props.homeBanner && props.homeBanner.title) || '',
     link: (props.homeBanner && props.homeBanner.link) || null,
     label: (props.homeBanner && props.homeBanner.label) || '',
     imageUrl: (props.homeBanner && props.homeBanner.imageUrl) || ''

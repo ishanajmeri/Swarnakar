@@ -15,7 +15,13 @@ const HomeBannerListView = ({ deleteHomeBanner, homeBanners }) => {
           {record.id}
           {console.log(record)}
         </>
-      ),
+      )
+    },
+    {
+      title: <>Title</>,
+      dataIndex: 'title',
+      key: 'title',
+      render: (text, record) => <>{text}</>
     },
     {
       title: <>Image</>,
@@ -26,19 +32,19 @@ const HomeBannerListView = ({ deleteHomeBanner, homeBanners }) => {
           <img src={record.imageUrl} width="200px" />
           {console.log(record)}
         </>
-      ),
+      )
     },
     {
       title: <>Label</>,
       dataIndex: 'label',
       key: 'label',
-      render: (text, record) => <>{record.label}</>,
+      render: (text, record) => <>{record.label}</>
     },
     {
       title: <>Link</>,
       dataIndex: 'link',
       key: 'link',
-      render: (text, record) => <>{record.link}</>,
+      render: (text, record) => <>{record.link}</>
     },
     {
       title: 'Actions',
@@ -50,12 +56,13 @@ const HomeBannerListView = ({ deleteHomeBanner, homeBanners }) => {
               Edit
             </Button>
           </Link>
+          &nbsp; &nbsp;
           <Button color="primary" size="sm" onClick={() => deleteHomeBanner(record.id)}>
             Delete
           </Button>
         </>
-      ),
-    },
+      )
+    }
   ];
   return (
     <>
@@ -70,7 +77,7 @@ HomeBannerListView.propTypes = {
   loading: PropTypes.bool.isRequired,
   deleteHomeBanner: PropTypes.func,
   homeBanners: PropTypes.array,
-  t: PropTypes.func,
+  t: PropTypes.func
 };
 
 export default translate('user')(HomeBannerListView);
