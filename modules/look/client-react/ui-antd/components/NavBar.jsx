@@ -1,7 +1,8 @@
 import React from 'react';
+import styled from 'styled-components';
 import PropTypes from 'prop-types';
 import { withRouter, NavLink } from 'react-router-dom';
-import { Drawer, Menu, Icon, Row, Col, Layout, Input, Divider } from 'antd';
+import { Drawer, Menu, Icon, Row, Col, Layout, Input, Divider, Tag } from 'antd';
 import UserAvatar from '@gqlapp/user-client-react/containers/UserAvatar';
 import { Parallax } from 'rc-scroll-anim';
 import NavItemCart from '@gqlapp/order-client-react/containers/NavItemWithUser';
@@ -16,9 +17,16 @@ import GemsDrawer from './navbar-components/GemsDrawer';
 import CartDrawer from './navbar-components/CartDrawer';
 import SearchDrawer from './navbar-components/SearchDrawer';
 
+const { CheckableTag } = Tag;
 const { SubMenu } = Menu;
 const { Search } = Input;
 
+const AboutUs = styled.span`
+  color: black;
+  &:hover {
+    color: #1890ff;
+  }
+`;
 const ref = { modules: null };
 
 const { Header } = Layout;
@@ -106,6 +114,10 @@ class NavBar extends React.Component {
                       >
                         <NavItemCart />
                       </DropDown>
+                      &nbsp; &nbsp;
+                      <NavLink className="navbar-link" to="/about-us">
+                        <AboutUs>About us</AboutUs>
+                      </NavLink>
                     </div>
                   </Col>
                   <Col xs={12} md={12} lg={8} align="center">
@@ -124,7 +136,9 @@ class NavBar extends React.Component {
                   <Col xs={0} md={0} lg={8} align="left">
                     <Col span={24} style={{ lineHeight: '40px', paddingTop: '5px' }}>
                       <SearchComponent history={history} />
-                      <span style={{ color: '#676767', marginLeft: '5px' }}>Since 2005</span>
+                      &nbsp;
+                      <CheckableTag checked={true}>Since 2005</CheckableTag>
+                      {/* <span style={{ color: '#676767', marginLeft: '5px' }}>Since 2005</span> */}
                     </Col>
                     <Col span={24} style={{ lineHeight: '25px' }}>
                       <Menu

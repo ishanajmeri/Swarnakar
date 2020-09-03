@@ -27,7 +27,7 @@ const OrderGrey = styled(Col)`
 const Price = styled(Row)`
   height: 100%;
   color: white;
-  background-color: #df0303;
+  background-color: #1890ff;
 `;
 
 const StatusText = styled.div`
@@ -49,13 +49,13 @@ class OrderItemComponent extends Component {
           <Card
             // title={<h3>Order Id: {order.id}</h3>}
             style={{
-              marginBottom: '24px',
+              marginBottom: '24px'
               // width: '400px',
               // , borderRadius: '8px !important'
             }}
             hoverable
             bodyStyle={{
-              padding: '0px',
+              padding: '0px'
             }}
           >
             <Row
@@ -73,7 +73,7 @@ class OrderItemComponent extends Component {
                     padding: '15px',
                     align: 'center',
                     height: '100%',
-                    position: 'relative',
+                    position: 'relative'
                   }}
                 >
                   <Col span={24}>
@@ -126,7 +126,7 @@ OrderItemComponent.propTypes = {
   deleteProduct: PropTypes.func,
   user: PropTypes.object,
   history: PropTypes.object,
-  loading: PropTypes.bool,
+  loading: PropTypes.bool
 };
 
 export default compose()(OrderItemComponent);

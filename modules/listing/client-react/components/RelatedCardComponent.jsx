@@ -95,7 +95,7 @@ class RelatedCardComponent extends Component {
         </IfLoggedIn>
         {listing_is_new && <NewLabel />}
         <div align="center" style={{ padding: '20px', zIndex: 1, position: 'absolute', bottom: 0, width: '100%' }}>
-          <Button type="primary" block onClick={() => this.handleSubmit(listing, false)}>
+          <Button block onClick={() => this.handleSubmit(listing, false)}>
             <Icon type="plus-circle" /> Add to Cart
           </Button>
           <br />

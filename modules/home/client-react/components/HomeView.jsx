@@ -15,6 +15,7 @@ import Feature0 from './components/Feature0';
 import Feature1 from './components/Feature1';
 import Feature2 from './components/Feature2';
 import MidBanner from './components/MidBanner';
+import SocialAccounts from './components/SocialAccounts';
 import YVideo from './components/YVideo';
 import WhyUs from './components/WhyUs';
 import Affiliation from './components/Affiliation';
@@ -92,6 +93,7 @@ class HomeView extends React.Component {
       ),
       <YVideo id="YVideo_0" key="YVideo_0" isMobile={this.state.isMobile} />,
       <Feature1 id="Feature1_0" key="Feature1_0" isMobile={this.state.isMobile} />,
+      <SocialAccounts id="social_account_0" key="social_account_0" />,
       // <WhyUs id="WhyUs_0" key="WhyUs_0" isMobile={this.state.isMobile} />,
       <Location id="Location_0" key="Location_0" isMobile={this.state.isMobile} />
     ];
