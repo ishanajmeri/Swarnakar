@@ -37,11 +37,18 @@ exports.up = function(knex, Promise) {
       table.string('lab_certificate');
       table.bool('is_order_options');
       table.integer('quantity');
+      table.string('refered_by');
 
       table.string('title');
       table.string('thumbnail');
       table.string('date');
 
+      table
+        .string('listing_id')
+        .unsigned()
+        .references('id')
+        .inTable('listing')
+        .onDelete('CASCADE');
       table
         .integer('order_id')
         .unsigned()

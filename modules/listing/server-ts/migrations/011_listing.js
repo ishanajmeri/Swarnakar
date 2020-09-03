@@ -13,8 +13,14 @@ exports.up = function(knex) {
         table.string('youtube_url');
         table.string('sku');
         table.integer('inventory_count');
+        table.boolean('is_quantity_fixed');
         table.boolean('is_featured');
         table.boolean('is_daily_deal');
+        table.boolean('is_discount');
+        table.boolean('is_ring');
+        table.boolean('is_pooja');
+        table.boolean('is_lab_certificate');
+        table.boolean('is_ring_size');
         table.boolean('is_order_options').defaultTo(false);
         table.boolean('is_new');
         table.string('description');

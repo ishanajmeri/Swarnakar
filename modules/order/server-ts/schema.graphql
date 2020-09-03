@@ -15,17 +15,20 @@ type Order {
 
 type OrderDetail {
   id: Int!
+  listing: Listing
   state: String
   date: String
   cost: Int
   title: String
   thumbnail: String
   isOrderOptions: Boolean
+  listingId: Int
   addRingOrPendant: String
   pooja: String
   labCertificate: String
   ringSize: String
   quantity: Int
+  referedBy: String
 }
 
 type OrderEdges {
@@ -142,11 +145,13 @@ input OrderDetailInput {
   thumbnail: String
   title: String
   isOrderOptions: Boolean
+  listingId: Int
   addRingOrPendant: String
   pooja: String
   labCertificate: String
   ringSize: String
   quantity: Int
+  referedBy: String
 }
 
 input AddOrderInput {

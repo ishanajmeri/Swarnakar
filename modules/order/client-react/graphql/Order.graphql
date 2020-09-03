@@ -14,12 +14,22 @@ fragment OrderInfo on Order {
   orderDetails {
     id
     cost
+    listingId
     addRingOrPendant
     isOrderOptions
     pooja
     labCertificate
     ringSize
     quantity
+    referedBy
+    listing {
+      isQuantityFixed
+      isDiscount
+      isRing
+      isPooja
+      isLabCertificate
+      isRingSize
+    }
     # date
     title
     thumbnail

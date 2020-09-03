@@ -3,7 +3,7 @@ import { Model, raw } from 'objection';
 import { knex, returnId, orderedFor } from '@gqlapp/database-server-ts';
 import { has } from 'lodash';
 // import { User, UserAddress } from '@gqlapp/user-server-ts/sql';
-import Listing from '@gqlapp/listing-server-ts/sql';
+import ListingDAO from '@gqlapp/listing-server-ts/sql';
 import Addresses from '@gqlapp/addresses-server-ts/sql';
 
 // import { has } from 'lodash';
@@ -37,7 +37,7 @@ const eager_od = '[order]';
 // const eager =
 //   '[user.[profile], user_address, order_details.[extension.[order_detail], listing.[user.[profile], listing_images,  listing_detail.damages, listing_rental, listing_content]], order_payment, cards]';
 
-const eager = '[order_details, address]';
+const eager = '[order_details.listing, address]';
 
 export default class OrderDAO extends Model {
   // private id: any;
@@ -393,6 +393,14 @@ class OrderDetail extends Model {
         join: {
           from: 'order_detail.order_id',
           to: 'order.id'
+        }
+      },
+      listing: {
+        relation: Model.BelongsToOneRelation,
+        modelClass: ListingDAO,
+        join: {
+          from: 'order_detail.listing_id',
+          to: 'listing.id'
         }
       }
     };

@@ -39,6 +39,7 @@ class RelatedCardComponent extends Component {
         cost: listing.isDailyDeal
           ? parseInt(listing.listingCost.cost - listing.listingCost.cost * (listing.listingCost.dailyDiscount / 100))
           : parseInt(listing.listingCost.cost),
+        listingId: listing.id,
         isOrderOptions: listing.isOrderOptions,
         title: listing.title,
         quantity: 1,

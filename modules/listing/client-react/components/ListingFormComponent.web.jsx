@@ -89,7 +89,7 @@ class ListingFormComponent extends React.Component {
                   name="isDailyDeal"
                   component={RenderCheckBox}
                   type="checkbox"
-                  label={'Is Daily Deal'}
+                  label={`Is Month's Gemstone`}
                   checked={values.isDailyDeal}
                 />
                 <Field
@@ -97,8 +97,68 @@ class ListingFormComponent extends React.Component {
                   component={RenderCheckBox}
                   type="checkbox"
                   label={'Is Order Options'}
-                  checked={values.isOrderOptions}
+                  checked={
+                    values.isOrderOptions ||
+                    values.isRing ||
+                    values.isPooja ||
+                    values.isLabCertificate ||
+                    values.isRingSize
+                  }
                 />
+              </Col>
+            </Col>
+            <Col span={24}>
+              <Col span={12}>
+                <Field
+                  name="isQuantityFixed"
+                  component={RenderCheckBox}
+                  type="checkbox"
+                  label={'Is Quantity Fixed'}
+                  checked={values.isQuantityFixed}
+                />
+                <Field
+                  name="isDiscount"
+                  component={RenderCheckBox}
+                  type="checkbox"
+                  label={'Is Discount'}
+                  checked={values.isDiscount || values.isDailyDeal}
+                />
+              </Col>
+              <Col span={12}>
+                <Card title={<strong>Form fields</strong>}>
+                  <Col span={12}>
+                    <Field
+                      name="isRing"
+                      component={RenderCheckBox}
+                      type="checkbox"
+                      label={'Is Ring'}
+                      checked={values.isRing || values.isOrderOptions}
+                    />
+                    <Field
+                      name="isPooja"
+                      component={RenderCheckBox}
+                      type="checkbox"
+                      label={'Is Pooja'}
+                      checked={values.isPooja || values.isOrderOptions}
+                    />
+                  </Col>
+                  <Col span={12}>
+                    <Field
+                      name="isLabCertificate"
+                      component={RenderCheckBox}
+                      type="checkbox"
+                      label={'Is Lab Certificate'}
+                      checked={values.isLabCertificate || values.isOrderOptions}
+                    />
+                    <Field
+                      name="isRingSize"
+                      component={RenderCheckBox}
+                      type="checkbox"
+                      label={'Is Ring Size'}
+                      checked={values.isRingSize || values.isOrderOptions}
+                    />
+                  </Col>
+                </Card>
               </Col>
             </Col>
           </Row>
@@ -306,6 +366,12 @@ const ListingWithFormik = withFormik({
       isOrderOptions: (propListing && propListing.isOrderOptions) || false,
       isNew: (propListing && propListing.isNew) || false,
       isDailyDeal: (propListing && propListing.isDailyDeal) || false,
+      isQuantityFixed: (propListing && propListing.isQuantityFixed) || false,
+      isDiscount: (propListing && propListing.isDiscount) || false,
+      isRing: (propListing && propListing.isRing) || false,
+      isPooja: (propListing && propListing.isPooja) || false,
+      isLabCertificate: (propListing && propListing.isLabCertificate) || false,
+      isRingSize: (propListing && propListing.isRingSize) || false,
       listingCost: (propListing &&
         propListing.listingCost && {
           id: propListing.listingCost.id,

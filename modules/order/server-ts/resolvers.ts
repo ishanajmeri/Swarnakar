@@ -138,7 +138,7 @@ export default (pubsub: any) => ({
         //   payment_capture
         // });
         const rpInstance = await instance.orders.create({
-          amount,
+          amount: amount * 100,
           currency,
           receipt,
           payment_capture: paymentCapture
