@@ -66,14 +66,8 @@ class HomeView extends React.Component {
           <Spin />
         </div>
       ),
-      homeBannersGem ? (
-        <Feature0 id="Feature0_0" data={homeBannersGem} key="Feature0_0" isMobile={this.state.isMobile} />
-      ) : (
-        <div align="center">
-          <Spin />
-        </div>
-      ),
       <Feature2 id="Feature2_0" key="Feature2_0" isMobile={this.state.isMobile} />,
+      <MidBanner id="MidBanner_0" key="MidBanner_0" isMobile={this.state.isMobile} />,
       <FeaturedListing
         currentUserLoading={loading}
         currentUser={currentUser}
@@ -81,7 +75,7 @@ class HomeView extends React.Component {
         key="FeaturedListing_0"
         isMobile={this.state.isMobile}
       />,
-      <Feature1 id="Feature1_0" key="Feature1_0" isMobile={this.state.isMobile} />,
+      <Affiliation id="Affiliation_0" key="Affiliation_0" isMobile={this.state.isMobile} />,
       <NewArrivalListing
         currentUserLoading={loading}
         currentUser={currentUser}
@@ -89,10 +83,16 @@ class HomeView extends React.Component {
         key="NewArrivalListing_0"
         isMobile={this.state.isMobile}
       />,
-      <MidBanner id="MidBanner_0" key="MidBanner_0" isMobile={this.state.isMobile} />,
+      homeBannersGem ? (
+        <Feature0 id="Feature0_0" data={homeBannersGem} key="Feature0_0" isMobile={this.state.isMobile} />
+      ) : (
+        <div align="center">
+          <Spin />
+        </div>
+      ),
       <YVideo id="YVideo_0" key="YVideo_0" isMobile={this.state.isMobile} />,
+      <Feature1 id="Feature1_0" key="Feature1_0" isMobile={this.state.isMobile} />,
       // <WhyUs id="WhyUs_0" key="WhyUs_0" isMobile={this.state.isMobile} />,
-      <Affiliation id="Affiliation_0" key="Affiliation_0" isMobile={this.state.isMobile} />,
       <Location id="Location_0" key="Location_0" isMobile={this.state.isMobile} />
     ];
     return (

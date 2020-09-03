@@ -138,17 +138,26 @@ class Content extends React.PureComponent {
       titleWrapper: {
         className: 'title-wrapper',
         children: [
-          // {
-          //   name: 'title',
-          //   className: 'title-text',
-          //   children: (
-          //     <>
-          //       产品与服务
-          //       {/* <div className="home-underline"></div> */}
-          //     </>
-          //   )
-          // }
-        ],
+          {
+            name: 'title',
+            children: 'Buy Our Premium Quality Products Here',
+            className: 'title-h1 featuredHome-title'
+          },
+          {
+            name: 'content',
+            className: 'content-underline',
+            children: (
+              <div align="center">
+                <div key="line" className="title-line-wrapper" align="left">
+                  <div
+                    className="title-line"
+                    // style={{ transform: "translateX(-64px)" }}
+                  />
+                </div>
+              </div>
+            )
+          }
+        ]
       },
       childWrapper: {
         className: 'current-content0-block-wrapper',
@@ -166,20 +175,20 @@ class Content extends React.PureComponent {
                   {
                     name: 'image',
                     className: 'current-content0-block-icon',
-                    children: gem.imageUrl,
-                  },
-                ],
-              },
+                    children: gem.imageUrl
+                  }
+                ]
+              }
             };
-          }),
-      },
+          })
+      }
     };
     const dataSource = Feature00DataSource;
     const { wrapper, titleWrapper, page, OverPack: overPackData, childWrapper } = dataSource;
     return (
       <div {...props} {...wrapper}>
         <div {...page}>
-          {/* <div {...titleWrapper}>{titleWrapper.children.map(getChildrenToRender)}</div> */}
+          <div {...titleWrapper}>{titleWrapper.children.map(getChildrenToRender)}</div>
           <OverPack {...overPackData}>
             <QueueAnim type="bottom" key="block" leaveReverse component={Row} componentProps={childWrapper}>
               {childWrapper.children.map((block, i) => {
@@ -199,7 +208,7 @@ class Content extends React.PureComponent {
 }
 
 Content.propTypes = {
-  isMobile: PropTypes.bool,
+  isMobile: PropTypes.bool
 };
 
 export default Content;

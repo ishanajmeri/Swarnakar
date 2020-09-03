@@ -1,33 +1,33 @@
 import {
   camelizeKeys,
-  decamelizeKeys,
+  decamelizeKeys
   //  decamelize
-} from "humps";
+} from 'humps';
 import {
-  Model,
+  Model
   // raw
-} from "objection";
+} from 'objection';
 import {
-  knex,
+  knex
   // returnId
   //  orderedFor
-} from "@gqlapp/database-server-ts";
+} from '@gqlapp/database-server-ts';
 // import { has } from 'lodash';
 import ListingDAO from '@gqlapp/listing-server-ts/sql';
 
 Model.knex(knex);
 
-const eager = "[sub_categories.[sub_categories]]";
+const eager = '[sub_categories.[sub_categories]]';
 
 export class Category extends Model {
   // private id: any;
 
   static get tableName() {
-    return "category";
+    return 'category';
   }
 
   static get idColumn() {
-    return "id";
+    return 'id';
   }
 
   static get relationMappings() {
@@ -36,18 +36,18 @@ export class Category extends Model {
         relation: Model.HasManyRelation,
         modelClass: Category,
         join: {
-          from: "category.id",
-          to: "category.category_id",
-        },
+          from: 'category.id',
+          to: 'category.category_id'
+        }
       },
       category_listing: {
         relation: Model.HasManyRelation,
         modelClass: CategoryListing,
         join: {
-          from: "category.id",
-          to: "category_listing.category_id",
-        },
-      },
+          from: 'category.id',
+          to: 'category_listing.category_id'
+        }
+      }
     };
   }
 
@@ -55,12 +55,11 @@ export class Category extends Model {
     return camelizeKeys(
       await Category.query()
         .eager(eager)
-        .from("category")
-        .leftJoin("category As Cat", "Cat.category_id", "category.id")
-        .where("category.category_id", null)
-        .orderBy("id", "desc")
-        .groupBy("category.id")
-
+        .from('category')
+        .leftJoin('category As Cat', 'Cat.category_id', 'category.id')
+        .where('category.category_id', null)
+        // .orderBy("id", "asc")
+        .groupBy('category.id')
     );
   }
 
@@ -69,11 +68,11 @@ export class Category extends Model {
       await Category.query()
         .findById(id)
         .eager(eager)
-        .from("category")
-        .leftJoin("category As Cat", "Cat.category_id", "category.id")
+        .from('category')
+        .leftJoin('category As Cat', 'Cat.category_id', 'category.id')
         // .where("category.category_id", null)
-        .orderBy("id", "desc")
-        .groupBy("category.id")
+        .orderBy('id', 'desc')
+        .groupBy('category.id')
     );
     return res;
   }
@@ -89,24 +88,21 @@ export class Category extends Model {
   }
 
   public async deleteCategory(id: number) {
-    return knex("category")
+    return knex('category')
       .where({ id })
       .del();
   }
 }
 
-
-
 export default Category;
-
 
 export class CategoryListing extends Model {
   static get tableName() {
-    return "category_listing";
+    return 'category_listing';
   }
 
   static get idColumn() {
-    return "id";
+    return 'id';
   }
 
   static get relationMappings() {
@@ -115,18 +111,18 @@ export class CategoryListing extends Model {
         relation: Model.BelongsToOneRelation,
         modelClass: ListingDAO,
         join: {
-          from: "category_listing.listing_id",
-          to: "listing.id",
-        },
+          from: 'category_listing.listing_id',
+          to: 'listing.id'
+        }
       },
       category: {
         relation: Model.BelongsToOneRelation,
         modelClass: Category,
         join: {
-          from: "category_listing.category_id",
-          to: "category.id",
-        },
-      },
+          from: 'category_listing.category_id',
+          to: 'category.id'
+        }
+      }
     };
   }
 }

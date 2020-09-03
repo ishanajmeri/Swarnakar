@@ -19,11 +19,12 @@ const Footer10DataSource = {
         title: { children: 'QUICK LINKS' },
         childWrapper: {
           children: [
-            { href: '/', name: 'link0', children: 'Gems Premium' },
+            // { href: '/', name: 'link0', children: 'Gems Premium' },
             { name: 'link1', href: '/', children: 'Home' },
             { name: 'link3', href: '/about-us', children: 'About Us' },
             { name: 'link4', href: '/contact', children: 'Contact' },
-            { name: 'link5', href: '/wholesale', children: 'Wholesale' }
+            { name: 'link5', href: '/wholesale', children: 'Wholesale' },
+            { name: 'link6', href: '/wholesale', children: 'Franchise' }
           ]
         }
       },
@@ -86,7 +87,7 @@ const Footer10DataSource = {
             {
               name: 'link3',
               href: '/refund-policy',
-              children: 'Refund Policy'
+              children: 'Return/Exchange Policy'
             },
             {
               name: 'link4',
@@ -104,7 +105,7 @@ const Footer10DataSource = {
         title: { children: 'My Account' },
         childWrapper: {
           children: [
-            { href: '/my-account', name: 'link0', children: 'My Account' },
+            { href: '/my-account', name: 'link0', children: 'You' },
             {
               name: 'link1',
               href: '/order-history',
@@ -235,6 +236,16 @@ class Footer extends React.Component {
                   <a href="https://www.youtube.com/channel/UCmdN6W15MB9sGz_ZWht9n3Q" target="_blank">
                     {'  '}
                     <Icon type="youtube" />
+                  </a>
+                </Col>
+                <Col md={3} xs={6}>
+                  <a href="/#Location_0">
+                    <img
+                      src="https://res.cloudinary.com/dpvrqxttb/image/upload/v1594545516/nodejs-starterkit/izczhjnnfnkjvxnzphwl.svg"
+                      alt=""
+                      height="20px"
+                      width="20px"
+                    />
                   </a>
                 </Col>
               </Row>

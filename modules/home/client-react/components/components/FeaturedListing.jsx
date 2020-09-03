@@ -4,9 +4,9 @@ import { TweenOneGroup } from 'rc-tween-one';
 import OverPack from 'rc-scroll-anim/lib/ScrollOverPack';
 import { compose } from '@gqlapp/core-common';
 
-import { getChildrenToRender } from './utils';
-import {withFeaturedListings} from '@gqlapp/listing-client-react/containers/ListingOperations';
+import { withFeaturedListings } from '@gqlapp/listing-client-react/containers/ListingOperations';
 import RelatedCardComponent from '@gqlapp/listing-client-react/components/RelatedCardComponent';
+import { getChildrenToRender } from './utils';
 
 const Content50DataSource = {
   wrapper: { className: 'home-page-wrapper featuredHome-wrapper' },
@@ -15,21 +15,21 @@ const Content50DataSource = {
   titleWrapper: {
     className: 'title-wrapper',
     children: [
-      { name: 'title', children: 'Featured Collection', className: 'title-h1 featuredHome-title' },
+      { name: 'title', children: 'Our Premium Collection', className: 'title-h1 featuredHome-title' },
       {
-        name: "content",
-        className: "content-underline",
+        name: 'content',
+        className: 'content-underline',
         children: (
           <div align="center">
             <div key="line" className="title-line-wrapper" align="left">
               <div
                 className="title-line"
-              // style={{ transform: "translateX(-64px)" }}
+                // style={{ transform: "translateX(-64px)" }}
               />
             </div>
           </div>
-        ),
-      },
+        )
+      }
       // {
       //   name: 'content',
       //   className: 'title-content',
@@ -39,79 +39,64 @@ const Content50DataSource = {
   },
   block: {
     className: 'featuredHome-img-wrapper',
-    gutter: 16,
-
+    gutter: 16
   }
 };
 
-
-const ItemComponent = ({item, key, componentStyle}) => {
-
-  var wrapperStyle = componentStyle
+const ItemComponent = ({ item, key, componentStyle }) => {
+  var wrapperStyle = componentStyle;
   return (
     <div key={key} style={wrapperStyle}>
-    <div  className='block' >
-      <div className='featuredHome-block-content' style={{ height:'200px', margin:'10px'}}>
-        <span >
-          <img src={'https://via.placeholder.com/150'} height="100%" alt="img" />
-        </span>
-        {/* <p style={{textAlign:'center', fontSize:'18px'}} >{item.content}</p> */}
+      <div className="block">
+        <div className="featuredHome-block-content" style={{ height: '200px', margin: '10px' }}>
+          <span>
+            <img src={'https://via.placeholder.com/150'} height="100%" alt="img" />
+          </span>
+          {/* <p style={{textAlign:'center', fontSize:'18px'}} >{item.content}</p> */}
+        </div>
       </div>
     </div>
-    </div>
   );
-}
-
+};
 
 const dataContent = [
   {
-
     image: 'https://t.alipayobjects.com/images/rmsweb/T11aVgXc4eXXXXXXXX.svg',
-    content: 'Ant Design',
+    content: 'Ant Design'
   },
   {
-
     image: 'https://zos.alipayobjects.com/rmsportal/faKjZtrmIbwJvVR.svg',
-    content: 'Ant Motion',
+    content: 'Ant Motion'
   },
   {
-
     image: 'https://t.alipayobjects.com/images/rmsweb/T11aVgXc4eXXXXXXXX.svg',
-    content: 'Ant Design',
+    content: 'Ant Design'
   },
   {
-
     image: 'https://zos.alipayobjects.com/rmsportal/faKjZtrmIbwJvVR.svg',
-    content: 'Ant Motion',
+    content: 'Ant Motion'
   },
   {
-
     image: 'https://t.alipayobjects.com/images/rmsweb/T11aVgXc4eXXXXXXXX.svg',
-    content: 'Ant Design',
+    content: 'Ant Design'
   },
   {
-
     image: 'https://zos.alipayobjects.com/rmsportal/faKjZtrmIbwJvVR.svg',
-    content: 'Ant Motion',
+    content: 'Ant Motion'
   },
   {
-
     image: 'https://t.alipayobjects.com/images/rmsweb/T11aVgXc4eXXXXXXXX.svg',
-    content: 'Ant Design',
+    content: 'Ant Design'
   },
   {
-
     image: 'https://zos.alipayobjects.com/rmsportal/faKjZtrmIbwJvVR.svg',
-    content: 'Ant Motion',
+    content: 'Ant Motion'
   }
-]
-
+];
 
 class Content5 extends React.PureComponent {
-
-
   render() {
-    const {listings, loadingFeaturedListing, currentUser, currentUserLoading} = this.props;
+    const { listings, loadingFeaturedListing, currentUser, currentUserLoading } = this.props;
     const { ...props } = this.props;
     const dataSource = Content50DataSource;
     delete props.isMobile;
@@ -122,7 +107,7 @@ class Content5 extends React.PureComponent {
     const itemLength = listings && listings.edges && listings.edges.length;
     const carouselSettings = itemLength => {
       return {
-        className: "slider variable-width",
+        className: 'slider variable-width',
         variableWidth: true,
         autoplay: true,
         easing: 1000,
@@ -189,21 +174,27 @@ class Content5 extends React.PureComponent {
               {childrenToRender}
             </TweenOneGroup>
           </OverPack> */}
-          {(loadingFeaturedListing || currentUserLoading) && <div align='center'><Spin /></div>}
-          {!loadingFeaturedListing && !currentUserLoading && (
-          listings.edges.length !==0 ?
-          (<SlickCarousel
-            Compo={RelatedCardComponent}
-            settings={carouselSettings(itemLength)}
-            data={listings.edges}
-            height={'385px'}
-            node={true}
-            itemName={'listing'}
-            componentProps={{currentUser:currentUser}}
-            componentStyle={{ margin: '0 20px 0 0', width: '250px' }}
-          />):
-          <h3 style={{textAlign:'center'}}>No Listings</h3>
+          {(loadingFeaturedListing || currentUserLoading) && (
+            <div align="center">
+              <Spin />
+            </div>
           )}
+          {!loadingFeaturedListing &&
+            !currentUserLoading &&
+            (listings.edges.length !== 0 ? (
+              <SlickCarousel
+                Compo={RelatedCardComponent}
+                settings={carouselSettings(itemLength)}
+                data={listings.edges}
+                height={'400px'}
+                node={true}
+                itemName={'listing'}
+                componentProps={{ currentUser: currentUser }}
+                componentStyle={{ margin: '0 20px 0 0', width: '250px' }}
+              />
+            ) : (
+              <h3 style={{ textAlign: 'center' }}>No Listings</h3>
+            ))}
         </div>
       </div>
     );

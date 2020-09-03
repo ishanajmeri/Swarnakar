@@ -97,11 +97,16 @@ const CategoriesNavbarItemComponent = ({
               </MenuItem>
             ))}
 
-          <MenuItem key="/gems-recommendation">
+          <MenuItem key="/about-us">
+            <NavLink className="navbar-link" to="/about-us">
+              About us
+            </NavLink>
+          </MenuItem>
+          {/* <MenuItem key="/gems-recommendation">
             <NavLink className="navbar-link" to="/gems-recommendation">
               GEMS RECOMMENDATION
             </NavLink>
-          </MenuItem>
+          </MenuItem> */}
         </Menu>
       ) : (
         <Menu
@@ -178,11 +183,16 @@ const CategoriesNavbarItemComponent = ({
                   })}
               </SubMenu>
             ))}
-          <MenuItem key="/gems-recommendation">
+          <MenuItem key="/about-us">
+            <NavLink className="navbar-link" to="/about-us">
+              About us
+            </NavLink>
+          </MenuItem>
+          {/* <MenuItem key="/gems-recommendation">
             <NavLink className="navbar-link" to="/gems-recommendation">
               GEMS RECOMMENDATION
             </NavLink>
-          </MenuItem>
+          </MenuItem> */}
         </Menu>
       )}
     </>

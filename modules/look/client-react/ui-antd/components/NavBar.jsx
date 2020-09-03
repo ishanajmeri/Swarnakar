@@ -85,11 +85,27 @@ class NavBar extends React.Component {
           <Row className="navbar-wrapper">
             <Col span={24}>
               <div align="right" className="navbar-contact-menu">
-                <Row style={{ lineHeight: '70px' }}>
+                <Row style={{ lineHeight: '70px' }} align="middle">
                   <Col xs={1} md={2} lg={0} align="left"></Col>
                   <Col xs={5} md={4} lg={8} align="left">
                     <div style={{ position: 'relative' }}>
                       <CurrencyDropDown />
+                      &nbsp; &nbsp;
+                      <DropDown
+                        id="navbar-cart-dropdown"
+                        placement="bottomLeft"
+                        style={{ width: '400px' }}
+                        noMenu={true}
+                        trigger={['hover']}
+                        content={
+                          <>
+                            <Icon type="shopping" style={{ marginRight: '5px' }} />
+                            {'Cart '}
+                          </>
+                        }
+                      >
+                        <NavItemCart />
+                      </DropDown>
                     </div>
                   </Col>
                   <Col xs={12} md={12} lg={8} align="center">
@@ -108,6 +124,7 @@ class NavBar extends React.Component {
                   <Col xs={0} md={0} lg={8} align="left">
                     <Col span={24} style={{ lineHeight: '40px', paddingTop: '5px' }}>
                       <SearchComponent history={history} />
+                      <span style={{ color: '#676767', marginLeft: '5px' }}>Since 2005</span>
                     </Col>
                     <Col span={24} style={{ lineHeight: '25px' }}>
                       <Menu
@@ -212,33 +229,7 @@ class NavBar extends React.Component {
                 <Col xs={6} md={6} lg={0} style={{ lineHeight: '40px' }}>
                   <CartDrawer />
                 </Col>
-                <Col xs={0} md={0} lg={4} align="right" style={{ lineHeight: '40px', overflow: 'hidden' }}>
-                  <span style={{ paddingRight: '10px' }}>
-                    <a href="/#Location_0">
-                      <img
-                        src="https://res.cloudinary.com/dpvrqxttb/image/upload/v1594545516/nodejs-starterkit/izczhjnnfnkjvxnzphwl.svg"
-                        alt=""
-                        height="20px"
-                        width="20px"
-                      />
-                    </a>
-                  </span>
-                  <DropDown
-                    id="navbar-cart-dropdown"
-                    placement="bottomRight"
-                    style={{ width: '400px' }}
-                    noMenu={true}
-                    trigger={['hover']}
-                    content={
-                      <>
-                        <Icon type="shopping" style={{ marginRight: '5px' }} />
-                        {'Cart '}
-                      </>
-                    }
-                  >
-                    <NavItemCart />
-                  </DropDown>
-                </Col>
+                <Col xs={0} md={0} lg={4} align="right" style={{ lineHeight: '40px', overflow: 'hidden' }}></Col>
                 <Col xs={6} md={6} lg={0} style={{ lineHeight: '40px' }}>
                   <AccountDrawer
                     childrenItems={

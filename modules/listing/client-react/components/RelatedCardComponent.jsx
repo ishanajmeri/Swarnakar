@@ -29,8 +29,8 @@ class RelatedCardComponent extends Component {
     this.carousel = React.createRef();
   }
 
-  handleSubmit = async listing => {
-    const { currentUser } = this.props;
+  handleSubmit = async (listing, redirect) => {
+    const { currentUser, history } = this.props;
     console.log('object', this.props);
     // Call Mutation
     const obj = {
@@ -56,7 +56,7 @@ class RelatedCardComponent extends Component {
     }
 
     // Add Message
-    message.success('Success! Complete your Order.');
+    redirect ? history.push('/checkout-cart') : message.success('Success! Complete your Order.');
   };
   bookmarkListing = async (id, userId) => {
     try {
@@ -95,8 +95,13 @@ class RelatedCardComponent extends Component {
         </IfLoggedIn>
         {listing_is_new && <NewLabel />}
         <div align="center" style={{ padding: '20px', zIndex: 1, position: 'absolute', bottom: 0, width: '100%' }}>
-          <Button type="primary" block onClick={() => this.handleSubmit(listing)}>
+          <Button type="primary" block onClick={() => this.handleSubmit(listing, false)}>
             <Icon type="plus-circle" /> Add to Cart
+          </Button>
+          <br />
+          <br />
+          <Button type="primary" block onClick={() => this.handleSubmit(listing, true)}>
+            <Icon type="shopping" /> Book Now
           </Button>
         </div>
         <Link className="listing-link" to={`/listing-detail/${listing_id}`}>
@@ -173,6 +178,10 @@ class RelatedCardComponent extends Component {
                 </Row>
               }
             />
+            <br />
+            <br />
+            <br />
+            <br />
           </Card>
         </Link>
       </div>

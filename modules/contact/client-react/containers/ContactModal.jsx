@@ -1,6 +1,6 @@
 import React from 'react';
 import { Modal } from '@gqlapp/look-client-react';
-import { Button, Icon } from 'antd';
+import { Button, Tooltip } from 'antd';
 import { Mutation, FetchResult, MutationFn } from 'react-apollo';
 import { FormError } from '@gqlapp/forms-client-react';
 import { translate, TranslateFunction } from '@gqlapp/i18n-client-react';
@@ -44,14 +44,16 @@ class ContactModal extends React.Component {
 
     return (
       <div>
-        <Button
-          size="large"
-          icon="mail"
-          className="layout-contact-modal"
-          type="primary"
-          onClick={this.showModal}
-          shape="circle"
-        />
+        <Tooltip title="Make a query" placement="left">
+          <Button
+            size="large"
+            icon="mail"
+            className="layout-contact-modal"
+            type="primary"
+            onClick={this.showModal}
+            shape="circle"
+          />
+        </Tooltip>
         <Modal
           centered={true}
           title="Basic Modal"
