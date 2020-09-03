@@ -173,6 +173,8 @@ class Content extends React.PureComponent {
                 className: 'current-content0-block-item',
                 children: [
                   {
+                    title: gem.title,
+                    link: gem.link,
                     name: 'image',
                     className: 'current-content0-block-icon',
                     children: gem.imageUrl
@@ -195,7 +197,25 @@ class Content extends React.PureComponent {
                 const { children: item, ...blockProps } = block;
                 return (
                   <Col key={i.toString()} {...blockProps}>
-                    <div {...item}>{item.children.map(getChildrenToRender)}</div>
+                    <div {...item}>
+                      {item.children.map((item, i) => {
+                        return (
+                          <>
+                            {item.link ? (
+                              <a href={item.link}>
+                                {getChildrenToRender(item, i)}
+                                <h2>{item.title}</h2>
+                              </a>
+                            ) : (
+                              <>
+                                {getChildrenToRender(item, i)}
+                                <h2>{item.title}</h2>
+                              </>
+                            )}
+                          </>
+                        );
+                      })}
+                    </div>
                   </Col>
                 );
               })}
