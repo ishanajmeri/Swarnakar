@@ -24,6 +24,8 @@ import AddToCart from '@gqlapp/order-client-react/containers/AddToCart';
 import BookmarkComponent from './BookmarkComponent';
 import settings from '../../../../settings';
 
+import CategorySimilarCarousel from './CategorySimilarCarousel';
+
 const { TabPane } = Tabs;
 const { Meta } = Card;
 const BreadCrumbItem = Breadcrumb.Item;
@@ -326,6 +328,12 @@ class ListingDetailView extends Component {
                   </TabPane>
                 </Tabs>
               </div>
+              <>
+                <CategorySimilarCarousel
+                  filter={{ category: listing.categoryItem.category.title }}
+                  currentUser={currentUser}
+                />
+              </>
             </>
           )
         )}

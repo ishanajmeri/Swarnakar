@@ -47,6 +47,7 @@ const withCurrentUser = Component =>
 const withFeaturedListings = Component =>
   graphql(LISTINGS_QUERY, {
     options: ({ orderBy, filter }) => {
+      console.log(('filter', filter));
       return {
         variables: { limit: 10, after: 0, orderBy, filter },
         fetchPolicy: 'network-only'
