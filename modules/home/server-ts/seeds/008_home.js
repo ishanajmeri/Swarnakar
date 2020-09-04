@@ -6,34 +6,58 @@ exports.seed = async function(knex) {
 
   await returnId(knex('home_banner')).insert({
     title: 'Gem1',
-    image_url: 'https://rashiratanjaipur.net/media/wysiwyg/Banner/pmkkgems.jpg',
+    image_url: 'https://res.cloudinary.com/dpvrqxttb/image/upload/v1599256076/edgenus/eylp7iurhdn2wojbrb9a.jpg',
     label: 'carousel',
     link: null
   });
   await returnId(knex('home_banner')).insert({
-    title: 'Gem2',
-    image_url: 'https://rashiratanjaipur.net/media/wysiwyg/Banner/pmkkgems_jewellery-compressor.jpg',
-    label: 'carousel',
-    link: '/'
-  });
-  await returnId(knex('home_banner')).insert({
-    title: 'Gem3',
-    image_url: 'https://rashiratanjaipur.net/media/wysiwyg/Banner/Gemstone_recommendation-_PMKK_GEMS.jpg',
+    title: 'Gem1',
+    image_url: 'https://res.cloudinary.com/dpvrqxttb/image/upload/v1599256103/edgenus/jvof07nqbvrynpz1tcvk.jpg',
     label: 'carousel',
     link: null
   });
   await returnId(knex('home_banner')).insert({
-    title: 'Gem4',
-    image_url: 'https://rashiratanjaipur.net/media/wysiwyg/savan_banner.jpg',
+    title: 'Gem1',
+    image_url: 'https://res.cloudinary.com/dpvrqxttb/image/upload/v1599256128/edgenus/zl3djqxi2dbkpemvqmby.jpg',
     label: 'carousel',
     link: null
   });
   await returnId(knex('home_banner')).insert({
-    title: 'Gem5',
-    image_url: 'https://rashiratanjaipur.net/media/wysiwyg/Banner/banner_-_pmkkgems.jpg',
+    title: 'Gem1',
+    image_url: 'https://res.cloudinary.com/dpvrqxttb/image/upload/v1599256147/edgenus/qo1dmgvnybkplrbdgeg4.jpg',
     label: 'carousel',
-    link: ''
+    link: null
   });
+  // await returnId(knex('home_banner')).insert({
+  //   title: 'Gem1',
+  //   image_url: 'https://rashiratanjaipur.net/media/wysiwyg/Banner/pmkkgems.jpg',
+  //   label: 'carousel',
+  //   link: null,
+  // });
+  // await returnId(knex('home_banner')).insert({
+  //   title: 'Gem2',
+  //   image_url: 'https://rashiratanjaipur.net/media/wysiwyg/Banner/pmkkgems_jewellery-compressor.jpg',
+  //   label: 'carousel',
+  //   link: '/',
+  // });
+  // await returnId(knex('home_banner')).insert({
+  //   title: 'Gem3',
+  //   image_url: 'https://rashiratanjaipur.net/media/wysiwyg/Banner/Gemstone_recommendation-_PMKK_GEMS.jpg',
+  //   label: 'carousel',
+  //   link: null,
+  // });
+  // await returnId(knex('home_banner')).insert({
+  //   title: 'Gem4',
+  //   image_url: 'https://rashiratanjaipur.net/media/wysiwyg/savan_banner.jpg',
+  //   label: 'carousel',
+  //   link: null,
+  // });
+  // await returnId(knex('home_banner')).insert({
+  //   title: 'Gem5',
+  //   image_url: 'https://rashiratanjaipur.net/media/wysiwyg/Banner/banner_-_pmkkgems.jpg',
+  //   label: 'carousel',
+  //   link: '',
+  // });
   await returnId(knex('home_banner')).insert({
     title: 'Gem6',
     image_url: 'https://rashiratanjaipur.net/media/wysiwyg/Blue_Sapphire.JPG',
