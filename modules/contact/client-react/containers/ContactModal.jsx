@@ -13,21 +13,21 @@ class ContactModal extends React.Component {
 
   showModal = () => {
     this.setState({
-      visible: true,
+      visible: true
     });
   };
 
   handleOk = e => {
     console.log(e);
     this.setState({
-      visible: false,
+      visible: false
     });
   };
 
   handleCancel = e => {
     console.log(e);
     this.setState({
-      visible: false,
+      visible: false
     });
   };
 
@@ -67,7 +67,7 @@ class ContactModal extends React.Component {
             {mutate => {
               const sendContact = async values => {
                 const {
-                  data: { contact },
+                  data: { contact }
                 } = await mutate({ variables: { input: values } });
                 return contact;
               };
