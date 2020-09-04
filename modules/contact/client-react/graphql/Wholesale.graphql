@@ -1,0 +1,3 @@
+mutation wholesale($input: WholesaleInput!) {
+  wholesale(input: $input)
+}
