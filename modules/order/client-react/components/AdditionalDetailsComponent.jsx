@@ -71,7 +71,7 @@ const AdditionalDetailsComponent = props => {
             )}
             <Col span={24}>
               <h4>
-                <span>Pooja:</span>
+                <span>Refered By:</span>
                 <strong>{`  ${details.referedBy ? details.referedBy : 'Not provided'}`}</strong>
               </h4>
             </Col>

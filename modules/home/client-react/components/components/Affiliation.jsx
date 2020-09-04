@@ -3,6 +3,8 @@ import { Row, Col } from 'antd';
 import { TweenOneGroup } from 'rc-tween-one';
 import OverPack from 'rc-scroll-anim/lib/ScrollOverPack';
 import { getChildrenToRender } from './utils';
+import Braziela from './assets/Braziela.png';
+import GRS from './assets/GRS_Logo1.png';
 
 const Content120DataSource = {
   wrapper: { className: 'home-page-wrapper affiliation-wrapper' },
@@ -18,19 +20,19 @@ const Content120DataSource = {
       // },
       { name: 'title', children: 'Affiliation', className: 'title-h1 affiliation-title' },
       {
-        name: "content",
-        className: "content-underline",
+        name: 'content',
+        className: 'content-underline',
         children: (
           <div align="center">
             <div key="line" className="title-line-wrapper" align="left">
               <div
                 className="title-line"
-              // style={{ transform: "translateX(-64px)" }}
+                // style={{ transform: "translateX(-64px)" }}
               />
             </div>
           </div>
-        ),
-      },
+        )
+      }
     ]
   },
   block: {
@@ -39,7 +41,7 @@ const Content120DataSource = {
       {
         name: 'block0',
         className: 'block',
-        md: 6,
+        md: 8,
         xs: 24,
         children: {
           wrapper: { className: 'block-content' },
@@ -51,7 +53,7 @@ const Content120DataSource = {
       {
         name: 'block1',
         className: 'block',
-        md: 6,
+        md: 8,
         xs: 24,
         children: {
           wrapper: { className: 'block-content' },
@@ -63,7 +65,7 @@ const Content120DataSource = {
       {
         name: 'block2',
         className: 'block',
-        md: 6,
+        md: 8,
         xs: 24,
         children: {
           wrapper: { className: 'block-content' },
@@ -75,12 +77,36 @@ const Content120DataSource = {
       {
         name: 'block3',
         className: 'block',
-        md: 6,
+        md: 8,
         xs: 24,
         children: {
           wrapper: { className: 'block-content' },
           img: {
             children: 'https://rashiratanjaipur.net/media/wysiwyg/Banner/affiliate-icon04.jpg'
+          }
+        }
+      },
+      {
+        name: 'block4',
+        className: 'block',
+        md: 8,
+        xs: 24,
+        children: {
+          wrapper: { className: 'block-content' },
+          img: {
+            children: Braziela
+          }
+        }
+      },
+      {
+        name: 'block5',
+        className: 'block',
+        md: 8,
+        xs: 24,
+        children: {
+          wrapper: { className: 'block-content' },
+          img: {
+            children: GRS
           }
         }
       }

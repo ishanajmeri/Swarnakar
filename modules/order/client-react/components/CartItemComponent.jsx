@@ -165,7 +165,7 @@ class CartItemComponent extends Component {
       <Col span={24} style={{ paddingRight: '10px' }}>
         <Align>
           <Row type="flex" justify="space-around" align="middle" gutter={12}>
-            {item.isOrderOptions && (
+            {(item.isOrderOptions || item.referedBy) && (
               <Col span={8}>
                 <Button shape="circle" size="large" onClick={() => this.setState({ visibleDetailsModal: true })}>
                   <Icon type="info-circle" />

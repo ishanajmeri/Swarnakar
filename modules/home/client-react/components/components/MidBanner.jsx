@@ -112,6 +112,7 @@ class Banner extends React.PureComponent {
               {dataSourceT.map((item, key) => (
                 <Col md={6} xs={24} key={key}>
                   <Card
+                    className="zoomInsm"
                     style={{ border: '0', background: 'transparent', marginBottom: '20px' }}
                     cover={<img src={item.image} height="100%" alt="img" />}
                   >

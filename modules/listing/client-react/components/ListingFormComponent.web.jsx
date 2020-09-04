@@ -92,19 +92,15 @@ class ListingFormComponent extends React.Component {
                   label={`Is Month's Gemstone`}
                   checked={values.isDailyDeal}
                 />
-                <Field
+                {/* <Field
                   name="isOrderOptions"
                   component={RenderCheckBox}
                   type="checkbox"
                   label={'Is Order Options'}
                   checked={
-                    values.isOrderOptions ||
-                    values.isRing ||
-                    values.isPooja ||
-                    values.isLabCertificate ||
-                    values.isRingSize
+                    values.isOrderOptions || values.isRing || values.isPooja || values.isLabCertificate || values.isRingSize
                   }
-                />
+                /> */}
               </Col>
             </Col>
             <Col span={24}>
@@ -132,14 +128,14 @@ class ListingFormComponent extends React.Component {
                       component={RenderCheckBox}
                       type="checkbox"
                       label={'Is Ring'}
-                      checked={values.isRing || values.isOrderOptions}
+                      checked={values.isRing}
                     />
                     <Field
                       name="isPooja"
                       component={RenderCheckBox}
                       type="checkbox"
                       label={'Is Pooja'}
-                      checked={values.isPooja || values.isOrderOptions}
+                      checked={values.isPooja}
                     />
                   </Col>
                   <Col span={12}>
@@ -148,14 +144,14 @@ class ListingFormComponent extends React.Component {
                       component={RenderCheckBox}
                       type="checkbox"
                       label={'Is Lab Certificate'}
-                      checked={values.isLabCertificate || values.isOrderOptions}
+                      checked={values.isLabCertificate}
                     />
                     <Field
                       name="isRingSize"
                       component={RenderCheckBox}
                       type="checkbox"
                       label={'Is Ring Size'}
-                      checked={values.isRingSize || values.isOrderOptions}
+                      checked={values.isRingSize}
                     />
                   </Col>
                 </Card>
@@ -422,6 +418,12 @@ const ListingWithFormik = withFormik({
   },
   async handleSubmit(values, { setErrors, props: { onSubmit } }) {
     console.log('on submit called');
+    values.isDailyDeal && (values.isDiscount = true);
+    (values.isRing || values.isPooja || values.isLabCertificate || values.isRingSize) && (values.isOrderOptions = true);
+    console.log('values', values);
+    // values.isOrderOptions === true && (
+    //   values.isRing === true && values.isPooja === true && values.isLabCertificate === true && values.isRingSize  )
+
     await onSubmit(values).catch(e => {
       if (isFormError(e)) {
         setErrors(e.errors);

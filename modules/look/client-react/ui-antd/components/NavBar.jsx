@@ -48,7 +48,12 @@ const dataStones = [
     ]
   }
 ];
-
+const Text = styled.i`
+  position: relative;
+  bottom: 30px;
+  font-size: 10px;
+  color: black;
+`;
 class NavBar extends React.Component {
   constructor(props) {
     super(props);
@@ -83,7 +88,7 @@ class NavBar extends React.Component {
         location="page-layout"
         className="navbar-parallex"
         animation={{
-          y: '-88px',
+          y: '-96px',
           boxShadow: '0  1px 6px 0 rgba(32, 33, 36, 0.28)',
           playScale: [1, 1.3]
         }}
@@ -124,7 +129,7 @@ class NavBar extends React.Component {
                   </Col>
                   <Col xs={12} md={12} lg={8} align="center">
                     <NavLink to="/">
-                      <div style={{ height: '75' }} className="navbar-logo-img">
+                      <div style={{ height: '80px' }} className="navbar-logo-img">
                         <img
                           height="65px"
                           src={
@@ -132,6 +137,8 @@ class NavBar extends React.Component {
                           }
                           alt="Mountain"
                         />
+                        <br />
+                        <Text>{'Widest range & Affordable price'}</Text>
                       </div>
                     </NavLink>
                   </Col>

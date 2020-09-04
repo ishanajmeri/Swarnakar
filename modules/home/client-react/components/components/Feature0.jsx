@@ -176,7 +176,7 @@ class Content extends React.PureComponent {
                     title: gem.title,
                     link: gem.link,
                     name: 'image',
-                    className: 'current-content0-block-icon',
+                    className: 'zoomIn',
                     children: gem.imageUrl
                   }
                 ]

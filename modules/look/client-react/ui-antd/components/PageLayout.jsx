@@ -100,7 +100,7 @@ class PageLayout extends React.Component {
         <div className="whatsapp-icon">
           <Tooltip title="Contact us" placement="right">
             <Button
-              href="https://wa.me/+919784595403"
+              href="https://wa.me/+919588845793"
               target="_blank"
               type="primary"
               shape="circle-outline"
