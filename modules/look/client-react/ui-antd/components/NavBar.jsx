@@ -245,17 +245,17 @@ class NavBar extends React.Component {
                 <Col xs={0} md={0} lg={18} align="center">
                   <CategoriesNavbarItem location={location} match={match} history={history} mobile={false} />
                 </Col>
-                <Col xs={6} md={6} lg={0} align="center" style={{ lineHeight: '40px' }}>
+                <Col xs={6} md={6} lg={0} align="center" style={{ lineHeight: '50px' }}>
                   <GemsDrawer location={location} match={match} history={history} />
                 </Col>
-                <Col xs={6} md={6} lg={0} align="center" style={{ lineHeight: '40px' }}>
+                <Col xs={6} md={6} lg={0} align="center" style={{ lineHeight: '50px' }}>
                   <SearchDrawer history={history} />
                 </Col>
-                <Col xs={6} md={6} lg={0} style={{ lineHeight: '40px' }}>
+                <Col xs={6} md={6} lg={0} style={{ lineHeight: '50px' }}>
                   <CartDrawer />
                 </Col>
                 <Col xs={0} md={0} lg={4} align="right" style={{ lineHeight: '40px', overflow: 'hidden' }}></Col>
-                <Col xs={6} md={6} lg={0} style={{ lineHeight: '40px' }}>
+                <Col xs={6} md={6} lg={0} style={{ lineHeight: '50px' }}>
                   <AccountDrawer
                     childrenItems={
                       <Menu

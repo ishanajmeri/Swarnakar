@@ -251,14 +251,14 @@ class CartItemComponent extends Component {
                 >
                   <br />
                   <h3>
-                    <Position bottom={this.props.mobile ? '70' : '110'}>
+                    <Position bottom={this.props.mobile ? '70' : '52'}>
                       <span>Quatity: </span>
                     </Position>
                   </h3>
 
                   <br />
                   <br />
-                  <Position bottom={this.props.mobile ? '15' : '30'}>
+                  <Position bottom={this.props.mobile ? '15' : '-17'}>
                     <strong>
                       <span>Amount</span> &#8377; {`${item.cost} X ${item.quantity}`}
                     </strong>

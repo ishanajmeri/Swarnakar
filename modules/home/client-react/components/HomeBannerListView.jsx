@@ -1,8 +1,13 @@
 import React from 'react';
 import PropTypes from 'prop-types';
+import { message, Popconfirm, Icon, Button } from 'antd';
 import { Link } from 'react-router-dom';
 import { translate } from '@gqlapp/i18n-client-react';
-import { Table, Button } from '@gqlapp/look-client-react';
+import { Table } from '@gqlapp/look-client-react';
+
+const cancel = () => {
+  message.error('Click on No');
+};
 
 const HomeBannerListView = ({ deleteHomeBanner, homeBanners }) => {
   const columns = [
@@ -52,14 +57,20 @@ const HomeBannerListView = ({ deleteHomeBanner, homeBanners }) => {
       render: (text, record) => (
         <>
           <Link to={`/edit/home-banner/${record.id}`}>
-            <Button color="primary" size="sm">
-              Edit
-            </Button>
+            <Button color="primary" shape="circle" icon="edit" />
           </Link>
           &nbsp; &nbsp;
-          <Button color="primary" size="sm" onClick={() => deleteHomeBanner(record.id)}>
-            Delete
-          </Button>
+          <Popconfirm
+            title="Are you sure delete this banner?"
+            onConfirm={() => deleteHomeBanner(record.id)}
+            onCancel={cancel}
+            okText="Yes"
+            cancelText="No"
+          >
+            <Button type="danger" shape="circle" size="sm">
+              <Icon type="delete" />
+            </Button>
+          </Popconfirm>
         </>
       )
     }

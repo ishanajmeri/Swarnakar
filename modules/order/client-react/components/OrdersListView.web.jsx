@@ -16,7 +16,7 @@ import { STATES } from './Constants';
 const { itemsNumber, type } = settings.pagination.web;
 const { Meta } = Card;
 
-const NoOrderssMessage = ({ t }) => <div className="text-center">{t('order.noListingsMsg')}</div>;
+const NoOrderssMessage = ({ t }) => <div className="text-center">No orders</div>;
 NoOrderssMessage.propTypes = { t: PropTypes.func };
 
 const Loading = ({ t }) => <Spin text={t('order.loadMsg')} />;
@@ -168,7 +168,9 @@ const OrdersView = ({ deleteOrder, onOrdersOrderBy, onState, orderBy, loading, o
 
   const RenderOrders = () => (
     <Fragment>
-      <Table dataSource={orders.edges.map(({ node }) => node)} columns={columns} />
+      <div style={{ overflowX: 'auto' }}>
+        <Table dataSource={orders.edges.map(({ node }) => node)} columns={columns} />
+      </div>
       <Pagination
         itemsPerPage={orders.edges.length}
         handlePageChange={handlePageChange}

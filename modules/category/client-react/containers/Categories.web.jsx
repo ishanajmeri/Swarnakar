@@ -2,7 +2,7 @@ import React, { useEffect } from 'react';
 import PropTypes from 'prop-types';
 import Helmet from 'react-helmet';
 import { Link } from 'react-router-dom';
-import {message} from 'antd';
+import { Row, Col, message } from 'antd';
 import { compose } from '@gqlapp/core-common';
 import { translate } from '@gqlapp/i18n-client-react';
 import { Button, PageLayout } from '@gqlapp/look-client-react';
@@ -46,11 +46,18 @@ const Categories = props => {
   return (
     <PageLayout>
       {renderMetaData()}
-      <h2>{'Categories'}</h2>
-      <Link to="/category/add">
-        <Button color="primary">{'Add New'}</Button>
-      </Link>
-      <hr />
+      <Row>
+        <Col span={12}>
+          <h2>{'Categories'}</h2>
+        </Col>
+        <Col span={12}>
+          <Row type="flex" justify="end">
+            <Link to="/category/add">
+              <Button color="primary">{'Add New'}</Button>
+            </Link>
+          </Row>
+        </Col>
+      </Row>
       {/* <UsersFilterView {...props} filter={filter} /> */}
       <hr />
       <CategoriesListView {...props} filter={filter} />
@@ -69,7 +76,7 @@ Categories.propTypes = {
 export default compose(
   // withCategoriesState,
   withCategories,
-  withCategoryDeleting,
+  withCategoryDeleting
   // withCategoriesDeleting,
   // withOrderByUpdating,
   // withFilterUpdating

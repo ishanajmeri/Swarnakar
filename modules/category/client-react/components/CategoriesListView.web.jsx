@@ -3,14 +3,13 @@
 import React, { useState } from 'react';
 import PropTypes from 'prop-types';
 import { Link } from 'react-router-dom';
-import { Card, Avatar, message } from 'antd'
+import { Card, Avatar, message } from 'antd';
 import { translate } from '@gqlapp/i18n-client-react';
-import { Table, Button, Popconfirm } from '@gqlapp/look-client-react';
+import { Icon, Table, Button, Popconfirm } from '@gqlapp/look-client-react';
 
 const { Meta } = Card;
 
 const Categories = ({ deleteCategory, orderBy, onOrderBy, loading, categories, t }) => {
-
   // const handleDeleteUser = async id => {
   //   const result = await deleteUser(id);
   //   if (result && result.errors) {
@@ -21,7 +20,7 @@ const Categories = ({ deleteCategory, orderBy, onOrderBy, loading, categories, t
   // };
 
   const cancel = () => {
-    message.error("Click on No");
+    message.error('Click on No');
   };
 
   const renderOrderByArrow = name => {
@@ -64,12 +63,9 @@ const Categories = ({ deleteCategory, orderBy, onOrderBy, loading, categories, t
       dataIndex: 'title',
       key: 'title',
       render: (text, record) => (
-          <Card style={{ width: '200px', height: '60px' }} bodyStyle={{ padding: '10px' }}>
-            <Meta
-              title={record.title}
-              avatar={<Avatar size={46} src={record.avatar} alt='' />}
-            />
-          </Card>
+        <Card style={{ width: '200px', height: '60px' }} bodyStyle={{ padding: '10px' }}>
+          <Meta title={record.title} avatar={<Avatar size={46} src={record.avatar} alt="" />} />
+        </Card>
       )
     },
     {
@@ -80,8 +76,7 @@ const Categories = ({ deleteCategory, orderBy, onOrderBy, loading, categories, t
       ),
       dataIndex: 'cover',
       key: 'cover',
-      render: (text, record) => (<Avatar size={46} shape='square' src={record.cover} alt='' />)
-
+      render: (text, record) => <Avatar size={46} shape="square" src={record.cover} alt="" />
     },
     // {
     //   title: (
@@ -107,18 +102,21 @@ const Categories = ({ deleteCategory, orderBy, onOrderBy, loading, categories, t
       key: 'actions',
       render: (text, record) => (
         <>
-        <Button color="primary" icon='edit' size="sm" href={`/category/edit/${record.id}`}/>
-        <Popconfirm
+          <Link to={`/category/edit/${record.id}`}>
+            <Button color="primary" shape="circle" icon="edit" />
+          </Link>
+          &nbsp; &nbsp;
+          <Popconfirm
             title="Are you sure delete this category?"
             onConfirm={() => deleteCategory(record.id)}
             onCancel={cancel}
             okText="Yes"
             cancelText="No"
           >
-        <Button color="primary" size="sm">
-          Delete
-        </Button>
-        </Popconfirm>
+            <Button type="danger" shape="circle" size="sm">
+              <Icon type="delete" />
+            </Button>
+          </Popconfirm>
         </>
       )
     }
@@ -129,13 +127,13 @@ const Categories = ({ deleteCategory, orderBy, onOrderBy, loading, categories, t
       {loading && !categories ? (
         <div className="text-center">{t('categories.loadMsg')}</div>
       ) : (
-          <>
-            {/* for horizontal table responsive on smaller screens */}
-            <div style={{ overflowX: 'auto' }}>
-              <Table dataSource={categories} columns={columns} />
-            </div>
-          </>
-        )}
+        <>
+          {/* for horizontal table responsive on smaller screens */}
+          <div style={{ overflowX: 'auto' }}>
+            <Table dataSource={categories} columns={columns} />
+          </div>
+        </>
+      )}
     </>
   );
 };

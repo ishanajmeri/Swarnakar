@@ -3,7 +3,7 @@ import { Spin } from 'antd';
 import Helmet from 'react-helmet';
 import { PropTypes } from 'prop-types';
 
-import { PageLayout, LayoutCenter } from '@gqlapp/look-client-react';
+import { Row, PageLayout } from '@gqlapp/look-client-react';
 import settings from '@gqlapp/config';
 
 import HomeBannerFormComponent from './HomeBannerFormComponent';
@@ -25,7 +25,7 @@ const EditHomeBannerView = props => {
           <Spin />
         ) : (
           <>
-            <LayoutCenter>
+            <Row type="flex" justify="center">
               <HomeBannerFormComponent
                 cardTitle="Edit home banner"
                 t={t}
@@ -33,7 +33,7 @@ const EditHomeBannerView = props => {
                 onSubmit={editHomeBanner}
                 currentUser={currentUser}
               />
-            </LayoutCenter>
+            </Row>
           </>
         )}
       </PageLayout>
@@ -46,7 +46,7 @@ EditHomeBannerView.propTypes = {
   loading: PropTypes.bool,
   homeBanner: PropTypes.object,
   currentUser: PropTypes.object,
-  editHomeBanner: PropTypes.func,
+  editHomeBanner: PropTypes.func
 };
 
 export default EditHomeBannerView;
