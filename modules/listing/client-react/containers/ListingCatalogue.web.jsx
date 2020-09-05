@@ -36,7 +36,7 @@ const ListingsCatalogue = props => {
     lowerWeight: 0,
     upperWeight: 0
   };
-  props.onFiltersRemove(filterss);
+  // props.onFiltersRemove(filterss);
   if (location && location.search && location.search !== '') {
     const searchT = location.search.substring(1);
     onSearchTextChange(searchT);
