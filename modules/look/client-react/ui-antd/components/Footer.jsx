@@ -93,6 +93,11 @@ const Footer10DataSource = {
               name: 'link4',
               href: '/payment-options',
               children: 'Payment Options'
+            },
+            {
+              name: 'link5',
+              href: '/certificate',
+              children: 'Certificate'
             }
           ]
         }
