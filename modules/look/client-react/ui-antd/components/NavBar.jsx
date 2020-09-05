@@ -103,28 +103,32 @@ class NavBar extends React.Component {
                   <Col xs={5} md={4} lg={8} align="left">
                     <div style={{ position: 'relative' }}>
                       <CurrencyDropDown />
-                      &nbsp; &nbsp;
-                      <DropDown
-                        id="navbar-cart-dropdown"
-                        placement="bottomLeft"
-                        style={{ width: '400px' }}
-                        noMenu={true}
-                        trigger={['hover']}
-                        content={
-                          <>
-                            <Icon type="shopping" style={{ marginRight: '5px' }} />
-                            {'Cart '}
-                          </>
-                        }
-                      >
-                        <NavItemCart />
-                      </DropDown>
-                      &nbsp; &nbsp;
-                      <NavLink className="navbar-link" to="/about-us">
-                        <AboutUs>About us</AboutUs>
-                      </NavLink>
-                      &nbsp; &nbsp;
-                      <CheckableTag checked={true}>Since 2005</CheckableTag>
+                      {!isMobile && (
+                        <>
+                          &nbsp; &nbsp;
+                          <DropDown
+                            id="navbar-cart-dropdown"
+                            placement="bottomLeft"
+                            style={{ width: '400px' }}
+                            noMenu={true}
+                            trigger={['hover']}
+                            content={
+                              <>
+                                <Icon type="shopping" style={{ marginRight: '5px' }} />
+                                {'Cart '}
+                              </>
+                            }
+                          >
+                            <NavItemCart />
+                          </DropDown>
+                          &nbsp; &nbsp;
+                          <NavLink className="navbar-link" to="/about-us">
+                            <AboutUs>About us</AboutUs>
+                          </NavLink>
+                          &nbsp; &nbsp;
+                          <CheckableTag checked={true}>Since 2005</CheckableTag>
+                        </>
+                      )}
                     </div>
                   </Col>
                   <Col xs={12} md={12} lg={8} align="center">
