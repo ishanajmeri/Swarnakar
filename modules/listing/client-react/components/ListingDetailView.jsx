@@ -269,6 +269,10 @@ class ListingDetailView extends Component {
                         <Icon type="right" className="carousel-arrow-icon" />
                       </div>
                     </div>
+                    <div align="left" style={{ padding: '5px' }}>
+                      <br />
+                      <p>{listing.description}</p>
+                    </div>
                   </div>
                   <Row>
                     <Col xl={23} lg={23} md={23} sm={23}></Col>
@@ -324,7 +328,7 @@ class ListingDetailView extends Component {
                     </Descriptions>
                   </TabPane>
                   <TabPane tab="Details" key="2">
-                    <p> {listing.description}</p>
+                    <p>{listing.description}</p>
                   </TabPane>
                 </Tabs>
               </div>

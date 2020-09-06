@@ -52,7 +52,7 @@ class Banner extends React.PureComponent {
     delete currentProps.isMobile;
     return (
       <div style={{ background: 'white' }}>
-        <div {...currentProps} {...dataSource.wrapper}>
+        {/* <div {...currentProps} {...dataSource.wrapper}>
           <QueueAnim key="QueueAnim" type={['bottom', 'top']} delay={200} {...dataSource.textWrapper}>
             <h2
               key="title"
@@ -84,7 +84,7 @@ class Banner extends React.PureComponent {
               take shape.”
             </h4>
           </QueueAnim>
-        </div>
+        </div> */}
         <div
           style={{
             height: 'fit-content',

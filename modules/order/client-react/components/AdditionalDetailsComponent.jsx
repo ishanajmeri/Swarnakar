@@ -76,6 +76,18 @@ const AdditionalDetailsComponent = props => {
               </h4>
             </Col>
             <Col span={24}>
+              <h4>
+                <span>Gst number:</span>
+                <strong>{`  ${details.gst ? details.gst : 'Not provided'}`}</strong>
+              </h4>
+            </Col>
+            <Col span={24}>
+              <h4>
+                <span>Firm/Company name</span>
+                <strong>{`  ${details.firm ? details.firm : 'Not provided'}`}</strong>
+              </h4>
+            </Col>
+            <Col span={24}>
               <br />
               <h3>
                 <span>Amount</span> &#8377; {`${details.cost} X ${details.quantity}`}

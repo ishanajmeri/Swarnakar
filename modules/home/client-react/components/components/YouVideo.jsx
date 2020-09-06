@@ -11,7 +11,7 @@ const Content50DataSource = {
     children: [
       {
         name: 'title',
-        children: 'About Gems Premium',
+        children: 'Welcome To Gems Premium Family',
         className: 'title-h1 yvideo-content5-title'
       },
       {

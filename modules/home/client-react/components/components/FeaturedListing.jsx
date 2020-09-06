@@ -15,7 +15,7 @@ const Content50DataSource = {
   titleWrapper: {
     className: 'title-wrapper',
     children: [
-      { name: 'title', children: 'Our Premium Collection', className: 'title-h1 featuredHome-title' },
+      { name: 'title', children: 'Our Rare Collection', className: 'title-h1 featuredHome-title' },
       {
         name: 'content',
         className: 'content-underline',

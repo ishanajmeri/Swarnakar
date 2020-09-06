@@ -37,7 +37,7 @@ const CategoriesNavbarItemComponent = ({
             categories &&
             categories.map((caT, caI) => (
               <MenuItem key={caI}>
-                <DropDown trigger={['hover']} content={caT.title}>
+                <DropDown trigger={['hover']} content={<strong>{caT.title}</strong>}>
                   <Row gutter={24} style={{ padding: '20px' }} className="navbar-large-stone-menu">
                     <Col span={24}>
                       <div align="center">

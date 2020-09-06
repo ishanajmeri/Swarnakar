@@ -70,7 +70,7 @@ const Content120DataSource = {
         children: {
           wrapper: { className: 'block-content' },
           img: {
-            children: 'https://rashiratanjaipur.net/media/wysiwyg/Banner/affiliate-icon03.jpg'
+            children: 'https://rashiratanjaipur.net/media/wysiwyg/Banner/affiliate-icon04.jpg'
           }
         }
       },
@@ -82,7 +82,7 @@ const Content120DataSource = {
         children: {
           wrapper: { className: 'block-content' },
           img: {
-            children: 'https://rashiratanjaipur.net/media/wysiwyg/Banner/affiliate-icon04.jpg'
+            children: 'https://rashiratanjaipur.net/media/wysiwyg/Banner/affiliate-icon03.jpg'
           }
         }
       },

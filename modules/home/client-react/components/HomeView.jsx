@@ -69,6 +69,13 @@ class HomeView extends React.Component {
         </div>
       ),
       <YouVideo id="YouVideo_0" key="YouVideo_0" isMobile={this.state.isMobile} />,
+      homeBannersGem ? (
+        <Feature0 id="Feature0_0" data={homeBannersGem} key="Feature0_0" isMobile={this.state.isMobile} />
+      ) : (
+        <div align="center">
+          <Spin />
+        </div>
+      ),
       <Feature2 id="Feature2_0" key="Feature2_0" isMobile={this.state.isMobile} />,
       <MidBanner id="MidBanner_0" key="MidBanner_0" isMobile={this.state.isMobile} />,
       <FeaturedListing
@@ -86,13 +93,6 @@ class HomeView extends React.Component {
         key="NewArrivalListing_0"
         isMobile={this.state.isMobile}
       />,
-      homeBannersGem ? (
-        <Feature0 id="Feature0_0" data={homeBannersGem} key="Feature0_0" isMobile={this.state.isMobile} />
-      ) : (
-        <div align="center">
-          <Spin />
-        </div>
-      ),
       <YVideo id="YVideo_0" key="YVideo_0" isMobile={this.state.isMobile} />,
       <Feature1 id="Feature1_0" key="Feature1_0" isMobile={this.state.isMobile} />,
       <SocialAccounts id="social_account_0" key="social_account_0" />,

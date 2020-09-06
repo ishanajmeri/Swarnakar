@@ -38,6 +38,8 @@ exports.up = function(knex, Promise) {
       table.bool('is_order_options');
       table.integer('quantity');
       table.string('refered_by');
+      table.string('gst');
+      table.string('firm');
 
       table.string('title');
       table.string('thumbnail');

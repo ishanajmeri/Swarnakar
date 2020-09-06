@@ -149,6 +149,28 @@ const AddToCartForm = props => {
               value={values.referedBy}
             />
           </Col>
+          <Col span={2} />
+          <Col span={10}>
+            <Field
+              name="gst"
+              component={RenderField}
+              placeholder="Gst number"
+              type="text"
+              label="Gst number"
+              value={values.gst}
+            />
+          </Col>
+          <Col span={2} />
+          <Col span={10}>
+            <Field
+              name="firm"
+              component={RenderField}
+              placeholder="Firm / Company name"
+              type="text"
+              label="Firm / Company name"
+              value={values.firm}
+            />
+          </Col>
           <Col span={24}>
             <Field
               name="quantity"
@@ -186,7 +208,9 @@ const AddToCartWithFormik = withFormik({
       quantity: (props.details && props.details.quantity) || 1,
       thumbnail: props.details && props.details.thumbnail,
       title: props.details && props.details.title,
-      referedBy: (props.details && props.details.referedBy) || ''
+      referedBy: (props.details && props.details.referedBy) || '',
+      gst: (props.details && props.details.gst) || '',
+      firm: (props.details && props.details.firm) || ''
     };
   },
   handleSubmit(values, { setErrors, props: { onSubmit, handleVisible } }) {

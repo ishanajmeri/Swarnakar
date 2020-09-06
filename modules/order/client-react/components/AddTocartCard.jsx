@@ -69,7 +69,6 @@ const AddToCartCard = ({ currentUser, values, handleSubmit, listing, setFieldVal
                 <br /> *free shipping
                 <br /> *certified
               </i>
-              <CurrencyDisplay input={price.toFixed(2)} valueStyle={{ textDecoration: 'line-through' }} />
             </>
           ) : (
             <>
@@ -92,14 +91,6 @@ const AddToCartCard = ({ currentUser, values, handleSubmit, listing, setFieldVal
               suffix={'%'}
               prefix={<Icon type="arrow-down" />}
             />
-            <br />
-            <br />
-            <br />
-            <b>Saving Amount: &nbsp;</b>
-            {(
-              price.toFixed(2) -
-              (price - price * (dailyDiscount / 100) + addRingPrice + addPoojaPrice + labPrice).toFixed(2)
-            ).toFixed(2)}
           </Col>
         )}
 
@@ -107,6 +98,21 @@ const AddToCartCard = ({ currentUser, values, handleSubmit, listing, setFieldVal
           <p style={{ fontSize: '16px', marginTop: '5px' }}>
             {`Availability: ${listing && listing.inventoryCount > 0 ? 'In Stock' : 'Out of Stock'}`}
           </p>
+        </Col>
+        <Col span={24}>
+          <div style={{ display: 'flex' }}>
+            <CurrencyDisplay input={price.toFixed(2)} valueStyle={{ textDecoration: 'line-through' }} />
+            &nbsp; &nbsp;
+            <div style={{ lineHeight: '45px', display: 'flex' }}>
+              <div style={{ fontSize: '15px' }}>
+                <b>Saving Amount: &nbsp;</b>
+              </div>
+              {(
+                price.toFixed(2) -
+                (price - price * (dailyDiscount / 100) + addRingPrice + addPoojaPrice + labPrice).toFixed(2)
+              ).toFixed(2)}
+            </div>
+          </div>
         </Col>
       </Row>
       <Divider />
@@ -205,6 +211,28 @@ const AddToCartCard = ({ currentUser, values, handleSubmit, listing, setFieldVal
             />
           </Col>
           <Col span={2} />
+          <Col span={10}>
+            <Field
+              name="gst"
+              component={RenderField}
+              placeholder="Gst number"
+              type="text"
+              label="Gst number"
+              value={values.gst}
+            />
+          </Col>
+          <Col span={2} />
+          <Col span={10}>
+            <Field
+              name="firm"
+              component={RenderField}
+              placeholder="Firm / Company name"
+              type="text"
+              label="Firm / Company name"
+              value={values.firm}
+            />
+          </Col>
+          <Col span={2} />
           {/* <FormItem label="Date">
           <DatePicker placeholder={moment(`${values.date}`, 'YYYY-MM-DD')._i} onChange={onChange} />
         </FormItem> */}
@@ -267,7 +295,9 @@ const AddToCartCardWithFormik = withFormik({
       ringSize: '',
       quantity: 1,
       addOnPrice: 0,
-      referedBy: ''
+      referedBy: '',
+      gst: '',
+      firm: ''
       // date: '',
     };
   },

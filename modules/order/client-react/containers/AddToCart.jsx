@@ -50,6 +50,8 @@ class AddToCart extends React.Component {
         ringSize: values.ringSize,
         labCertificate: values.labCertificate,
         quantity: values.quantity,
+        gst: values.gst,
+        firm: values.firm,
         // date:values.date,
         thumbnail: listingImages[0].imageUrl
       }

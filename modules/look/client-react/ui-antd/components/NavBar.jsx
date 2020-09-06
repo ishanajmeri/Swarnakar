@@ -54,6 +54,13 @@ const Text = styled.i`
   font-size: 10px;
   color: black;
 `;
+
+const LineTop = styled.div`
+  border-top: 1px solid black;
+  width: 100%;
+  margin: 0 -200%;
+  padding: 0 200%;
+`;
 class NavBar extends React.Component {
   constructor(props) {
     super(props);
@@ -131,7 +138,7 @@ class NavBar extends React.Component {
                       )}
                     </div>
                   </Col>
-                  <Col xs={12} md={12} lg={8} align="center">
+                  <Col xs={12} md={12} lg={6} align="center">
                     <NavLink to="/">
                       <div style={{ height: '80px' }} className="navbar-logo-img">
                         <img
@@ -146,7 +153,7 @@ class NavBar extends React.Component {
                       </div>
                     </NavLink>
                   </Col>
-                  <Col xs={0} md={0} lg={8} align="left">
+                  <Col xs={0} md={0} lg={10} align="left">
                     <Col span={24} style={{ lineHeight: '40px', paddingTop: '5px' }}>
                       <SearchComponent history={history} />
                       {/* <span style={{ color: '#676767', marginLeft: '5px' }}>Since 2005</span> */}
@@ -196,7 +203,7 @@ class NavBar extends React.Component {
                         {/* <MenuItem key="account">Account</MenuItem> */}
                         <MenuItem key="/daily-deal">
                           <NavLink to="/daily-deal">
-                            <Icon type="schedule" /> Daily deal
+                            <Icon type="schedule" /> Month&apos;s Gemstone
                           </NavLink>
                         </MenuItem>
                         <Divider type="vertical" />
@@ -210,6 +217,7 @@ class NavBar extends React.Component {
               </div>
             </Col>
             <Col span={24}>
+              <LineTop />
               <Row>
                 {/* <Col align="left" xs={12} md={12} lg={0}>
                   <NavLink to="/" className="nav-link">
@@ -236,7 +244,7 @@ class NavBar extends React.Component {
                           'https://res.cloudinary.com/approxyma/image/upload/v1596304728/rsz_logo_final-0-removebg-preview_biq5n2.png'
                         }
                         // className="navbar-logo-img"
-                        style={{ marginTop: '-25px' }}
+                        style={{ marginTop: '-30px' }}
                         alt="Mountain"
                       />
                     </NavLink>

@@ -22,6 +22,8 @@ fragment OrderInfo on Order {
     ringSize
     quantity
     referedBy
+    gst
+    firm
     listing {
       isQuantityFixed
       isDiscount

@@ -29,6 +29,8 @@ type OrderDetail {
   ringSize: String
   quantity: Int
   referedBy: String
+  gst: String
+  firm: String
 }
 
 type OrderEdges {
@@ -152,6 +154,8 @@ input OrderDetailInput {
   ringSize: String
   quantity: Int
   referedBy: String
+  gst: String
+  firm: String
 }
 
 input AddOrderInput {
