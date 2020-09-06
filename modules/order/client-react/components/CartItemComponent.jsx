@@ -75,11 +75,18 @@ const BorderListzero = styled(Button)`
   padding-left: 10px !important;
 `;
 
+const Position1 = styled.h4`
+  position: absolute;
+  bottom: ${props => props.bottom && `${parseInt(props.bottom)}px`};
+  @media only screen and (max-width: 768px) {
+    bottom: ${props => props.bottom && `${parseInt(props.bottom) - 35}px`};
+  }
+`;
 const Position = styled.h4`
   position: absolute;
   bottom: ${props => props.bottom && `${parseInt(props.bottom)}px`};
   @media only screen and (max-width: 768px) {
-    bottom: ${props => props.bottom && `${parseInt(props.bottom) + 47}px`};
+    bottom: ${props => props.bottom && `${parseInt(props.bottom) - 15}px`};
   }
 `;
 
@@ -115,7 +122,7 @@ class CartItemComponent extends Component {
       visibleEditModal: false,
       visibleDetailsModal: false,
       myBooks: [],
-      modal1Visible: false
+      modal1Visible: false,
     };
   }
 
@@ -145,13 +152,13 @@ class CartItemComponent extends Component {
     var coverGrid = {
       xs: { span: 24 },
       md: { span: 9 },
-      xxl: { span: 6 }
+      xxl: { span: 6 },
     };
 
     var infoGrid = {
       xs: { span: 24 },
       md: { span: 15 },
-      xxl: { span: 18 }
+      xxl: { span: 18 },
     };
 
     if (this.props.mobile) {
@@ -221,13 +228,13 @@ class CartItemComponent extends Component {
             type={this.props.inner && 'inner'}
             style={
               (this.props.componentStyle && this.props.componentStyle) || {
-                boxShadow: '0px 1px 24px rgba(0, 0, 0, 0.12)'
+                boxShadow: '0px 1px 24px rgba(0, 0, 0, 0.12)',
                 // maxHeight: '250px',
               }
             }
             // className="order-cart-item"
             bodyStyle={{
-              padding: '0px'
+              padding: '0px',
             }}
           >
             <Row>
@@ -249,16 +256,17 @@ class CartItemComponent extends Component {
 
                   // }
                 >
+                  {console.log('this.props.mobile', this.props.mobile)}
                   <br />
                   <h3>
-                    <Position bottom={this.props.mobile ? '70' : '52'}>
+                    <Position1 bottom={'100'}>
                       <span>Quatity: </span>
-                    </Position>
+                    </Position1>
                   </h3>
 
                   <br />
                   <br />
-                  <Position bottom={this.props.mobile ? '15' : '-17'}>
+                  <Position bottom={'30'}>
                     <strong>
                       <span>Amount</span> &#8377; {`${item.cost} X ${item.quantity}`}
                     </strong>
@@ -275,7 +283,7 @@ class CartItemComponent extends Component {
 
 CartItemComponent.propTypes = {
   item: PropTypes.object,
-  deleteProduct: PropTypes.func
+  deleteProduct: PropTypes.func,
 };
 
 export default // compose(

@@ -89,7 +89,7 @@ export default class CheckoutCartView extends React.Component {
       cartItem: null,
       books: [],
       randomVal: 2000,
-      checkout: false
+      checkout: false,
     };
     this.onChange = this.onChange.bind(this);
   }
@@ -120,7 +120,7 @@ export default class CheckoutCartView extends React.Component {
 
   onChange(e) {
     this.setState({
-      checkout: e.target.checked
+      checkout: e.target.checked,
     });
   }
 
@@ -172,6 +172,7 @@ export default class CheckoutCartView extends React.Component {
                     </Col>
                     <br />
                     <br />
+                    {console.log('this.props.mobile', this.props.isMobile)}
                     <Row gutter={24}>
                       <Col lg={{ span: 16, offset: 0 }} xs={{ span: 24, offset: 0 }}>
                         {getCart.orderDetails.map(cartItem => (
@@ -180,6 +181,7 @@ export default class CheckoutCartView extends React.Component {
                               item={cartItem}
                               onEditItem={onSubmit}
                               deleteProduct={this.props.deleteOrderDetail}
+                              mobile={this.props.isMobile}
                             />
                             <Divider />
                           </>

@@ -28,19 +28,19 @@ const Content50DataSource = {
               />
             </div>
           </div>
-        )
-      }
+        ),
+      },
       // {
       //   name: 'content',
       //   className: 'title-content',
       //   children: '在这里用一段话介绍服务的案例情况'
       // }
-    ]
+    ],
   },
   block: {
     className: 'featuredHome-img-wrapper',
-    gutter: 16
-  }
+    gutter: 16,
+  },
 };
 
 const ItemComponent = ({ item, key, componentStyle }) => {
@@ -62,41 +62,41 @@ const ItemComponent = ({ item, key, componentStyle }) => {
 const dataContent = [
   {
     image: 'https://t.alipayobjects.com/images/rmsweb/T11aVgXc4eXXXXXXXX.svg',
-    content: 'Ant Design'
+    content: 'Ant Design',
   },
   {
     image: 'https://zos.alipayobjects.com/rmsportal/faKjZtrmIbwJvVR.svg',
-    content: 'Ant Motion'
+    content: 'Ant Motion',
   },
   {
     image: 'https://t.alipayobjects.com/images/rmsweb/T11aVgXc4eXXXXXXXX.svg',
-    content: 'Ant Design'
+    content: 'Ant Design',
   },
   {
     image: 'https://zos.alipayobjects.com/rmsportal/faKjZtrmIbwJvVR.svg',
-    content: 'Ant Motion'
+    content: 'Ant Motion',
   },
   {
     image: 'https://t.alipayobjects.com/images/rmsweb/T11aVgXc4eXXXXXXXX.svg',
-    content: 'Ant Design'
+    content: 'Ant Design',
   },
   {
     image: 'https://zos.alipayobjects.com/rmsportal/faKjZtrmIbwJvVR.svg',
-    content: 'Ant Motion'
+    content: 'Ant Motion',
   },
   {
     image: 'https://t.alipayobjects.com/images/rmsweb/T11aVgXc4eXXXXXXXX.svg',
-    content: 'Ant Design'
+    content: 'Ant Design',
   },
   {
     image: 'https://zos.alipayobjects.com/rmsportal/faKjZtrmIbwJvVR.svg',
-    content: 'Ant Motion'
-  }
+    content: 'Ant Motion',
+  },
 ];
 
 class Content5 extends React.PureComponent {
   render() {
-    const { listings, loadingFeaturedListing, currentUser, currentUserLoading } = this.props;
+    const { listings, loadingFeaturedListing, currentUser, currentUserLoading, history } = this.props;
     const { ...props } = this.props;
     const dataSource = Content50DataSource;
     delete props.isMobile;
@@ -125,31 +125,31 @@ class Content5 extends React.PureComponent {
             breakpoint: 1440,
             settings: {
               slidesToShow: itemLength >= 4 ? 4 : itemLength,
-              slidesToScroll: 1
-            }
+              slidesToScroll: 1,
+            },
           },
           {
             breakpoint: 1024,
             settings: {
               slidesToShow: itemLength >= 3 ? 3 : itemLength,
-              slidesToScroll: 1
-            }
+              slidesToScroll: 1,
+            },
           },
           {
             breakpoint: 768,
             settings: {
               slidesToShow: itemLength >= 2 ? 2 : itemLength,
-              slidesToScroll: 1
-            }
+              slidesToScroll: 1,
+            },
           },
           {
             breakpoint: 480,
             settings: {
               slidesToShow: 1,
-              slidesToScroll: 1
-            }
-          }
-        ]
+              slidesToScroll: 1,
+            },
+          },
+        ],
       };
     };
     return (
@@ -189,7 +189,7 @@ class Content5 extends React.PureComponent {
                 height={'400px'}
                 node={true}
                 itemName={'listing'}
-                componentProps={{ currentUser: currentUser }}
+                componentProps={{ currentUser: currentUser, history: history }}
                 componentStyle={{ margin: '0 20px 0 0', width: '250px' }}
               />
             ) : (
