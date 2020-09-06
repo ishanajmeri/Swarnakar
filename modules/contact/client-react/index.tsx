@@ -24,6 +24,7 @@ export default new ClientModule({
   route: [
     <Route exact path="/contact" component={loadable(() => import('./containers/Contact').then(c => c.default))} />,
     <Route exact path="/wholesale" component={loadable(() => import('./containers/WholeSale').then(c => c.default))} />,
+    <Route exact path="/franchise" component={loadable(() => import('./containers/WholeSale').then(c => c.default))} />,
     <Route
       exact
       path="/gems-recommendation"

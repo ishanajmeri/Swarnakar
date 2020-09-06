@@ -24,7 +24,7 @@ const Footer10DataSource = {
             { name: 'link3', href: '/about-us', children: 'About Us' },
             { name: 'link4', href: '/contact', children: 'Contact' },
             { name: 'link5', href: '/wholesale', children: 'Wholesale' },
-            { name: 'link6', href: '/wholesale', children: 'Franchise' }
+            { name: 'link6', href: '/franchise', children: 'Franchise' }
           ]
         }
       },

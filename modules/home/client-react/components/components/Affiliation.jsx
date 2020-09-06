@@ -18,7 +18,7 @@ const Content120DataSource = {
       //   children: 'https://gw.alipayobjects.com/zos/rmsportal/PiqyziYmvbgAudYfhuBr.svg',
       //   className: 'title-image'
       // },
-      { name: 'title', children: 'Affiliation', className: 'title-h1 affiliation-title' },
+      { name: 'title', children: 'Gemology Institutes And Organizations', className: 'title-h1 affiliation-title' },
       {
         name: 'content',
         className: 'content-underline',

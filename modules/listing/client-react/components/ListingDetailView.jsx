@@ -270,7 +270,7 @@ class ListingDetailView extends Component {
                       </div>
                     </div>
                     <div align="left" style={{ padding: '5px' }}>
-                      <br />
+                      <h3>Details: </h3>
                       <p>{listing.description}</p>
                     </div>
                   </div>

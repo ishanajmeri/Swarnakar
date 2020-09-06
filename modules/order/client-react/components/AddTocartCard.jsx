@@ -64,20 +64,10 @@ const AddToCartCard = ({ currentUser, values, handleSubmit, listing, setFieldVal
                 style={{ display: 'inline' }}
                 input={(price - price * (dailyDiscount / 100) + addRingPrice + addPoojaPrice + labPrice).toFixed(2)}
               />
-              <i>
-                *Including GST
-                <br /> *free shipping
-                <br /> *certified
-              </i>
             </>
           ) : (
             <>
               <CurrencyDisplay input={(price + addRingPrice + addPoojaPrice + labPrice).toFixed(2)} />
-              <i>
-                *Including GST
-                <br /> *free shipping
-                <br /> *certified
-              </i>
             </>
           )}
         </Col>
@@ -87,7 +77,7 @@ const AddToCartCard = ({ currentUser, values, handleSubmit, listing, setFieldVal
               title=""
               precision={2}
               valueStyle={{ color: '#cf1322' }}
-              value={dailyDiscount && dailyDiscount.toFixed(2)}
+              value={dailyDiscount && dailyDiscount.toFixed(2) ? dailyDiscount.toFixed(2) : 0}
               suffix={'%'}
               prefix={<Icon type="arrow-down" />}
             />
@@ -113,6 +103,11 @@ const AddToCartCard = ({ currentUser, values, handleSubmit, listing, setFieldVal
               ).toFixed(2)}
             </div>
           </div>
+          <i>
+            *Including GST
+            <br /> *free shipping
+            <br /> *certified
+          </i>
         </Col>
       </Row>
       <Divider />

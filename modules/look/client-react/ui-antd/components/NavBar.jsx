@@ -50,13 +50,25 @@ const dataStones = [
 ];
 const Text = styled.i`
   position: relative;
-  bottom: 30px;
+  bottom: 27px;
+  font-size: 10px;
+  color: black;
+`;
+const Text1 = styled.i`
+  position: relative;
+  bottom: 23px;
+  font-size: 10px;
+  color: black;
+`;
+const Text2 = styled.i`
+  position: relative;
+  bottom: 19px;
   font-size: 10px;
   color: black;
 `;
 
 const LineTop = styled.div`
-  border-top: 1px solid black;
+  border-top: 1px solid #9a9a9a;
   width: 100%;
   margin: 0 -200%;
   padding: 0 200%;
@@ -95,7 +107,7 @@ class NavBar extends React.Component {
         location="page-layout"
         className="navbar-parallex"
         animation={{
-          y: '-96px',
+          y: '-87px',
           boxShadow: '0  1px 6px 0 rgba(32, 33, 36, 0.28)',
           playScale: [1, 1.3]
         }}
@@ -105,10 +117,13 @@ class NavBar extends React.Component {
           <Row className="navbar-wrapper">
             <Col span={24}>
               <div align="right" className="navbar-contact-menu">
-                <Row style={{ lineHeight: '70px' }} align="middle">
-                  <Col xs={1} md={2} lg={0} align="left"></Col>
+                <Row
+                  // style={{ lineHeight: '70px' }}
+                  align="middle"
+                >
+                  <Col xs={1} md={2} lg={0} align="left" />
                   <Col xs={5} md={4} lg={8} align="left">
-                    <div style={{ position: 'relative' }}>
+                    <Col span={24}>
                       <CurrencyDropDown />
                       {!isMobile && (
                         <>
@@ -136,36 +151,17 @@ class NavBar extends React.Component {
                           <CheckableTag checked={true}>Since 2005</CheckableTag>
                         </>
                       )}
-                    </div>
-                  </Col>
-                  <Col xs={12} md={12} lg={6} align="right">
-                    <NavLink to="/">
-                      <div style={{ height: '80px' }} className="navbar-logo-img">
-                        <img
-                          height="65px"
-                          src={
-                            'https://res.cloudinary.com/approxyma/image/upload/v1596304728/rsz_logo_final-0-removebg-preview_biq5n2.png'
-                          }
-                          alt="Mountain"
-                        />
-                        <br />
-                        <Text>{'Widest range & Affordable price'}</Text>
-                      </div>
-                    </NavLink>
-                  </Col>
-                  <Col xs={0} md={0} lg={10} align="left">
-                    <Col span={24} style={{ lineHeight: '40px', paddingTop: '5px' }}>
-                      <SearchComponent history={history} />
-                      {/* <span style={{ color: '#676767', marginLeft: '5px' }}>Since 2005</span> */}
                     </Col>
-                    <Col span={24} style={{ lineHeight: '25px' }}>
+                    <Col span={24} align="right">
                       <Menu
                         onClick={this.handleClick}
                         selectedKeys={[this.props.location.pathname]}
                         mode="horizontal"
                         overflowedIndicator={'See More'}
                         style={{
-                          lineHeight: '25px',
+                          lineHeight: '0px',
+                          position: 'relative',
+                          bottom: '15px',
                           background: '#f7f7f7'
                         }}
                       >
@@ -186,9 +182,62 @@ class NavBar extends React.Component {
                             <DropDown type="safety-certificate">{ref.modules.navItemsAdmin}</DropDown>
                           </MenuItem>
                         </LoggedIn>
+                      </Menu>
+                    </Col>
+                  </Col>
+                  <Col xs={12} md={12} lg={6} align="right">
+                    <NavLink to="/">
+                      <div style={{ height: '80px' }} className="navbar-logo-img">
+                        <img
+                          height="65px"
+                          src={
+                            'https://res.cloudinary.com/approxyma/image/upload/v1596304728/rsz_logo_final-0-removebg-preview_biq5n2.png'
+                          }
+                          alt="Mountain"
+                        />
+                        <br />
+                        <Text>{'Widest range'}</Text>
+                        <Text1>{' & '}</Text1>
+                        <Text2>{'Affordable price'}</Text2>
+                      </div>
+                    </NavLink>
+                  </Col>
+                  <Col xs={0} md={0} lg={10} align="right">
+                    <Col span={24} style={{ lineHeight: '40px', paddingTop: '5px' }}>
+                      <SearchComponent history={history} />
+                      {/* <span style={{ color: '#676767', marginLeft: '5px' }}>Since 2005</span> */}
+                    </Col>
+                    <Col span={24} style={{ lineHeight: '25px' }}>
+                      <Menu
+                        onClick={this.handleClick}
+                        selectedKeys={[this.props.location.pathname]}
+                        mode="horizontal"
+                        overflowedIndicator={'See More'}
+                        style={{
+                          lineHeight: '25px',
+                          background: '#f7f7f7'
+                        }}
+                      >
+                        {/* {__DEV__ && (
+                          <MenuItem key="dev">
+                            <DropDown type="deployment-unit">
+                              {ref.modules.navItemsTest}
+                              <MenuItem key="graphiql">
+                                <a href="/graphiql">GraphiQL</a>
+                              </MenuItem>
+                            </DropDown>
+                          </MenuItem>
+                        )}
+                        {__DEV__ && <Divider type="vertical" />}
+
+                        <LoggedIn role="admin">
+                          <MenuItem key="admin">
+                            <DropDown type="safety-certificate">{ref.modules.navItemsAdmin}</DropDown>
+                          </MenuItem>
+                        </LoggedIn>
                         <LoggedIn role="admin">
                           <Divider type="vertical" />
-                        </LoggedIn>
+                        </LoggedIn> */}
                         <SubMenu
                           key="account-menu"
                           title={
@@ -244,7 +293,7 @@ class NavBar extends React.Component {
                           'https://res.cloudinary.com/approxyma/image/upload/v1596304728/rsz_logo_final-0-removebg-preview_biq5n2.png'
                         }
                         // className="navbar-logo-img"
-                        style={{ marginTop: '-30px' }}
+                        style={{ marginTop: '-26px' }}
                         alt="Mountain"
                       />
                     </NavLink>

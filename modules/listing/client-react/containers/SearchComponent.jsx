@@ -42,7 +42,7 @@ class SearchComponent extends React.Component {
         onChange={this.handleChange}
         placeholder="Search entire store here..."
         onSearch={value => this.handleSearch(value)}
-        style={{ width: '75%', borderRadius: '40px' }}
+        style={{ width: '80%', borderRadius: '40px' }}
       />
     );
   }

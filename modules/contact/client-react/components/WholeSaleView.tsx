@@ -22,7 +22,7 @@ const ContactView = (props: ContactViewProps) => {
   const renderContent = () => (
     <Card>
       <Title level={2}>
-        <Icon type="global" /> Wholesale
+        <Icon type="global" /> {props.location.pathname === '/wholesale' ? 'Wholesale' : 'Franchise'}
       </Title>
       <ContactForm {...props} />
     </Card>
