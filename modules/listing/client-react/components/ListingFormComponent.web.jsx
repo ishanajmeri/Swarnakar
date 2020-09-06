@@ -14,12 +14,12 @@ const { Title } = Typography;
 
 const ListingFormSchema = {
   title: [required, minLength(3)],
-  description: [required, minLength(10)],
+  description: [required, minLength(10)]
 };
 
 class ListingFormComponent extends React.Component {
   state = {
-    load: false,
+    load: false
   };
   render() {
     const { cardTitle, values, handleSubmit, formik } = this.props;
@@ -78,7 +78,13 @@ class ListingFormComponent extends React.Component {
                 />
               </Col>
               <Col span={12}>
-                <Field name="isNew" component={RenderCheckBox} type="checkbox" label={'Is New'} checked={values.isNew} />
+                <Field
+                  name="isNew"
+                  component={RenderCheckBox}
+                  type="checkbox"
+                  label={'Is New'}
+                  checked={values.isNew}
+                />
                 <Field
                   name="isDailyDeal"
                   component={RenderCheckBox}
@@ -333,7 +339,7 @@ ListingFormComponent.propTypes = {
   cardTitle: PropTypes.string,
   t: PropTypes.func,
   handleSubmit: PropTypes.func,
-  values: PropTypes.object,
+  values: PropTypes.object
 };
 
 const ListingWithFormik = withFormik({
@@ -343,7 +349,7 @@ const ListingWithFormik = withFormik({
     function getListingImage(listingImg) {
       return {
         id: (listingImg && listingImg.id) || null,
-        imageUrl: (listingImg && listingImg.imageUrl) || '',
+        imageUrl: (listingImg && listingImg.imageUrl) || ''
       };
     }
 
@@ -371,18 +377,18 @@ const ListingWithFormik = withFormik({
           id: propListing.listingCost.id,
           listingId: propListing.listingCost.listingId,
           cost: propListing.listingCost.cost,
-          dailyDiscount: propListing.listingCost.dailyDiscount,
+          dailyDiscount: propListing.listingCost.dailyDiscount
         }) || {
         cost: 0,
-        dailyDiscount: 0,
+        dailyDiscount: 0
       },
       categoryItem: (propListing &&
         propListing.categoryItem && {
           id: propListing.categoryItem.id,
           listingId: propListing.categoryItem.listingId,
-          categoryId: propListing.categoryItem.categoryId,
+          categoryId: propListing.categoryItem.categoryId
         }) || {
-        categoryId: null,
+        categoryId: null
       },
 
       listingInfo: (propListing &&
@@ -398,7 +404,7 @@ const ListingWithFormik = withFormik({
           shape: propListing.listingInfo.shape,
           mantra: propListing.listingInfo.mantra,
           size: propListing.listingInfo.size,
-          origin: propListing.listingInfo.origin,
+          origin: propListing.listingInfo.origin
         }) || {
         weightInCaret: 0,
         weightInRatti: 0,
@@ -409,9 +415,9 @@ const ListingWithFormik = withFormik({
         shape: '',
         mantra: '',
         size: '',
-        origin: '',
+        origin: ''
       },
-      listingImages: (propListing && propListing.listingImages && propListing.listingImages.map(getListingImage)) || [],
+      listingImages: (propListing && propListing.listingImages && propListing.listingImages.map(getListingImage)) || []
     };
   },
   async handleSubmit(values, { setErrors, props: { onSubmit } }) {
@@ -431,7 +437,7 @@ const ListingWithFormik = withFormik({
     });
   },
   validate: values => validate(values, ListingFormSchema),
-  displayName: 'Listing Form', // helps with React DevTools
+  displayName: 'Listing Form' // helps with React DevTools
 });
 
 export default ListingWithFormik(ListingFormComponent);

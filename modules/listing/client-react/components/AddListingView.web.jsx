@@ -33,7 +33,7 @@ AddListingView.propTypes = {
   t: PropTypes.func,
   loading: PropTypes.bool,
   currentUser: PropTypes.object,
-  addListing: PropTypes.func,
+  addListing: PropTypes.func
 };
 
 export default AddListingView;

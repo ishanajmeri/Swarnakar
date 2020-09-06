@@ -122,7 +122,7 @@ class CartItemComponent extends Component {
       visibleEditModal: false,
       visibleDetailsModal: false,
       myBooks: [],
-      modal1Visible: false,
+      modal1Visible: false
     };
   }
 
@@ -152,13 +152,13 @@ class CartItemComponent extends Component {
     var coverGrid = {
       xs: { span: 24 },
       md: { span: 9 },
-      xxl: { span: 6 },
+      xxl: { span: 6 }
     };
 
     var infoGrid = {
       xs: { span: 24 },
       md: { span: 15 },
-      xxl: { span: 18 },
+      xxl: { span: 18 }
     };
 
     if (this.props.mobile) {
@@ -228,13 +228,13 @@ class CartItemComponent extends Component {
             type={this.props.inner && 'inner'}
             style={
               (this.props.componentStyle && this.props.componentStyle) || {
-                boxShadow: '0px 1px 24px rgba(0, 0, 0, 0.12)',
+                boxShadow: '0px 1px 24px rgba(0, 0, 0, 0.12)'
                 // maxHeight: '250px',
               }
             }
             // className="order-cart-item"
             bodyStyle={{
-              padding: '0px',
+              padding: '0px'
             }}
           >
             <Row>
@@ -283,7 +283,7 @@ class CartItemComponent extends Component {
 
 CartItemComponent.propTypes = {
   item: PropTypes.object,
-  deleteProduct: PropTypes.func,
+  deleteProduct: PropTypes.func
 };
 
 export default // compose(

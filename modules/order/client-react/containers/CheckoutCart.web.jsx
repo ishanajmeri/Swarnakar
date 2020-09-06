@@ -39,19 +39,21 @@ const CheckoutCart = props => {
   const handleSubmit = async values => {
     // console.log('props', props, 'values', values);
     // delete values.addOnPrice;
-    const index = getCart.orderDetails.indexOf(getCart.orderDetails.filter((order, index) => order.id === values.id)[0]);
+    const index = getCart.orderDetails.indexOf(
+      getCart.orderDetails.filter((order, index) => order.id === values.id)[0]
+    );
     getCart.orderDetails[index] = values;
     console.log('value', {
       id: getCart.id,
       state: getCart.state,
-      orderDetails: Object.values(removeTypename(getCart.orderDetails)),
+      orderDetails: Object.values(removeTypename(getCart.orderDetails))
     });
 
     try {
       await editOrder({
         id: getCart.id,
         state: getCart.state,
-        orderDetails: Object.values(removeTypename(getCart.orderDetails)),
+        orderDetails: Object.values(removeTypename(getCart.orderDetails))
       });
     } catch (e) {
       throw Error(e);
@@ -85,8 +87,8 @@ const onAddOrder = (prev, node) => {
   // }
   return update(prev, {
     getCart: {
-      $set: node,
-    },
+      $set: node
+    }
   });
 };
 
@@ -100,8 +102,8 @@ const onDeleteOrder = (prev, node) => {
 
   return update(prev, {
     getCart: {
-      $set: node,
-    },
+      $set: node
+    }
   });
 };
 
@@ -113,9 +115,9 @@ const subscribeToOrders = subscribeToMore =>
       {
         subscriptionData: {
           data: {
-            ordersUpdated: { mutation, node },
-          },
-        },
+            ordersUpdated: { mutation, node }
+          }
+        }
       }
     ) => {
       console.log('subscribed');
@@ -128,7 +130,7 @@ const subscribeToOrders = subscribeToMore =>
         newResult = onDeleteOrder(prev, node);
       }
       return newResult;
-    },
+    }
   });
 
 export default compose(
@@ -137,9 +139,9 @@ export default compose(
       if (error) throw new Error(error);
       return {
         currentUserLoading: loading,
-        currentUser,
+        currentUser
       };
-    },
+    }
   }),
   graphql(GET_CART_QUERY, {
     props({ data: { loading, error, getCart, subscribeToMore, refetch } }) {
@@ -147,20 +149,20 @@ export default compose(
         throw new Error(error);
       }
       return { cartLoading: loading, getCart, subscribeToMore, refetch };
-    },
+    }
   }),
   graphql(EDIT_ORDER, {
     props: ({ mutate }) => ({
       editOrder: async input => {
         const {
-          data: { editOrder },
+          data: { editOrder }
         } = await mutate({
-          variables: { input },
+          variables: { input }
         });
 
         return editOrder;
-      },
-    }),
+      }
+    })
   }),
   graphql(DELETE_ORDER, {
     props: ({ mutate, ownProps: { currentUser } }) => ({
@@ -171,9 +173,9 @@ export default compose(
             __typename: 'Mutation',
             deleteOrderDetail: {
               id: id,
-              __typename: 'Order',
-            },
-          },
+              __typename: 'Order'
+            }
+          }
           //   update: async store => {
           //     const prev = store.readQuery({ query: GET_CART_QUERY });
           //     console.log('cachedFiles', prev);
@@ -193,8 +195,8 @@ export default compose(
           //   },
         }),
           message.error('Order deleted.');
-      },
-    }),
+      }
+    })
   }),
   translate('orders')
 )(CheckoutCart);
