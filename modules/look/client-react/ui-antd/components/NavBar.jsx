@@ -138,7 +138,7 @@ class NavBar extends React.Component {
                       )}
                     </div>
                   </Col>
-                  <Col xs={12} md={12} lg={6} align="center">
+                  <Col xs={12} md={12} lg={6} align="right">
                     <NavLink to="/">
                       <div style={{ height: '80px' }} className="navbar-logo-img">
                         <img
@@ -250,7 +250,7 @@ class NavBar extends React.Component {
                     </NavLink>
                   </Parallax>
                 </Col>
-                <Col xs={0} md={0} lg={18} align="center">
+                <Col xs={0} md={0} lg={20} align="center">
                   <CategoriesNavbarItem location={location} match={match} history={history} mobile={false} />
                 </Col>
                 <Col xs={6} md={6} lg={0} align="center" style={{ lineHeight: '50px' }}>
@@ -262,7 +262,7 @@ class NavBar extends React.Component {
                 <Col xs={6} md={6} lg={0} style={{ lineHeight: '50px' }}>
                   <CartDrawer />
                 </Col>
-                <Col xs={0} md={0} lg={4} align="right" style={{ lineHeight: '40px', overflow: 'hidden' }}></Col>
+                <Col xs={0} md={0} lg={2} align="right" style={{ lineHeight: '40px', overflow: 'hidden' }}></Col>
                 <Col xs={6} md={6} lg={0} style={{ lineHeight: '50px' }}>
                   <AccountDrawer
                     childrenItems={
