@@ -49,8 +49,9 @@ const dataStones = [
   }
 ];
 const Text = styled.i`
+  margin-right: 9px;
   position: relative;
-  bottom: 27px;
+  bottom: 24px;
   font-size: 10px;
   color: black;
 `;
@@ -196,9 +197,9 @@ class NavBar extends React.Component {
                           alt="Mountain"
                         />
                         <br />
-                        <Text>{'Widest range'}</Text>
-                        <Text1>{' & '}</Text1>
-                        <Text2>{'Affordable price'}</Text2>
+                        <Text>{'Widest range @ Affordable price'}</Text>
+                        {/* <Text1>{' & '}</Text1> */}
+                        {/* <Text2>{'Affordable price'}</Text2> */}
                       </div>
                     </NavLink>
                   </Col>

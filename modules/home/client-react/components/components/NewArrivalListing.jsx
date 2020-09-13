@@ -152,7 +152,9 @@ class Content5 extends React.PureComponent {
       };
     };
     return (
-      <div {...props} {...dataSource.wrapper}>
+      <div {...props} {...dataSource.wrapper} style={{ backgroundColor: '#f7f7f7' }}>
+        <br />
+        <br />
         <div {...dataSource.page}>
           <div key="title" {...dataSource.titleWrapper}>
             {dataSource.titleWrapper.children.map(getChildrenToRender)}
@@ -195,6 +197,14 @@ class Content5 extends React.PureComponent {
               <h3 style={{ textAlign: 'center' }}>No Listings</h3>
             ))}
         </div>
+        <br />
+        <br />
+        <br />
+        <br />
+        <br />
+        <br />
+        <br />
+        <br />
       </div>
     );
   }

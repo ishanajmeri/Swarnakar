@@ -61,7 +61,7 @@ function Content1(props) {
   };
   return (
     <>
-      <div {...tagProps} {...dataSource.wrapper}>
+      <div {...tagProps} {...dataSource.wrapper} style={{ backgroundColor: '#f7f7f7' }}>
         <OverPack {...dataSource.OverPack} component={Row}>
           <TweenOne
             key="img"
@@ -76,23 +76,21 @@ function Content1(props) {
             }}
           >
             <div className={dataSource.img1.className}>
-              <h3 className="current-content1-img-title-left">
-                <div align="left" style={{ color: 'white' }}>
-                  Gem
-                </div>
-                <div style={{ color: 'white' }}>Recommendations!</div>
+              <h3 className="current-content1-right-circle" style={{ margin: '80px 0 0 305px' }}>
+                <br />
+                <div align="center">Gem</div>
+                <div align="center">Recommendations!</div>
                 <div
-                  align="left"
+                  align="center"
                   style={{
                     fontSize: '10px',
                     marginTop: '10px',
-                    fontWeight: 'normal',
-                    color: 'white'
+                    fontWeight: 'normal'
                   }}
                 >
                   WHAT GEMSTONE SHOULD YOU WEAR?
                 </div>
-                <div style={{ marginTop: '20px', width: '200px' }}>
+                <div align="center" style={{ marginTop: '20px', marginLeft: '30px', width: '150px' }}>
                   <Button
                     className="current-content1-img-left-button"
                     style={{ background: 'rgba(0, 0, 0, 0.7)', color: 'white' }}
@@ -122,7 +120,7 @@ function Content1(props) {
             }}
           >
             <div className={dataSource.img1.className}>
-              <div className="current-content1-right-circle">
+              <div className="current-content1-right-circle" style={{ margin: '80px -22px' }}>
                 <h3
                   style={{
                     textAlign: 'center',
@@ -153,8 +151,8 @@ function Content1(props) {
               <img
                 className="current-content1-images"
                 src={dataSource.img2.children}
-                height="520px"
-                width="520px"
+                height="365px"
+                width="100%"
                 alt="img"
               />
             </div>

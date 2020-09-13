@@ -11,7 +11,7 @@ import styled from 'styled-components';
 const { BgElement } = Element;
 
 const Img = styled.div`
-  height: calc((100vw / 1300) * 510);
+  height: calc((100vw / 1300) * 440);
   background-image: ${props => props.image && `url(${props.image})`};
   background-size: contain;
   background-repeat: no-repeat;

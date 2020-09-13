@@ -380,7 +380,7 @@ class Content12 extends React.PureComponent {
     delete props.isMobile;
     const childrenToRender = this.getChildrenToRender(dataSource.block.children);
     return (
-      <div {...props} {...dataSource.wrapper}>
+      <div {...props} {...dataSource.wrapper} style={{ backgroundColor: '#f7f7f7' }}>
         <div {...dataSource.page}>
           <div key="title" {...dataSource.titleWrapper}>
             {dataSource.titleWrapper.children.map(getChildrenToRender)}

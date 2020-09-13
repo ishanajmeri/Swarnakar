@@ -119,7 +119,7 @@ class Content12 extends React.PureComponent {
     data.map(item => {
       return (
         <Col key={item.name} {...item}>
-          <div {...item.children.wrapper}>
+          <div {...item.children.wrapper} style={{ height: '100%' }}>
             <span {...item.children.img}>
               <img src={item.children.img.children} alt="img" />
             </span>

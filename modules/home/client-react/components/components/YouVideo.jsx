@@ -117,7 +117,7 @@ class YouVideo extends React.PureComponent {
       };
     };
     return (
-      <div {...props} {...dataSource.wrapper}>
+      <div {...props} {...dataSource.wrapper} style={{ backgroundColor: '#f7f7f7' }}>
         <div {...dataSource.page}>
           <div key="title" {...dataSource.titleWrapper}>
             {dataSource.titleWrapper.children.map(getChildrenToRender)}
