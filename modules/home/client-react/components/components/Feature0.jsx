@@ -193,32 +193,34 @@ class Content extends React.PureComponent {
           <div {...titleWrapper}>{titleWrapper.children.map(getChildrenToRender)}</div>
           <OverPack {...overPackData}>
             <QueueAnim type="bottom" key="block" leaveReverse component={Row} componentProps={childWrapper}>
-              {childWrapper.children.map((block, i) => {
-                const { children: item, ...blockProps } = block;
-                return (
-                  <Col key={i.toString()} {...blockProps}>
-                    <div {...item}>
-                      {item.children.map((item, i) => {
-                        return (
-                          <>
-                            {item.link ? (
-                              <a href={item.link}>
-                                {getChildrenToRender(item, i)}
-                                <h2>{item.title}</h2>
-                              </a>
-                            ) : (
-                              <>
-                                {getChildrenToRender(item, i)}
-                                <h2>{item.title}</h2>
-                              </>
-                            )}
-                          </>
-                        );
-                      })}
-                    </div>
-                  </Col>
-                );
-              })}
+              <Row type="flex" justify="space-between" align="middle">
+                {childWrapper.children.map((block, i) => {
+                  const { children: item, ...blockProps } = block;
+                  return (
+                    <Col key={i.toString()} {...blockProps}>
+                      <div {...item}>
+                        {item.children.map((item, i) => {
+                          return (
+                            <>
+                              {item.link ? (
+                                <a href={item.link}>
+                                  {getChildrenToRender(item, i)}
+                                  <h2>{item.title}</h2>
+                                </a>
+                              ) : (
+                                <>
+                                  {getChildrenToRender(item, i)}
+                                  <h2>{item.title}</h2>
+                                </>
+                              )}
+                            </>
+                          );
+                        })}
+                      </div>
+                    </Col>
+                  );
+                })}
+              </Row>
             </QueueAnim>
           </OverPack>
         </div>

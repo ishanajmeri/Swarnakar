@@ -18,7 +18,7 @@ class HomeBannerFormComponent extends React.Component {
   };
   render() {
     const { cardTitle, values, handleSubmit } = this.props;
-
+    console.log(values.imageUrl);
     return (
       <Card
         title={
