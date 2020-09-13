@@ -60,37 +60,37 @@ exports.seed = async function(knex) {
   // });
   await returnId(knex('home_banner')).insert({
     title: 'Gem6',
-    image_url: 'https://rashiratanjaipur.net/media/wysiwyg/Blue_Sapphire.JPG',
+    image_url: 'https://res.cloudinary.com/dpvrqxttb/image/upload/v1600006096/edgenus/vcpe5khqwga5olnqvood.png',
     label: 'gem',
     link: ''
   });
   await returnId(knex('home_banner')).insert({
     title: 'Gem7',
-    image_url: 'https://rashiratanjaipur.net/media/wysiwyg/Ruby.JPG',
+    image_url: 'https://res.cloudinary.com/dpvrqxttb/image/upload/v1600006129/edgenus/afficirquirb9couqzyx.png',
     label: 'gem',
     link: ''
   });
   await returnId(knex('home_banner')).insert({
     title: 'Gem8',
-    image_url: 'https://rashiratanjaipur.net/media/wysiwyg/opal.JPG',
+    image_url: 'https://res.cloudinary.com/dpvrqxttb/image/upload/v1600006141/edgenus/j9rqjqlxiym0jbryloyt.png',
     label: 'gem',
     link: ''
   });
   await returnId(knex('home_banner')).insert({
     title: 'Gem9',
-    image_url: 'https://rashiratanjaipur.net/media/wysiwyg/Yellow_Sapphire.JPG',
+    image_url: 'https://res.cloudinary.com/dpvrqxttb/image/upload/v1600006157/edgenus/bh9atg1hnyrw0uvk4lhb.png',
     label: 'gem',
     link: ''
   });
   await returnId(knex('home_banner')).insert({
     title: 'Gem10',
-    image_url: 'https://rashiratanjaipur.net/media/wysiwyg/home_page/Blank.jpg',
+    image_url: 'https://res.cloudinary.com/dpvrqxttb/image/upload/v1600006172/edgenus/mjwb3ohvhgwvvunphu2a.png',
     label: 'gem',
     link: ''
   });
   await returnId(knex('home_banner')).insert({
     title: 'Gem11',
-    image_url: 'https://rashiratanjaipur.net/media/wysiwyg/emerald.jpg',
+    image_url: 'https://res.cloudinary.com/dpvrqxttb/image/upload/v1600006184/edgenus/akspilhjqmc366dhl8qg.png',
     label: 'gem',
     link: ''
   });
