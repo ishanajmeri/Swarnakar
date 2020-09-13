@@ -77,14 +77,17 @@ function Content1(props) {
           >
             <div className={dataSource.img1.className}>
               <h3 className="current-content1-img-title-left">
-                <div align="left">Gem</div>
-                <div>Recommendations!</div>
+                <div align="left" style={{ color: 'white' }}>
+                  Gem
+                </div>
+                <div style={{ color: 'white' }}>Recommendations!</div>
                 <div
                   align="left"
                   style={{
                     fontSize: '10px',
                     marginTop: '10px',
-                    fontWeight: 'normal'
+                    fontWeight: 'normal',
+                    color: 'white'
                   }}
                 >
                   WHAT GEMSTONE SHOULD YOU WEAR?
@@ -147,7 +150,13 @@ function Content1(props) {
                   </Button>
                 </div>
               </div>
-              <img className="current-content1-images" src={dataSource.img2.children} height="100%" alt="img" />
+              <img
+                className="current-content1-images"
+                src={dataSource.img2.children}
+                height="520px"
+                width="520px"
+                alt="img"
+              />
             </div>
           </TweenOne>
           {/* <QueueAnim
