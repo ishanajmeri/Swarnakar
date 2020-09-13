@@ -67,14 +67,14 @@ const CategoryForm = ({
         // DataUpdate={DataUpdate}
         value={values.description}
       />
-      <Field
+      {/* <Field
         name="cover"
         component={RenderUpload}
         type="text"
         setload={setload}
         label={"Cover"}
         value={cover}
-      />
+      /> */}
       <Field
         name="avatar"
         component={RenderUpload}
