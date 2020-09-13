@@ -25,23 +25,19 @@ const Banner00DataSource = {
 const dataSourceT = [
   {
     image: 'https://res.cloudinary.com/dpvrqxttb/image/upload/v1600008181/edgenus/edddkh7cywjcr7pfueyo.png',
-    content:
-      'We export, manufacture and sell loose gem at both wholesale and retail prices. Our collection includes authentic gemstones in different cuts, size and grade'
+    content: 'REIKI HEALING'
   },
   {
     image: 'https://res.cloudinary.com/dpvrqxttb/image/upload/v1600008196/edgenus/lkzmwisqfqzdwvlsj8hn.png',
-    content:
-      "As per ancient Indian scriptures Rudraksha is evolved from the eyes of Lord Shiva hence it's also called Tear of Shiva."
+    content: 'RUDRAKSHA'
   },
   {
     image: 'https://res.cloudinary.com/dpvrqxttb/image/upload/v1600008209/edgenus/hs7jodhu9ubxqfkb3lhq.png',
-    content:
-      'We are a big saller of puja items. We assured a best quality of puja items. Our puja items are available in different size, weights, shapes with 100% customer satisfaction.'
+    content: 'VASTU POOJA'
   },
   {
     image: 'https://res.cloudinary.com/dpvrqxttb/image/upload/v1600008101/edgenus/tw2ubdhvket05xx7aez8.png',
-    content:
-      'We are a big saller of puja items. We assured a best quality of puja items. Our puja items are available in different size, weights, shapes with 100% customer satisfaction.'
+    content: 'BEADS MALAS'
   }
 ];
 
@@ -116,10 +112,10 @@ class Banner extends React.PureComponent {
                     style={{ border: '0', background: 'transparent', marginBottom: '20px' }}
                     cover={<img src={item.image} height="280px" width="260px" alt="img" />}
                   >
-                    {/* <p>{item.content}</p> */}
                     {/* {key == 1 && <br />} */}
                     {/* <br /> */}
                     <div align="center">
+                      <h3>{item.content}</h3>
                       <Button icon="eye" type="primary" style={{ marginTop: '20px' }} block>
                         View More
                       </Button>

@@ -260,7 +260,7 @@ class CartItemComponent extends Component {
                   <br />
                   <h3>
                     <Position1 bottom={'100'}>
-                      <span>Quatity: </span>
+                      <span>Quantity: </span>
                     </Position1>
                   </h3>
 

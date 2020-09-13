@@ -167,7 +167,7 @@ class Content extends React.PureComponent {
             return {
               name: `block${indx}`,
               className: 'current-content0-block',
-              md: 8,
+              md: 7,
               xs: 12,
               children: {
                 className: 'current-content0-block-item',

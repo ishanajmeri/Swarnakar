@@ -59,37 +59,37 @@ exports.seed = async function(knex) {
   //   link: '',
   // });
   await returnId(knex('home_banner')).insert({
-    title: 'Gem6',
+    title: 'Blue Sapphire',
     image_url: 'https://res.cloudinary.com/dpvrqxttb/image/upload/v1600006096/edgenus/vcpe5khqwga5olnqvood.png',
     label: 'gem',
     link: ''
   });
   await returnId(knex('home_banner')).insert({
-    title: 'Gem7',
+    title: 'Coral',
     image_url: 'https://res.cloudinary.com/dpvrqxttb/image/upload/v1600006129/edgenus/afficirquirb9couqzyx.png',
     label: 'gem',
     link: ''
   });
   await returnId(knex('home_banner')).insert({
-    title: 'Gem8',
+    title: 'Emerald',
     image_url: 'https://res.cloudinary.com/dpvrqxttb/image/upload/v1600006141/edgenus/j9rqjqlxiym0jbryloyt.png',
     label: 'gem',
     link: ''
   });
   await returnId(knex('home_banner')).insert({
-    title: 'Gem9',
+    title: 'Gomed',
     image_url: 'https://res.cloudinary.com/dpvrqxttb/image/upload/v1600006157/edgenus/bh9atg1hnyrw0uvk4lhb.png',
     label: 'gem',
     link: ''
   });
   await returnId(knex('home_banner')).insert({
-    title: 'Gem10',
+    title: 'Ruby',
     image_url: 'https://res.cloudinary.com/dpvrqxttb/image/upload/v1600006172/edgenus/mjwb3ohvhgwvvunphu2a.png',
     label: 'gem',
     link: ''
   });
   await returnId(knex('home_banner')).insert({
-    title: 'Gem11',
+    title: 'Yellow Sapphire',
     image_url: 'https://res.cloudinary.com/dpvrqxttb/image/upload/v1600006184/edgenus/akspilhjqmc366dhl8qg.png',
     label: 'gem',
     link: ''

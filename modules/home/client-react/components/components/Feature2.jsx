@@ -70,7 +70,7 @@ const Feature20DataSource = {
           name: 'block0',
           className: 'block',
           md: 6,
-          xs: 24,
+          xs: 12,
           children: {
             wrapper: { className: 'block-content' },
             img: {
@@ -85,7 +85,7 @@ const Feature20DataSource = {
           name: 'block1',
           className: 'block',
           md: 6,
-          xs: 24,
+          xs: 12,
           children: {
             wrapper: { className: 'block-content' },
             img: {
@@ -100,7 +100,7 @@ const Feature20DataSource = {
           name: 'block2',
           className: 'block',
           md: 6,
-          xs: 24,
+          xs: 12,
           children: {
             wrapper: { className: 'block-content' },
             img: {
@@ -115,7 +115,7 @@ const Feature20DataSource = {
           name: 'block3',
           className: 'block',
           md: 6,
-          xs: 24,
+          xs: 12,
           children: {
             wrapper: { className: 'block-content' },
             img: {
@@ -130,7 +130,7 @@ const Feature20DataSource = {
           name: 'block4',
           className: 'block',
           md: 6,
-          xs: 24,
+          xs: 12,
           children: {
             wrapper: { className: 'block-content' },
             img: {
@@ -145,7 +145,7 @@ const Feature20DataSource = {
           name: 'block5',
           className: 'block',
           md: 6,
-          xs: 24,
+          xs: 12,
           children: {
             wrapper: { className: 'block-content' },
             img: {
@@ -160,7 +160,7 @@ const Feature20DataSource = {
           name: 'block6',
           className: 'block',
           md: 6,
-          xs: 24,
+          xs: 12,
           children: {
             wrapper: { className: 'block-content' },
             img: {
@@ -175,7 +175,7 @@ const Feature20DataSource = {
           name: 'block7',
           className: 'block',
           md: 6,
-          xs: 24,
+          xs: 12,
           children: {
             wrapper: { className: 'block-content' },
             img: {
@@ -190,7 +190,7 @@ const Feature20DataSource = {
           name: 'block8',
           className: 'block',
           md: 6,
-          xs: 24,
+          xs: 12,
           children: {
             wrapper: { className: 'block-content' },
             img: {
