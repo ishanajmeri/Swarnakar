@@ -112,6 +112,13 @@ export default class RenderSubSubCategoriesField extends React.Component {
                   value={v.cover}
                 /> */}
                   <Field
+                    name={`${name}[${indexv}].isHidden`}
+                    component={RenderCheckBox}
+                    type="checkbox"
+                    label={'Is Hidden'}
+                    checked={v.isHidden}
+                  />
+                  <Field
                     name={`${name}[${indexv}].avatar`}
                     component={RenderUpload}
                     type="text"

@@ -14,20 +14,14 @@ import CategoriesNavbarItemComponent from '../components/CategoriesNavbarItemCom
 import {
   // withFilterUpdating,
   // withOrderByUpdating,
-  withCategories,
+  withCategories
   // withCategoriesDeleting,
   // withCategoriesState,
   // updateCategoriesState
 } from './CategoryOperations';
 
 const CategoriesNavbarItem = props => {
- 
-
-  return (
-
-      <CategoriesNavbarItemComponent {...props} />
-
-  );
+  return <CategoriesNavbarItemComponent {...props} />;
 };
 
 CategoriesNavbarItem.propTypes = {
@@ -40,7 +34,7 @@ CategoriesNavbarItem.propTypes = {
 
 export default compose(
   // withCategoriesState,
-  withCategories,
+  withCategories
   // withCategoriesDeleting,
   // withOrderByUpdating,
   // withFilterUpdating

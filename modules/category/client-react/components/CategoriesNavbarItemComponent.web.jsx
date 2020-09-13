@@ -37,63 +37,69 @@ const CategoriesNavbarItemComponent = ({
             categories &&
             categories.map((caT, caI) => (
               <MenuItem key={caI}>
-                <DropDown trigger={['hover']} content={<strong>{caT.title}</strong>}>
-                  <Row gutter={24} style={{ padding: '20px' }} className="navbar-large-stone-menu">
-                    <Col span={24}>
-                      <div align="center">
-                        <NavLink className="navbar-link" to={`/category-item/${caT.id}/${UrlMethod(caT.title)}`}>
-                          <Button ghost block type="primary">
-                            {`View all in ${caT.title}`}
-                          </Button>
-                        </NavLink>
-                        <Divider />
-                      </div>
-                    </Col>
-                    {caT.subCategories &&
-                      caT.subCategories.map((caTT, caTTI) => (
-                        <>
-                          {caT.level > 2 ? (
-                            <Col key={caTTI} span={Math.round(24 / caT.subCategories.length) + 1}>
-                              <NavLink
-                                className="navbar-link"
-                                to={`/category-item/${caT.id}/${UrlMethod(caT.title)}/${caTT.id}/${UrlMethod(
-                                  caTT.title
-                                )}`}
-                              >
-                                <h3 className="navbar-subcategory-title">{caTT.title}</h3>
-                              </NavLink>
-                              <br />
-                              {caTT.subCategories &&
-                                caTT.subCategories.map((caTTT, caTTTI) => (
+                {!caT.isHidden && (
+                  <DropDown trigger={['hover']} content={<strong>{caT.title}</strong>}>
+                    <Row gutter={24} style={{ padding: '20px' }} className="navbar-large-stone-menu">
+                      <Col span={24}>
+                        <div align="center">
+                          <NavLink className="navbar-link" to={`/category-item/${caT.id}/${UrlMethod(caT.title)}`}>
+                            <Button ghost block type="primary">
+                              {`View all in ${caT.title}`}
+                            </Button>
+                          </NavLink>
+                          <Divider />
+                        </div>
+                      </Col>
+                      {caT.subCategories &&
+                        caT.subCategories.map((caTT, caTTI) => (
+                          <>
+                            {!caTT.isHidden &&
+                              (caT.level > 2 ? (
+                                <Col key={caTTI} span={Math.round(24 / caT.subCategories.length) + 1}>
                                   <NavLink
                                     className="navbar-link"
                                     to={`/category-item/${caT.id}/${UrlMethod(caT.title)}/${caTT.id}/${UrlMethod(
                                       caTT.title
-                                    )}/${caTTT.id}/${UrlMethod(caTTT.title)}`}
+                                    )}`}
                                   >
-                                    <h4 className="navbar-subcategory-title" key={caTTTI}>
-                                      {caTTT.title}
-                                    </h4>
+                                    <h3 className="navbar-subcategory-title">{caTT.title}</h3>
                                   </NavLink>
-                                ))}
-                              <Divider />
-                            </Col>
-                          ) : (
-                            <Col key={caTTI} span={6}>
-                              <NavLink
-                                className="navbar-link"
-                                to={`/category-item/${caT.id}/${UrlMethod(caT.title)}/${caTT.id}/${UrlMethod(
-                                  caTT.title
-                                )}`}
-                              >
-                                <h3 className="navbar-subcategory-title">{caTT.title}</h3>
-                              </NavLink>
-                            </Col>
-                          )}
-                        </>
-                      ))}
-                  </Row>
-                </DropDown>
+                                  <br />
+                                  {caTT.subCategories &&
+                                    caTT.subCategories.map(
+                                      (caTTT, caTTTI) =>
+                                        !caTTT.isHidden && (
+                                          <NavLink
+                                            className="navbar-link"
+                                            to={`/category-item/${caT.id}/${UrlMethod(caT.title)}/${
+                                              caTT.id
+                                            }/${UrlMethod(caTT.title)}/${caTTT.id}/${UrlMethod(caTTT.title)}`}
+                                          >
+                                            <h4 className="navbar-subcategory-title" key={caTTTI}>
+                                              {caTTT.title}
+                                            </h4>
+                                          </NavLink>
+                                        )
+                                    )}
+                                  <Divider />
+                                </Col>
+                              ) : (
+                                <Col key={caTTI} span={6}>
+                                  <NavLink
+                                    className="navbar-link"
+                                    to={`/category-item/${caT.id}/${UrlMethod(caT.title)}/${caTT.id}/${UrlMethod(
+                                      caTT.title
+                                    )}`}
+                                  >
+                                    <h3 className="navbar-subcategory-title">{caTT.title}</h3>
+                                  </NavLink>
+                                </Col>
+                              ))}
+                          </>
+                        ))}
+                    </Row>
+                  </DropDown>
+                )}
               </MenuItem>
             ))}
           {/* <MenuItem key="/gems-recommendation">

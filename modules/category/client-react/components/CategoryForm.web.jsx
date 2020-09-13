@@ -63,6 +63,7 @@ const CategoryForm = ({
         label={"Cover"}
         value={cover}
       /> */}
+      <Field name="isHidden" component={RenderCheckBox} type="checkbox" label={'Is Hidden'} checked={values.isHidden} />
       <Field name="avatar" component={RenderUpload} type="text" setload={setload} label={'Avatar'} value={avatar} />
       <Field
         name="level"
@@ -117,7 +118,7 @@ CategoryForm.propTypes = {
 const CategoryFormWithFormik = withFormik({
   mapPropsToValues: props => {
     console.log('map props', props);
-    const { title, cover, avatar, description, subCategories, level } = props.initialValues;
+    const { title, cover, avatar, description, isHidden, subCategories, level } = props.initialValues;
 
     function getSubCategories(subCategory) {
       return {
@@ -126,6 +127,7 @@ const CategoryFormWithFormik = withFormik({
         cover: subCategory.cover || '',
         avatar: subCategory.avatar || '',
         description: subCategory.description || '',
+        isHidden: subCategory.isHidden || false,
         categoryId: subCategory.categoryId,
         subCategories: (subCategory.subCategories && subCategory.subCategories.map(getSubCategories)) || []
       };
@@ -135,6 +137,7 @@ const CategoryFormWithFormik = withFormik({
       cover: cover || '',
       avatar: avatar || '',
       description: description || '',
+      isHidden: isHidden || false,
       level: level || 0,
       subCategories: (subCategories && subCategories.map(getSubCategories)) || []
     };

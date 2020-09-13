@@ -116,6 +116,13 @@ export default class RenderQuestionsField extends React.Component {
                     value={v.cover}
                   /> */}
                   <Field
+                    name={`subCategories[${indexv}].isHidden`}
+                    component={RenderCheckBox}
+                    type="checkbox"
+                    label={'Is Hidden'}
+                    checked={v.isHidden}
+                  />
+                  <Field
                     name={`subCategories[${indexv}].avatar`}
                     component={RenderUpload}
                     type="text"
