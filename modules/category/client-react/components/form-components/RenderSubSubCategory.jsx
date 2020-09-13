@@ -4,15 +4,24 @@ import { FastField } from 'formik';
 
 import { FieldAdapter as Field } from '@gqlapp/forms-client-react';
 import { Form, Icon, Row, Col } from 'antd';
-import { RenderField, RenderUpload, Button, RenderCheckBox, RenderSelect, Option, Card } from '@gqlapp/look-client-react';
+import {
+  RenderField,
+  RenderUpload,
+  Button,
+  RenderCheckBox,
+  RenderSelect,
+  Option,
+  Card
+} from '@gqlapp/look-client-react';
 // import RenderContentField from "@gqlapp/look-client-react/ui-antd/components/RenderContentField";
 
 import RenderDynamicField from '@gqlapp/look-client-react/ui-antd/components/RenderDynamicField';
+
 const FormItem = Form.Item;
 
 export default class RenderSubSubCategoriesField extends React.Component {
   state = {
-    load: false,
+    load: false
   };
   add = () => {
     const arrayHelpers = this.props.arrayHelpers;

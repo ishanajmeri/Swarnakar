@@ -45,7 +45,7 @@ const Categories = ({ deleteCategory, orderBy, onOrderBy, loading, categories, t
       } else if (orderBy.order === 'desc') {
         return onOrderBy({
           column: '',
-          order: '',
+          order: ''
         });
       }
     }
@@ -66,7 +66,7 @@ const Categories = ({ deleteCategory, orderBy, onOrderBy, loading, categories, t
         <Card style={{ width: '200px', height: '60px' }} bodyStyle={{ padding: '10px' }}>
           <Meta title={record.title} avatar={<Avatar size={46} src={record.avatar} alt="" />} />
         </Card>
-      ),
+      )
     },
     // {
     //   title: (
@@ -118,8 +118,8 @@ const Categories = ({ deleteCategory, orderBy, onOrderBy, loading, categories, t
             </Button>
           </Popconfirm>
         </>
-      ),
-    },
+      )
+    }
   ];
 
   return (
@@ -144,7 +144,7 @@ Categories.propTypes = {
   orderBy: PropTypes.object,
   onOrderBy: PropTypes.func.isRequired,
   deleteUser: PropTypes.func.isRequired,
-  t: PropTypes.func,
+  t: PropTypes.func
 };
 
 export default translate('user')(Categories);

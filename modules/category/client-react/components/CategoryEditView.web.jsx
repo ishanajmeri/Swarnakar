@@ -20,8 +20,8 @@ const CategoryEditView = ({ loading, category, t, onSubmit }) => {
       meta={[
         {
           name: 'description',
-          content: `${settings.app.name} - ${'Edit Category'}`,
-        },
+          content: `${settings.app.name} - ${'Edit Category'}`
+        }
       ]}
     />
   );
@@ -64,7 +64,7 @@ CategoryEditView.propTypes = {
   category: PropTypes.object,
   currentCategory: PropTypes.object,
   t: PropTypes.func,
-  onSubmit: PropTypes.func,
+  onSubmit: PropTypes.func
 };
 
 export default translate('category')(CategoryEditView);
