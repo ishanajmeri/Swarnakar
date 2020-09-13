@@ -116,9 +116,9 @@ class Banner extends React.PureComponent {
                     style={{ border: '0', background: 'transparent', marginBottom: '20px' }}
                     cover={<img src={item.image} height="280px" width="260px" alt="img" />}
                   >
-                    <p>{item.content}</p>
-                    {key == 1 && <br />}
-                    <br />
+                    {/* <p>{item.content}</p> */}
+                    {/* {key == 1 && <br />} */}
+                    {/* <br /> */}
                     <div align="center">
                       <Button icon="eye" type="primary" style={{ marginTop: '20px' }} block>
                         View More
