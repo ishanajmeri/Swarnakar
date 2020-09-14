@@ -21,10 +21,11 @@ const ListingDetail = props => {
   const listingsUpdated = useListingWithSubscription(subscribeToMore, listing && listing.id);
 
   useEffect(() => {
+    window.scrollTo(0, 0);
     if (listingsUpdated) {
       updateListingState(listingsUpdated, updateQuery, history);
     }
-  });
+  }, [history, listingsUpdated, props.location, updateQuery]);
 
   const bookmarkListing = async (id, userId) => {
     try {
@@ -45,6 +46,7 @@ ListingDetail.propTypes = {
   listing: PropTypes.object,
   history: PropTypes.object,
   navigation: PropTypes.object,
+  location: PropTypes.object,
   addOrRemoveListingBookmark: PropTypes.func
 };
 

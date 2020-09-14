@@ -23,8 +23,18 @@ const ListingCatalogueView = props => {
     <div>
       <h2 className="headingTop">
         <strong>{pageTitle}</strong>
+        {React.createElement(
+          'div',
+          { className: 'content-underline' },
+          <div key="line" className="title-line-wrapper" align="left">
+            <div
+              className="title-line"
+              // style={{ transform: "translateX(-64px)" }}
+            />
+          </div>
+        )}
       </h2>
-      <Divider style={{ margin: '5px 0px 10px' }} />
+      <br />
       {!props.loading && !Nofilters && <ListingsFilter {...props} />}
       {listings && listings.totalCount ? <SuggestedCardListComponent {...props} /> : <NoListingsMessage t={t} />}
     </div>

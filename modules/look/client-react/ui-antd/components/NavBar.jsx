@@ -69,7 +69,7 @@ const Text2 = styled.i`
 `;
 
 const LineTop = styled.div`
-  border-top: 1px solid #9a9a9a;
+  border-top: 1px solid #d3d3d3;
   width: 100%;
   margin: 0 -200%;
   padding: 0 200%;
