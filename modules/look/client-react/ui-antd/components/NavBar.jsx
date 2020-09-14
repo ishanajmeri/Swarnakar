@@ -108,7 +108,7 @@ class NavBar extends React.Component {
         location="page-layout"
         className="navbar-parallex"
         animation={{
-          y: '-87px',
+          y: !isMobile ? '-87px' : '-95px',
           boxShadow: '0  1px 6px 0 rgba(32, 33, 36, 0.28)',
           playScale: [1, 1.3]
         }}
@@ -153,7 +153,7 @@ class NavBar extends React.Component {
                         </>
                       )}
                     </Col>
-                    <Col span={24} align="right">
+                    <Col xs={0} md={0} lg={24} align="right">
                       <Menu
                         onClick={this.handleClick}
                         selectedKeys={[this.props.location.pathname]}
@@ -188,9 +188,9 @@ class NavBar extends React.Component {
                   </Col>
                   <Col xs={12} md={12} lg={6} align="right">
                     <NavLink to="/">
-                      <div style={{ height: '80px' }} className="navbar-logo-img">
+                      <div style={{ height: !isMobile ? '80px' : '88px' }} className="navbar-logo-img">
                         <img
-                          height="65px"
+                          height={'65px'}
                           src={
                             'https://res.cloudinary.com/approxyma/image/upload/v1596304728/rsz_logo_final-0-removebg-preview_biq5n2.png'
                           }
@@ -303,24 +303,24 @@ class NavBar extends React.Component {
                 <Col xs={0} md={0} lg={20} align="center">
                   <CategoriesNavbarItem location={location} match={match} history={history} mobile={false} />
                 </Col>
-                <Col xs={6} md={6} lg={0} align="center" style={{ lineHeight: '50px' }}>
+                <Col xs={6} md={6} lg={0} align="center" style={{ lineHeight: '0px' }}>
                   <GemsDrawer location={location} match={match} history={history} />
                 </Col>
-                <Col xs={6} md={6} lg={0} align="center" style={{ lineHeight: '50px' }}>
+                <Col xs={6} md={6} lg={0} align="center" style={{ lineHeight: '0px' }}>
                   <SearchDrawer history={history} />
                 </Col>
-                <Col xs={6} md={6} lg={0} style={{ lineHeight: '50px' }}>
+                <Col xs={6} md={6} lg={0} style={{ lineHeight: '0px' }}>
                   <CartDrawer />
                 </Col>
                 <Col xs={0} md={0} lg={2} align="right" style={{ lineHeight: '40px', overflow: 'hidden' }}></Col>
-                <Col xs={6} md={6} lg={0} style={{ lineHeight: '50px' }}>
+                <Col xs={6} md={6} lg={0} style={{ lineHeight: '0px' }}>
                   <AccountDrawer
                     childrenItems={
                       <Menu
                         mode="inline"
                         selectedKeys={[this.props.location.pathname]}
                         theme="light"
-                        style={{ lineHeight: '50px' }}
+                        style={{ lineHeight: '0px' }}
                       >
                         <LoggedIn>
                           <div style={{ height: '100px' }} align="center">
