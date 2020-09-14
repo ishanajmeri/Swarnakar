@@ -1,4 +1,5 @@
 import React from 'react';
+import styled from 'styled-components';
 import PropTypes from 'prop-types';
 import { Menu, Icon, Row, Col, Divider, Button } from 'antd';
 import { MenuItem } from '@gqlapp/look-client-react';
@@ -62,9 +63,11 @@ const CategoriesNavbarItemComponent = ({
                                       caTT.title
                                     )}`}
                                   >
-                                    <h3 className="navbar-subcategory-title">{caTT.title}</h3>
+                                    <h3 className="navbar-subcategory-title">
+                                      <b>{caTT.title}</b>
+                                    </h3>
                                   </NavLink>
-                                  <br />
+                                  {/* <br /> */}
                                   {caTT.subCategories &&
                                     caTT.subCategories.map(
                                       (caTTT, caTTTI) =>
@@ -118,71 +121,86 @@ const CategoriesNavbarItemComponent = ({
         >
           {!loading &&
             categories &&
-            categories.map((caT, caI) => (
-              <SubMenu
-                key={caT.title}
-                title={
-                  <NavLink className="navbar-link" to={`/category-item/${caT.id}/${UrlMethod(caT.title)}`}>
-                    {caT.title}
-                  </NavLink>
-                }
-              >
-                <Menu.Item key={`${caI}-all`}>
-                  <NavLink className="navbar-link" to={`/category-item/${caT.id}/${UrlMethod(caT.title)}`}>
-                    All
-                  </NavLink>
-                </Menu.Item>
+            categories.map(
+              (caT, caI) =>
+                !caT.isHidden && (
+                  <SubMenu
+                    key={caT.title}
+                    title={
+                      <NavLink className="navbar-link" to={`/category-item/${caT.id}/${UrlMethod(caT.title)}`}>
+                        {caT.title}
+                      </NavLink>
+                    }
+                  >
+                    <Menu.Item key={`${caI}-all`}>
+                      <NavLink className="navbar-link" to={`/category-item/${caT.id}/${UrlMethod(caT.title)}`}>
+                        All
+                      </NavLink>
+                    </Menu.Item>
 
-                {caT.subCategories &&
-                  caT.subCategories.map((caTT, caTTI) => {
-                    return caT.level > 2 ? (
-                      <SubMenu
-                        key={caTT.title}
-                        title={
-                          <NavLink
-                            className="navbar-link"
-                            to={`/category-item/${caT.id}/${UrlMethod(caT.title)}/${caTT.id}/${UrlMethod(caTT.title)}`}
-                          >
-                            {caTT.title}
-                          </NavLink>
-                        }
-                      >
-                        <Menu.Item key={`${caTT}-all`}>
-                          <NavLink
-                            className="navbar-link"
-                            to={`/category-item/${caT.id}/${UrlMethod(caT.title)}/${caTT.id}/${UrlMethod(caTT.title)}`}
-                          >
-                            All
-                          </NavLink>
-                        </Menu.Item>
+                    {caT.subCategories &&
+                      caT.subCategories.map((caTT, caTTI) => {
+                        return (
+                          !caTT.isHidden &&
+                          (caT.level > 2 ? (
+                            <SubMenu
+                              key={caTT.title}
+                              title={
+                                <NavLink
+                                  className="navbar-link"
+                                  to={`/category-item/${caT.id}/${UrlMethod(caT.title)}/${caTT.id}/${UrlMethod(
+                                    caTT.title
+                                  )}`}
+                                >
+                                  {caTT.title}
+                                </NavLink>
+                              }
+                            >
+                              <Menu.Item key={`${caTT}-all`}>
+                                <NavLink
+                                  className="navbar-link"
+                                  to={`/category-item/${caT.id}/${UrlMethod(caT.title)}/${caTT.id}/${UrlMethod(
+                                    caTT.title
+                                  )}`}
+                                >
+                                  All
+                                </NavLink>
+                              </Menu.Item>
 
-                        {caTT.subCategories &&
-                          caTT.subCategories.map((caTTT, caTTTI) => (
-                            <Menu.Item key={caTTT.title}>
+                              {caTT.subCategories &&
+                                caTT.subCategories.map(
+                                  (caTTT, caTTTI) =>
+                                    !caTTT.isHidden && (
+                                      <Menu.Item key={caTTT.title}>
+                                        <NavLink
+                                          className="navbar-link"
+                                          to={`/category-item/${caT.id}/${UrlMethod(caT.title)}/${caTT.id}/${UrlMethod(
+                                            caTT.title
+                                          )}/${caTTT.id}/${UrlMethod(caTTT.title)}`}
+                                        >
+                                          {caTTT.title}
+                                        </NavLink>
+                                      </Menu.Item>
+                                    )
+                                )}
+                            </SubMenu>
+                          ) : (
+                            <Menu.Item key={caTT.title}>
                               <NavLink
                                 className="navbar-link"
                                 to={`/category-item/${caT.id}/${UrlMethod(caT.title)}/${caTT.id}/${UrlMethod(
                                   caTT.title
-                                )}/${caTTT.id}/${UrlMethod(caTTT.title)}`}
+                                )}`}
                               >
-                                {caTTT.title}
+                                {caTT.title}
                               </NavLink>
                             </Menu.Item>
-                          ))}
-                      </SubMenu>
-                    ) : (
-                      <Menu.Item key={caTT.title}>
-                        <NavLink
-                          className="navbar-link"
-                          to={`/category-item/${caT.id}/${UrlMethod(caT.title)}/${caTT.id}/${UrlMethod(caTT.title)}`}
-                        >
-                          {caTT.title}
-                        </NavLink>
-                      </Menu.Item>
-                    );
-                  })}
-              </SubMenu>
-            ))}
+                          ))
+                        );
+                      })}
+                  </SubMenu>
+                )
+            )}
           {/* <MenuItem key="/gems-recommendation">
             <NavLink className="navbar-link" to="/gems-recommendation">
               GEMS RECOMMENDATION
