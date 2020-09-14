@@ -21,9 +21,9 @@ const AddListingView = ({ t, loading, addListing, currentUser }) => {
       {loading ? (
         <Spin />
       ) : (
-        <Row type="flex" justfiy="center">
+        <div align="center">
           <ListingFormComponent cardTitle="Add Listing" t={t} onSubmit={addListing} currentUser={currentUser} />
-        </Row>
+        </div>
       )}
     </PageLayout>
   );
