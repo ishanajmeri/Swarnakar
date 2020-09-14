@@ -17,7 +17,7 @@ const AddToCartCardFormSchema = {
   // addRingOrPendant: [required],
   // pooja: [required],
   // labCertificate: [required],
-  quantity: [required]
+  quantity: [required],
   // date: [required],
 };
 
@@ -90,19 +90,21 @@ const AddToCartCard = ({ currentUser, values, handleSubmit, listing, setFieldVal
           </p>
         </Col>
         <Col span={24}>
-          <div style={{ display: 'flex' }}>
-            <CurrencyDisplay input={price.toFixed(2)} valueStyle={{ textDecoration: 'line-through' }} />
-            &nbsp; &nbsp;
-            <div style={{ lineHeight: '45px', display: 'flex' }}>
-              <div style={{ fontSize: '15px' }}>
-                <b>Saving Amount: &nbsp;</b>
+          {listing.isDiscount && (
+            <div style={{ display: 'flex' }}>
+              <CurrencyDisplay input={price.toFixed(2)} valueStyle={{ textDecoration: 'line-through' }} />
+              &nbsp; &nbsp;
+              <div style={{ lineHeight: '45px', display: 'flex' }}>
+                <div style={{ fontSize: '15px' }}>
+                  <b>Saving Amount: &nbsp;</b>
+                </div>
+                {(
+                  price.toFixed(2) -
+                  (price - price * (dailyDiscount / 100) + addRingPrice + addPoojaPrice + labPrice).toFixed(2)
+                ).toFixed(2)}
               </div>
-              {(
-                price.toFixed(2) -
-                (price - price * (dailyDiscount / 100) + addRingPrice + addPoojaPrice + labPrice).toFixed(2)
-              ).toFixed(2)}
             </div>
-          </div>
+          )}
           <i>
             *Including GST
             <br /> *free shipping
@@ -278,7 +280,7 @@ AddToCartCard.propTypes = {
   onSubmit: PropTypes.func,
   currentUser: PropTypes.object,
   values: PropTypes.object,
-  handleSubmit: PropTypes.func
+  handleSubmit: PropTypes.func,
 };
 
 const AddToCartCardWithFormik = withFormik({
@@ -292,7 +294,7 @@ const AddToCartCardWithFormik = withFormik({
       addOnPrice: 0,
       referedBy: '',
       gst: '',
-      firm: ''
+      firm: '',
       // date: '',
     };
   },
@@ -309,7 +311,7 @@ const AddToCartCardWithFormik = withFormik({
     // });
   },
   validate: values => validate(values, AddToCartCardFormSchema),
-  displayName: 'AddToCart Form' // helps with React DevTools
+  displayName: 'AddToCart Form', // helps with React DevTools
 });
 
 export default AddToCartCardWithFormik(AddToCartCard);
