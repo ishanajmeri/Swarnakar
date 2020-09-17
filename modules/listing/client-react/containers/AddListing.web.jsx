@@ -10,7 +10,7 @@ import AddListingView from '../components/AddListingView.web';
 import { withAddListing } from './ListingOperations';
 
 const AddListing = props => {
-  console.log('props', props);
+  // console.log('props', props);
   return <AddListingView {...props} />;
 };
 

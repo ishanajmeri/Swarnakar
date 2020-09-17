@@ -63,7 +63,7 @@ class CheckoutPay extends React.Component {
       image: 'https://res.cloudinary.com/dpvrqxttb/image/upload/v1585145914/edgenus/tkv2wuwutfj0brqbmbja.svg',
       // order_id: razorpayOrderId, //This is a sample Order ID. Create an Order using Orders API. (https://razorpay.com/docs/payment-gateway/orders/integration/#step-1-create-an-order). Refer the Checkout form table given below
       handler: function handler(response) {
-        console.log(response);
+        // console.log(response);
         document.getElementById('razorpay_order_id').value = response.razorpay_order_id;
         document.getElementById('razorpay_payment_id').value = response.razorpay_payment_id;
         document.getElementById('razorpay_signature').value = response.razorpay_signature;
@@ -89,7 +89,7 @@ class CheckoutPay extends React.Component {
   async onSubmit(e) {
     e.preventDefault();
 
-    console.log('onSubmit Called!');
+    // console.log('onSubmit Called!');
     const razorpayOrderId = document.getElementById('razorpay_order_id').value;
     const razorpaySignature = document.getElementById('razorpay_signature').value;
     const razorpayPaymentId = document.getElementById('razorpay_payment_id').value;
@@ -104,7 +104,7 @@ class CheckoutPay extends React.Component {
       razorpayOrderId,
       status: 'completed'
     };
-    console.log('paymmmmmmm', finalObj);
+    // console.log('paymmmmmmm', finalObj);
 
     // Call Mutation
     try {
@@ -128,14 +128,14 @@ class CheckoutPay extends React.Component {
   }
 
   render() {
-    console.log('checkout pay', this.props);
+    // console.log('checkout pay', this.props);
     return (
       <>
         {/* {this.props.loading ? (
           <Loader />
         ) : ( */}
         <>
-          {console.log('props', this.props)}
+          {/* {console.log('props', this.props)} */}
           <CheckoutPayView
             {...this.props}
             addresses={ADDRESSES}

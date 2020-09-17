@@ -10,7 +10,12 @@ import { compose } from '@gqlapp/core-common';
 import { translate } from '@gqlapp/i18n-client-react';
 import { Button, PageLayout } from '@gqlapp/look-client-react';
 import settings from '@gqlapp/config';
-import { withOrdersOrderByUpdating, withOrdersStateQuery, withUpdateOrdersFilter, withOrders } from './OrdersOperations';
+import {
+  withOrdersOrderByUpdating,
+  withOrdersStateQuery,
+  withUpdateOrdersFilter,
+  withOrders
+} from './OrdersOperations';
 import PATCH_ORDER from '../graphql/PatchOrder.graphql';
 import ORDERS_SUBSCRIPTION from '../graphql/OrdersSubscription.graphql';
 
@@ -20,7 +25,7 @@ import OrdersFilterView from '../components/OrdersFilterView';
 const Orders = props => {
   const filter = {};
   useEffect(() => {
-    console.log('use effect', props.subscribeToMore);
+    // console.log('use effect', props.subscribeToMore);
     const subscribe = subscribeToOrders(props.subscribeToMore);
     props.refetch();
     return () => subscribe();
@@ -32,8 +37,8 @@ const Orders = props => {
       meta={[
         {
           name: 'description',
-          content: `${settings.app.name} - ${'View and edit Orders'}`,
-        },
+          content: `${settings.app.name} - ${'View and edit Orders'}`
+        }
       ]}
     />
   );
@@ -46,7 +51,7 @@ const Orders = props => {
     }
   };
 
-  console.log('props', props);
+  // console.log('props', props);
   return (
     <PageLayout>
       {renderMetaData()}
@@ -71,20 +76,20 @@ const Orders = props => {
 // };
 
 const onAddOrder = (prev, node) => {
-  console.log('subscription add', prev, node);
+  // console.log('subscription add', prev, node);
   // ignore if duplicate
   // if (prev.blogs.some(item => node.id === item.id)) {
   //   return prev;
   // }
   return update(prev, {
     orders: {
-      $set: node,
-    },
+      $set: node
+    }
   });
 };
 
 const onDeleteOrder = (prev, node) => {
-  console.log('subscription deleted');
+  // console.log('subscription deleted');
 
   // ignore if not found
   if (prev.id !== node.id) {
@@ -93,8 +98,8 @@ const onDeleteOrder = (prev, node) => {
 
   return update(prev, {
     orders: {
-      $set: node,
-    },
+      $set: node
+    }
   });
 };
 
@@ -106,12 +111,12 @@ const subscribeToOrders = subscribeToMore =>
       {
         subscriptionData: {
           data: {
-            ordersUpdated: { mutation, node },
-          },
-        },
+            ordersUpdated: { mutation, node }
+          }
+        }
       }
     ) => {
-      console.log('subscribed');
+      // console.log('subscribed');
       let newResult = prev;
       if (mutation === 'CREATED') {
         newResult = onAddOrder(prev, node);
@@ -121,7 +126,7 @@ const subscribeToOrders = subscribeToMore =>
         newResult = onDeleteOrder(prev, node);
       }
       return newResult;
-    },
+    }
   });
 export default compose(
   withOrdersStateQuery,
@@ -131,15 +136,15 @@ export default compose(
   graphql(PATCH_ORDER, {
     props: ({ mutate }) => ({
       patchOrder: async values => {
-        console.log('mutation start', values);
+        // console.log('mutation start', values);
         await mutate({
           variables: {
-            input: values,
-          },
+            input: values
+          }
         });
-        console.log(values, 'mutation called');
-      },
-    }),
+        // console.log(values, 'mutation called');
+      }
+    })
   }),
   translate('order')
 )(Orders);

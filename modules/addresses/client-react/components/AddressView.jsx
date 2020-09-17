@@ -53,7 +53,7 @@ const AddressLines = styled.h4`
 const AddressView = props => {
   const { addresses, addressId, backgroundColor, borderColor } = props;
   const address = addresses.length > 0 ? addresses.filter(address => address.id === addressId)[0] : addresses;
-  console.log('address', address, 'props', props);
+  // console.log('address', address, 'props', props);
   return (
     <>
       <HomeAddress backgroundColor={backgroundColor} borderColor={borderColor} key={address.id}>
@@ -73,7 +73,7 @@ const AddressView = props => {
 
 AddressView.propTypes = {
   addresses: PropTypes.array,
-  addressId: PropTypes.number,
+  addressId: PropTypes.number
 };
 
 export default AddressView;

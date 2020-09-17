@@ -1,12 +1,12 @@
-import { graphql } from "react-apollo";
-import { PLATFORM, removeTypename } from "@gqlapp/core-common";
-import update from "immutability-helper";
-import { message } from "antd";
+import { graphql } from 'react-apollo';
+import { PLATFORM, removeTypename } from '@gqlapp/core-common';
+import update from 'immutability-helper';
+import { message } from 'antd';
 
 // Query
-import CURRENT_USER_QUERY from "@gqlapp/user-client-react/graphql/CurrentUserQuery.graphql";
-import CATEGORY_QUERY from "../graphql/CategoryQuery.graphql";
-import CATEGORIES_QUERY from "../graphql/CategoriesQuery.graphql";
+import CURRENT_USER_QUERY from '@gqlapp/user-client-react/graphql/CurrentUserQuery.graphql';
+import CATEGORY_QUERY from '../graphql/CategoryQuery.graphql';
+import CATEGORIES_QUERY from '../graphql/CategoriesQuery.graphql';
 // import MY_LISTINGS_QUERY from "../graphql/MyListingsQuery.graphql";
 // import USER_LISTINGS from "../graphql/UserListingsQuery.graphql";
 // import MY_LISTINGS_BOOKMARK_QUERY from "../graphql/MyListingsBookmark.graphql";
@@ -14,9 +14,9 @@ import CATEGORIES_QUERY from "../graphql/CategoriesQuery.graphql";
 // import LISTINGS_STATE_QUERY from "../graphql/ListingsStateQuery.client.graphql";
 
 // Mutation
-import ADD_CATEGORY from "../graphql/AddCategory.graphql";
-import EDIT_CATEGORY from "../graphql/EditCategory.graphql";
-import DELETE_CATEGORY from "../graphql/DeleteCategory.graphql";
+import ADD_CATEGORY from '../graphql/AddCategory.graphql';
+import EDIT_CATEGORY from '../graphql/EditCategory.graphql';
+import DELETE_CATEGORY from '../graphql/DeleteCategory.graphql';
 // import TOGGLE_LISTING_IS_ACTIVE from "../graphql/ToggleListingIsActive.graphql";
 // import TOOGLE_LISTING_BOOKMARK from "../graphql/ToggleListingBookmark.graphql";
 // import UPDATE_ORDER_BY_LISTING from "../graphql/UpdateOrderByListing.client.graphql";
@@ -36,15 +36,15 @@ import DELETE_CATEGORY from "../graphql/DeleteCategory.graphql";
 //     },
 //   })(Component);
 
-const withCurrentUser = (Component) =>
+const withCurrentUser = Component =>
   graphql(CURRENT_USER_QUERY, {
     props({ data: { loading, error, currentUser } }) {
       if (error) throw new Error(error);
       return { currentUserLoading: loading, currentUser };
-    },
+    }
   })(Component);
 
-const withCategories = (Component) =>
+const withCategories = Component =>
   graphql(CATEGORIES_QUERY, {
     props: ({ data }) => {
       const { loading, error, categories, subscribeToMore, updateQuery } = data;
@@ -53,21 +53,21 @@ const withCategories = (Component) =>
         loading,
         categories,
         subscribeToMore,
-        updateQueryCategories: updateQuery,
+        updateQueryCategories: updateQuery
       };
-    },
+    }
   })(Component);
 
 const updateCategoriesState = (CategoriesUpdated, updateQuery) => {
   const { mutation, node } = CategoriesUpdated;
-  console.log("update category", mutation, node);
-  updateQuery((prev) => {
+  // console.log("update category", mutation, node);
+  updateQuery(prev => {
     switch (mutation) {
-      case "CREATED":
+      case 'CREATED':
         return onAddCategories(prev, node);
-      case "DELETED":
+      case 'DELETED':
         return onDeleteCategories(prev, node.id);
-      case "UPDATED":
+      case 'UPDATED':
         return onDeleteCategories(prev, node.id);
       default:
         return prev;
@@ -78,19 +78,19 @@ const updateCategoriesState = (CategoriesUpdated, updateQuery) => {
 function onAddCategories(prev, node) {
   // check if it is duplicate
   // console.log('prev', prev.listings.edges.some(listing => listing.node.id === node.id));
-  if (prev.categories.some((category) => category.id === node.id)) {
+  if (prev.categories.some(category => category.id === node.id)) {
     return prev;
   }
 
   return update(prev, {
     categories: {
-      $set: [...prev.categories, node],
-    },
+      $set: [...prev.categories, node]
+    }
   });
 }
 
 const onDeleteCategories = (prev, id) => {
-  const index = prev.categories.findIndex((x) => x.id === id);
+  const index = prev.categories.findIndex(x => x.id === id);
 
   // ignore if not found
   if (index < 0) {
@@ -99,66 +99,66 @@ const onDeleteCategories = (prev, id) => {
 
   return update(prev, {
     categories: {
-      $splice: [[index, 1]],
-    },
+      $splice: [[index, 1]]
+    }
   });
 };
 
-const withCategoryDeleting = (Component) =>
+const withCategoryDeleting = Component =>
   graphql(DELETE_CATEGORY, {
     props: ({ mutate }) => ({
-      deleteCategory: (id) => {
+      deleteCategory: id => {
         mutate({
           variables: { id },
           optimisticResponse: {
-            __typename: "Mutation",
+            __typename: 'Mutation',
             deleteCategory: {
               id: id,
-              __typename: "Category",
-            },
-          },
+              __typename: 'Category'
+            }
+          }
         }),
-          message.warning("Category deleted.");
-      },
-    }),
+          message.warning('Category deleted.');
+      }
+    })
   })(Component);
 
-const withAddCategory = (Component) =>
+const withAddCategory = Component =>
   graphql(ADD_CATEGORY, {
     props: ({ ownProps: { history }, mutate }) => ({
-      addCategory: async (values) => {
-        console.log("addcategory", values);
+      addCategory: async values => {
+        // console.log("addcategory", values);
         message.destroy();
-        message.loading("Please wait...", 0);
+        message.loading('Please wait...', 0);
         try {
           await mutate({
             variables: {
-              input: values,
+              input: values
             },
             optimisticResponse: {
-              __typename: "Mutation",
+              __typename: 'Mutation',
               addCategory: {
-                __typename: "Category",
-                ...values,
-              },
-            },
+                __typename: 'Category',
+                ...values
+              }
+            }
           });
 
           message.destroy();
-          message.success("Category added.");
-          history.push("/listing_catalogue");
+          message.success('Category added.');
+          history.push('/listing_catalogue');
         } catch (e) {
           message.destroy();
           message.error("Couldn't perform the action");
           console.error(e);
         }
-      },
-    }),
+      }
+    })
   })(Component);
 
-const withCategory = (Component) =>
+const withCategory = Component =>
   graphql(CATEGORY_QUERY, {
-    options: (props) => {
+    options: props => {
       let id = 0;
       if (props.match) {
         id = props.match.params.id;
@@ -166,49 +166,49 @@ const withCategory = (Component) =>
         id = props.navigation.state.params.id;
       }
       return {
-        variables: { id: Number(id) },
+        variables: { id: Number(id) }
       };
     },
     props({ data: { loading, category } }) {
       const categoryPayload = category ? { category } : {};
       return {
         loading,
-        ...categoryPayload,
+        ...categoryPayload
       };
-    },
+    }
   })(Component);
 
-const withEditCategory = (Component) =>
+const withEditCategory = Component =>
   graphql(EDIT_CATEGORY, {
     props: ({
       ownProps: {
         history,
-        navigation,
+        navigation
         // currentUser: { role },
       },
-      mutate,
+      mutate
     }) => ({
-      editCategory: async (values) => {
+      editCategory: async values => {
         message.destroy();
-        message.loading("Please wait...", 0);
-        console.log('values editCategory', values);
+        message.loading('Please wait...', 0);
+        // console.log('values editCategory', values);
         try {
           // const input = removeTypename(values);
 
           await mutate({
             variables: {
-              input: values,
-            },
+              input: values
+            }
           });
           message.destroy();
-          message.success("Changes Saved.");
+          message.success('Changes Saved.');
         } catch (e) {
           message.destroy();
           message.error("Couldn't perform the action");
           console.error(e);
         }
-      },
-    }),
+      }
+    })
   })(Component);
 
 export {
@@ -219,5 +219,5 @@ export {
   withEditCategory,
   withCategoryDeleting,
   // withListingsDeleting,
-  updateCategoriesState,
+  updateCategoriesState
 };

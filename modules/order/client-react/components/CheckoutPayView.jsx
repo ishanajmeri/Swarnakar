@@ -48,7 +48,7 @@ export default class CheckoutPay extends React.Component {
   }
 
   render() {
-    console.log('on', this.props);
+    // console.log('on', this.props);
     return (
       <PageLayout>
         {renderMetaData()}

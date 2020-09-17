@@ -27,7 +27,7 @@ export default class WeightCategoryFilter extends React.Component {
   onDropDownChange = value => {
     var filterValue = this.state.filterValue;
     filterValue.weightCategory = value;
-    console.log(value);
+    // console.log(value);
     this.setState({ filterValue });
   };
 
@@ -35,11 +35,11 @@ export default class WeightCategoryFilter extends React.Component {
     const { onWeightChange } = this.props;
     const { weightCategory } = this.state.filterValue;
     onWeightChange(weightCategory, e[0], e[1]);
-    console.log(e, weightCategory);
+    // console.log(e, weightCategory);
   };
 
   render() {
-    console.log('weight filter', this.state.filterValue.weightCategory);
+    // console.log('weight filter', this.state.filterValue.weightCategory);
     const rangeValues = this.props.rangeValues;
     const getWeight = type => {
       const weightCat = this.state.filterValue && this.state.filterValue.weightCategory;

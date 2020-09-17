@@ -256,7 +256,7 @@ class CartItemComponent extends Component {
 
                   // }
                 >
-                  {console.log('this.props.mobile', this.props.mobile)}
+                  {/* {console.log('this.props.mobile', this.props.mobile)} */}
                   <br />
                   <h3>
                     <Position1 bottom={'100'}>

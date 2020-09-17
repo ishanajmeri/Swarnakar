@@ -1,11 +1,12 @@
-import React, { useEffect } from "react";
-import { PropTypes } from "prop-types";
-import { compose } from "@gqlapp/core-common";
+import React, { useEffect } from 'react';
+import { PropTypes } from 'prop-types';
+import { compose } from '@gqlapp/core-common';
 
-import { translate } from "@gqlapp/i18n-client-react";
-import ListingsView from "../components/ListingsView";
+import { translate } from '@gqlapp/i18n-client-react';
+import { withCategories } from '@gqlapp/category-client-react/containers/CategoryOperations';
+import ListingsView from '../components/ListingsView';
 
-import { useListingsWithSubscription } from "./withSubscriptions";
+import { useListingsWithSubscription } from './withSubscriptions';
 import {
   withListings,
   withListingsDeleting,
@@ -13,14 +14,13 @@ import {
   withToogleListingActive,
   withFilterUpdating,
   withOrderByUpdating,
-  withListingsState,
-} from "./ListingOperations";
-import {withCategories} from '@gqlapp/category-client-react/containers/CategoryOperations';
+  withListingsState
+} from './ListingOperations';
 
-const Listings = (props) => {
-  console.log("listings admin", props);
+const Listings = props => {
+  // console.log("listings admin", props);
   const { updateQueryListings, subscribeToMore } = props;
-  const filter={};
+  const filter = {};
   const listingsUpdated = useListingsWithSubscription(subscribeToMore, filter);
 
   useEffect(() => {
@@ -28,14 +28,14 @@ const Listings = (props) => {
       updateListingsState(listingsUpdated, updateQueryListings);
     }
   });
-  const title='All Listings'
+  const title = 'All Listings';
   return <ListingsView pageTitle={title} {...props} />;
 };
 
 Listings.propTypes = {
   subscribeToMore: PropTypes.func,
   filter: PropTypes.object,
-  updateQuery: PropTypes.func,
+  updateQuery: PropTypes.func
 };
 
 export default compose(
@@ -46,4 +46,4 @@ export default compose(
   withFilterUpdating,
   withOrderByUpdating,
   withCategories
-)(translate("listing")(Listings));
+)(translate('listing')(Listings));

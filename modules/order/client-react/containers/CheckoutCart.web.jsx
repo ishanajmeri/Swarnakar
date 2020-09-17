@@ -43,11 +43,11 @@ const CheckoutCart = props => {
       getCart.orderDetails.filter((order, index) => order.id === values.id)[0]
     );
     getCart.orderDetails[index] = values;
-    console.log('value', {
-      id: getCart.id,
-      state: getCart.state,
-      orderDetails: Object.values(removeTypename(getCart.orderDetails))
-    });
+    // console.log('value', {
+    //   id: getCart.id,
+    //   state: getCart.state,
+    //   orderDetails: Object.values(removeTypename(getCart.orderDetails))
+    // });
 
     try {
       await editOrder({
@@ -59,7 +59,7 @@ const CheckoutCart = props => {
       throw Error(e);
     }
   };
-  console.log('props', props);
+  // console.log('props', props);
   return (
     <>
       {/* {props.currentUserLoading || props.cartLoading ? (
@@ -80,7 +80,7 @@ const CheckoutCart = props => {
 };
 
 const onAddOrder = (prev, node) => {
-  console.log('subscription add', prev, node);
+  // console.log('subscription add', prev, node);
   // ignore if duplicate
   // if (prev.blogs.some(item => node.id === item.id)) {
   //   return prev;
@@ -93,7 +93,7 @@ const onAddOrder = (prev, node) => {
 };
 
 const onDeleteOrder = (prev, node) => {
-  console.log('subscription deleted');
+  // console.log('subscription deleted');
 
   // ignore if not found
   if (prev.id !== node.id) {
@@ -120,7 +120,7 @@ const subscribeToOrders = subscribeToMore =>
         }
       }
     ) => {
-      console.log('subscribed');
+      // console.log('subscribed');
       let newResult = prev;
       if (mutation === 'CREATED') {
         newResult = onAddOrder(prev, node);

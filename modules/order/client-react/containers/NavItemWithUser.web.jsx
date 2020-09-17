@@ -9,7 +9,7 @@ import { NavLink } from 'react-router-dom';
 import NavItemCart from './NavItemCart.web';
 
 const NavItemWithUser = props => {
-  console.log('props nav', props);
+  // console.log('props nav', props);
   return (
     <Card
       style={{ width: '100%', minWidth: '250px' }}

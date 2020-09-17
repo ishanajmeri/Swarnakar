@@ -29,7 +29,7 @@ const BaseGemsRecommendationForm = ({
   setFieldValue
 }: FormikProps<GemsRecommendationForm> & GemsRecommendationFormProps & { errors: { errorMsg: string } }) => (
   <Form name="contact" onSubmit={handleSubmit}>
-    {console.log('form values', values)}
+    {/* {console.log('form values', values)} */}
     {status && status.sent && <Alert color="success">{t('successMsg')}</Alert>}
     <Row gutter={24}>
       <Col xs={24} md={12}>

@@ -107,7 +107,7 @@ const MyOrders = props => {
       ]}
     />
   );
-  console.log('admin blog', props);
+  // console.log('admin blog', props);
   return (
     <PageLayout>
       {renderMetaData()}
@@ -134,8 +134,8 @@ export default compose(
       if (error) {
         throw new Error(error);
       }
-      console.log("******************");
-      console.log(userDeliveries);
+      // console.log("******************");
+      // console.log(userDeliveries);
       return { loading, userDeliveries };
     }
   }),translate('order'))(MyOrders);

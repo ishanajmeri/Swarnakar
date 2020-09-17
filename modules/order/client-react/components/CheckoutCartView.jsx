@@ -172,7 +172,7 @@ export default class CheckoutCartView extends React.Component {
                     </Col>
                     <br />
                     <br />
-                    {console.log('this.props.mobile', this.props.isMobile)}
+                    {/* {console.log('this.props.mobile', this.props.isMobile)} */}
                     <Row gutter={24}>
                       <Col lg={{ span: 16, offset: 0 }} xs={{ span: 24, offset: 0 }}>
                         {getCart.orderDetails.map(cartItem => (

@@ -33,7 +33,7 @@ const ADDRESSES = [
 
 class Address extends React.Component {
   render() {
-    console.log('props', this.props);
+    // console.log('props', this.props);
     return (
       <PageLayout>
         {!this.props.loading && <AddressView addresses={ADDRESSES} addressId={ADDRESSES[0].id} {...this.props} />}

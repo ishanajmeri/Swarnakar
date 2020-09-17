@@ -12,14 +12,14 @@ import { useListingWithSubscription } from './withSubscriptions';
 const EditListing = props => {
   const { updateQuery, subscribeToMore, listing, history } = props;
   const listingsUpdated = useListingWithSubscription(subscribeToMore, listing && listing.id);
-  console.log('object', listingsUpdated);
+  // console.log('object', listingsUpdated);
 
   useEffect(() => {
     if (listingsUpdated) {
       updateListingState(listingsUpdated, updateQuery, history);
     }
   });
-  console.log('props', props);
+  // console.log('props', props);
   return <EditListingView {...props} />;
 };
 

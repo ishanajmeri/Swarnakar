@@ -22,7 +22,7 @@ export default compose(
   graphql(COMPLETED_MAIL, {
     props: ({ mutate }) => ({
       completedMail: async (orderId, note) => {
-        console.log('mutation start', note);
+        // console.log('mutation start', note);
         const {
           data: { completedMail }
         } = await mutate({

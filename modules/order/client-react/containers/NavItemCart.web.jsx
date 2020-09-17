@@ -10,6 +10,7 @@ import update from 'immutability-helper';
 import ORDERS_SUBSCRIPTION from '../graphql/OrdersSubscription.graphql';
 import GET_CART_QUERY from '../graphql/GetCartQuery.graphql';
 import CartItemComponent from '../components/CartItemComponent';
+
 const NavItemCart = props => {
   useEffect(() => {
     console.log('use effect', props.subscribeToMore);
@@ -64,6 +65,7 @@ const NavItemCart = props => {
   );
 };
 
+
 const onAddOrder = (prev, node) => {
   console.log('subscription add', prev, node);
   return update(prev, {
@@ -72,6 +74,7 @@ const onAddOrder = (prev, node) => {
     },
   });
 };
+
 
 const onDeleteOrder = (prev, node) => {
   console.log('subscription deleted');
@@ -99,6 +102,7 @@ const subscribeToOrders = subscribeToMore =>
             ordersUpdated: { mutation, node },
           },
         },
+        
       }
     ) => {
       console.log('subscribed');

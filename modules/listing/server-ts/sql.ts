@@ -115,7 +115,7 @@ export default class ListingDAO extends Model {
 
   public async listingsPagination(limit: number, after: number, orderBy: any, filter: any) {
     const queryBuilder = ListingDAO.query().eager(eager);
-    console.log('filter, sql', filter);
+    // console.log('filter, sql', filter);
     if (orderBy && orderBy.column) {
       const column = orderBy.column;
       let order = 'asc';
@@ -256,11 +256,11 @@ export default class ListingDAO extends Model {
       .leftJoin('category', 'category.id', 'category_listing.category_id')
       .groupBy('listing.id');
 
-    console.log('maxmaxcostcost', maxCost);
+    // console.log('maxmaxcostcost', maxCost);
     const allListings = camelizeKeys(await queryBuilder);
     const total = allListings.length;
     const res = camelizeKeys(await queryBuilder.limit(limit).offset(after));
-    console.log(res);
+    // console.log(res);
     return {
       listings: res,
       total,
@@ -289,9 +289,9 @@ export default class ListingDAO extends Model {
   }
 
   public async addListing(params: Listing) {
-    console.log('paramparamparam', params);
+    // console.log('paramparamparam', params);
     const res = await ListingDAO.query().insertGraph(decamelizeKeys(params));
-    console.log('resresres', res);
+    // console.log('resresres', res);
     return res.id;
   }
 
@@ -358,7 +358,7 @@ export default class ListingDAO extends Model {
 
   public async addOrRemoveListingBookmark(listingId: number, userId: number) {
     const status = await this.listingBookmarkStatus(listingId, userId);
-    console.log('status1', status);
+    // console.log('status1', status);
     if (status) {
       await ListingBookmark.query()
         .where('listing_id', '=', listingId)

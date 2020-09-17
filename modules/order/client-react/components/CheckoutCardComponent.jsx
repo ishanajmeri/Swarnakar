@@ -6,7 +6,7 @@ import { TotalPrice } from './CheckoutCartView';
 
 export default class OrderCardComponent extends React.Component {
   getTotalRent() {
-    console.log(this.props);
+    // console.log(this.props);
     var rent = 0;
     const cartItems = this.props.cartItems
       ? this.props.cartItems

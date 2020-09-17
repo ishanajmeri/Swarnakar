@@ -215,7 +215,7 @@ const AddToCartWithFormik = withFormik({
   },
   handleSubmit(values, { setErrors, props: { onSubmit, handleVisible } }) {
     handleVisible();
-    console.log('hey there this is a test!', values);
+    // console.log('hey there this is a test!', values);
     onSubmit(values);
     // .catch(e => {
     //   if (isFormError(e)) {

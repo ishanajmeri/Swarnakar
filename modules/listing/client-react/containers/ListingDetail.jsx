@@ -35,7 +35,7 @@ const ListingDetail = props => {
     }
   };
 
-  console.log('props', props);
+  // console.log('props', props);
   return <ListingDetailView {...props} handleBookmark={bookmarkListing} />;
 };
 

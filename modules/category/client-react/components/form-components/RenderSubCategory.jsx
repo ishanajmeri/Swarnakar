@@ -55,7 +55,7 @@ export default class RenderQuestionsField extends React.Component {
     const sectionIndex = this.props.sectionIndex;
     const { categoryLevel } = this.props;
     let formItems = null;
-    console.log('valllll', values);
+    // console.log('valllll', values);
 
     if (values && values.length !== 0) {
       formItems = values.map((v, indexv) => {

@@ -13,7 +13,7 @@ const useListingsWithSubscription = (subscribeToMore, filter) => {
     const unsubscribe = subscribeToListings();
     return () => unsubscribe();
   });
-  console.log('subscribeto Listing', listingsUpdated);
+  // console.log('subscribeto Listing', listingsUpdated);
   const subscribeToListings = () => {
     return subscribeToMore({
       document: LISTINGS_SUBSCRIPTION,
@@ -30,7 +30,7 @@ const useListingsWithSubscription = (subscribeToMore, filter) => {
       }
     });
   };
-  console.log('listings updated', listingsUpdated);
+  // console.log('listings updated', listingsUpdated);
   return listingsUpdated;
 };
 

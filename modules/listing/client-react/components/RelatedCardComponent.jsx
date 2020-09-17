@@ -31,7 +31,7 @@ class RelatedCardComponent extends Component {
 
   handleSubmit = async (listing, redirect) => {
     const { currentUser, history } = this.props;
-    console.log('object', this.props);
+    // console.log('object', this.props);
     // Call Mutation
     const obj = {
       consumerId: currentUser.id,
@@ -202,13 +202,13 @@ export default compose(
   graphql(ADD_TO_CART, {
     props: ({ mutate }) => ({
       addToCart: async values => {
-        console.log('mutation start', values);
+        // console.log('mutation start', values);
         await mutate({
           variables: {
             input: values
           }
         });
-        console.log(values, 'mutation called');
+        // console.log(values, 'mutation called');
       }
     })
   })

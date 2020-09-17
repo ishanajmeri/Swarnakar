@@ -16,7 +16,7 @@ import {
 } from './ListingOperations';
 
 const ListingsCatalogue = props => {
-  console.log('props', props);
+  // console.log('props', props);
   const pageTitle = `Month's Gemstone`;
   return <ListingCatalogueView Nofilters={true} pageTitle={pageTitle} {...props} />;
 };

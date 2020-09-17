@@ -32,7 +32,7 @@ class ListingFormComponent extends React.Component {
     const { cardTitle, values, handleSubmit, formik } = this.props;
     // console.log('load', load);
 
-    console.log('props form component', this.props.values);
+    // console.log('props form component', this.props.values);
     return (
       <Form onSubmit={handleSubmit}>
         <Card
@@ -515,10 +515,10 @@ const ListingWithFormik = withFormik({
     };
   },
   async handleSubmit(values, { setErrors, props: { onSubmit } }) {
-    console.log('on submit called');
+    // console.log('on submit called');
     values.isDailyDeal && (values.isDiscount = true);
     (values.isRing || values.isPooja || values.isLabCertificate || values.isRingSize) && (values.isOrderOptions = true);
-    console.log('values', values);
+    // console.log('values', values);
     // values.isOrderOptions === true && (
     //   values.isRing === true && values.isPooja === true && values.isLabCertificate === true && values.isRingSize  )
 

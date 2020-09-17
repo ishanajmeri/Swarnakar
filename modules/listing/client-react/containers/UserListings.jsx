@@ -20,7 +20,7 @@ const UserListings = props => {
     }
   });
 
-  console.log('props', props);
+  // console.log('props', props);
   return <UserListingsView {...props} />;
 };
 

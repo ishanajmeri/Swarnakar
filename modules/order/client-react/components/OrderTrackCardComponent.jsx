@@ -27,7 +27,7 @@ export default class OrderTrackCardComponent extends React.Component {
     }
   }
   IconCheck(val) {
-    console.log(val, this.getStep());
+    // console.log(val, this.getStep());
     var state = this.getStep();
     if (state >= 0) {
       if (val <= this.getStep() && this.getStep() !== 0) return <Icon type="check-circle" theme="filled" />;

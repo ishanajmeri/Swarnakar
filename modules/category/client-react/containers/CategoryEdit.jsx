@@ -17,7 +17,7 @@ import { withCategory, withEditCategory } from './CategoryOperations';
 
 const CategoryEdit = props => {
   const { category, editCategory, t, history, navigation } = props;
-  console.log('props', category);
+  // console.log('props', category);
   const onSubmit = async values => {
     var newValues = {};
     newValues.id = category.id;
@@ -37,7 +37,7 @@ const CategoryEdit = props => {
     // values.subCategories.map(item=> subCategoryArray.push(item));
     // newValues.subCategories = subCategoryArray;
     // newValues.subCategories = [...newValues.subCategories.map];
-    console.log(values.subCategories, newValues.subCategories);
+    // console.log(values.subCategories, newValues.subCategories);
 
     try {
       await editCategory(newValues);
