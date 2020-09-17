@@ -2,10 +2,12 @@ import React from 'react';
 import { Button, Icon, Card, Row, Col } from '@gqlapp/look-client-react';
 import QueueAnim from 'rc-queue-anim';
 // import { } from 'antd';
+import { compose } from '@gqlapp/core-common';
+import { UrlMethod } from '@gqlapp/core-client-react';
 
 import TweenOne, { TweenOneGroup } from 'rc-tween-one';
 import OverPack from 'rc-scroll-anim/lib/ScrollOverPack';
-
+import { withCategories } from '@gqlapp/category-client-react/containers/CategoryOperations';
 import { isImg } from './utils';
 
 const Banner00DataSource = {
@@ -44,6 +46,7 @@ const dataSourceT = [
 class Banner extends React.PureComponent {
   render() {
     const { ...currentProps } = this.props;
+    const { categories } = this.props;
     const dataSource = Banner00DataSource;
     delete currentProps.isMobile;
     return (
@@ -116,9 +119,17 @@ class Banner extends React.PureComponent {
                     {/* <br /> */}
                     <div align="center">
                       <h3>{item.content}</h3>
-                      <Button icon="eye" type="primary" style={{ marginTop: '20px' }} block>
-                        View More
-                      </Button>
+                      <a
+                        href={
+                          categories &&
+                          categories.length > 0 &&
+                          `/category-item/${categories[key].id}/${UrlMethod(categories[key].title)}`
+                        }
+                      >
+                        <Button icon="eye" type="primary" style={{ marginTop: '20px' }} block>
+                          View More
+                        </Button>
+                      </a>
                     </div>
                   </Card>
                 </Col>
@@ -130,4 +141,4 @@ class Banner extends React.PureComponent {
     );
   }
 }
-export default Banner;
+export default compose(withCategories)(Banner);
