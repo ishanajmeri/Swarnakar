@@ -4,6 +4,7 @@ type User {
   role: String!
   isActive: Boolean
   email: String!
+  mobile: String
   profile: UserProfile
   auth: UserAuth
 }

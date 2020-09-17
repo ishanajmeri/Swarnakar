@@ -107,6 +107,7 @@ export class User extends Model {
           'u.role',
           'u.is_active',
           'u.email',
+          'u.mobile',
           'up.first_name',
           'up.last_name',
           'ca.serial',

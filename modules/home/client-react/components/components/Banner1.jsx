@@ -245,7 +245,7 @@ class Banner extends React.PureComponent {
       <div {...props} {...dataSource.wrapper}>
         <TweenOneGroup key="bannerGroup" enter={{ opacity: 0, type: 'from' }} leave={{ opacity: 0 }} component="">
           <div className="current-banner1-wrapper" key="wrapper">
-            <BannerAnim autoPlay={false} key="BannerAnim" type="across" {...dataSource.BannerAnim}>
+            <BannerAnim autoPlay={true} key="BannerAnim" type="across" {...dataSource.BannerAnim}>
               {childrenToRender}
             </BannerAnim>
             {/* <SlickCarousel
