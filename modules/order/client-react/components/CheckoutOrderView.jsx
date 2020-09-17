@@ -15,6 +15,7 @@ const renderMetaData = t => (
   <Helmet
     title={`${settings.app.name} - Order`}
     meta={[{ name: 'description', content: `${settings.app.name} - ${'meta'}` }]}
+    script={[{ src: 'https://checkout.razorpay.com/v1/checkout.js' }]}
   />
 );
 
@@ -53,7 +54,7 @@ export default class CheckoutOrderView extends React.Component {
         //     check: "11 Dec'18"
         //   }
       },
-      completed: 3,
+      completed: 3
     };
   }
 
@@ -147,12 +148,12 @@ export default class CheckoutOrderView extends React.Component {
                 <Col lg={{ span: 14, offset: 0 }} xs={{ span: 24, offset: 0 }} className="marginT20">
                   {this.props.getCart && (
                     <CheckoutCardComponent
-                      onSubmit={this.props.onSubmit}
+                      onSubmit={this.props.openCheckout}
                       getCart={this.props.getCart}
                       product={this.state.product}
                       showBtn={true}
                       paid={true}
-                      buttonText={'View All Orders'}
+                      buttonText={'Pay now'}
                     />
                   )}
                 </Col>

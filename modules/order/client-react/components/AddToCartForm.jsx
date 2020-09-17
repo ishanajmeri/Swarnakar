@@ -57,71 +57,124 @@ const AddToCartForm = props => {
         </FormItem> */}
           {showForm && (
             <>
-              <Col span={10}>
-                <FormItem label={'Add ring or pendant'}>
-                  <Select
-                    name="addRingOrPendant"
-                    defaultValue={(props.details && props.details.addRingOrPendant) || '-- Please select --'}
-                    style={{ width: '100%' }}
-                    onChange={e => handleChange('addRingOrPendant', e)}
-                  >
-                    {RING.map((e, idx) => (
-                      <Select.Option key={idx} value={e.title}>
-                        {e.title}
-                      </Select.Option>
-                    ))}
-                  </Select>
-                </FormItem>
-              </Col>
-              <Col span={2} />
-              <Col span={10}>
-                <FormItem label={'Pooja'}>
-                  <Select
-                    name="pooja"
-                    defaultValue={(props.details && props.details.pooja) || '-- Please select --'}
-                    style={{ width: '100%' }}
-                    onChange={e => handleChange('pooja', e)}
-                  >
-                    {POOJA.map((e, idx) => (
-                      <Select.Option key={idx} value={e.title}>
-                        {e.title}
-                      </Select.Option>
-                    ))}
-                  </Select>
-                </FormItem>
-              </Col>
-              <Col span={10}>
-                <FormItem label={'Lab certificate'}>
-                  <Select
-                    name="labCertificate"
-                    defaultValue={(props.details && props.details.labCertificate) || '-- Please select --'}
-                    style={{ width: '100%' }}
-                    onChange={e => handleChange('labCertificate', e)}
-                  >
-                    {LAB_CERTIFICATE.map((e, idx) => (
-                      <Select.Option key={idx} value={e.title}>
-                        {e.title}
-                      </Select.Option>
-                    ))}
-                  </Select>
-                </FormItem>
-              </Col>
-              <Col span={2} />
-              <Col span={10}>
-                <Field
-                  name="ringSize"
-                  component={RenderField}
-                  placeholder=" "
-                  type="text"
-                  label="Mention Ring Size or Adjustable (Free Size)"
-                  value={values.ringSize}
-                />
-              </Col>
+              {details.listing.isRing && (
+                <>
+                  <Col span={10}>
+                    <FormItem label={'Add ring or pendant'}>
+                      <Select
+                        name="addRingOrPendant"
+                        defaultValue={(props.details && props.details.addRingOrPendant) || '-- Please select --'}
+                        style={{ width: '100%' }}
+                        onChange={e => handleChange('addRingOrPendant', e)}
+                      >
+                        {RING.map((e, idx) => (
+                          <Select.Option key={idx} value={e.title}>
+                            {e.title}
+                          </Select.Option>
+                        ))}
+                      </Select>
+                    </FormItem>
+                  </Col>
+                  <Col span={2} />
+                </>
+              )}
+              {details.listing.isPooja && (
+                <>
+                  <Col span={10}>
+                    <FormItem label={'Pooja'}>
+                      <Select
+                        name="pooja"
+                        defaultValue={(props.details && props.details.pooja) || '-- Please select --'}
+                        style={{ width: '100%' }}
+                        onChange={e => handleChange('pooja', e)}
+                      >
+                        {POOJA.map((e, idx) => (
+                          <Select.Option key={idx} value={e.title}>
+                            {e.title}
+                          </Select.Option>
+                        ))}
+                      </Select>
+                    </FormItem>
+                  </Col>
+                  {!details.listing.isRing && <Col span={2} />}
+                </>
+              )}
+              {details.listing.isLabCertificate && (
+                <>
+                  <Col span={10}>
+                    <FormItem label={'Lab certificate'}>
+                      <Select
+                        name="labCertificate"
+                        defaultValue={(props.details && props.details.labCertificate) || '-- Please select --'}
+                        style={{ width: '100%' }}
+                        onChange={e => handleChange('labCertificate', e)}
+                      >
+                        {LAB_CERTIFICATE.map((e, idx) => (
+                          <Select.Option key={idx} value={e.title}>
+                            {e.title}
+                          </Select.Option>
+                        ))}
+                      </Select>
+                    </FormItem>
+                  </Col>
+                  {!details.listing.isPooja && !details.listing.isRing && <Col span={2} />}
+                </>
+              )}
+              {details.listing.isRingSize && (
+                <>
+                  <Col span={10}>
+                    <Field
+                      name="ringSize"
+                      component={RenderField}
+                      placeholder=" "
+                      type="text"
+                      label="Mention Ring Size or Adjustable (Free Size)"
+                      value={values.ringSize}
+                    />
+                  </Col>
+                  {(!details.listing.isLabCertificate || !details.listing.isPooja || !details.listing.isRing) && (
+                    <Col span={2} />
+                  )}
+                </>
+              )}
             </>
           )}
+          <Col span={10}>
+            <Field
+              name="referedBy"
+              component={RenderField}
+              placeholder="Refered by"
+              type="text"
+              label="Refered by"
+              value={values.referedBy}
+            />
+          </Col>
+          <Col span={2} />
+          <Col span={10}>
+            <Field
+              name="gst"
+              component={RenderField}
+              placeholder="Gst number"
+              type="text"
+              label="Gst number"
+              value={values.gst}
+            />
+          </Col>
+          <Col span={2} />
+          <Col span={10}>
+            <Field
+              name="firm"
+              component={RenderField}
+              placeholder="Firm / Company name"
+              type="text"
+              label="Firm / Company name"
+              value={values.firm}
+            />
+          </Col>
           <Col span={24}>
             <Field
               name="quantity"
+              disabled={details.listing.isQuantityFixed}
               component={RenderField}
               placeholder="Quantity"
               type="number"
@@ -149,11 +202,15 @@ const AddToCartWithFormik = withFormik({
       labCertificate: (props.details && props.details.labCertificate) || '',
       ringSize: (props.details && props.details.ringSize) || '',
       cost: (props.details && props.details.cost) || 0,
+      isOrderOptions: (props.details && props.details.isOrderOptions) || false,
       // date: (props.details && props.details.date) || '',
       id: props.details && props.details.id,
       quantity: (props.details && props.details.quantity) || 1,
       thumbnail: props.details && props.details.thumbnail,
-      title: props.details && props.details.title
+      title: props.details && props.details.title,
+      referedBy: (props.details && props.details.referedBy) || '',
+      gst: (props.details && props.details.gst) || '',
+      firm: (props.details && props.details.firm) || ''
     };
   },
   handleSubmit(values, { setErrors, props: { onSubmit, handleVisible } }) {

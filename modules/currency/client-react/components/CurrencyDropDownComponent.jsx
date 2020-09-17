@@ -6,7 +6,7 @@ import { CurrencyTable } from '@gqlapp/currency-common';
 const MenuItem = Menu.Item;
 
 const CurrencyDropDownComponent = props => {
-  console.log('currency dropdown', CurrencyTable);
+  // console.log('currency dropdown', CurrencyTable);
   const { currency, value, onStateChange } = props;
 
   const handleClick = e => {
@@ -21,6 +21,9 @@ const CurrencyDropDownComponent = props => {
         <MenuItem key={CurrencyTable.INR}>&#8377; {CurrencyTable.INR}</MenuItem>
         <MenuItem key={CurrencyTable.GBP}>&#163; {CurrencyTable.GBP}</MenuItem>
         <MenuItem key={CurrencyTable.USD}>$ {CurrencyTable.USD}</MenuItem>
+        <MenuItem key={CurrencyTable.AUD}>$ {CurrencyTable.AUD}</MenuItem>
+        <MenuItem key={CurrencyTable.EUR}>&#8364; {CurrencyTable.EUR}</MenuItem>
+        <MenuItem key={CurrencyTable.RUB}>&#8381; {CurrencyTable.RUB}</MenuItem>
       </Menu>
     </DropDown>
   );

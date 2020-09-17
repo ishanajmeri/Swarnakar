@@ -23,12 +23,12 @@ const POOJA = [
 
 const LAB_CERTIFICATE = [
   { title: ' ', price: 0 },
-  { title: 'IGITL-(Same Day) +Rs.800.00d', price: 800.0 },
-  { title: 'Gemological Research Station Jaipur (GRS) +Rs.400.00d', price: 400.0 },
-  { title: 'GJEPC Government Lab -(same Days) +Rs.1,800.00d', price: 1800.0 },
-  { title: 'GJEPC Government Lab -(2 Days) +Rs.1,400.00d', price: 1400.0 }
+  { title: 'D.Braziela (In house lab) free', price: 0.0 },
+  { title: 'GJEPC (GTL) Government Lab-Rs.1050 + minimum3 Days', price: 1050.0 },
+  { title: 'IGI International Lab-Rs.3500 + minimum 5 Days', price: 3500.0 }
 ];
 
-const STATES = ['Completed', 'Initiated', 'Cancelled'];
+const STATES = ['Stale', 'Completed', 'Initiated', 'Cancelled'];
+const LABEL = ['carousel', 'gem'];
 
-export { RING, POOJA, LAB_CERTIFICATE, STATES };
+export { RING, POOJA, LAB_CERTIFICATE, STATES, LABEL };

@@ -9,6 +9,12 @@ fragment ListingInfo on Listing {
   isNew
   isActive
   isDailyDeal
+  isQuantityFixed
+  isDiscount
+  isRing
+  isPooja
+  isLabCertificate
+  isRingSize
   createdAt
   updatedAt
   isActive

@@ -163,10 +163,10 @@ export class User extends Model {
     );
   }
 
-  register({ username, email, role = 'user', isActive }, passwordHash) {
+  register({ username, email, role = 'user', isActive, mobile }, passwordHash) {
     return knex('user')
       .returning('id')
-      .insert(decamelizeKeys({ username, email, role, passwordHash, isActive }));
+      .insert(decamelizeKeys({ username, email, role, passwordHash, isActive, mobile }));
   }
 
   createFacebookAuth({ id, displayName, userId }) {

@@ -37,7 +37,7 @@ class Currency extends React.Component {
   }
   render() {
     const { loading } = this.state;
-    console.log('stateeeeeee', this.state.values);
+    // console.log('stateeeeeee', this.state.values);
     return (
       !loading &&
       !this.props.loadingCurerncyState && (

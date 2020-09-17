@@ -1,4 +1,5 @@
 import { pick, isEmpty } from 'lodash';
+import STATES from './constants/order_states';
 import { PubSub, withFilter } from 'graphql-subscriptions';
 import jwt from 'jsonwebtoken';
 import withAuth from 'graphql-auth';
@@ -10,6 +11,14 @@ import { TotalPrice } from '@gqlapp/order-client-react/components/CheckoutCartVi
 // import { withFilter } from 'graphql-subscriptions';
 import moment from 'moment';
 import settings from '@gqlapp/config';
+
+const Razorpay = require('razorpay');
+
+const instance = new Razorpay({
+  key_id: 'rzp_live_ASoNitZS9QEx70',
+  key_secret: 'tnWMStfALrkFzIowuGysqrGt'
+});
+
 interface Edges {
   cursor: number;
   node: Order & Identifier;
@@ -104,6 +113,52 @@ export default (pubsub: any) => ({
       // const res = Order.getCart(userId);
 
       return res;
+    },
+    async orderPayment(obj, input, { Order, req: { identity } }) {
+      if (identity) {
+        // get order id from razorpay
+        const cart = await Order.getCart(identity.id);
+        const orderId = cart.id;
+
+        const orderDetails = cart.orderDetails;
+
+        // Total Rent
+        const amount = TotalPrice(orderDetails);
+        console.log(amount);
+
+        // const amount = 100000;
+        const currency = 'INR';
+        const receipt = `receipt-${orderId}`;
+        const paymentCapture = 1;
+        // const notes = 'some notes';
+        // const rpInstance = await instance.orders.create({
+        //   amount,
+        //   currency,
+        //   receipt,
+        //   payment_capture
+        // });
+        const rpInstance = await instance.orders.create({
+          amount: amount * 100,
+          currency,
+          receipt,
+          payment_capture: paymentCapture
+        });
+        console.log(rpInstance);
+
+        const objFinal = {
+          order_id: orderId,
+          razorpay_transaction_amount: rpInstance.amount,
+          currency: rpInstance.currency,
+          razorpay_order_id: rpInstance.id,
+          status: rpInstance.status
+        };
+        const res = Order.addPayment(objFinal);
+        console.log(res);
+
+        return res;
+      } else {
+        return null;
+      }
     }
   },
   Mutation: {
@@ -173,45 +228,45 @@ export default (pubsub: any) => ({
     }),
     patchOrder: withAuth(async (obj: any, { input }: any, { Order, User, req: { identity }, mailer }) => {
       try {
-        if (identity && identity.role === 'admin') {
-          const id = input.id;
-          // console.log(input);
-          delete input.id;
-          // console.log(input);
-          await Order.patchOrder(id, input);
-          const order = await Order.order(id);
-          if (input.state.toLowerCase() === 'initiated' && order && mailer) {
-            const user = await User.getUser(order.consumerId);
-            // async email
-            // const encodedToken = Buffer.from(emailToken).toString('base64');
-            const url = `${__WEBSITE_URL__}/order-detail/${order.id}`;
-            mailer.sendMail({
-              from: `${app.name} <${process.env.EMAIL_SENDER || process.env.EMAIL_USER}>`,
-              to: user.email,
-              subject: `Regarding your ${app.name} order: ${order.id}`,
-              html: `<p>Hi, ${user.username}!</p>
+        // if (identity && identity.role === 'admin') {
+        const id = input.id;
+        // console.log(input);
+        delete input.id;
+        // console.log(input);
+        await Order.patchOrder(id, input);
+        const order = await Order.order(id);
+        if (input.state.toLowerCase() === 'initiated' && order && mailer) {
+          const user = await User.getUser(order.consumerId);
+          // async email
+          // const encodedToken = Buffer.from(emailToken).toString('base64');
+          const url = `${__WEBSITE_URL__}/order-detail/${order.id}`;
+          mailer.sendMail({
+            from: `${app.name} <${process.env.EMAIL_SENDER || process.env.EMAIL_USER}>`,
+            to: user.email,
+            subject: `Regarding your ${app.name} order: ${order.id}`,
+            html: `<p>Hi, ${user.username}!</p>
                 <p>We have received your order.</p>
                 <p>Below are your order details. Please click the following link to view the order details</p>
                 <p><a href="${url}">${url}</a></p>
                 <p>Order id: ${order.id}</p>
                 <p>Total cost: ${TotalPrice(order.orderDetails)}</p>
                 <p>This order will be delivered at: ${order.address.streetAddress1}, ${order.address.streetAddress2}, ${
-                order.address.city
-                }, ${order.address.state}, ${order.address.pinCode}</p>`
-            });
-            log.info(`Sent successful order placed email to: ${user.email}`);
-          }
-
-          pubsub.publish(ORDERS_SUBSCRIPTION, {
-            ordersUpdated: {
-              mutation: input.state.toLowerCase() === 'initiated' ? 'CREATED' : 'UPDATED',
-              node: order
-            }
+              order.address.city
+            }, ${order.address.state}, ${order.address.pinCode}</p>`
           });
-          return order;
-        } else {
-          throw new Error("You don't have the rights to do that.");
+          log.info(`Sent successful order placed email to: ${user.email}`);
         }
+
+        pubsub.publish(ORDERS_SUBSCRIPTION, {
+          ordersUpdated: {
+            mutation: input.state.toLowerCase() === 'initiated' ? 'CREATED' : 'UPDATED',
+            node: order
+          }
+        });
+        return order;
+        // } else {
+        //   throw new Error("You don't have the rights to do that.");
+        // }
       } catch (e) {
         return e;
       }
@@ -251,25 +306,92 @@ export default (pubsub: any) => ({
     }),
     patchAddress: withAuth(async (obj: any, { cartId, id }: any, { Order, req: { identity } }) => {
       try {
-        if (identity && identity.role === 'admin') {
-          await Order.patchAddress(cartId, id);
-          const orderItem = await Order.order(cartId);
-          console.log('resolver2', orderItem);
-          pubsub.publish(ORDERS_SUBSCRIPTION, {
-            ordersUpdated: {
-              mutation: 'ADDRESS_UPDATED',
-              node: orderItem
-            }
-          });
-          return true;
-        } else {
-          throw new Error("You don't have the rights to do that.");
-        }
+        await Order.patchAddress(cartId, id);
+        const orderItem = await Order.order(cartId);
+        console.log('resolver2', orderItem);
+        pubsub.publish(ORDERS_SUBSCRIPTION, {
+          ordersUpdated: {
+            mutation: 'ADDRESS_UPDATED',
+            node: orderItem
+          }
+        });
+        return true;
       } catch (e) {
         return e;
       }
     }),
+    completedMail: withAuth(async (obj: any, { orderId, note }: any, { Order, User, req: { identity }, mailer }) => {
+      try {
+        if (identity && identity.role === 'admin') {
+          if (mailer) {
+            const order = await Order.order(orderId);
+            const user = await User.getUser(order.consumerId);
+            // async email
+            // const encodedToken = Buffer.from(emailToken).toString('base64');
+            const url = `${__WEBSITE_URL__}/order-detail/${order.id}`;
+            mailer.sendMail({
+              from: `${app.name} <${process.env.EMAIL_SENDER || process.env.EMAIL_USER}>`,
+              to: user.email,
+              subject: `Regarding your ${app.name} order: ${order.id}`,
+              html: `<p>Hi, ${user.username}!</p>
+                  <p>Your order has been dispatched.</p>
+                  <p>Below are your order details. Please click the following link to view the order details</p>
+                  <p><a href="${url}">${url}</a></p>
+                  <p>Order id: ${order.id}</p>
+                  <p>Total cost: ${TotalPrice(order.orderDetails)}</p>
+                  <p>This order will be delivered at: ${order.address.streetAddress1}, ${
+                order.address.streetAddress2
+              }, ${order.address.city}, ${order.address.state}, ${order.address.pinCode}</p>
+                <p>${note}</p>
+                `
+            });
+            log.info(`Sent successful order placed email to: ${user.email}`);
+          }
+        } else {
+          throw new Error("You don't have the rights to do that.");
+        }
+        return true;
+      } catch (e) {
+        return e;
+      }
+    }),
+    patchOrderPayment: withAuth(async (obj: any, { input }: any, context: any) => {
+      try {
+        // console.log(input);
 
+        const finalObj = {
+          id: input.id,
+          razorpay_order_id: input.razorpayOrderId,
+          razorpay_payment_id: input.razorpayPaymentId,
+          razorpay_signature: input.razorpaySignature,
+          status: input.status
+        };
+        const payment = await context.Order.patchOrderPayment(finalObj);
+        const orderPayment = await context.Order.getOrderPayment(input.id);
+        const orderUpdated = await context.Order.patchOrder(orderPayment.orderId, { state: STATES.INITIATED });
+        // console.log('***********');
+        // console.log(orderUpdated);
+        // publish for order list
+        // pubsub.publish(ORDERS_SUBSCRIPTION, {
+        //   ordersUpdated: {
+        //     mutation: 'UPDATED',
+        //     id: order.id,
+        //     node: order
+        //   }
+        // });
+        // publish for edit order page
+        // pubsub.publish(ORDER_SUBSCRIPTION, {
+        //   orderUpdated: {
+        //     mutation: 'UPDATED',
+        //     id: order.id,
+        //     node: order
+        //   }
+        // });
+        return true;
+      } catch (e) {
+        return e;
+      }
+    })
   },
   Subscription: {
     ordersUpdated: {

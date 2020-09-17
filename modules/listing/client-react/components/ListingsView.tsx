@@ -1,7 +1,7 @@
 import React from 'react';
 import Helmet from 'react-helmet';
 import { Link } from 'react-router-dom';
-import { Button, Divider } from 'antd';
+import { Row, Col, Button, Divider } from 'antd';
 
 import { PageLayout } from '@gqlapp/look-client-react';
 import { TranslateFunction } from '@gqlapp/i18n-client-react';
@@ -31,14 +31,22 @@ const ListingsView = props => {
           }
         ]}
       />
-      <h2>{t('list.subTitle')}</h2>
-      <Link to="/new/listing">
-        <Button color="primary">{t('list.btn.add')}</Button>
-      </Link>
+      <Row>
+        <Col span={12}>
+          <h2>{t('list.subTitle')}</h2>
+        </Col>
+        <Col span={12}>
+          <Row type="flex" justify="end">
+            <Link to="/new/listing">
+              <Button color="primary">{t('list.btn.add')}</Button>
+            </Link>
+          </Row>
+        </Col>
+      </Row>
       {/* <hr />
       <ListingFilterComponent {...props} /> */}
       <Divider />
-      {!props.loading && (<ListingsFilter {...props} />)}
+      {!props.loading && <ListingsFilter {...props} />}
       <ListingListComponent {...props} />
     </PageLayout>
   );

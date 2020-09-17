@@ -75,11 +75,18 @@ const BorderListzero = styled(Button)`
   padding-left: 10px !important;
 `;
 
+const Position1 = styled.h4`
+  position: absolute;
+  bottom: ${props => props.bottom && `${parseInt(props.bottom)}px`};
+  @media only screen and (max-width: 768px) {
+    bottom: ${props => props.bottom && `${parseInt(props.bottom) - 35}px`};
+  }
+`;
 const Position = styled.h4`
   position: absolute;
   bottom: ${props => props.bottom && `${parseInt(props.bottom)}px`};
   @media only screen and (max-width: 768px) {
-    bottom: ${props => props.bottom && `${parseInt(props.bottom) + 47}px`};
+    bottom: ${props => props.bottom && `${parseInt(props.bottom) - 15}px`};
   }
 `;
 
@@ -99,6 +106,13 @@ const Ribbon = styled.div`
   color: #e6e2c8;
   border-radius: 0 0.156em 0.156em 0;
   box-shadow: -1px 2px 3px rgba(0, 0, 0, 0.5);
+`;
+const Align = styled.div`
+  position: absolute;
+  right: 0;
+  z-index: 1;
+  padding-right: 10px;
+  margin: 15px 20px;
 `;
 
 class CartItemComponent extends Component {
@@ -132,7 +146,7 @@ class CartItemComponent extends Component {
   // }
 
   render() {
-    const { item, edit, onSubmit, showForm } = this.props;
+    const { item, onEditItem, showForm } = this.props;
     // console.log('cart item', this.props.item);
 
     var coverGrid = {
@@ -156,108 +170,112 @@ class CartItemComponent extends Component {
 
     return (
       <Col span={24} style={{ paddingRight: '10px' }}>
-        <Ribbon bottom={this.props.mobile ? '70px' : '105px'} width="120px" color="#df0303">
-          {item.quantity}
-        </Ribbon>
-        <Ribbon bottom={this.props.mobile ? '15px' : '30px'}>&#8377; {` ${item.cost * item.quantity}`}</Ribbon>
-        {/* {console.log('object', this.props.componentStyle)} */}
-        <Card
-          type={this.props.inner && 'inner'}
-          style={
-            (this.props.componentStyle && this.props.componentStyle) || {
-              boxShadow: '0px 1px 24px rgba(0, 0, 0, 0.12)'
-              // maxHeight: '250px',
-            }
-          }
-          // className="order-cart-item"
-          bodyStyle={{
-            padding: '0px'
-          }}
-        >
-          <Row>
-            <Col
-              {...coverGrid}
-              align="center"
-              style={{ maxHeight: this.props.mobile ? '130px' : '250px', overflow: 'hidden' }}
-            >
-              <img alt="" src={item.thumbnail} width="100%" />
-            </Col>
-            <Col {...infoGrid}>
-              <Card
-                style={{ height: this.props.mobile ? '180px' : '250px', borderWidth: '0px' }}
-                title={<h3>{item.title}</h3>}
-                // bodyStyle={{
-                //   padding: "40px 20px 20px 20px",
-                // }}
-                extra={
-                  <Row type="flex" justify="space-around" align="middle" gutter={12}>
-                    {item.isOrderOptions && (
-                      <Col span={8}>
-                        <Button
-                          shape="circle"
-                          size="large"
-                          onClick={() => this.setState({ visibleDetailsModal: true })}
-                        >
-                          <Icon type="info-circle" />
-                        </Button>
-                        <AdditionalDetailsComponent
-                          details={item}
-                          visible={this.state.visibleDetailsModal}
-                          handleVisible={() => this.setState({ visibleDetailsModal: false })}
-                        />
-                      </Col>
-                    )}
+        <Align>
+          <Row type="flex" justify="space-around" align="middle" gutter={12}>
+            {(item.isOrderOptions || item.referedBy) && (
+              <Col span={8}>
+                <Button shape="circle" size="large" onClick={() => this.setState({ visibleDetailsModal: true })}>
+                  <Icon type="info-circle" />
+                </Button>
+                <AdditionalDetailsComponent
+                  details={item}
+                  visible={this.state.visibleDetailsModal}
+                  handleVisible={() => this.setState({ visibleDetailsModal: false })}
+                />
+              </Col>
+            )}
 
-                    <Col span={8}>
-                      <Button shape="circle" size="large" onClick={() => this.setState({ visibleEditModal: true })}>
-                        <Icon type="edit" />
-                      </Button>
+            {onEditItem && (
+              <Col span={8}>
+                <Button shape="circle" size="large" onClick={() => this.setState({ visibleEditModal: true })}>
+                  <Icon type="edit" />
+                </Button>
 
-                      <AddToCartForm
-                        onSubmit={onSubmit}
-                        showForm={item.isOrderOptions}
-                        details={item}
-                        visible={this.state.visibleEditModal}
-                        handleVisible={() => this.setState({ visibleEditModal: false })}
-                      />
-                    </Col>
+                <AddToCartForm
+                  onSubmit={onEditItem}
+                  showForm={item.isOrderOptions}
+                  details={item}
+                  visible={this.state.visibleEditModal}
+                  handleVisible={() => this.setState({ visibleEditModal: false })}
+                />
+              </Col>
+            )}
 
-                    <Col span={8}>
-                      {this.props.deleteProduct && (
-                        <Popconfirm
-                          title="Are you sure to delete this order?"
-                          onConfirm={() => this.props.deleteProduct(item.id)}
-                          onCancel={this.cancel}
-                          okText="Yes"
-                          cancelText="No"
-                        >
-                          <Button type="danger" shape="circle" size="large">
-                            <Icon type="delete" />
-                          </Button>
-                        </Popconfirm>
-                      )}
-                    </Col>
-                  </Row>
-                }
-              >
-                <br />
-                <h3>
-                  <Position bottom={this.props.mobile ? '70' : '110'}>
-                    <span>Quatity: </span>
-                  </Position>
-                </h3>
-
-                <br />
-                <br />
-                <Position bottom={this.props.mobile ? '15' : '30'}>
-                  <strong>
-                    <span>Amount</span> &#8377; {`${item.cost} X ${item.quantity}`}
-                  </strong>
-                </Position>
-              </Card>
+            <Col span={8}>
+              {this.props.deleteProduct && (
+                <Popconfirm
+                  title="Are you sure to delete this order?"
+                  onConfirm={() => this.props.deleteProduct(item.id)}
+                  onCancel={this.cancel}
+                  okText="Yes"
+                  cancelText="No"
+                >
+                  <Button type="danger" shape="circle" size="large">
+                    <Icon type="delete" />
+                  </Button>
+                </Popconfirm>
+              )}
             </Col>
           </Row>
-        </Card>
+        </Align>
+        <Link to={`/listing-detail/${item.listingId}`}>
+          <Ribbon bottom={this.props.mobile ? '70px' : '105px'} width="120px" color="#df0303">
+            {item.quantity}
+          </Ribbon>
+          <Ribbon bottom={this.props.mobile ? '15px' : '30px'}>&#8377; {` ${item.cost * item.quantity}`}</Ribbon>
+          {/* {console.log('object', this.props.componentStyle)} */}
+          <Card
+            type={this.props.inner && 'inner'}
+            style={
+              (this.props.componentStyle && this.props.componentStyle) || {
+                boxShadow: '0px 1px 24px rgba(0, 0, 0, 0.12)'
+                // maxHeight: '250px',
+              }
+            }
+            // className="order-cart-item"
+            bodyStyle={{
+              padding: '0px'
+            }}
+          >
+            <Row>
+              <Col
+                {...coverGrid}
+                align="center"
+                style={{ maxHeight: this.props.mobile ? '130px' : '250px', overflow: 'hidden' }}
+              >
+                <img alt="" src={item.thumbnail} width="100%" />
+              </Col>
+              <Col {...infoGrid}>
+                <Card
+                  style={{ height: this.props.mobile ? '180px' : '250px', borderWidth: '0px' }}
+                  title={<h3>{item.title}</h3>}
+                  // bodyStyle={{
+                  //   padding: "40px 20px 20px 20px",
+                  // }}
+                  // extra={
+
+                  // }
+                >
+                  {console.log('this.props.mobile', this.props.mobile)}
+                  <br />
+                  <h3>
+                    <Position1 bottom={'100'}>
+                      <span>Quantity: </span>
+                    </Position1>
+                  </h3>
+
+                  <br />
+                  <br />
+                  <Position bottom={'30'}>
+                    <strong>
+                      <span>Amount</span> &#8377; {`${item.cost} X ${item.quantity}`}
+                    </strong>
+                  </Position>
+                </Card>
+              </Col>
+            </Row>
+          </Card>
+        </Link>
       </Col>
     );
   }

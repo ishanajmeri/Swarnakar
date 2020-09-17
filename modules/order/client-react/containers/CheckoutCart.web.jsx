@@ -1,7 +1,8 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import { compose, removeTypename } from '@gqlapp/core-common';
 import { graphql } from 'react-apollo';
 import { message } from 'antd';
+import { enquireScreen } from 'enquire-js';
 
 // import { Loader } from '@gqlapp/look-client-react';
 import { translate, TranslateFunction } from '@gqlapp/i18n-client-react';
@@ -16,9 +17,19 @@ import EDIT_ORDER from '../graphql/EditOrder.graphql';
 
 import CheckoutCartView from '../components/CheckoutCartView';
 
+let isMobilee;
+enquireScreen(b => {
+  isMobilee = b;
+});
+
 const CheckoutCart = props => {
   const { getCart, editOrder } = props;
+  const [isMobile, setIsMobile] = useState(isMobilee);
+
   useEffect(() => {
+    enquireScreen(b => {
+      setIsMobile(!!b);
+    });
     const subscribe = subscribeToOrders(props.subscribeToMore);
     // console.log('use effect', subscribe);
     props.refetch();
@@ -57,6 +68,7 @@ const CheckoutCart = props => {
       <CheckoutCartView
         order={props.getCart}
         onSubmit={handleSubmit}
+        isMobile={isMobile}
         // deleteProduct={deleteProduct}
         // onSubmit={onSubmit}
         // cart={props.cart}
@@ -182,7 +194,7 @@ export default compose(
           //     // });
           //   },
         }),
-          message.warning('Order deleted.');
+          message.error('Order deleted.');
       }
     })
   }),

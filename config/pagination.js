@@ -1,6 +1,6 @@
 export default {
   web: {
-    itemsNumber: 10,
+    itemsNumber: 12,
     type: 'relay' // Use 'standard' or 'relay' for the web application
   },
   mobile: {

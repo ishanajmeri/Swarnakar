@@ -4,6 +4,7 @@ type Order {
   # User module
   # consumer: User
   # vendor: User
+  consumerId: Int
   address: Address
   state: String
   orderDetails: [OrderDetail]
@@ -14,17 +15,22 @@ type Order {
 
 type OrderDetail {
   id: Int!
+  listing: Listing
   state: String
   date: String
   cost: Int
   title: String
   thumbnail: String
   isOrderOptions: Boolean
+  listingId: Int
   addRingOrPendant: String
   pooja: String
   labCertificate: String
   ringSize: String
   quantity: Int
+  referedBy: String
+  gst: String
+  firm: String
 }
 
 type OrderEdges {
@@ -41,6 +47,28 @@ type Orders {
   totalCount: Int
   edges: [OrderEdges]
   pageInfo: OrderPageInfo
+}
+
+type OrderPayment {
+  id: Int!
+  orderId: Int
+  razorpayOrderId: String
+  razorpayTransactionAmount: Int
+  razorpayPaymentId: String
+  razorpaySignature: String
+  status: String
+  currency: String
+}
+
+input OrderPaymentInput {
+  id: Int
+  orderId: Int
+  razorpayOrderId: String
+  razorpayTransactionAmount: Int
+  razorpayPaymentId: String
+  razorpaySignature: String
+  status: String
+  currency: String
 }
 
 extend type Query {
@@ -61,6 +89,8 @@ extend type Query {
   userDeliveries(userId: Int): [Order]
   order(id: Int!): Order
   getCart(userId: Int): Order
+
+  orderPayment: OrderPayment
 }
 
 input FilterOrderInput {
@@ -79,6 +109,7 @@ input FilterOrderInput {
 extend type Mutation {
   # Create new order
   addToCart(input: AddToCartInput!): Boolean
+  patchOrderPayment(input: OrderPaymentInput!): Boolean
 
   # Create new order
   addOrder(input: AddOrderInput!): Order
@@ -94,6 +125,7 @@ extend type Mutation {
   deleteOrderDetail(id: Int!): Boolean
 
   patchAddress(cartId: Int, id: Int): Boolean
+  completedMail(orderId: Int, note: String): Boolean
 }
 
 input ChangeDateInCartInput {
@@ -115,11 +147,15 @@ input OrderDetailInput {
   thumbnail: String
   title: String
   isOrderOptions: Boolean
+  listingId: Int
   addRingOrPendant: String
   pooja: String
   labCertificate: String
   ringSize: String
   quantity: Int
+  referedBy: String
+  gst: String
+  firm: String
 }
 
 input AddOrderInput {

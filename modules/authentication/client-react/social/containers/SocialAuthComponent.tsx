@@ -8,9 +8,10 @@ import { Button } from '@gqlapp/look-client-react';
 const StyledButton = styled(({ backgroundColor, hoverColor, ...other }) => <Button {...other} />)`
   min-width: 320px;
   margin-top: 10px;
-  background-color: ${props => props.backgroundColor};
-  border-color: ${props => props.backgroundColor};
-  display: flex;
+  color: white !important;
+  background-color: ${props => props.backgroundColor} !important;
+  border-color: ${props => props.backgroundColor} !important;
+  display: flex !important;
   justify-content: flex-start;
   align-items: center;
 

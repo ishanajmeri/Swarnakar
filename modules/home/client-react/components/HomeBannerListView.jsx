@@ -1,8 +1,13 @@
 import React from 'react';
 import PropTypes from 'prop-types';
+import { message, Popconfirm, Icon, Button } from 'antd';
 import { Link } from 'react-router-dom';
 import { translate } from '@gqlapp/i18n-client-react';
-import { Table, Button } from '@gqlapp/look-client-react';
+import { Table } from '@gqlapp/look-client-react';
+
+const cancel = () => {
+  message.error('Click on No');
+};
 
 const HomeBannerListView = ({ deleteHomeBanner, homeBanners }) => {
   const columns = [
@@ -15,7 +20,13 @@ const HomeBannerListView = ({ deleteHomeBanner, homeBanners }) => {
           {record.id}
           {console.log(record)}
         </>
-      ),
+      )
+    },
+    {
+      title: <>Title</>,
+      dataIndex: 'title',
+      key: 'title',
+      render: (text, record) => <>{text}</>
     },
     {
       title: <>Image</>,
@@ -26,19 +37,19 @@ const HomeBannerListView = ({ deleteHomeBanner, homeBanners }) => {
           <img src={record.imageUrl} width="200px" />
           {console.log(record)}
         </>
-      ),
+      )
     },
     {
       title: <>Label</>,
       dataIndex: 'label',
       key: 'label',
-      render: (text, record) => <>{record.label}</>,
+      render: (text, record) => <>{record.label}</>
     },
     {
       title: <>Link</>,
       dataIndex: 'link',
       key: 'link',
-      render: (text, record) => <>{record.link}</>,
+      render: (text, record) => <>{record.link}</>
     },
     {
       title: 'Actions',
@@ -46,16 +57,23 @@ const HomeBannerListView = ({ deleteHomeBanner, homeBanners }) => {
       render: (text, record) => (
         <>
           <Link to={`/edit/home-banner/${record.id}`}>
-            <Button color="primary" size="sm">
-              Edit
-            </Button>
+            <Button color="primary" shape="circle" icon="edit" />
           </Link>
-          <Button color="primary" size="sm" onClick={() => deleteHomeBanner(record.id)}>
-            Delete
-          </Button>
+          &nbsp; &nbsp;
+          <Popconfirm
+            title="Are you sure delete this banner?"
+            onConfirm={() => deleteHomeBanner(record.id)}
+            onCancel={cancel}
+            okText="Yes"
+            cancelText="No"
+          >
+            <Button type="danger" shape="circle" size="sm">
+              <Icon type="delete" />
+            </Button>
+          </Popconfirm>
         </>
-      ),
-    },
+      )
+    }
   ];
   return (
     <>
@@ -70,7 +88,7 @@ HomeBannerListView.propTypes = {
   loading: PropTypes.bool.isRequired,
   deleteHomeBanner: PropTypes.func,
   homeBanners: PropTypes.array,
-  t: PropTypes.func,
+  t: PropTypes.func
 };
 
 export default translate('user')(HomeBannerListView);

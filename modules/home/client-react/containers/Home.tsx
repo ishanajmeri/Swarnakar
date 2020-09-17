@@ -25,22 +25,22 @@ export default compose(
   graphql(HOME_BANNERS_QUERY, {
     options: props => {
       return {
-        variables: { label: 'Carousel' },
+        variables: { label: 'Carousel'.toLowerCase() }
       };
     },
     props({ data: { homeBanners, loading } }) {
       return { homeBannersCarousel: homeBanners, loading };
-    },
+    }
   }),
   graphql(HOME_BANNERS_QUERY, {
     options: props => {
       return {
-        variables: { label: 'Gem' },
+        variables: { label: 'Gem'.toLowerCase() }
       };
     },
     props({ data: { homeBanners, loading } }) {
       return { homeBannersGem: homeBanners, loading };
-    },
+    }
   }),
   translate('home')
 )(Home);

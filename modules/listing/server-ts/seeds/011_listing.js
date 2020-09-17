@@ -11,12 +11,19 @@ exports.seed = async function(knex) {
         title: `Listing ${ii + 1}`,
         sku: `${Math.floor(Math.random() * 2) + 1}`,
         inventory_count: Math.floor(Math.random() * 2) + 1,
+        is_quantity_fixed: Math.random() < 0.6 ? false : true,
         is_featured: Boolean(Math.round(Math.random())),
         is_new: Boolean(Math.round(Math.random())),
         description: `This is listing ${ii + 1}`,
         is_active: Math.random() < 0.6 ? true : false,
         is_daily_deal: ii % 2 == 0 ? true : false,
-        is_order_options: Math.random() < 0.6 ? false : true
+        is_order_options: Math.random() < 0.6 ? false : true,
+
+        is_discount: Math.random() < 0.6 ? false : true,
+        is_ring: Math.random() < 0.6 ? false : true,
+        is_pooja: Math.random() < 0.6 ? false : true,
+        is_lab_certificate: Math.random() < 0.6 ? false : true,
+        is_ring_size: Math.random() < 0.6 ? false : true
       });
       await Promise.all(
         [...Array(3).keys()].map(async () => {

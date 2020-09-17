@@ -4,6 +4,7 @@ exports.up = function(knex) {
       table.increments();
       table.string('username').unique();
       table.string('email').unique();
+      table.string('mobile');
       table.string('password_hash');
       table.string('role').defaultTo('user');
       table.boolean('is_active').defaultTo(false);

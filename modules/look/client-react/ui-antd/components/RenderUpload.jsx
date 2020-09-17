@@ -80,8 +80,8 @@ export default class RenderUpload extends React.Component {
 
     // const headers = { 'Content-Type': 'application/x-www-form-urlencoded' };
     // const cloudinary_data = { upload_preset: 'nxzf2ip6' };
-    const cloudinary_url = 'https://api.cloudinary.com/v1_1/dpvrqxttb/image/upload';
-    const cloudinary_data = { upload_preset: 'nnldcih4' };
+    const cloudinary_url = 'https://api.cloudinary.com/v1_1/gemspremium/image/upload';
+    const cloudinary_data = { upload_preset: 'nu4nfnxt' };
 
     let validateStatus = '';
     // if (touched && error) {

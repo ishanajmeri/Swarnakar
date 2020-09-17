@@ -19,11 +19,12 @@ const Footer10DataSource = {
         title: { children: 'QUICK LINKS' },
         childWrapper: {
           children: [
-            { href: '/', name: 'link0', children: 'Gems Premium' },
+            // { href: '/', name: 'link0', children: 'Gems Premium' },
             { name: 'link1', href: '/', children: 'Home' },
             { name: 'link3', href: '/about-us', children: 'About Us' },
             { name: 'link4', href: '/contact', children: 'Contact' },
-            { name: 'link5', href: '/wholesale', children: 'Wholesale' }
+            { name: 'link5', href: '/wholesale', children: 'Wholesale' },
+            { name: 'link6', href: '/franchise', children: 'Franchise' }
           ]
         }
       },
@@ -86,12 +87,17 @@ const Footer10DataSource = {
             {
               name: 'link3',
               href: '/refund-policy',
-              children: 'Refund Policy'
+              children: 'Return/Exchange Policy'
             },
             {
               name: 'link4',
               href: '/payment-options',
               children: 'Payment Options'
+            },
+            {
+              name: 'link5',
+              href: '/certificate',
+              children: 'Certificate'
             }
           ]
         }
@@ -104,7 +110,7 @@ const Footer10DataSource = {
         title: { children: 'My Account' },
         childWrapper: {
           children: [
-            { href: '/my-account', name: 'link0', children: 'My Account' },
+            { href: '/profile', name: 'link0', children: 'You' },
             {
               name: 'link1',
               href: '/order-history',
@@ -204,7 +210,7 @@ class Footer extends React.Component {
             <Col xs={24} md={12} className="block" style={{ padding: '0 32px' }}>
               <Row style={{ fontSize: '25px', color: 'white' }}>
                 {' '}
-                <Col md={3} xs={6}>
+                <Col md={3} xs={5}>
                   <a href="https://twitter.com/GemsPremium" target="_blank">
                     <Icon type="twitter" /> {'  '}
                   </a>
@@ -219,22 +225,32 @@ class Footer extends React.Component {
                     {"  "} <Icon type="youtube" />
                   </a>
                 </Col> */}
-                <Col md={3} xs={6}>
+                <Col md={3} xs={5}>
                   <a href="https://www.facebook.com/GemsPremiumcom-110814334060833" target="_blank">
                     {'  '}
                     <Icon type="facebook" />
                   </a>
                 </Col>
-                <Col md={3} xs={6}>
+                <Col md={3} xs={5}>
                   <a href="https://www.instagram.com/gemspremium_/" target="_blank">
                     {'  '}
                     <Icon type="instagram" />
                   </a>
                 </Col>
-                <Col md={3} xs={6}>
+                <Col md={3} xs={5}>
                   <a href="https://www.youtube.com/channel/UCmdN6W15MB9sGz_ZWht9n3Q" target="_blank">
                     {'  '}
                     <Icon type="youtube" />
+                  </a>
+                </Col>
+                <Col md={3} xs={4}>
+                  <a href="/#Location_0">
+                    <img
+                      src="https://res.cloudinary.com/dpvrqxttb/image/upload/v1594545516/nodejs-starterkit/izczhjnnfnkjvxnzphwl.svg"
+                      alt=""
+                      height="20px"
+                      width="20px"
+                    />
                   </a>
                 </Col>
               </Row>

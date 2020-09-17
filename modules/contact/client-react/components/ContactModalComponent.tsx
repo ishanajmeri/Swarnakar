@@ -19,16 +19,12 @@ const ContactModalComponent = (props: ContactModalComponentProps) => {
   const renderContent = () => (
     <Card>
       <CardTitle>
-        <Icon type="global" /> {t('form.title')}
+        <Icon type="global" /> Make a query
       </CardTitle>
       <ContactForm {...props} />
     </Card>
   );
-  return (
-    <>
-    {renderContent()}
-    </>
-  );
+  return <>{renderContent()}</>;
 };
 
 export default ContactModalComponent;

@@ -7,7 +7,10 @@ import { withCurrencyState } from './CurrencyOperations';
 const symbols = {
   INR: <>&#8377;</>,
   USD: '$',
-  GBP: <>&#163;</>
+  GBP: <>&#163;</>,
+  AUD: '$',
+  EUR: <>&#8364;</>,
+  RUB: <>&#8381;</>
 };
 
 const currencyDisplayComponent = props => {

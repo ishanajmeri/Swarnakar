@@ -4,7 +4,7 @@ import Helmet from 'react-helmet';
 import { PropTypes } from 'prop-types';
 
 import settings from '@gqlapp/config';
-import { PageLayout, LayoutCenter } from '@gqlapp/look-client-react';
+import { Row, PageLayout } from '@gqlapp/look-client-react';
 
 import HomeBannerFormComponent from './HomeBannerFormComponent';
 
@@ -22,9 +22,14 @@ const AddHomeBannerView = ({ t, loading, addHomeBanner, currentUser }) => {
         <Spin />
       ) : (
         <>
-          <LayoutCenter>
-            <HomeBannerFormComponent cardTitle="Add home banner" t={t} onSubmit={addHomeBanner} currentUser={currentUser} />
-          </LayoutCenter>
+          <Row type="flex" justify="center">
+            <HomeBannerFormComponent
+              cardTitle="Add home banner"
+              t={t}
+              onSubmit={addHomeBanner}
+              currentUser={currentUser}
+            />
+          </Row>
         </>
       )}
     </PageLayout>
@@ -35,7 +40,7 @@ AddHomeBannerView.propTypes = {
   t: PropTypes.func,
   loading: PropTypes.bool,
   currentUser: PropTypes.object,
-  addHomeBanner: PropTypes.func,
+  addHomeBanner: PropTypes.func
 };
 
 export default AddHomeBannerView;

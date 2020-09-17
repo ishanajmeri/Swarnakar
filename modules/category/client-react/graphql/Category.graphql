@@ -5,6 +5,7 @@ fragment CategoryFrag on Category {
   cover
   level
   description
+  isHidden
   createdAt
   updatedAt
 }

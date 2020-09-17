@@ -65,7 +65,7 @@ const ColorFloat = styled.strong`
 
 export function TotalPrice(cartArray) {
   var totalCartPrice = 0;
-  console.log('cart array', cartArray);
+  // console.log('cart array', cartArray);
   cartArray &&
     cartArray.map((item, key) => {
       totalCartPrice += item.cost * item.quantity;
@@ -172,15 +172,16 @@ export default class CheckoutCartView extends React.Component {
                     </Col>
                     <br />
                     <br />
+                    {console.log('this.props.mobile', this.props.isMobile)}
                     <Row gutter={24}>
                       <Col lg={{ span: 16, offset: 0 }} xs={{ span: 24, offset: 0 }}>
                         {getCart.orderDetails.map(cartItem => (
                           <>
                             <CartItemComponent
                               item={cartItem}
-                              edit={true}
-                              onSubmit={onSubmit}
+                              onEditItem={onSubmit}
                               deleteProduct={this.props.deleteOrderDetail}
+                              mobile={this.props.isMobile}
                             />
                             <Divider />
                           </>

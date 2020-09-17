@@ -3,6 +3,7 @@ type Category {
   title: String
   avatar: String
   description: String
+  isHidden: Boolean
   cover: String
   level: Int
   categoryId: Int
@@ -10,7 +11,6 @@ type Category {
   createdAt: String!
   updatedAt: String!
 }
-
 
 # type SubCategory {
 #   id: Int!
@@ -51,6 +51,7 @@ input AddCategoryInput {
   title: String
   avatar: String
   description: String
+  isHidden: Boolean
   cover: String
   level: Int
   subCategories: [AddCategoryInput]
@@ -78,6 +79,7 @@ input UpdateCategoryInput {
   title: String
   avatar: String
   description: String
+  isHidden: Boolean
   cover: String
   level: Int
   subCategories: [AddCategoryInput]

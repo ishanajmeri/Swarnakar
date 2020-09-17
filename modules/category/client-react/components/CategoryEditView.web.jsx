@@ -1,4 +1,5 @@
 import React from 'react';
+import { Spin } from 'antd';
 import Grid from 'hedron';
 import PropTypes from 'prop-types';
 import Helmet from 'react-helmet';
@@ -10,7 +11,7 @@ import settings from '@gqlapp/config';
 
 import CategoryForm from './CategoryForm';
 
-const CategoryEditView = ({ loading, category, t,  onSubmit }) => {
+const CategoryEditView = ({ loading, category, t, onSubmit }) => {
   // const isNotSelf = !category || (category && category.id !== currentCategory.id);
 
   const renderMetaData = () => (
@@ -27,14 +28,9 @@ const CategoryEditView = ({ loading, category, t,  onSubmit }) => {
 
   const renderContent = () => (
     <Card>
-      <h2>
-        Edit Category
-      </h2>
+      <h2>Edit Category</h2>
 
-      <CategoryForm
-        onSubmit={onSubmit}
-        initialValues={category}
-      />
+      <CategoryForm onSubmit={onSubmit} initialValues={category} />
     </Card>
   );
 
@@ -44,7 +40,9 @@ const CategoryEditView = ({ loading, category, t,  onSubmit }) => {
         <Grid.Bounds direction="vertical">
           {renderMetaData()}
           {loading && !category ? (
-            <div className="text-center">{t('categoryEdit.loadMsg')}</div>
+            <div className="text-center" align="center">
+              <Spin />
+            </div>
           ) : (
             <>
               <Grid.Box sm={{ hidden: 'true' }}>

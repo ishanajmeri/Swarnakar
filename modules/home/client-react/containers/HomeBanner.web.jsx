@@ -4,7 +4,7 @@ import update from 'immutability-helper';
 import Helmet from 'react-helmet';
 import { Link } from 'react-router-dom';
 import { graphql } from 'react-apollo';
-import { message } from 'antd';
+import { Row, Col, message } from 'antd';
 
 import { compose } from '@gqlapp/core-common';
 import { translate } from '@gqlapp/i18n-client-react';
@@ -20,7 +20,7 @@ import HOME_BANNER_SUBSCRIPTION from '../graphql/HomeBannerSubscription.graphql'
 const HomeBanner = props => {
   const {
     // refetch,
-    subscribeToMore,
+    subscribeToMore
   } = props;
 
   useEffect(() => {
@@ -34,8 +34,8 @@ const HomeBanner = props => {
       meta={[
         {
           name: 'description',
-          content: `${settings.app.name} - ${'View and edit HomeBanner'}`,
-        },
+          content: `${settings.app.name} - ${'View and edit HomeBanner'}`
+        }
       ]}
     />
   );
@@ -43,10 +43,18 @@ const HomeBanner = props => {
   return (
     <PageLayout>
       {renderMetaData()}
-      <h2>HomeBanner</h2>
-      <Link to="/new/home-banner">
-        <Button color="primary">{props.t('home.btn.add')}</Button>
-      </Link>
+      <Row>
+        <Col span={12}>
+          <h2>HomeBanner</h2>
+        </Col>
+        <Col span={12}>
+          <Row type="flex" justify="end">
+            <Link to="/new/home-banner">
+              <Button color="primary">Add</Button>
+            </Link>
+          </Row>
+        </Col>
+      </Row>
       <hr />
       <HomeBannerListView {...props} />
     </PageLayout>
@@ -60,9 +68,9 @@ const subscribeToHomeBanners = subscribeToMore =>
       {
         subscriptionData: {
           data: {
-            homeBannerUpdated: { mutation, node },
-          },
-        },
+            homeBannerUpdated: { mutation, node }
+          }
+        }
       }
     ) => {
       let newResult = prev;
@@ -74,7 +82,7 @@ const subscribeToHomeBanners = subscribeToMore =>
         newResult = onDeleteHomeBanners(prev, node.id);
       }
       return newResult;
-    },
+    }
   });
 
 function onAddHomeBanners(prev, node) {
@@ -85,8 +93,8 @@ function onAddHomeBanners(prev, node) {
 
   return update(prev, {
     homeBanners: {
-      $set: [...prev.homeBanners, node],
-    },
+      $set: [...prev.homeBanners, node]
+    }
   });
 }
 
@@ -96,8 +104,8 @@ function onEditHomeBanners(prev, node) {
 
   return update(prev, {
     homeBanners: {
-      $set: [...prev.homeBanners],
-    },
+      $set: [...prev.homeBanners]
+    }
   });
 }
 
@@ -110,8 +118,8 @@ const onDeleteHomeBanners = (prev, id) => {
   }
   return update(prev, {
     homeBanners: {
-      $splice: [[index, 1]],
-    },
+      $splice: [[index, 1]]
+    }
   });
 };
 
@@ -122,7 +130,7 @@ export default compose(
         throw new Error(error);
       }
       return { loading, homeBanners, subscribeToMore };
-    },
+    }
   }),
   graphql(DELETE_HOME_BANNER, {
     props: ({ mutate }) => ({
@@ -133,13 +141,13 @@ export default compose(
             __typename: 'Mutation',
             deleteHomeBanner: {
               id: id,
-              __typename: 'Home banner',
-            },
-          },
+              __typename: 'Home banner'
+            }
+          }
         }),
           message.warning('Home banner deleted.');
-      },
-    }),
+      }
+    })
   }),
   translate('home')
 )(HomeBanner);

@@ -1,12 +1,14 @@
 import { email, minLength, required, number } from '@gqlapp/validation-common-react';
 
+export const makeAQueryFormSchema = {
+  name: [required, minLength(3)],
+  email: [required, email],
+  phone: [required, minLength(3)]
+};
 export const contactFormSchema = {
   name: [required, minLength(3)],
   email: [required, email],
-  phone: [required, minLength(3)],
-  gem: [required, minLength(3)],
-  quantity: [required, minLength(1)],
-  comments: [required, minLength(3)]
+  phone: [required, minLength(3)]
 };
 
 export const gemsRecommendationFormSchema = {

@@ -7,7 +7,7 @@ import { TranslateFunction } from '@gqlapp/i18n-client-react';
 import { LayoutCenter, PageLayout, Card, CardTitle, Icon } from '@gqlapp/look-client-react';
 import settings from '@gqlapp/config';
 
-import ContactForm from './ContactForm';
+import ContactForm from './ContactUsForm';
 import { ContactForm as IContactForm } from '../types';
 
 const { Title } = Typography;
@@ -22,7 +22,7 @@ const ContactView = (props: ContactViewProps) => {
   const renderContent = () => (
     <Card>
       <Title level={2}>
-        <Icon type="global" /> {t('form.title')}
+        <Icon type="global" /> Contact us
       </Title>
       <ContactForm {...props} />
     </Card>

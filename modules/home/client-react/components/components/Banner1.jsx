@@ -1,13 +1,22 @@
 import React from 'react';
-import { Button, Icon } from 'antd';
+import { Row, Col, Button, Icon } from 'antd';
 import QueueAnim from 'rc-queue-anim';
 import TweenOne, { TweenOneGroup } from 'rc-tween-one';
 import BannerAnim, { Element } from 'rc-banner-anim';
 import { isImg } from './utils';
 import { SlickCarousel } from '@gqlapp/look-client-react';
 import 'rc-banner-anim/assets/index.css';
+import styled from 'styled-components';
 
 const { BgElement } = Element;
+
+const Img = styled.div`
+  height: calc((100vw / 1300) * 440);
+  background-image: ${props => props.image && `url(${props.image})`};
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+`;
 
 const Banner10DataSource = {
   wrapper: { className: 'current-banner1' },
@@ -19,17 +28,17 @@ const Banner10DataSource = {
         textWrapper: { className: 'current-banner1-text-wrapper' },
         bg: {
           className: 'bg bg0',
-          image: 'https://rashiratanjaipur.net/media/wysiwyg/Banner/pmkkgems.jpg',
+          image: 'https://rashiratanjaipur.net/media/wysiwyg/Banner/pmkkgems.jpg'
         },
         title: {
           className: 'current-banner1-title',
-          children: 'https://zos.alipayobjects.com/rmsportal/HqnZZjBjWRbjyMr.png',
+          children: 'https://zos.alipayobjects.com/rmsportal/HqnZZjBjWRbjyMr.png'
         },
         content: {
           className: 'current-banner1-content',
-          children: '一个高效的页面动画解决方案',
+          children: '一个高效的页面动画解决方案'
         },
-        button: { className: 'current-banner1-button', children: 'Learn More' },
+        button: { className: 'current-banner1-button', children: 'Learn More' }
       },
       {
         name: 'elem1',
@@ -38,17 +47,17 @@ const Banner10DataSource = {
         bg: {
           className: 'bg bg1',
           link: true,
-          image: 'https://rashiratanjaipur.net/media/wysiwyg/Banner/pmkkgems_jewellery-compressor.jpg',
+          image: 'https://rashiratanjaipur.net/media/wysiwyg/Banner/pmkkgems_jewellery-compressor.jpg'
         },
         title: {
           className: 'current-banner1-title',
-          children: 'https://zos.alipayobjects.com/rmsportal/HqnZZjBjWRbjyMr.png',
+          children: 'https://zos.alipayobjects.com/rmsportal/HqnZZjBjWRbjyMr.png'
         },
         content: {
           className: 'current-banner1-content',
-          children: '一个高效的页面动画解决方案',
+          children: '一个高效的页面动画解决方案'
         },
-        button: { className: 'current-banner1-button', children: 'Learn More' },
+        button: { className: 'current-banner1-button', children: 'Learn More' }
       },
       {
         name: 'elem2',
@@ -57,17 +66,17 @@ const Banner10DataSource = {
         bg: {
           className: 'bg bg2',
           image: 'https://rashiratanjaipur.net/media/wysiwyg/Banner/Gemstone_recommendation-_PMKK_GEMS.jpg',
-          link: true,
+          link: true
         },
         title: {
           className: 'current-banner1-title',
-          children: 'https://zos.alipayobjects.com/rmsportal/HqnZZjBjWRbjyMr.png',
+          children: 'https://zos.alipayobjects.com/rmsportal/HqnZZjBjWRbjyMr.png'
         },
         content: {
           className: 'current-banner1-content',
-          children: '一个高效的页面动画解决方案',
+          children: '一个高效的页面动画解决方案'
         },
-        button: { className: 'current-banner1-button', children: 'Learn More' },
+        button: { className: 'current-banner1-button', children: 'Learn More' }
       },
       {
         name: 'elem2',
@@ -75,17 +84,17 @@ const Banner10DataSource = {
         textWrapper: { className: 'current-banner1-text-wrapper' },
         bg: {
           className: 'bg bg3',
-          image: 'https://rashiratanjaipur.net/media/wysiwyg/savan_banner.jpg',
+          image: 'https://rashiratanjaipur.net/media/wysiwyg/savan_banner.jpg'
         },
         title: {
           className: 'current-banner1-title',
-          children: 'https://zos.alipayobjects.com/rmsportal/HqnZZjBjWRbjyMr.png',
+          children: 'https://zos.alipayobjects.com/rmsportal/HqnZZjBjWRbjyMr.png'
         },
         content: {
           className: 'current-banner1-content',
-          children: '一个高效的页面动画解决方案',
+          children: '一个高效的页面动画解决方案'
         },
-        button: { className: 'current-banner1-button', children: 'Learn More' },
+        button: { className: 'current-banner1-button', children: 'Learn More' }
       },
       {
         name: 'elem2',
@@ -93,20 +102,20 @@ const Banner10DataSource = {
         textWrapper: { className: 'current-banner1-text-wrapper' },
         bg: {
           className: 'bg bg4',
-          image: 'https://rashiratanjaipur.net/media/wysiwyg/Banner/banner_-_pmkkgems.jpg',
+          image: 'https://rashiratanjaipur.net/media/wysiwyg/Banner/banner_-_pmkkgems.jpg'
         },
         title: {
           className: 'current-banner1-title',
-          children: 'https://zos.alipayobjects.com/rmsportal/HqnZZjBjWRbjyMr.png',
+          children: 'https://zos.alipayobjects.com/rmsportal/HqnZZjBjWRbjyMr.png'
         },
         content: {
           className: 'current-banner1-content',
-          children: '一个高效的页面动画解决方案',
+          children: '一个高效的页面动画解决方案'
         },
-        button: { className: 'current-banner1-button', children: 'Learn More' },
-      },
-    ],
-  },
+        button: { className: 'current-banner1-button', children: 'Learn More' }
+      }
+    ]
+  }
 };
 
 const ItemComponent = props => {
@@ -133,20 +142,20 @@ class Banner extends React.PureComponent {
               bg: {
                 className: `bg bg${indx}`,
                 image: d.imageUrl,
-                link: d.link,
+                link: d.link
               },
               title: {
                 className: 'current-banner1-title',
-                children: 'https://zos.alipayobjects.com/rmsportal/HqnZZjBjWRbjyMr.png',
+                children: 'https://zos.alipayobjects.com/rmsportal/HqnZZjBjWRbjyMr.png'
               },
               content: {
                 className: 'current-banner1-content',
-                children: '一个高效的页面动画解决方案',
+                children: '一个高效的页面动画解决方案'
               },
-              button: { className: 'current-banner1-button', children: 'Learn More' },
+              button: { className: 'current-banner1-button', children: 'Learn More' }
             };
-          }),
-      },
+          })
+      }
     };
     const dataSource = Banner10DataSource;
     delete props.isMobile;
@@ -160,10 +169,19 @@ class Banner extends React.PureComponent {
           <BgElement key="bg" className={bg.className} style={{ height: 'fit-content' }}>
             {bg.link ? (
               <a href={bg.link}>
-                <img src={bg.image} alt="" width="100%" />
+                <Img image={bg.image}>
+                  <Row>
+                    <Col span={24}></Col>
+                  </Row>
+                </Img>
               </a>
             ) : (
-              <img src={bg.image} alt="" width="100%" />
+              <Img image={bg.image}>
+                <Row>
+                  <Col span={24}></Col>
+                </Row>
+                {/* <img src={bg.image} alt="" style={{ height: '100%', width: '100%', objectFit: 'fill' }} /> */}
+              </Img>
             )}
           </BgElement>
           {/* <QueueAnim type={['bottom', 'top']} delay={200} key="text" {...textWrapper}>
@@ -202,7 +220,7 @@ class Banner extends React.PureComponent {
             style={{
               backgroundColor: 'transparent',
               borderRadius: '10px',
-              padding: '10px',
+              padding: '10px'
             }}
           >
             <ul style={{}}> {dots} </ul>
@@ -217,17 +235,17 @@ class Banner extends React.PureComponent {
               width: '10px',
               border: '0',
               background: 'white',
-              borderRadius: '50%',
+              borderRadius: '50%'
             }}
           ></div>
-        ),
+        )
       };
     };
     return (
       <div {...props} {...dataSource.wrapper}>
         <TweenOneGroup key="bannerGroup" enter={{ opacity: 0, type: 'from' }} leave={{ opacity: 0 }} component="">
           <div className="current-banner1-wrapper" key="wrapper">
-            <BannerAnim autoPlay={true} key="BannerAnim" type="across" {...dataSource.BannerAnim}>
+            <BannerAnim autoPlay={false} key="BannerAnim" type="across" {...dataSource.BannerAnim}>
               {childrenToRender}
             </BannerAnim>
             {/* <SlickCarousel

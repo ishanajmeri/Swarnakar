@@ -1,15 +1,16 @@
 import React from 'react';
 import { PropTypes } from 'prop-types';
-import { Form, Card, Row, Col, Divider, Typography } from 'antd';
+import { Icon, Form, Card, Row, Col, Divider, Button, Typography } from 'antd';
 import { withFormik, FieldArray } from 'formik';
 import { removeTypename } from '@gqlapp/core-common';
 
 import { isFormError, FieldAdapter as Field } from '@gqlapp/forms-client-react';
 import { minLength, required, validate } from '@gqlapp/validation-common-react';
-import { RenderField, RenderUploadMultiple, Button, RenderUpload, RenderCheckBox } from '@gqlapp/look-client-react';
+import { RenderField, RenderUploadMultiple, RenderUpload, RenderCheckBox } from '@gqlapp/look-client-react';
 import RenderFieldNumber from '@gqlapp/look-client-react/ui-antd/components/RenderNumberFIeld';
 import TreeSelectCategory from '../containers/TreeSelectCategory';
 
+const ButtonGroup = Button.Group;
 const { Title } = Typography;
 
 const ListingFormSchema = {
@@ -19,11 +20,16 @@ const ListingFormSchema = {
 
 class ListingFormComponent extends React.Component {
   state = {
-    load: false
+    load: false,
+    step: 0
   };
+
+  changeStep = s => {
+    this.setState({ step: s });
+  };
+
   render() {
     const { cardTitle, values, handleSubmit, formik } = this.props;
-
     // console.log('load', load);
 
     console.log('props form component', this.props.values);
@@ -35,240 +41,385 @@ class ListingFormComponent extends React.Component {
               {cardTitle}
             </Title>
           }
-          extra={
-            <Button color="primary" type="submit" disabled={this.state.load}>
-              Submit
-            </Button>
-          }
+          // extra={
+          //   <Button color="primary" type="submit" disabled={this.state.load}>
+          //     Submit
+          //   </Button>
+          // }
         >
-          <Row gutter={24}>
-            <Col md={12} xs={24}>
-              <Field
-                name="title"
-                component={RenderField}
-                placeholder="Listing Title"
-                type="text"
-                label="Listing Title"
-                value={values.title}
-              />
-              <Field
-                name="description"
-                component={RenderField}
-                placeholder="Description"
-                type="textarea"
-                label="Description"
-                value={values.description}
-              />
-            </Col>
-            <Col md={12} xs={24}>
-              <Col span={12}>
-                <Field
-                  name="isActive"
-                  component={RenderCheckBox}
-                  type="checkbox"
-                  label={'Is Active'}
-                  checked={values.isActive}
-                />
-                <Field
-                  name="isFeatured"
-                  component={RenderCheckBox}
-                  type="checkbox"
-                  label={'Is Featured'}
-                  checked={values.isFeatured}
-                />
+          {this.state.step === 0 && (
+            <Row gutter={24}>
+              <Col align="left">
+                <Col md={12} xs={24}>
+                  <Field
+                    name="title"
+                    component={RenderField}
+                    placeholder="Listing Title"
+                    type="text"
+                    label="Listing Title"
+                    value={values.title}
+                  />
+                  <Field
+                    name="description"
+                    component={RenderField}
+                    placeholder="Description"
+                    type="textarea"
+                    label="Description"
+                    value={values.description}
+                  />
+                </Col>
+                <Col md={12} xs={24}>
+                  <br />
+                  <Field
+                    component={TreeSelectCategory}
+                    type="number"
+                    name="categoryItem.categoryId"
+                    placeholder="category"
+                    label="Select a category"
+                    value={values.categoryItem.categoryId}
+                  />
+                  <br />
+                  <br />
+                  <Field
+                    name="sku"
+                    component={RenderField}
+                    placeholder="Listing Sku"
+                    type="text"
+                    label="Listing Sku"
+                    value={values.sku}
+                  />
+                </Col>
+                <Col md={12} xs={24}>
+                  <Field
+                    name="inventoryCount"
+                    component={RenderField}
+                    placeholder="Listing Invontory Count"
+                    type="number"
+                    label="Listing Invontory Count"
+                    value={values.inventoryCount}
+                  />
+                </Col>
+                <Col span={24}>
+                  <Divider />
+                </Col>
               </Col>
-              <Col span={12}>
-                <Field
-                  name="isNew"
-                  component={RenderCheckBox}
-                  type="checkbox"
-                  label={'Is New'}
-                  checked={values.isNew}
-                />
-                <Field
-                  name="isDailyDeal"
-                  component={RenderCheckBox}
-                  type="checkbox"
-                  label={'Is Daily Deal'}
-                  checked={values.isDailyDeal}
-                />
-                <Field
+              <Col align="left">
+                <Col md={12} xs={24}>
+                  <Field
+                    name="isDailyDeal"
+                    component={RenderCheckBox}
+                    type="checkbox"
+                    label={`Is Month's Gemstone`}
+                    checked={values.isDailyDeal}
+                  />
+
+                  <Field
+                    name="listingCost.cost"
+                    component={RenderFieldNumber}
+                    placeholder="Cost"
+                    type="number"
+                    label="Cost"
+                    value={values.listingCost.cost}
+                  />
+                </Col>
+                <Col md={12} xs={24}>
+                  <Field
+                    name="isDiscount"
+                    component={RenderCheckBox}
+                    type="checkbox"
+                    label={'Is Discount'}
+                    checked={values.isDiscount || values.isDailyDeal}
+                  />
+                  <Field
+                    name="listingCost.dailyDiscount"
+                    component={RenderFieldNumber}
+                    placeholder="Daily Discount"
+                    type="number"
+                    label="Daily Discount"
+                    value={values.listingCost.dailyDiscount}
+                  />
+                </Col>
+              </Col>
+              <Col span={24} align="right">
+                <br />
+                <Button type="primary" onClick={() => this.changeStep(1)}>
+                  Next <Icon type="arrow-right" />
+                </Button>
+              </Col>
+            </Row>
+          )}
+          {/*  */}
+          {this.state.step === 1 && (
+            <Row type="flex" align="middle">
+              <Col md={24} xs={0}>
+                <br />
+                <br />
+                <br />
+                <br />
+                <br />
+              </Col>
+              <Col md={12} xs={24} align="left">
+                <Col md={12} xs={24}>
+                  <Field
+                    name="isFeatured"
+                    component={RenderCheckBox}
+                    type="checkbox"
+                    label={'Is Featured'}
+                    checked={values.isFeatured}
+                  />
+                  <Field
+                    name="isActive"
+                    component={RenderCheckBox}
+                    type="checkbox"
+                    label={'Is Active'}
+                    checked={values.isActive}
+                  />
+                  {/* <Field
                   name="isOrderOptions"
                   component={RenderCheckBox}
                   type="checkbox"
                   label={'Is Order Options'}
-                  checked={values.isOrderOptions}
+                  checked={
+                    values.isOrderOptions || values.isRing || values.isPooja || values.isLabCertificate || values.isRingSize
+                  }
+                /> */}
+                </Col>
+                <Col md={12} xs={24}>
+                  <Field
+                    name="isNew"
+                    component={RenderCheckBox}
+                    type="checkbox"
+                    label={'Is New'}
+                    checked={values.isNew}
+                  />
+                  <Field
+                    name="isQuantityFixed"
+                    component={RenderCheckBox}
+                    type="checkbox"
+                    label={'Is Quantity Fixed'}
+                    checked={values.isQuantityFixed}
+                  />
+                </Col>
+              </Col>
+              <Col md={12} xs={24} align="left">
+                <Card title={<strong>Form fields</strong>}>
+                  <Col md={12} xs={24}>
+                    <Field
+                      name="isRing"
+                      component={RenderCheckBox}
+                      type="checkbox"
+                      label={'Is Ring'}
+                      checked={values.isRing}
+                    />
+                    <Field
+                      name="isLabCertificate"
+                      component={RenderCheckBox}
+                      type="checkbox"
+                      label={'Is Lab Certificate'}
+                      checked={values.isLabCertificate}
+                    />
+                  </Col>
+                  <Col md={12} xs={24}>
+                    <Field
+                      name="isPooja"
+                      component={RenderCheckBox}
+                      type="checkbox"
+                      label={'Is Pooja'}
+                      checked={values.isPooja}
+                    />
+                    <Field
+                      name="isRingSize"
+                      component={RenderCheckBox}
+                      type="checkbox"
+                      label={'Is Ring Size'}
+                      checked={values.isRingSize}
+                    />
+                  </Col>
+                </Card>
+              </Col>
+              <Col md={24} xs={0}>
+                <br />
+                <br />
+                <br />
+                <br />
+                <br />
+              </Col>
+              <Col span={24} align="right">
+                <br />
+                <ButtonGroup>
+                  <Button size="large" onClick={() => this.changeStep(0)}>
+                    <Icon type="arrow-left" /> Previous
+                  </Button>
+                  <Button type="primary" size="large" onClick={() => this.changeStep(2)}>
+                    Next <Icon type="arrow-right" />
+                  </Button>
+                </ButtonGroup>
+              </Col>
+            </Row>
+          )}
+
+          {this.state.step === 2 && (
+            <>
+              <Row gutter={24}>
+                <Col md={12} xs={24} align="left">
+                  <Field
+                    name="listingInfo.weightInCaret"
+                    component={RenderFieldNumber}
+                    placeholder="Weight In Caret"
+                    type="number"
+                    label="Weight In Caret"
+                    value={values.listingInfo.weightInCaret}
+                  />
+
+                  <Field
+                    name="listingInfo.weightInRatti"
+                    component={RenderFieldNumber}
+                    placeholder="Weight In Ratti"
+                    type="number"
+                    label="Weight In Ratti"
+                    value={values.listingInfo.weightInRatti}
+                  />
+
+                  <Field
+                    name="listingInfo.weightInGram"
+                    component={RenderFieldNumber}
+                    placeholder="Weight In Gram"
+                    type="number"
+                    label="Weight In Gram"
+                    value={values.listingInfo.weightInGram}
+                  />
+                </Col>
+                <Col md={12} xs={24} align="left">
+                  <Field
+                    name="listingInfo.color"
+                    component={RenderField}
+                    placeholder="Color"
+                    type="text"
+                    label="Color"
+                    value={values.listingInfo.color}
+                  />
+                  <Field
+                    name="listingInfo.benefits"
+                    component={RenderField}
+                    placeholder="Benefits"
+                    type="text"
+                    label="Benefits"
+                    value={values.listingInfo.benefits}
+                  />
+                  <Field
+                    name="listingInfo.quality"
+                    component={RenderField}
+                    placeholder="Quality"
+                    type="text"
+                    label="Quality"
+                    value={values.listingInfo.quality}
+                  />
+                </Col>
+                <Col md={12} xs={24} align="left">
+                  <Field
+                    name="listingInfo.origin"
+                    component={RenderField}
+                    placeholder="Origin"
+                    type="text"
+                    label="Origin"
+                    value={values.listingInfo.origin}
+                  />
+                  <Field
+                    name="listingInfo.shape"
+                    component={RenderField}
+                    placeholder="Shape"
+                    type="text"
+                    label="Shape"
+                    value={values.listingInfo.shape}
+                  />
+                </Col>
+                <Col md={12} xs={24} align="left">
+                  <Field
+                    name="listingInfo.mantra"
+                    component={RenderField}
+                    placeholder="Mantra"
+                    type="text"
+                    label="Mantra"
+                    value={values.listingInfo.mantra}
+                  />
+
+                  <Field
+                    name="listingInfo.size"
+                    component={RenderField}
+                    placeholder="Size"
+                    type="text"
+                    label="Size"
+                    value={values.listingInfo.size}
+                  />
+                </Col>
+                <Col span={24} align="right">
+                  <br />
+                  <ButtonGroup>
+                    <Button size="large" onClick={() => this.changeStep(1)}>
+                      <Icon type="arrow-left" /> Previous
+                    </Button>
+                    <Button type="primary" size="large" onClick={() => this.changeStep(3)}>
+                      Next <Icon type="arrow-right" />
+                    </Button>
+                  </ButtonGroup>
+                </Col>
+              </Row>
+            </>
+          )}
+          {this.state.step === 3 && (
+            <Row gutter={24}>
+              <Col md={24} xs={0}>
+                <br />
+                <br />
+                <br />
+                <br />
+                <br />
+                <br />
+              </Col>
+              <Col span={24}>
+                <Field
+                  name="youtubeUrl"
+                  component={RenderField}
+                  placeholder="Youtube Url"
+                  type="text"
+                  label="Youtube Url"
+                  value={values.youtubeUrl}
                 />
               </Col>
-            </Col>
-          </Row>
-          <Divider />
-          <Field
-            component={TreeSelectCategory}
-            type="number"
-            name="categoryItem.categoryId"
-            placeholder="category"
-            label="Select a category"
-            value={values.categoryItem.categoryId}
-          />
-          <Divider />
-          <Row gutter={24}>
-            <Col md={12} xs={24}>
-              <Field
-                name="sku"
-                component={RenderField}
-                placeholder="Listing Sku"
-                type="text"
-                label="Listing Sku"
-                value={values.sku}
-              />
-              <Field
-                name="youtubeUrl"
-                component={RenderField}
-                placeholder="Youtube Url"
-                type="text"
-                label="Youtube Url"
-                value={values.youtubeUrl}
-              />
-              <Field
-                name="inventoryCount"
-                component={RenderField}
-                placeholder="Listing Invontory Count"
-                type="number"
-                label="Listing Invontory Count"
-                value={values.inventoryCount}
-              />
-            </Col>
-            <Col md={12} xs={24}>
-              <Field
-                name="listingCost.cost"
-                component={RenderFieldNumber}
-                placeholder="Cost"
-                type="number"
-                label="Cost"
-                value={values.listingCost.cost}
-              />
-              <Field
-                name="listingCost.dailyDiscount"
-                component={RenderFieldNumber}
-                placeholder="Daily Discount"
-                type="number"
-                label="Daily Discount"
-                value={values.listingCost.dailyDiscount}
-              />
-            </Col>
-          </Row>
-
-          <Row gutter={24}>
-            <Col md={12} xs={24}>
-              <Field
-                name="listingInfo.weightInCaret"
-                component={RenderFieldNumber}
-                placeholder="Weight In Caret"
-                type="number"
-                label="Weight In Caret"
-                value={values.listingInfo.weightInCaret}
-              />
-
-              <Field
-                name="listingInfo.weightInRatti"
-                component={RenderFieldNumber}
-                placeholder="Weight In Ratti"
-                type="number"
-                label="Weight In Ratti"
-                value={values.listingInfo.weightInRatti}
-              />
-
-              <Field
-                name="listingInfo.weightInGram"
-                component={RenderFieldNumber}
-                placeholder="Weight In Gram"
-                type="number"
-                label="Weight In Gram"
-                value={values.listingInfo.weightInGram}
-              />
-            </Col>
-            <Col md={12} xs={24}>
-              <Field
-                name="listingInfo.color"
-                component={RenderField}
-                placeholder="Color"
-                type="text"
-                label="Color"
-                value={values.listingInfo.color}
-              />
-              <Field
-                name="listingInfo.benefits"
-                component={RenderField}
-                placeholder="Benefits"
-                type="text"
-                label="Benefits"
-                value={values.listingInfo.benefits}
-              />
-              <Field
-                name="listingInfo.quality"
-                component={RenderField}
-                placeholder="Quality"
-                type="text"
-                label="Quality"
-                value={values.listingInfo.quality}
-              />
-            </Col>
-          </Row>
-          <Row gutter={24}>
-            <Col md={12} xs={24}>
-              <Field
-                name="listingInfo.origin"
-                component={RenderField}
-                placeholder="Origin"
-                type="text"
-                label="Origin"
-                value={values.listingInfo.origin}
-              />
-              <Field
-                name="listingInfo.shape"
-                component={RenderField}
-                placeholder="Shape"
-                type="text"
-                label="Shape"
-                value={values.listingInfo.shape}
-              />
-            </Col>
-            <Col md={12} xs={24}>
-              <Field
-                name="listingInfo.mantra"
-                component={RenderField}
-                placeholder="Mantra"
-                type="text"
-                label="Mantra"
-                value={values.listingInfo.mantra}
-              />
-
-              <Field
-                name="listingInfo.size"
-                component={RenderField}
-                placeholder="Size"
-                type="text"
-                label="Size"
-                value={values.listingInfo.size}
-              />
-            </Col>
-          </Row>
-          <FieldArray
-            name="listingImages"
-            label={'Listing Image'}
-            render={arrayHelpers => (
-              <RenderUploadMultiple
-                setload={load => this.setState({ load: load })}
-                arrayHelpers={arrayHelpers}
-                values={values.listingImages}
-                dictKey="imageUrl"
-              />
-            )}
-          />
-          <Button color="primary" block type="submit" disabled={this.state.load}>
-            Submit
-          </Button>
+              <Col span={24}>
+                <FieldArray
+                  name="listingImages"
+                  label={'Listing Image'}
+                  render={arrayHelpers => (
+                    <RenderUploadMultiple
+                      setload={load => this.setState({ load: load })}
+                      arrayHelpers={arrayHelpers}
+                      values={values.listingImages}
+                      dictKey="imageUrl"
+                    />
+                  )}
+                />
+              </Col>
+              <Col md={24} xs={0}>
+                <br />
+                <br />
+                <br />
+                <br />
+                <br />
+                <br />
+              </Col>
+              <Col span={24} align="right">
+                <ButtonGroup>
+                  <Button size="large" onClick={() => this.changeStep(2)}>
+                    <Icon type="arrow-left" /> Previous
+                  </Button>
+                  <Button type="primary" size="large" onClick={() => handleSubmit(values)}>
+                    Submit <Icon type="arrow-right" />
+                  </Button>
+                </ButtonGroup>
+              </Col>
+            </Row>
+          )}
         </Card>
       </Form>
     );
@@ -296,16 +447,10 @@ const ListingWithFormik = withFormik({
     return {
       id: (propListing && propListing.id) || null,
       userId: (propListing && propListing.userId) || (props.currentUser && props.currentUser.id) || null,
-      isActive: (propListing && propListing.isActive) || false,
       title: (propListing && propListing.title) || '',
       description: (propListing && propListing.description) || '',
       sku: (propListing && propListing.sku) || '',
-      youtubeUrl: (propListing && propListing.youtubeUrl) || '',
       inventoryCount: (propListing && propListing.inventoryCount) || 0,
-      isFeatured: (propListing && propListing.isFeatured) || false,
-      isOrderOptions: (propListing && propListing.isOrderOptions) || false,
-      isNew: (propListing && propListing.isNew) || false,
-      isDailyDeal: (propListing && propListing.isDailyDeal) || false,
       listingCost: (propListing &&
         propListing.listingCost && {
           id: propListing.listingCost.id,
@@ -324,6 +469,19 @@ const ListingWithFormik = withFormik({
         }) || {
         categoryId: null
       },
+
+      isRing: (propListing && propListing.isRing) || false,
+      isPooja: (propListing && propListing.isPooja) || false,
+      isLabCertificate: (propListing && propListing.isLabCertificate) || false,
+      isRingSize: (propListing && propListing.isRingSize) || false,
+      isOrderOptions: (propListing && propListing.isOrderOptions) || false,
+
+      isActive: (propListing && propListing.isActive) || false,
+      isFeatured: (propListing && propListing.isFeatured) || false,
+      isNew: (propListing && propListing.isNew) || false,
+      isDailyDeal: (propListing && propListing.isDailyDeal) || false,
+      isQuantityFixed: (propListing && propListing.isQuantityFixed) || false,
+      isDiscount: (propListing && propListing.isDiscount) || false,
 
       listingInfo: (propListing &&
         propListing.listingInfo && {
@@ -351,11 +509,19 @@ const ListingWithFormik = withFormik({
         size: '',
         origin: ''
       },
+
+      youtubeUrl: (propListing && propListing.youtubeUrl) || '',
       listingImages: (propListing && propListing.listingImages && propListing.listingImages.map(getListingImage)) || []
     };
   },
   async handleSubmit(values, { setErrors, props: { onSubmit } }) {
     console.log('on submit called');
+    values.isDailyDeal && (values.isDiscount = true);
+    (values.isRing || values.isPooja || values.isLabCertificate || values.isRingSize) && (values.isOrderOptions = true);
+    console.log('values', values);
+    // values.isOrderOptions === true && (
+    //   values.isRing === true && values.isPooja === true && values.isLabCertificate === true && values.isRingSize  )
+
     await onSubmit(values).catch(e => {
       if (isFormError(e)) {
         setErrors(e.errors);

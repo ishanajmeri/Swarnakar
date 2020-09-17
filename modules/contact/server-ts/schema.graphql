@@ -2,6 +2,8 @@
 
 extend type Mutation {
   # Send contact us info
+  makeAQuery(input: MakeAQueryInput!): String
+  wholesale(input: WholesaleInput!): String
   contact(input: ContactInput!): String
   gemsRecommendation(input: GemsRecommendationInput!): String
 }
@@ -11,9 +13,31 @@ input ContactInput {
   name: String!
   email: String!
   phone: String!
-  gem: String!
-  quantity: String!
-  comments: String!
+  comments: String
+}
+
+input WholesaleInput {
+  phone: String!
+  email: String!
+  name: String!
+  address: String
+  city: String
+  state: String
+  firm: String
+  designation: String
+  turnOver: String
+}
+
+input MakeAQueryInput {
+  name: String!
+  email: String!
+  phone: String!
+  gem: String
+  quantity: String
+  requiredRange: String
+  price: String
+  shape: String
+  comments: String
 }
 
 # Input for GemsRecommendation Mutation

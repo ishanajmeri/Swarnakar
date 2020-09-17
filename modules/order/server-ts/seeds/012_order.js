@@ -23,10 +23,11 @@ export async function seed(knex, Promise) {
         add_ring_or_pendant: 'Pach Dhatu Ring +Rs.500.00',
         pooja: 'Basic Pooja',
         ring_size: '3.5',
-        lab_certificate: 'Gemological Research Station Jaipur (GRS) +Rs.400.00d',
+        lab_certificate: 'GJEPC (GTL) Government Lab-Rs.1050 + minimum3 Days',
         is_order_options: true,
         quantity: 5,
         title: 'some listing',
+        listing_id: 1,
         thumbnail:
           'https://encrypted-tbn0.gstatic.com/images?q=tbn%3AANd9GcQXZ8SesX28HePAR71L995TcEpkx91g6SudGMG9FSC97oCkKkSI&usqp=CAU',
         date: '14 march'
@@ -56,6 +57,7 @@ export async function seed(knex, Promise) {
         ring_size: '3.5',
         lab_certificate: 'Gemological Research Station Jaipur (GRS) +Rs.400.00d',
         quantity: 5,
+        listing_id: 1,
         title: 'some listing',
         thumbnail:
           'https://encrypted-tbn0.gstatic.com/images?q=tbn%3AANd9GcQXZ8SesX28HePAR71L995TcEpkx91g6SudGMG9FSC97oCkKkSI&usqp=CAU',

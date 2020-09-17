@@ -35,11 +35,11 @@ class Pages extends React.Component {
           <Divider />
           <Title level={3}> For any further query please contact +91 9588845793.</Title>
           <Divider />
-          <Title level={3}> Bank Details:</Title>
+          {/* <Title level={3}> Bank Details:</Title>
           <Paragraph>Shyam Gems A/c No. 676005501432</Paragraph>
           <Paragraph>IFSC Code - ICIC0006760</Paragraph>
           <Paragraph>Bank - ICICI Bank</Paragraph>
-          <Paragraph>Branch - Johari Bazar, Jaipur</Paragraph>
+          <Paragraph>Branch - Johari Bazar, Jaipur</Paragraph> */}
         </div>
       </PageLayout>
     );

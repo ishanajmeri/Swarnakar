@@ -17,7 +17,7 @@ const AddToCartCardFormSchema = {
   // addRingOrPendant: [required],
   // pooja: [required],
   // labCertificate: [required],
-  quantity: [required]
+  quantity: [required],
   // date: [required],
 };
 
@@ -58,14 +58,12 @@ const AddToCartCard = ({ currentUser, values, handleSubmit, listing, setFieldVal
       <Divider style={{ margin: '10px 5px' }} />
       <Row>
         <Col lg={8} md={12} xs={12}>
-          {isDailyDeal ? (
+          {listing.isDiscount ? (
             <>
               <CurrencyDisplay
                 style={{ display: 'inline' }}
                 input={(price - price * (dailyDiscount / 100) + addRingPrice + addPoojaPrice + labPrice).toFixed(2)}
               />
-
-              <CurrencyDisplay input={price.toFixed(2)} valueStyle={{ textDecoration: 'line-through' }} />
             </>
           ) : (
             <>
@@ -73,13 +71,13 @@ const AddToCartCard = ({ currentUser, values, handleSubmit, listing, setFieldVal
             </>
           )}
         </Col>
-        {isDailyDeal && (
+        {listing.isDiscount && (
           <Col lg={8} md={12} xs={12}>
             <Statistic
               title=""
               precision={2}
               valueStyle={{ color: '#cf1322' }}
-              value={dailyDiscount && dailyDiscount.toFixed(2)}
+              value={dailyDiscount && dailyDiscount.toFixed(2) ? dailyDiscount.toFixed(2) : 0}
               suffix={'%'}
               prefix={<Icon type="arrow-down" />}
             />
@@ -91,80 +89,154 @@ const AddToCartCard = ({ currentUser, values, handleSubmit, listing, setFieldVal
             {`Availability: ${listing && listing.inventoryCount > 0 ? 'In Stock' : 'Out of Stock'}`}
           </p>
         </Col>
+        <Col span={24}>
+          {listing.isDiscount && (
+            <div style={{ display: 'flex' }}>
+              <CurrencyDisplay input={price.toFixed(2)} valueStyle={{ textDecoration: 'line-through' }} />
+              &nbsp; &nbsp;
+              <div style={{ lineHeight: '45px', display: 'flex' }}>
+                <div style={{ fontSize: '15px' }}>
+                  <b>Saving Amount: &nbsp;</b>
+                </div>
+                {(
+                  price.toFixed(2) -
+                  (price - price * (dailyDiscount / 100) + addRingPrice + addPoojaPrice + labPrice).toFixed(2)
+                ).toFixed(2)}
+              </div>
+            </div>
+          )}
+          <i>
+            *Including GST
+            <br /> *free shipping
+            <br /> *certified
+          </i>
+        </Col>
       </Row>
       <Divider />
       <Form onSubmit={handleSubmit}>
         <Row type="flex">
-          {isOrderOptions && (
+          {isOrderOptions && listing && (
             <>
-              <Col span={10}>
-                <FormItem label={'Add ring or pendant'}>
-                  <Select
-                    name="addRingOrPendant"
-                    defaultValue={'-- Please select --'}
-                    style={{ width: '100%' }}
-                    onChange={e => handleChange('addRingOrPendant', e)}
-                  >
-                    {RING.map((e, idx) => (
-                      <Select.Option key={idx} value={e.title}>
-                        {e.title}
-                      </Select.Option>
-                    ))}
-                  </Select>
-                </FormItem>
-              </Col>
-              <Col span={2} />
-              <Col span={10}>
-                <FormItem label={'Pooja'}>
-                  <Select
-                    name="pooja"
-                    defaultValue={'-- Please select --'}
-                    style={{ width: '100%' }}
-                    onChange={e => handleChange('pooja', e)}
-                  >
-                    {POOJA.map((e, idx) => (
-                      <Select.Option key={idx} value={e.title}>
-                        {e.title}
-                      </Select.Option>
-                    ))}
-                  </Select>
-                </FormItem>
-              </Col>
-              <Col span={10}>
-                <FormItem label={'Lab certificate'}>
-                  <Select
-                    name="labCertificate"
-                    defaultValue={'-- Please select --'}
-                    style={{ width: '100%' }}
-                    onChange={e => handleChange('labCertificate', e)}
-                  >
-                    {LAB_CERTIFICATE.map((e, idx) => (
-                      <Select.Option key={idx} value={e.title}>
-                        {e.title}
-                      </Select.Option>
-                    ))}
-                  </Select>
-                </FormItem>
-              </Col>
-              <Col span={2} />
-              <Col span={10}>
-                <Field
-                  name="ringSize"
-                  component={RenderField}
-                  placeholder=" "
-                  type="text"
-                  label="Mention Ring Size or Adjustable (Free Size)"
-                  value={values.ringSize}
-                />
-              </Col>
+              {listing.isRing && (
+                <>
+                  <Col span={10}>
+                    <FormItem label={'Add ring or pendant'}>
+                      <Select
+                        name="addRingOrPendant"
+                        defaultValue={'-- Please select --'}
+                        style={{ width: '100%' }}
+                        onChange={e => handleChange('addRingOrPendant', e)}
+                      >
+                        {RING.map((e, idx) => (
+                          <Select.Option key={idx} value={e.title}>
+                            {e.title}
+                          </Select.Option>
+                        ))}
+                      </Select>
+                    </FormItem>
+                  </Col>
+                  <Col span={2} />
+                </>
+              )}
+              {listing.isPooja && (
+                <>
+                  <Col span={10}>
+                    <FormItem label={'Pooja'}>
+                      <Select
+                        name="pooja"
+                        defaultValue={'-- Please select --'}
+                        style={{ width: '100%' }}
+                        onChange={e => handleChange('pooja', e)}
+                      >
+                        {POOJA.map((e, idx) => (
+                          <Select.Option key={idx} value={e.title}>
+                            {e.title}
+                          </Select.Option>
+                        ))}
+                      </Select>
+                    </FormItem>
+                  </Col>
+                  {!listing.isRing && <Col span={2} />}
+                </>
+              )}
+              {listing.isLabCertificate && (
+                <>
+                  <Col span={10}>
+                    <FormItem label={'Lab certificate'}>
+                      <Select
+                        name="labCertificate"
+                        defaultValue={'-- Please select --'}
+                        style={{ width: '100%' }}
+                        onChange={e => handleChange('labCertificate', e)}
+                      >
+                        {LAB_CERTIFICATE.map((e, idx) => (
+                          <Select.Option key={idx} value={e.title}>
+                            {e.title}
+                          </Select.Option>
+                        ))}
+                      </Select>
+                    </FormItem>
+                  </Col>
+                  <Col span={2} />
+                </>
+              )}
+              {listing.isRingSize && (
+                <>
+                  <Col span={10}>
+                    <Field
+                      name="ringSize"
+                      component={RenderField}
+                      placeholder=" "
+                      type="text"
+                      label="Mention Ring Size or Adjustable (Free Size)"
+                      value={values.ringSize}
+                    />
+                  </Col>
+                  {(!listing.isLabCertificate || !listing.isPooja || !listing.isRing) && <Col span={2} />}
+                </>
+              )}
             </>
           )}
+          <Col span={10}>
+            <Field
+              name="referedBy"
+              component={RenderField}
+              placeholder="Refered by"
+              type="text"
+              label="Refered by"
+              value={values.referedBy}
+            />
+          </Col>
+          <Col span={2} />
+          <Col span={10}>
+            <Field
+              name="gst"
+              component={RenderField}
+              placeholder="Gst number"
+              type="text"
+              label="Gst number"
+              value={values.gst}
+            />
+          </Col>
+          <Col span={2} />
+          <Col span={10}>
+            <Field
+              name="firm"
+              component={RenderField}
+              placeholder="Firm / Company name"
+              type="text"
+              label="Firm / Company name"
+              value={values.firm}
+            />
+          </Col>
+          <Col span={2} />
           {/* <FormItem label="Date">
           <DatePicker placeholder={moment(`${values.date}`, 'YYYY-MM-DD')._i} onChange={onChange} />
         </FormItem> */}
           <Col span={10}>
             <Field
               name="quantity"
+              disabled={listing.isQuantityFixed}
               component={RenderField}
               placeholder="Quantity"
               type="number"
@@ -182,7 +254,7 @@ const AddToCartCard = ({ currentUser, values, handleSubmit, listing, setFieldVal
                   size="large"
                   // block
                   onClick={() => onSubmit(values, true)}
-                  // disabled={!bookNowValidation}
+                  disabled={!listing || !(listing.inventoryCount > 0) || !currentUser}
                 >
                   BOOK NOW
                 </Button>
@@ -191,7 +263,7 @@ const AddToCartCard = ({ currentUser, values, handleSubmit, listing, setFieldVal
                   size="large"
                   // block
                   onClick={handleSubmit}
-                  // disabled={!bookNowValidation}
+                  disabled={!listing || !(listing.inventoryCount > 0) || !currentUser}
                 >
                   ADD TO CART <Icon type="shopping" />
                 </Button>
@@ -208,7 +280,7 @@ AddToCartCard.propTypes = {
   onSubmit: PropTypes.func,
   currentUser: PropTypes.object,
   values: PropTypes.object,
-  handleSubmit: PropTypes.func
+  handleSubmit: PropTypes.func,
 };
 
 const AddToCartCardWithFormik = withFormik({
@@ -219,7 +291,10 @@ const AddToCartCardWithFormik = withFormik({
       labCertificate: '',
       ringSize: '',
       quantity: 1,
-      addOnPrice: 0
+      addOnPrice: 0,
+      referedBy: '',
+      gst: '',
+      firm: '',
       // date: '',
     };
   },
@@ -236,7 +311,7 @@ const AddToCartCardWithFormik = withFormik({
     // });
   },
   validate: values => validate(values, AddToCartCardFormSchema),
-  displayName: 'AddToCart Form' // helps with React DevTools
+  displayName: 'AddToCart Form', // helps with React DevTools
 });
 
 export default AddToCartCardWithFormik(AddToCartCard);

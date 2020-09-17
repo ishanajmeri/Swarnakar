@@ -2,7 +2,7 @@ import { UserInputError } from 'apollo-server-errors';
 import { isEmpty } from 'lodash';
 
 import { validate } from '@gqlapp/validation-common-react';
-import { contactFormSchema, gemsRecommendationFormSchema } from '@gqlapp/contact-common';
+import { makeAQueryFormSchema, contactFormSchema, gemsRecommendationFormSchema } from '@gqlapp/contact-common';
 import { log } from '@gqlapp/core-common';
 
 interface ContactInput {
@@ -34,14 +34,15 @@ interface GemsRecommendationInput {
 
 export default () => ({
   Mutation: {
-    async contact(obj: any, { input }: ContactInput, { mailer, req: { t } }: any) {
-      const errors = validate(input, contactFormSchema);
+    async makeAQuery(obj: any, { input }: any, { mailer, req: { t } }: any) {
+      const errors = validate(input, makeAQueryFormSchema);
       if (!isEmpty(errors)) {
         throw new UserInputError(t('contact:validateError'), { errors });
       }
 
       try {
-        const { email, name, phone, gem, quantity, comments } = input;
+        console.log('input', input);
+        const { name, email, phone, gem, quantity, requiredRange, price, shape, comments } = input;
         await mailer.sendMail({
           from: input.email,
           to: process.env.EMAIL_SENDER || process.env.EMAIL_USER,
@@ -72,9 +73,62 @@ export default () => ({
             <td>${quantity}</td>
           </tr>
           <tr>
+            <td>Required Range</td>
+            <td>${requiredRange}</td>
+          </tr>
+          <tr>
+            <td>Price</td>
+            <td>${price}</td>
+          </tr>
+          <tr>
+            <td>Shape</td>
+            <td>${shape}</td>
+          </tr>
+          <tr>
             <td>Comment</td>
             <td>${comments}</td>
-        </tr>`
+        </tr></Table>`
+        });
+      } catch (e) {
+        log.error(e);
+        throw new Error(t('contact:sendError'));
+      }
+    },
+    async contact(obj: any, { input }: ContactInput, { mailer, req: { t } }: any) {
+      const errors = validate(input, contactFormSchema);
+      if (!isEmpty(errors)) {
+        throw new UserInputError(t('contact:validateError'), { errors });
+      }
+
+      try {
+        console.log('input', input);
+        const { email, name, phone, comments } = input;
+        await mailer.sendMail({
+          from: input.email,
+          to: process.env.EMAIL_SENDER || process.env.EMAIL_USER,
+          subject: 'New email through contact us page',
+          html: `<table style="width:100%">
+          <tr>
+            <th>Field</th>
+            <th>Value</th>
+          </tr>
+          <tr>
+            <td>Name</td>
+            <td>${name}</td>
+          </tr>
+          <tr>
+            <td>email</td>
+            <td>${email}</td>
+          </tr>
+          <tr>
+            <td>Phone</td>
+            <td>${phone}</td>
+          </tr>
+          <tr>
+            <td>Remark</td>
+            <td>${comments}</td>
+        </tr>
+        </Table>`
         });
       } catch (e) {
         log.error(e);
@@ -141,6 +195,67 @@ export default () => ({
             <tr>
               <td>Time of Birth</td>
               <td>${tob}</td>
+            </tr>
+          </Table>`
+        });
+      } catch (e) {
+        log.error(e);
+        throw new Error(t('contact:sendError'));
+      }
+    },
+    async wholesale(obj: any, { input }: any, { mailer, req: { t } }: any) {
+      const errors = validate(input, contactFormSchema);
+      if (!isEmpty(errors)) {
+        throw new UserInputError(t('contact:validateError'), { errors });
+      }
+
+      try {
+        console.log('input', input);
+        const { phone, email, name, address, city, state, firm, designation, turnOver } = input;
+        await mailer.sendMail({
+          from: input.email,
+          to: process.env.EMAIL_SENDER || process.env.EMAIL_USER,
+          subject: 'Gems Recommendation',
+          html: `<table style="width:100%">
+            <tr>
+              <th>Field</th>
+              <th>Value</th>
+            </tr>
+            <tr>
+              <td>Name</td>
+              <td>${name}</td>
+            </tr>
+            <tr>
+              <td>email</td>
+              <td>${email}</td>
+            </tr>
+            <tr>
+              <td>Phone</td>
+              <td>${phone}</td>
+            </tr>
+            <tr>
+              <td>Address</td>
+              <td>${address}</td>
+            </tr>
+            <tr>
+              <td>City</td>
+              <td>${city}</td>
+            </tr>
+            <tr>
+              <td>State</td>
+              <td>${state}</td>
+            </tr>
+            <tr>
+              <td>Firm</td>
+              <td>${firm}</td>
+            </tr>
+            <tr>
+              <td>Designation</td>
+              <td>${designation}</td>
+            </tr>
+            <tr>
+              <td>Annual turnOver</td>
+              <td>${turnOver}</td>
             </tr>
           </Table>`
         });

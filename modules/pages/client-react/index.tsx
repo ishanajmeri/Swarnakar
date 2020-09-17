@@ -71,6 +71,11 @@ export default new ClientModule({
       exact
       path="/payment-options"
       component={loadable(() => import('./containers/PaymentOptions').then(c => c.default))}
+    />,
+    <Route
+      exact
+      path="/certificate"
+      component={loadable(() => import('./containers/Certificate').then(c => c.default))}
     />
   ],
   navItemPage: [

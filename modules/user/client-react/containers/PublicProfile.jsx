@@ -4,6 +4,7 @@ import PropTypes from 'prop-types';
 import { Spin as Loader } from 'antd';
 import { compose } from '@gqlapp/core-common';
 
+import ADDRESSES_QUERY from '@gqlapp/addresses-client-react/graphql/AddressesQuery.graphql';
 import USER_QUERY from '@gqlapp/user-client-react/graphql/UserQuery.graphql';
 import PublicProfileView from '../components/PublicProfileView';
 
@@ -47,6 +48,21 @@ export default compose(
         user,
         refetch
       };
+    }
+  }),
+  graphql(ADDRESSES_QUERY, {
+    options: props => {
+      let id = 0;
+      if (props.match) {
+        id = props.match.params.id;
+      } else if (props.navigation) {
+        id = props.navigation.state.params.id;
+      }
+      return { variables: { id: Number(id) } };
+    },
+    props({ data: { loading, error, addresses } }) {
+      if (error) throw new Error(error);
+      return { loading, addresses };
     }
   })
 )(PublicProfile);

@@ -1,29 +1,27 @@
 /* eslint-disable react/display-name */
-import React, { Fragment } from "react";
-import PropTypes from "prop-types";
-import { Link } from "react-router-dom";
-import { Popconfirm, Icon, message, Spin } from "antd";
+import React, { Fragment } from 'react';
+import PropTypes from 'prop-types';
+import { Link } from 'react-router-dom';
+import { Popconfirm, Icon, message, Spin } from 'antd';
 
-import { translate } from "@gqlapp/i18n-client-react";
-import { Table, Button, Pagination } from "@gqlapp/look-client-react";
+import { translate } from '@gqlapp/i18n-client-react';
+import { Table, Button, Pagination } from '@gqlapp/look-client-react';
 
-import settings from "../../../../settings";
+import settings from '../../../../settings';
 
 const { itemsNumber, type } = settings.pagination.web;
 
-const Loading = ({ t }) => <Spin text={t("listing.loadMsg")} />;
+const Loading = ({ t }) => <Spin text={'Loading'} />;
 Loading.propTypes = { t: PropTypes.func };
 
-const NoListingsMessage = ({ t }) => (
-  <div className="text-center">{t("listing.noListingsMsg")}</div>
-);
+const NoListingsMessage = ({ t }) => <div className="text-center">No listing</div>;
 NoListingsMessage.propTypes = { t: PropTypes.func };
 
 const cancel = () => {
-  message.error("Click on No");
+  message.error('Click on No');
 };
 
-const ListingListComponent = (props) => {
+const ListingListComponent = props => {
   const {
     orderBy,
     onOrderBy,
@@ -33,12 +31,12 @@ const ListingListComponent = (props) => {
     loadData,
     deleteListing,
     toggleListingIsActive,
-    onSearchTextChange,
+    onSearchTextChange
   } = props;
 
-  const renderOrderByArrow = (name) => {
+  const renderOrderByArrow = name => {
     if (orderBy && orderBy.column === name) {
-      if (orderBy.order === "desc") {
+      if (orderBy.order === 'desc') {
         return <span className="badge badge-primary">&#8595;</span>;
       } else {
         return <span className="badge badge-primary">&#8593;</span>;
@@ -49,14 +47,14 @@ const ListingListComponent = (props) => {
   };
   const handleOrderBy = (e, name) => {
     e.preventDefault();
-    let order = "asc";
+    let order = 'asc';
     if (orderBy && orderBy.column === name) {
-      if (orderBy.order === "asc") {
-        order = "desc";
-      } else if (orderBy.order === "desc") {
+      if (orderBy.order === 'asc') {
+        order = 'desc';
+      } else if (orderBy.order === 'desc') {
         return onOrderBy({
-          column: "",
-          order: "",
+          column: '',
+          order: ''
         });
       }
     }
@@ -68,165 +66,126 @@ const ListingListComponent = (props) => {
     const result = await toggleListingIsActive(record.id);
     if (result) {
       record.isActive = isActive;
-      event.target.innerHTML = isActive ? "Active" : "InActive";
+      event.target.innerHTML = isActive ? 'Active' : 'InActive';
     }
   };
 
   const columns = [
     {
       title: (
-        <a onClick={(e) => handleOrderBy(e, "title")} href="#">
-          Title {renderOrderByArrow("title")}
+        <a onClick={e => handleOrderBy(e, 'title')} href="#">
+          Title {renderOrderByArrow('title')}
         </a>
       ),
       width: 100,
-      fixed: "left",
-      dataIndex: "title",
-      key: "title",
-      render: (text) => <div>{text}</div>,
+      fixed: 'left',
+      dataIndex: 'title',
+      key: 'title',
+      render: text => <div>{text}</div>
     },
     {
       title: (
-        <a onClick={(e) => handleOrderBy(e, "is_active")} href="#">
-          {t("Is active")} {renderOrderByArrow("is_active")}
+        <a onClick={e => handleOrderBy(e, 'is_active')} href="#">
+          {t('Is active')} {renderOrderByArrow('is_active')}
         </a>
       ),
       width: 100,
-      fixed: "left",
-      dataIndex: "isActive",
-      key: "isActive",
+      fixed: 'left',
+      dataIndex: 'isActive',
+      key: 'isActive',
       render: (text, record) => (
-        <a
-          onClick={(e) => handleToggleisActive(e, record, text ? false : true)}
-        >
-          {text ? "Active" : "Inactive"}
-        </a>
-      ),
+        <a onClick={e => handleToggleisActive(e, record, text ? false : true)}>{text ? 'Active' : 'Inactive'}</a>
+      )
     },
     {
       title: (
-        <a onClick={(e) => handleOrderBy(e, "listing_cost.cost")} href="#">
-          {"Cost"} {renderOrderByArrow("listing_cost.cost")}
+        <a onClick={e => handleOrderBy(e, 'listing_cost.cost')} href="#">
+          {'Cost'} {renderOrderByArrow('listing_cost.cost')}
         </a>
       ),
       width: 100,
-      fixed: "left",
-      dataIndex: "listingCost.cost",
-      key: "listing_cost.cost",
+      fixed: 'left',
+      dataIndex: 'listingCost.cost',
+      key: 'listing_cost.cost',
       render: (text, record) => (
-        <>
-          {record.listingCost &&
-            record.listingCost.cost &&
-            record.listingCost.cost.toFixed(2)}
-        </>
-      ),
+        <>{record.listingCost && record.listingCost.cost && record.listingCost.cost.toFixed(2)}</>
+      )
     },
     {
       title: (
-        <a
-          onClick={(e) => handleOrderBy(e, "listing_info.weight_in_gram")}
-          href="#"
-        >
-          {"Weight(gm)"} {renderOrderByArrow("listing_info.weight_in_gram")}
+        <a onClick={e => handleOrderBy(e, 'listing_info.weight_in_gram')} href="#">
+          {'Weight(gm)'} {renderOrderByArrow('listing_info.weight_in_gram')}
         </a>
       ),
-      dataIndex: "listingInfo.weightInGram",
-      key: "listing_info.weight_in_gram",
+      dataIndex: 'listingInfo.weightInGram',
+      key: 'listing_info.weight_in_gram',
       render: (text, record) => (
-        <>
-          {record.listingInfo &&
-            record.listingInfo.weightInGram &&
-            record.listingInfo.weightInGram.toFixed(2)}
-        </>
-      ),
+        <>{record.listingInfo && record.listingInfo.weightInGram && record.listingInfo.weightInGram.toFixed(2)}</>
+      )
     },
     {
       title: (
-        <a
-          onClick={(e) => handleOrderBy(e, "listing_info.weight_in_ratti")}
-          href="#"
-        >
-          {"Weight(ratti)"} {renderOrderByArrow("listing_info.weight_in_ratti")}
+        <a onClick={e => handleOrderBy(e, 'listing_info.weight_in_ratti')} href="#">
+          {'Weight(ratti)'} {renderOrderByArrow('listing_info.weight_in_ratti')}
         </a>
       ),
-      dataIndex: "listingInfo.weightInRatti",
-      key: "listing_info.weight_in_ratti",
+      dataIndex: 'listingInfo.weightInRatti',
+      key: 'listing_info.weight_in_ratti',
       render: (text, record) => (
-        <>
-          {record.listingInfo &&
-            record.listingInfo.weightInRatti &&
-            record.listingInfo.weightInRatti.toFixed(2)}
-        </>
-      ),
+        <>{record.listingInfo && record.listingInfo.weightInRatti && record.listingInfo.weightInRatti.toFixed(2)}</>
+      )
     },
     {
       title: (
-        <a
-          onClick={(e) => handleOrderBy(e, "listing_info.weight_in_caret")}
-          href="#"
-        >
-          {"Weight(caret)"} {renderOrderByArrow("listing_info.weight_in_caret")}
+        <a onClick={e => handleOrderBy(e, 'listing_info.weight_in_caret')} href="#">
+          {'Weight(caret)'} {renderOrderByArrow('listing_info.weight_in_caret')}
         </a>
       ),
-      dataIndex: "listingInfo.weightInCaret",
-      key: "listing_info.weight_in_caret",
+      dataIndex: 'listingInfo.weightInCaret',
+      key: 'listing_info.weight_in_caret',
       render: (text, record) => (
-        <>
-          {record.listingInfo &&
-            record.listingInfo.weightInCaret &&
-            record.listingInfo.weightInCaret.toFixed(2)}
-        </>
-      ),
+        <>{record.listingInfo && record.listingInfo.weightInCaret && record.listingInfo.weightInCaret.toFixed(2)}</>
+      )
     },
     {
       title: (
-        <a onClick={(e) => handleOrderBy(e, "listing_info.color")} href="#">
-          {"Color"} {renderOrderByArrow("listing_info.color")}
+        <a onClick={e => handleOrderBy(e, 'listing_info.color')} href="#">
+          {'Color'} {renderOrderByArrow('listing_info.color')}
         </a>
       ),
-      dataIndex: "listingInfo.color",
-      key: "listing_info.color",
-      render: (text, record) => (
-        <>{record.listingInfo && record.listingInfo.color}</>
-      ),
+      dataIndex: 'listingInfo.color',
+      key: 'listing_info.color',
+      render: (text, record) => <>{record.listingInfo && record.listingInfo.color}</>
     },
     {
       title: (
-        <a onClick={(e) => handleOrderBy(e, "listing_info.mantra")} href="#">
-          {"Mantra"} {renderOrderByArrow("listing_info.mantra")}
+        <a onClick={e => handleOrderBy(e, 'listing_info.mantra')} href="#">
+          {'Mantra'} {renderOrderByArrow('listing_info.mantra')}
         </a>
       ),
-      dataIndex: "listingInfo.mantra",
-      key: "listing_info.mantra",
-      render: (text, record) => (
-        <>{record.listingInfo && record.listingInfo.mantra}</>
-      ),
+      dataIndex: 'listingInfo.mantra',
+      key: 'listing_info.mantra',
+      render: (text, record) => <>{record.listingInfo && record.listingInfo.mantra}</>
     },
     {
       title: <>Category</>,
       width: 150,
-      fixed: "right",
-      dataIndex: "categoryItem.category.title",
-      key: "categoryItem.category.title",
+      fixed: 'right',
+      dataIndex: 'categoryItem.category.title',
+      key: 'categoryItem.category.title',
       render: (text, record) => (
-        <>
-          {record.categoryItem &&
-            record.categoryItem.category &&
-            record.categoryItem.category.title}
-        </>
-      ),
+        <>{record.categoryItem && record.categoryItem.category && record.categoryItem.category.title}</>
+      )
     },
     {
-      title: t("list.column.actions"),
-      key: "actions",
+      title: t('list.column.actions'),
+      key: 'actions',
       width: 200,
-      fixed: "right",
+      fixed: 'right',
       render: (text, record) => (
         <div>
           <Link className="listing-link" to={`/edit/listing/${record.id}`}>
-            <Button color="primary" size="sm">
-              Edit
-            </Button>
+            <Button color="primary" shape="circle" icon="edit" />
           </Link>
           <Popconfirm
             title="Are you sure delete this listing?"
@@ -240,33 +199,29 @@ const ListingListComponent = (props) => {
             </Button>
           </Popconfirm>
         </div>
-      ),
-    },
+      )
+    }
   ];
 
   const handlePageChange = (pagination, pageNumber) => {
     const {
-      pageInfo: { endCursor },
+      pageInfo: { endCursor }
     } = listings;
-    pagination === "relay"
-      ? loadData(endCursor + 1, "add")
-      : loadData((pageNumber - 1) * itemsNumber, "replace");
+    pagination === 'relay' ? loadData(endCursor + 1, 'add') : loadData((pageNumber - 1) * itemsNumber, 'replace');
   };
 
   const RenderListings = () => (
     <Fragment>
-      <Table
-        scroll={{ x: 1300 }}
-        dataSource={listings.edges.map(({ node }) => node)}
-        columns={columns}
-      />
+      <div style={{ overflowX: 'auto' }}>
+        <Table scroll={{ x: 1300 }} dataSource={listings.edges.map(({ node }) => node)} columns={columns} />
+      </div>
       <Pagination
         itemsPerPage={listings.edges.length}
         handlePageChange={handlePageChange}
         hasNextPage={listings.pageInfo.hasNextPage}
         pagination={type}
         total={listings.totalCount}
-        loadMoreText={t("list.btn.more")}
+        loadMoreText={t('list.btn.more')}
         defaultPageSize={itemsNumber}
       />
     </Fragment>
@@ -277,11 +232,7 @@ const ListingListComponent = (props) => {
       {/* Render loader */}
       {loading && !listings && <Loading t={t} />}
       {/* Render main listing content */}
-      {listings && listings.totalCount ? (
-        <RenderListings />
-      ) : (
-        <NoListingsMessage t={t} />
-      )}
+      {listings && listings.totalCount ? <RenderListings /> : <NoListingsMessage t={t} />}
     </div>
   );
 };
@@ -295,7 +246,7 @@ ListingListComponent.propTypes = {
   deleteListing: PropTypes.func.isRequired,
   toggleListingIsActive: PropTypes.func,
   t: PropTypes.func,
-  history: PropTypes.object,
+  history: PropTypes.object
 };
 
-export default translate("listing")(ListingListComponent);
+export default translate('listing')(ListingListComponent);

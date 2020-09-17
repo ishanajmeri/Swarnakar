@@ -37,28 +37,54 @@ const AdditionalDetailsComponent = props => {
                 <strong>{`  ${details.quantity}`}</strong>
               </h4>
             </Col>
+            {details.listing.isLabCertificate && (
+              <Col span={24}>
+                <h4>
+                  <span>Lab certificate:</span>
+                  <strong>{`  ${details.labCertificate ? details.labCertificate : 'Not selected'}`}</strong>
+                </h4>
+              </Col>
+            )}
+            {details.listing.isRing && (
+              <Col span={24}>
+                <h4>
+                  <span>Add ring:</span>
+                  <strong>{`  ${details.addRingOrPendant ? details.addRingOrPendant : 'Not selected'}`}</strong>
+                </h4>
+              </Col>
+            )}
+            {details.listing.isRingSize && (
+              <Col span={24}>
+                <h4>
+                  <span>Ring Size:</span>
+                  <strong>{`  ${details.ringSize ? details.ringSize : 'Not selected'}`}</strong>
+                </h4>
+              </Col>
+            )}
+            {details.listing.isPooja && (
+              <Col span={24}>
+                <h4>
+                  <span>Pooja:</span>
+                  <strong>{`  ${details.pooja ? details.pooja : 'Not selected'}`}</strong>
+                </h4>
+              </Col>
+            )}
             <Col span={24}>
               <h4>
-                <span>Lab certificate:</span>
-                <strong>{`  ${details.labCertificate}`}</strong>
+                <span>Refered By:</span>
+                <strong>{`  ${details.referedBy ? details.referedBy : 'Not provided'}`}</strong>
               </h4>
             </Col>
             <Col span={24}>
               <h4>
-                <span>Add ring:</span>
-                <strong>{`  ${details.addRingOrPendant}`}</strong>
+                <span>Gst number:</span>
+                <strong>{`  ${details.gst ? details.gst : 'Not provided'}`}</strong>
               </h4>
             </Col>
             <Col span={24}>
               <h4>
-                <span>Ring Size:</span>
-                <strong>{`  ${details.ringSize}`}</strong>
-              </h4>
-            </Col>
-            <Col span={24}>
-              <h4>
-                <span>Pooja:</span>
-                <strong>{`  ${details.pooja}`}</strong>
+                <span>Firm/Company name</span>
+                <strong>{`  ${details.firm ? details.firm : 'Not provided'}`}</strong>
               </h4>
             </Col>
             <Col span={24}>
@@ -78,7 +104,7 @@ const AdditionalDetailsComponent = props => {
 AdditionalDetailsComponent.propTypes = {
   details: PropTypes.object,
   visible: PropTypes.bool,
-  handleVisible: PropTypes.func,
+  handleVisible: PropTypes.func
 };
 
 export default AdditionalDetailsComponent;

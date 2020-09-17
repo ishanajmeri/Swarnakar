@@ -1,11 +1,11 @@
 import React from 'react';
 import { Modal } from '@gqlapp/look-client-react';
-import { Button, Icon } from 'antd';
+import { Button, Tooltip } from 'antd';
 import { Mutation, FetchResult, MutationFn } from 'react-apollo';
 import { FormError } from '@gqlapp/forms-client-react';
 import { translate, TranslateFunction } from '@gqlapp/i18n-client-react';
 import ContactModalComponent from '../components/ContactModalComponent';
-import CONTACT from '../graphql/Contact.graphql';
+import MAKE_A_QUERY from '../graphql/MakeAQuery.graphql';
 import { ContactForm } from '../types';
 
 class ContactModal extends React.Component {
@@ -44,26 +44,26 @@ class ContactModal extends React.Component {
 
     return (
       <div>
-        <Button
-          size="large"
-          icon="mail"
-          className="layout-contact-modal"
-          type="primary"
-          onClick={this.showModal}
-          shape="circle"
-        />
+        <Tooltip title="Make a query" placement="left">
+          <Button
+            size="large"
+            icon="mail"
+            className="layout-contact-modal"
+            type="primary"
+            onClick={this.showModal}
+            shape="circle"
+          />
+        </Tooltip>
         <Modal
           centered={true}
-          title="Basic Modal"
           visible={this.state.visible}
           onOk={this.handleOk}
           onCancel={this.handleCancel}
           footer={null}
-          title={null}
           bodyStyle={{ padding: '0' }}
           closable
         >
-          <Mutation mutation={CONTACT}>
+          <Mutation mutation={MAKE_A_QUERY}>
             {mutate => {
               const sendContact = async values => {
                 const {

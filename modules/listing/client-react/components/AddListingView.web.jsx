@@ -1,5 +1,5 @@
 import React from 'react';
-import { Spin } from 'antd';
+import { Row, Spin } from 'antd';
 import Helmet from 'react-helmet';
 import { PropTypes } from 'prop-types';
 
@@ -21,11 +21,9 @@ const AddListingView = ({ t, loading, addListing, currentUser }) => {
       {loading ? (
         <Spin />
       ) : (
-        <>
-          <LayoutCenter>
-            <ListingFormComponent cardTitle="Add Listing" t={t} onSubmit={addListing} currentUser={currentUser} />
-          </LayoutCenter>
-        </>
+        <div align="center">
+          <ListingFormComponent cardTitle="Add Listing" t={t} onSubmit={addListing} currentUser={currentUser} />
+        </div>
       )}
     </PageLayout>
   );

@@ -37,17 +37,45 @@ exports.up = function(knex, Promise) {
       table.string('lab_certificate');
       table.bool('is_order_options');
       table.integer('quantity');
+      table.string('refered_by');
+      table.string('gst');
+      table.string('firm');
 
       table.string('title');
       table.string('thumbnail');
       table.string('date');
 
       table
+        .string('listing_id')
+        .unsigned()
+        .references('id')
+        .inTable('listing')
+        .onDelete('CASCADE');
+      table
         .integer('order_id')
         .unsigned()
         .references('id')
         .inTable('order')
         .onDelete('CASCADE');
+      table.timestamps(false, true);
+    }),
+
+    // payment table
+    knex.schema.createTable('order_payment', table => {
+      table.increments('id');
+      table
+        .integer('order_id')
+        .unsigned()
+        .references('id')
+        .inTable('order')
+        .onDelete('CASCADE');
+      table.string('razorpay_order_id');
+      table.integer('razorpay_transaction_amount');
+      table.string('razorpay_signature');
+      table.string('razorpay_payment_id');
+      table.string('status');
+      table.string('currency');
+
       table.timestamps(false, true);
     })
 

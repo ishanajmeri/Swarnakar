@@ -1,0 +1,3 @@
+mutation patchOrderPayment($input: OrderPaymentInput!) {
+  patchOrderPayment(input: $input)
+}

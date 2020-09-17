@@ -1,13 +1,14 @@
 /* eslint-disable react/display-name */
 import React, { Fragment } from 'react';
-import { message, Popconfirm, Icon } from 'antd';
+import { Row, Col, message, Popconfirm, Icon, Card, Spin } from 'antd';
 import PropTypes from 'prop-types';
-import { Card, Spin } from 'antd';
+
 import { Link } from 'react-router-dom';
 import { translate } from '@gqlapp/i18n-client-react';
 import { Option, Select, Table, Button, Pagination } from '@gqlapp/look-client-react';
 // import ListingDrawerComponent from '@gqlapp/demo-client-react/components/ListingDrawerComponent';
-import ListingDrawerComponent from './ListingDrawerComponent';
+// // import ListingDrawerComponent from './ListingDrawerComponent';
+import MailCompleted from '../containers/MailCompleted';
 
 import settings from '../../../../settings';
 import { STATES } from './Constants';
@@ -15,7 +16,7 @@ import { STATES } from './Constants';
 const { itemsNumber, type } = settings.pagination.web;
 const { Meta } = Card;
 
-const NoOrderssMessage = ({ t }) => <div className="text-center">{t('order.noListingsMsg')}</div>;
+const NoOrderssMessage = ({ t }) => <div className="text-center">No orders</div>;
 NoOrderssMessage.propTypes = { t: PropTypes.func };
 
 const Loading = ({ t }) => <Spin text={t('order.loadMsg')} />;
@@ -42,7 +43,7 @@ const OrdersView = ({ deleteOrder, onOrdersOrderBy, onState, orderBy, loading, o
       } else if (orderBy.order === 'desc') {
         return onOrdersOrderBy({
           column: '',
-          order: '',
+          order: ''
         });
       }
     }
@@ -67,7 +68,23 @@ const OrdersView = ({ deleteOrder, onOrdersOrderBy, onState, orderBy, loading, o
           {record.id}
           {/* {console.log(record)} */}
         </>
+      )
+    },
+    {
+      title: (
+        <a onClick={e => handleOrderBy(e, 'User')} href="#">
+          OrderId
+          {renderOrderByArrow('User')}
+        </a>
       ),
+      dataIndex: 'User',
+      key: 'User',
+      render: (text, record) => (
+        <a href={`/public-profile/${record.consumerId}`} target="_blank">
+          Public profile
+          {/* {console.log(record)} */}
+        </a>
+      )
     },
     {
       title: (
@@ -94,7 +111,7 @@ const OrdersView = ({ deleteOrder, onOrdersOrderBy, onState, orderBy, loading, o
             ))}
           </Select>
         </>
-      ),
+      )
     },
     {
       title: (
@@ -105,42 +122,55 @@ const OrdersView = ({ deleteOrder, onOrdersOrderBy, onState, orderBy, loading, o
       ),
       dataIndex: 'createdAt',
       key: 'createdAt',
-      render: (text, record) => <>{record.createdAt}</>,
+      render: (text, record) => <>{record.createdAt}</>
     },
     {
       title: 'Actions',
       key: 'actions',
       render: (text, record) => (
-        <>
-          {record.state !== 'STALE' && <a href={`/order-detail/${record.id}`}>View order details</a>}
-          <br />
+        <Row>
+          <Col span={8}>
+            {record.state !== 'STALE' && (
+              <a href={`/order-detail/${record.id}`}>
+                <Button shape="circle" size="large">
+                  <Icon type="eye" />
+                </Button>
+              </a>
+            )}
+          </Col>
+          {/* <br /> */}
           {/* <ListingDrawerComponent listing={record.orderDetails} /> */}
-          <Popconfirm
-            title="Are you sure to delete this address?"
-            onConfirm={() => deleteOrder(record.id)}
-            onCancel={cancel}
-            okText="Yes"
-            cancelText="No"
-          >
-            <Button type="danger" shape="circle" size="large">
-              <Icon type="delete" />
-            </Button>
-          </Popconfirm>
-        </>
-      ),
-    },
+          <Col span={8}>{record.state === 'COMPLETED' && <MailCompleted orderId={record.id} />}</Col>
+          <Col span={8}>
+            <Popconfirm
+              title="Are you sure to delete this address?"
+              onConfirm={() => deleteOrder(record.id)}
+              onCancel={cancel}
+              okText="Yes"
+              cancelText="No"
+            >
+              <Button type="danger" shape="circle" size="large">
+                <Icon type="delete" />
+              </Button>
+            </Popconfirm>
+          </Col>
+        </Row>
+      )
+    }
   ];
 
   const handlePageChange = (pagination, pageNumber) => {
     const {
-      pageInfo: { endCursor },
+      pageInfo: { endCursor }
     } = orders;
     pagination === 'relay' ? loadData(endCursor + 1, 'add') : loadData((pageNumber - 1) * itemsNumber, 'replace');
   };
 
   const RenderOrders = () => (
     <Fragment>
-      <Table dataSource={orders.edges.map(({ node }) => node)} columns={columns} />
+      <div style={{ overflowX: 'auto' }}>
+        <Table dataSource={orders.edges.map(({ node }) => node)} columns={columns} />
+      </div>
       <Pagination
         itemsPerPage={orders.edges.length}
         handlePageChange={handlePageChange}
@@ -169,7 +199,7 @@ OrdersView.propTypes = {
   orderBy: PropTypes.object,
   onOrderBy: PropTypes.func.isRequired,
   deleteUser: PropTypes.func.isRequired,
-  t: PropTypes.func,
+  t: PropTypes.func
 };
 
 export default translate('user')(OrdersView);

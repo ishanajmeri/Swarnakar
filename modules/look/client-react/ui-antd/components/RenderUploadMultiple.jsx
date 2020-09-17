@@ -39,7 +39,7 @@ export default class RenderUpload extends React.Component {
     // const input = this.props.input;
     // const defaultFileList = this.props.defaultFileList;
 
-    const cloudinary_url = 'https://api.cloudinary.com/v1_1/www-lenshood-in/image/upload';
+    const cloudinary_url = 'https://api.cloudinary.com/v1_1/gemspremium/image/upload';
     // const cloudinary_url =
     //   'https://api.cloudinary.com/v1_1/www-lenshood-in/image/upload';
     // { upload_preset: 'nxzf2ip6' }

@@ -24,6 +24,8 @@ import AddToCart from '@gqlapp/order-client-react/containers/AddToCart';
 import BookmarkComponent from './BookmarkComponent';
 import settings from '../../../../settings';
 
+import CategorySimilarCarousel from './CategorySimilarCarousel';
+
 const { TabPane } = Tabs;
 const { Meta } = Card;
 const BreadCrumbItem = Breadcrumb.Item;
@@ -267,6 +269,10 @@ class ListingDetailView extends Component {
                         <Icon type="right" className="carousel-arrow-icon" />
                       </div>
                     </div>
+                    <div align="left" style={{ padding: '5px' }}>
+                      <h3>Details: </h3>
+                      <p>{listing.description}</p>
+                    </div>
                   </div>
                   <Row>
                     <Col xl={23} lg={23} md={23} sm={23}></Col>
@@ -322,10 +328,16 @@ class ListingDetailView extends Component {
                     </Descriptions>
                   </TabPane>
                   <TabPane tab="Details" key="2">
-                    <p> {listing.description}</p>
+                    <p>{listing.description}</p>
                   </TabPane>
                 </Tabs>
               </div>
+              <>
+                <CategorySimilarCarousel
+                  filter={{ category: listing.categoryItem.category.title }}
+                  currentUser={currentUser}
+                />
+              </>
             </>
           )
         )}

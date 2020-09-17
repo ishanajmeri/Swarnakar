@@ -1,9 +1,9 @@
-import React from "react";
-import PropTypes from "prop-types";
-import { FastField } from "formik";
+import React from 'react';
+import PropTypes from 'prop-types';
+import { FastField } from 'formik';
 
-import { FieldAdapter as Field } from "@gqlapp/forms-client-react";
-import { Form, Icon, Row, Col } from "antd";
+import { FieldAdapter as Field } from '@gqlapp/forms-client-react';
+import { Form, Icon, Row, Col } from 'antd';
 import {
   RenderField,
   RenderUpload,
@@ -11,11 +11,12 @@ import {
   RenderCheckBox,
   RenderSelect,
   Option,
-  Card,
-} from "@gqlapp/look-client-react";
+  Card
+} from '@gqlapp/look-client-react';
 // import RenderContentField from "@gqlapp/look-client-react/ui-antd/components/RenderContentField";
 
-import RenderDynamicField from "@gqlapp/look-client-react/ui-antd/components/RenderDynamicField";
+import RenderDynamicField from '@gqlapp/look-client-react/ui-antd/components/RenderDynamicField';
+
 const FormItem = Form.Item;
 
 export default class RenderSubSubCategoriesField extends React.Component {
@@ -26,10 +27,10 @@ export default class RenderSubSubCategoriesField extends React.Component {
     const arrayHelpers = this.props.arrayHelpers;
     let obj = {};
 
-    obj["description"] = "";
-    obj["title"] = "";
-    obj["cover"] = "";
-    obj["avatar"] = "";
+    obj['description'] = '';
+    obj['title'] = '';
+    obj['cover'] = '';
+    obj['avatar'] = '';
 
     arrayHelpers.push(obj);
   };
@@ -50,88 +51,96 @@ export default class RenderSubSubCategoriesField extends React.Component {
     const arrayHelpers = this.props.arrayHelpers;
     const sectionIndex = this.props.sectionIndex;
     let formItems = null;
-    console.log("valllll", values);
+    console.log('valllll', values);
 
     if (values && values.length !== 0) {
       formItems = values.map((v, indexv) => {
         const DataUpdate = data => (v.description = data);
-        return(
-        <FormItem required={false} key={indexv} style={{ margin: "0px" }}>
-          <Card
-            type="inner"
-            style={{ background: "#feb4b4", marginBottom: "20px" }}
-            title={
-              <Row>
-                <Col span={18}>
+        return (
+          <FormItem required={false} key={indexv} style={{ margin: '0px' }}>
+            <Card
+              type="inner"
+              style={{ background: '#feb4b4', marginBottom: '20px' }}
+              title={
+                <Row>
+                  <Col span={18}>
+                    <Field
+                      name={`${name}[${indexv}].title`}
+                      component={RenderField}
+                      placeholder={'Sub Category Title'}
+                      type="text"
+                      style={{ marginBottom: '0px' }}
+                      // label={<h3 style={{ marginBottom: '0', display: 'inline' }}>{`Question Description`}</h3>}
+                      // label={`${k.label || k.key} #${indexv + 1}`}
+                      value={v.title}
+                      //   key={indexv}
+                      // style={{ display: 'inline-block', margin: '0px 5px' }}
+                    />
+                  </Col>
+                  <Col span={6} align="right">
+                    <>
+                      {values.length >= 1 ? (
+                        <Icon
+                          style={{ fontSize: '25px', paddingTop: '5px' }}
+                          title="Remove "
+                          className="dynamic-delete-button"
+                          type="minus-circle-o"
+                          onClick={() => arrayHelpers.remove(indexv)}
+                        />
+                      ) : null}
+                    </>
+                  </Col>
+                </Row>
+              }
+            >
+              <Col span={24}>
+                <Row gutter={10}>
                   <Field
-                    name={`${name}[${indexv}].title`}
+                    name={`${name}[${indexv}].description`}
                     component={RenderField}
-                    placeholder={"Sub Category Title"}
                     type="text"
-                    style={{ marginBottom: "0px" }}
-                    // label={<h3 style={{ marginBottom: '0', display: 'inline' }}>{`Question Description`}</h3>}
-                    // label={`${k.label || k.key} #${indexv + 1}`}
-                    value={v.title}
-                    //   key={indexv}
-                    // style={{ display: 'inline-block', margin: '0px 5px' }}
+                    // DataUpdate={DataUpdate}
+                    label={'Description'}
+                    value={v.description}
                   />
-                </Col>
-                <Col span={6} align="right">
-                  <>
-                    {values.length >= 1 ? (
-                      <Icon
-                        style={{ fontSize: "25px", paddingTop: "5px" }}
-                        title="Remove "
-                        className="dynamic-delete-button"
-                        type="minus-circle-o"
-                        onClick={() => arrayHelpers.remove(indexv)}
-                      />
-                    ) : null}
-                  </>
-                </Col>
-              </Row>
-            }
-          >
-            <Col span={24}>
-              <Row gutter={10}>
-                <Field
-                  name={`${name}[${indexv}].description`}
-                  component={RenderField}
-                  type="text"
-                  // DataUpdate={DataUpdate}
-                  label={"Description"}
-                  value={v.description}
-                />
-                <Field
+                  {/* <Field
                   name={`${name}[${indexv}].cover`}
                   component={RenderUpload}
                   type="text"
                   setload={load => this.setState({ load: load })}
                   label={"Cover"}
                   value={v.cover}
-                />
-                <Field
-                  name={`${name}[${indexv}].avatar`}
-                  component={RenderUpload}
-                  type="text"
-                  setload={load => this.setState({ load: load })}
-                  label={"Avatar"}
-                  value={v.avatar}
-                />
-              </Row>
-            </Col>
-          </Card>
-        </FormItem>
-      )});
+                /> */}
+                  <Field
+                    name={`${name}[${indexv}].isHidden`}
+                    component={RenderCheckBox}
+                    type="checkbox"
+                    label={'Is Hidden'}
+                    checked={v.isHidden}
+                  />
+                  <Field
+                    name={`${name}[${indexv}].avatar`}
+                    component={RenderUpload}
+                    type="text"
+                    setload={load => this.setState({ load: load })}
+                    label={'Avatar'}
+                    value={v.avatar}
+                  />
+                </Row>
+              </Col>
+            </Card>
+          </FormItem>
+        );
+      });
     }
     return (
       <div>
         <FormItem label={this.props.label}>
           {formItems}
           <FormItem>
-            <Button style={{ width: "100%" }} onClick={this.add}>
+            <Button style={{ width: '100%' }} onClick={this.add}>
               {/* <Icon type="plus" /> */}
-              {"Add Sub Sub Type"}
+              {'Add Sub Sub Type'}
             </Button>
           </FormItem>
         </FormItem>

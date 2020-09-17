@@ -6,20 +6,19 @@ import { withFormik } from 'formik';
 import { isFormError, FieldAdapter as Field } from '@gqlapp/forms-client-react';
 import { required, validate } from '@gqlapp/validation-common-react';
 import { RenderSelect, RenderField, Button, RenderUpload } from '@gqlapp/look-client-react';
+import { LABEL } from '@gqlapp/order-client-react/components/Constants';
 
 const HomeBannerFormSchema = {
-  imageUrl: [required],
+  imageUrl: [required]
 };
-
-const LABEL = ['Carousel', 'Gem'];
 
 class HomeBannerFormComponent extends React.Component {
   state = {
-    load: false,
+    load: false
   };
   render() {
     const { cardTitle, values, handleSubmit } = this.props;
-
+    console.log(values.imageUrl);
     return (
       <Card
         title={
@@ -36,8 +35,16 @@ class HomeBannerFormComponent extends React.Component {
               </Select.Option>
             ))}
           </Field>
+          <Field
+            name="title"
+            component={RenderField}
+            placeholder="Title"
+            type="text"
+            label="Title"
+            value={values.title}
+          />
           {/* <Field name="label" component={RenderField} placeholder="Label" type="text" label="Label" value={values.label} /> */}
-          <Field name="link" component={RenderField} placeholder="Link" type="text" label="Link" value={values.link} />
+          <Field name="link" component={RenderField} placeholder="Link" type="url" label="Link" value={values.link} />
           <Field
             name="imageUrl"
             component={RenderUpload}
@@ -59,16 +66,17 @@ HomeBannerFormComponent.propTypes = {
   cardTitle: PropTypes.string,
   t: PropTypes.func,
   handleSubmit: PropTypes.func,
-  values: PropTypes.object,
+  values: PropTypes.object
 };
 
 const HomeBannerWithFormik = withFormik({
   enableReinitialize: true,
   mapPropsToValues: props => ({
     id: (props.homeBanner && props.homeBanner.id) || null,
+    title: (props.homeBanner && props.homeBanner.title) || '',
     link: (props.homeBanner && props.homeBanner.link) || null,
     label: (props.homeBanner && props.homeBanner.label) || '',
-    imageUrl: (props.homeBanner && props.homeBanner.imageUrl) || '',
+    imageUrl: (props.homeBanner && props.homeBanner.imageUrl) || ''
   }),
 
   async handleSubmit(values, { setErrors, props: { onSubmit } }) {
@@ -82,7 +90,7 @@ const HomeBannerWithFormik = withFormik({
     });
   },
   validate: values => validate(values, HomeBannerFormSchema),
-  displayName: 'HomeBanner Form', // helps with React DevTools
+  displayName: 'HomeBanner Form' // helps with React DevTools
 });
 
 export default HomeBannerWithFormik(HomeBannerFormComponent);

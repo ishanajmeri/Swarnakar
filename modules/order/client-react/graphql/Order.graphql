@@ -1,5 +1,6 @@
 fragment OrderInfo on Order {
   id
+  consumerId
   state
   address {
     id
@@ -13,12 +14,24 @@ fragment OrderInfo on Order {
   orderDetails {
     id
     cost
+    listingId
     addRingOrPendant
     isOrderOptions
     pooja
     labCertificate
     ringSize
     quantity
+    referedBy
+    gst
+    firm
+    listing {
+      isQuantityFixed
+      isDiscount
+      isRing
+      isPooja
+      isLabCertificate
+      isRingSize
+    }
     # date
     title
     thumbnail

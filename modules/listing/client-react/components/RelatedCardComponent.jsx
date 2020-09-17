@@ -1,9 +1,12 @@
 import React, { Component } from 'react';
+import { graphql } from 'react-apollo';
+import ADD_TO_CART from '@gqlapp/order-client-react/graphql/AddToCart.graphql';
 import PropTypes from 'prop-types';
 import { Link } from 'react-router-dom';
-import { Card, Icon, Statistic, Row, Col, Divider, Typography } from 'antd';
+import { message, Card, Icon, Statistic, Row, Col, Divider, Typography } from 'antd';
 import { Button } from '@gqlapp/look-client-react';
 import { compose } from '@gqlapp/core-common';
+import { FormError } from '@gqlapp/forms-client-react';
 
 import { IfLoggedIn } from '@gqlapp/user-client-react/containers/Auth';
 import CurrencyDisplay from '@gqlapp/currency-client-react/containers/CurrencyDisplay';
@@ -26,6 +29,36 @@ class RelatedCardComponent extends Component {
     this.carousel = React.createRef();
   }
 
+  handleSubmit = async (listing, redirect) => {
+    const { currentUser, history } = this.props;
+    console.log('object', this.props);
+    // Call Mutation
+    const obj = {
+      consumerId: currentUser.id,
+      orderDetail: {
+        cost: listing.isDailyDeal
+          ? parseInt(listing.listingCost.cost - listing.listingCost.cost * (listing.listingCost.dailyDiscount / 100))
+          : parseInt(listing.listingCost.cost),
+        listingId: listing.id,
+        isOrderOptions: listing.isOrderOptions,
+        title: listing.title,
+        quantity: 1,
+        // date:values.date,
+        thumbnail: listing.listingImages[0].imageUrl
+      }
+    };
+
+    try {
+      await this.props.addToCart(obj);
+    } catch (e) {
+      message.error('Failed!');
+      console.log(e);
+      throw new FormError('Failed!', e);
+    }
+
+    // Add Message
+    redirect ? history.push('/checkout-cart') : message.success('Success! Complete your Order.');
+  };
   bookmarkListing = async (id, userId) => {
     try {
       await this.props.addOrRemoveListingBookmark(id, userId);
@@ -63,8 +96,13 @@ class RelatedCardComponent extends Component {
         </IfLoggedIn>
         {listing_is_new && <NewLabel />}
         <div align="center" style={{ padding: '20px', zIndex: 1, position: 'absolute', bottom: 0, width: '100%' }}>
-          <Button type="primary" block onClick={() => onSubmit(listing)}>
+          <Button block onClick={() => this.handleSubmit(listing, false)}>
             <Icon type="plus-circle" /> Add to Cart
+          </Button>
+          <br />
+          <br />
+          <Button type="primary" block onClick={() => this.handleSubmit(listing, true)}>
+            <Icon type="shopping" /> Book Now
           </Button>
         </div>
         <Link className="listing-link" to={`/listing-detail/${listing_id}`}>
@@ -141,6 +179,10 @@ class RelatedCardComponent extends Component {
                 </Row>
               }
             />
+            <br />
+            <br />
+            <br />
+            <br />
           </Card>
         </Link>
       </div>
@@ -155,4 +197,19 @@ RelatedCardComponent.propTypes = {
   listingBookmarkStatus: PropTypes.bool
 };
 
-export default compose(withToogleListingBookmark)(RelatedCardComponent);
+export default compose(
+  withToogleListingBookmark,
+  graphql(ADD_TO_CART, {
+    props: ({ mutate }) => ({
+      addToCart: async values => {
+        console.log('mutation start', values);
+        await mutate({
+          variables: {
+            input: values
+          }
+        });
+        console.log(values, 'mutation called');
+      }
+    })
+  })
+)(RelatedCardComponent);

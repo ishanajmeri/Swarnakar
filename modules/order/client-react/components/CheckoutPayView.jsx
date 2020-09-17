@@ -67,6 +67,7 @@ export default class CheckoutPay extends React.Component {
                   onSubmit={this.props.onSubmit}
                   getCart={ORDER}
                   buttonText={'Pay Now'}
+                  showBtn={true}
                   SubmitButton={() => (
                     <Button type="primary" id="rzp-button" size="large" onClick={this.props.openCheckout}>
                       Pay Now
