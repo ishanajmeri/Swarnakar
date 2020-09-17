@@ -24,19 +24,19 @@ const Banner00DataSource = {
 
 const dataSourceT = [
   {
-    image: 'https://res.cloudinary.com/dpvrqxttb/image/upload/v1600008181/edgenus/edddkh7cywjcr7pfueyo.png',
+    image: 'https://res.cloudinary.com/gemspremium/image/upload/v1600359243/REIKI_HEALING_p16rom.png',
     content: 'REIKI HEALING'
   },
   {
-    image: 'https://res.cloudinary.com/dpvrqxttb/image/upload/v1600008196/edgenus/lkzmwisqfqzdwvlsj8hn.png',
+    image: 'https://res.cloudinary.com/gemspremium/image/upload/v1600359255/RUDRAKSHA_a0ebrx.png',
     content: 'RUDRAKSHA'
   },
   {
-    image: 'https://res.cloudinary.com/dpvrqxttb/image/upload/v1600008209/edgenus/hs7jodhu9ubxqfkb3lhq.png',
+    image: 'https://res.cloudinary.com/gemspremium/image/upload/v1600359268/VASTU___POOJA_mzo3z6.png',
     content: 'VASTU POOJA'
   },
   {
-    image: 'https://res.cloudinary.com/dpvrqxttb/image/upload/v1600008101/edgenus/tw2ubdhvket05xx7aez8.png',
+    image: 'https://res.cloudinary.com/gemspremium/image/upload/v1600359228/BEADS___MALAS_eftrrs.png',
     content: 'BEADS MALAS'
   }
 ];

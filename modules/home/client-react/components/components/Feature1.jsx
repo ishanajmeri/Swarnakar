@@ -9,11 +9,11 @@ const Feature10DataSource = {
   OverPack: { className: 'home-page current-content1', playScale: 0.3 },
   imgWrapper: { className: 'current-content1-img', md: 11, xs: 24 },
   img1: {
-    children: 'https://res.cloudinary.com/dpvrqxttb/image/upload/v1600006346/edgenus/msuck7zjgpucxiojz8o1.png',
+    children: 'https://res.cloudinary.com/gemspremium/image/upload/v1600359407/Gemstonr_Reccomendation_iftyzo.png',
     className: 'current-content1-img-wrapper'
   },
   img2: {
-    children: 'https://res.cloudinary.com/dpvrqxttb/image/upload/v1600006364/edgenus/sbi9sm2plpzkc6vqbe8c.png',
+    children: 'https://res.cloudinary.com/gemspremium/image/upload/v1600359428/months_gemstone_ot5omx.png',
     className: 'current-content1-img-wrapper'
   },
   textWrapper: { className: 'current-content1-text', md: 14, xs: 24 },

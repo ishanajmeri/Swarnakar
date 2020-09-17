@@ -229,7 +229,8 @@ const Content120DataSource = {
         children: {
           wrapper: { className: 'block-content' },
           img: {
-            children: 'https://res.cloudinary.com/dpvrqxttb/image/upload/v1600017534/edgenus/nmmp7skpdyqn48jex52k.png'
+            children:
+              'https://res.cloudinary.com/gemspremium/image/upload/v1600358907/1_trust-removebg-preview_zwqnb1.png'
           },
           content: {
             text: 'LAB CERTIFIED'
@@ -244,7 +245,7 @@ const Content120DataSource = {
         children: {
           wrapper: { className: 'block-content' },
           img: {
-            children: 'https://res.cloudinary.com/dpvrqxttb/image/upload/v1600019746/edgenus/zebvp0r1qzkcahtqvg1n.png'
+            children: 'https://res.cloudinary.com/gemspremium/image/upload/v1600358955/2_Widest_variety_ejybp2.png'
           },
           content: {
             text: 'WORLDWIDE SHIPPING'
@@ -259,7 +260,8 @@ const Content120DataSource = {
         children: {
           wrapper: { className: 'block-content' },
           img: {
-            children: 'https://res.cloudinary.com/dpvrqxttb/image/upload/v1600017588/edgenus/wakstcy7iun6v5jrv7tu.png'
+            children:
+              'https://res.cloudinary.com/gemspremium/image/upload/v1600359025/2_Widest_variety-removebg-preview_er1nfz.png'
           },
           content: {
             text: 'HUGE VARIETY'
@@ -274,7 +276,8 @@ const Content120DataSource = {
         children: {
           wrapper: { className: 'block-content' },
           img: {
-            children: 'https://res.cloudinary.com/dpvrqxttb/image/upload/v1600017601/edgenus/yisyw7en6xlooytw0ctu.png'
+            children:
+              'https://res.cloudinary.com/gemspremium/image/upload/v1600359039/4_lab_certified-removebg-preview_ignmt3.png'
           },
           content: {
             text: 'PARKING FACILITY'
@@ -289,7 +292,8 @@ const Content120DataSource = {
         children: {
           wrapper: { className: 'block-content' },
           img: {
-            children: 'https://res.cloudinary.com/dpvrqxttb/image/upload/v1600017626/edgenus/vuvpuuen0cnvnamii11x.png'
+            children:
+              'https://res.cloudinary.com/gemspremium/image/upload/v1600359055/5_affordable_price-removebg-preview_bmgqpi.png'
           },
           content: {
             text: 'TRANSPARENT PRICING'
@@ -304,7 +308,8 @@ const Content120DataSource = {
         children: {
           wrapper: { className: 'block-content' },
           img: {
-            children: 'https://res.cloudinary.com/dpvrqxttb/image/upload/v1600017641/edgenus/s7yewat2umyv0ixr6ouv.png'
+            children:
+              'https://res.cloudinary.com/gemspremium/image/upload/v1600359067/6_easy_returns-removebg-preview_ja4vji.png'
           },
           content: {
             text: '10000+ HAPPY CUSTOMERS'
@@ -319,7 +324,8 @@ const Content120DataSource = {
         children: {
           wrapper: { className: 'block-content' },
           img: {
-            children: 'https://res.cloudinary.com/dpvrqxttb/image/upload/v1600017651/edgenus/rh1mupxkxfeqevh95jqm.png'
+            children:
+              'https://res.cloudinary.com/gemspremium/image/upload/v1600359079/7_purchase_from_origin-removebg-preview_xnsmql.png'
           },
           content: {
             text: '10000+ HAPPY CUSTOMERS'
@@ -334,7 +340,8 @@ const Content120DataSource = {
         children: {
           wrapper: { className: 'block-content' },
           img: {
-            children: 'https://res.cloudinary.com/dpvrqxttb/image/upload/v1600017663/edgenus/y1cvakfqlyy5rzmlbrow.png'
+            children:
+              'https://res.cloudinary.com/gemspremium/image/upload/v1600359094/8_quick_service-removebg-preview_xlss9t.png'
           },
           content: {
             text: '10000+ HAPPY CUSTOMERS'
@@ -349,7 +356,8 @@ const Content120DataSource = {
         children: {
           wrapper: { className: 'block-content' },
           img: {
-            children: 'https://res.cloudinary.com/dpvrqxttb/image/upload/v1600017676/edgenus/oasnpi5nkjdcvngumoz8.png'
+            children:
+              'https://res.cloudinary.com/gemspremium/image/upload/v1600359113/9_world_wide_shipping-removebg-preview_ng409t.png'
           },
           content: {
             text: '10000+ HAPPY CUSTOMERS'

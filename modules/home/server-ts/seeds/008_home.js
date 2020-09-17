@@ -1,4 +1,3 @@
-import bcrypt from 'bcryptjs';
 import { returnId, truncateTables } from '@gqlapp/database-server-ts';
 
 exports.seed = async function(knex) {
@@ -6,25 +5,25 @@ exports.seed = async function(knex) {
 
   await returnId(knex('home_banner')).insert({
     title: 'Gem1',
-    image_url: 'https://res.cloudinary.com/dpvrqxttb/image/upload/v1599256076/edgenus/eylp7iurhdn2wojbrb9a.jpg',
+    image_url: 'https://res.cloudinary.com/gemspremium/image/upload/v1600359717/gems-Crousal-1_ict2yn.jpg',
     label: 'carousel',
     link: null
   });
   await returnId(knex('home_banner')).insert({
     title: 'Gem1',
-    image_url: 'https://res.cloudinary.com/dpvrqxttb/image/upload/v1599256103/edgenus/jvof07nqbvrynpz1tcvk.jpg',
+    image_url: 'https://res.cloudinary.com/gemspremium/image/upload/v1600359745/received_348140716212565_vrhlfu.jpg',
     label: 'carousel',
     link: null
   });
   await returnId(knex('home_banner')).insert({
     title: 'Gem1',
-    image_url: 'https://res.cloudinary.com/dpvrqxttb/image/upload/v1599256128/edgenus/zl3djqxi2dbkpemvqmby.jpg',
+    image_url: 'https://res.cloudinary.com/gemspremium/image/upload/v1600359760/shiv_rudraksha_final_oe19er.jpg',
     label: 'carousel',
     link: null
   });
   await returnId(knex('home_banner')).insert({
     title: 'Gem1',
-    image_url: 'https://res.cloudinary.com/dpvrqxttb/image/upload/v1599256147/edgenus/qo1dmgvnybkplrbdgeg4.jpg',
+    image_url: 'https://res.cloudinary.com/gemspremium/image/upload/v1600359776/write_your_future_final_ls5gfi.jpg',
     label: 'carousel',
     link: null
   });
@@ -60,37 +59,37 @@ exports.seed = async function(knex) {
   // });
   await returnId(knex('home_banner')).insert({
     title: 'Blue Sapphire',
-    image_url: 'https://res.cloudinary.com/dpvrqxttb/image/upload/v1600006096/edgenus/vcpe5khqwga5olnqvood.png',
+    image_url: 'https://res.cloudinary.com/gemspremium/image/upload/v1600359589/Blue_Sapphire_pls984.png',
     label: 'gem',
     link: ''
   });
   await returnId(knex('home_banner')).insert({
     title: 'Coral',
-    image_url: 'https://res.cloudinary.com/dpvrqxttb/image/upload/v1600006129/edgenus/afficirquirb9couqzyx.png',
+    image_url: 'https://res.cloudinary.com/gemspremium/image/upload/v1600359618/coral_rqfazv.png',
     label: 'gem',
     link: ''
   });
   await returnId(knex('home_banner')).insert({
     title: 'Emerald',
-    image_url: 'https://res.cloudinary.com/dpvrqxttb/image/upload/v1600006141/edgenus/j9rqjqlxiym0jbryloyt.png',
+    image_url: 'https://res.cloudinary.com/gemspremium/image/upload/v1600359629/emerald_uddwow.png',
     label: 'gem',
     link: ''
   });
   await returnId(knex('home_banner')).insert({
     title: 'Gomed',
-    image_url: 'https://res.cloudinary.com/dpvrqxttb/image/upload/v1600006157/edgenus/bh9atg1hnyrw0uvk4lhb.png',
+    image_url: 'https://res.cloudinary.com/gemspremium/image/upload/v1600359639/gomed_jvhj3i.png',
     label: 'gem',
     link: ''
   });
   await returnId(knex('home_banner')).insert({
     title: 'Ruby',
-    image_url: 'https://res.cloudinary.com/dpvrqxttb/image/upload/v1600006172/edgenus/mjwb3ohvhgwvvunphu2a.png',
+    image_url: 'https://res.cloudinary.com/gemspremium/image/upload/v1600359650/ruby_z20gfq.png',
     label: 'gem',
     link: ''
   });
   await returnId(knex('home_banner')).insert({
     title: 'Yellow Sapphire',
-    image_url: 'https://res.cloudinary.com/dpvrqxttb/image/upload/v1600006184/edgenus/akspilhjqmc366dhl8qg.png',
+    image_url: 'https://res.cloudinary.com/gemspremium/image/upload/v1600359661/yellow_Sapphire_i4wajs.png',
     label: 'gem',
     link: ''
   });
