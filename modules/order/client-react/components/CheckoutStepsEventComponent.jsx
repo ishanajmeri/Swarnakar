@@ -74,7 +74,7 @@ const BorderListzero = styled(Button)`
 class CheckoutStepsOrderComponent extends Component {
   render() {
     const item = this.props.item;
-    console.log(item);
+    // console.log(item);
 
     const event = item && item.events;
 
@@ -102,7 +102,7 @@ class CheckoutStepsOrderComponent extends Component {
     const rating = (user && user.profile && user.profile.rating) || null;
 
     const item_img = event.eventPoster;
-    console.log('item', item);
+    // console.log('item', item);
     return (
       <OrderCard
         bodyStyle={{

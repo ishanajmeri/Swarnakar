@@ -12,7 +12,7 @@ const CurrencyDropDownComponent = props => {
   const handleClick = e => {
     const { values } = props;
     const currentValue = (values && values.rates && values.rates[`${e.key}`]) || 1;
-    console.log(currentValue);
+    // console.log(currentValue);
     onStateChange({ currency: e.key, value: currentValue });
   };
   return (

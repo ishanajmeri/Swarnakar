@@ -16,7 +16,7 @@ const defaults = {
 const resolvers = {
   Mutation: {
     updateCurrencyState: (_, { currency, value }, { cache }) => {
-      console.log('updateCurrencyState', currency, value);
+      // console.log('updateCurrencyState', currency, value);
       const { currencyState } = cache.readQuery({
         query: CURRENCY_STATE_QUERY
       });

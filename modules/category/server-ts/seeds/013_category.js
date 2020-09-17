@@ -1,12 +1,23 @@
 import { returnId, truncateTables } from '@gqlapp/database-server-ts';
 
+const CATEGORY = [
+  'GEMSTONES',
+  'SEMI PRECIOUS STONES',
+  'REIKI HEALING',
+  'RUDRAKSHA',
+  'VASTU POOJA',
+  'BEADS MALAS',
+  'GEM LOCKET & RING',
+  'FREE GEMS RECOMMENDATION'
+];
+
 export async function seed(knex) {
   await truncateTables(knex, Promise, ['category', 'category_listing']);
 
   await Promise.all(
-    [...Array(4).keys()].map(async i => {
+    [...Array(8).keys()].map(async i => {
       let category = await returnId(knex('category')).insert({
-        title: `Category ${i + 1}`,
+        title: CATEGORY[i],
         description: `Category description ${i + 1}`,
         cover: 'https://res.cloudinary.com/dpvrqxttb/image/upload/v1587816894/vjpsys4h8owcwgndhqxk.jpg',
         avatar: 'https://picsum.photos/200',

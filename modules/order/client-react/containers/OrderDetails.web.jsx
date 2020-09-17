@@ -8,7 +8,7 @@ import ORDER_QUERY from '../graphql/OrderQuery.graphql';
 import OrderDetailsView from '../components/OrderDetailsView';
 
 const OrderDetails = props => {
-  console.log('props', props);
+  // console.log('props', props);
   return <OrderDetailsView {...props} />;
 };
 
@@ -24,12 +24,12 @@ export default compose(
       }
 
       return {
-        variables: { id: Number(id) },
+        variables: { id: Number(id) }
       };
     },
     props({ data: { loading, error, order, subscribeToMore, updateQuery } }) {
       if (error) throw new Error(error);
       return { loading, order, subscribeToMore, updateQuery };
-    },
+    }
   })
 )(OrderDetails);

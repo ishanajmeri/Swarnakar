@@ -6,7 +6,7 @@ import { TotalPrice } from './CheckoutCartView';
 
 export default class OrderCardComponent extends React.Component {
   getTotalRent() {
-    console.log(this.props);
+    // console.log(this.props);
     var rent = 0;
     const cartItems = this.props.cartItems
       ? this.props.cartItems
@@ -71,7 +71,7 @@ export default class OrderCardComponent extends React.Component {
             (SubmitButton ? (
               <SubmitButton />
             ) : (
-              <Button type="primary" onClick={this.props.onSubmit} size="large">
+              <Button type="primary" onClick={this.props.onSubmit} disabled={this.props.btnDisabled} size="large">
                 {this.props.buttonText}
                 <Icon type="arrow-right" />
               </Button>

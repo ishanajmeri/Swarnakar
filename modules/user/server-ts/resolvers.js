@@ -47,7 +47,7 @@ export default pubsub => ({
       const UserItemOutput = await User.getUserItems(limit, after, orderBy, filter);
       const { userItems, total } = UserItemOutput;
       const hasNextPage = total > after + limit;
-      console.log('User items', UserItemOutput);
+      // console.log('User items', UserItemOutput);
       const edgesArray = [];
       userItems.map((UserItem, index) => {
         edgesArray.push({

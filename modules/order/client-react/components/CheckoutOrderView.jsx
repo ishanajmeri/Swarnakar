@@ -22,7 +22,7 @@ const renderMetaData = t => (
 export default class CheckoutOrderView extends React.Component {
   constructor(props) {
     super(props);
-    console.log('OrderView', props.loading);
+    // console.log('OrderView', props.loading);
     this.state = {
       product: {
         //   name: 'Canon EOS 70D DSLR Camera Bundle with Canon EF-S 18-55mm f/3.5- 5.6 IS ',

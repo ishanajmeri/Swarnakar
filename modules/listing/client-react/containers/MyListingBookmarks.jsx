@@ -13,7 +13,7 @@ import { withCurrentUser, withMyListingsBookmark, updateMyListingsBookmarkState 
 const MyListingsBookmark = props => {
   const { updateQuery, subscribeToMore } = props;
   const listingsUpdated = useMyListingBookmarkWithSubscription(subscribeToMore);
-  console.log('listingsUpdated', listingsUpdated);
+  // console.log('listingsUpdated', listingsUpdated);
 
   useEffect(() => {
     if (listingsUpdated) {
@@ -21,7 +21,7 @@ const MyListingsBookmark = props => {
     }
   });
 
-  console.log('props', props);
+  // console.log('props', props);
   const pageTitle = 'Wishlist';
   return <ListingCatalogueView pageTitle={pageTitle} Nofilters={true} listings={props.myListingsBookmark} {...props} />;
 };

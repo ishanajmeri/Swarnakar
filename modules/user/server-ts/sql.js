@@ -107,6 +107,7 @@ export class User extends Model {
           'u.role',
           'u.is_active',
           'u.email',
+          'u.mobile',
           'up.first_name',
           'up.last_name',
           'ca.serial',
@@ -443,7 +444,7 @@ export class User extends Model {
       .leftJoin('auth_github AS gha', 'gha.user_id', 'u.id')
       .leftJoin('auth_linkedin AS lna', 'lna.user_id', 'u.id');
 
-    console.log('sql filters', filter);
+    // console.log('sql filters', filter);
 
     // add filter conditions
     if (filter) {
@@ -482,7 +483,7 @@ export class User extends Model {
     } else {
       res = camelizeKeys(await queryBuilder);
     }
-    console.log('sql userList', res);
+    // console.log('sql userList', res);
     return {
       userItems: res,
       total: total

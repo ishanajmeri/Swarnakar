@@ -9,7 +9,7 @@ import CATEGORY_QUERY from '../graphql/CategoryQuery.graphql';
 import CategoryPageView from '../components/CategoryPageView';
 
 const CategoryPage = props => {
-  console.log('category page', props);
+  // console.log('category page', props);
   return (
     <PageLayout>
       {props.loading ? (
@@ -29,14 +29,14 @@ export default compose(
       let id = 0;
       if (props.match) {
         const { cid } = props.match.params;
-        console.log('match', props.match);
+        // console.log('match', props.match);
         id = cid;
         // id = props.match.params.id;
       } else if (props.navigation) {
         const { cid } = props.navigation.state.params;
         id = cid;
       }
-      console.log('category query tame', id);
+      // console.log('category query tame', id);
       return {
         variables: { id: Number(id) }
       };

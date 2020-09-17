@@ -62,7 +62,7 @@ class MyListingsView extends Component {
               <br />
             </Col>
           </Row>
-          {console.log('orders', orders)}
+          {/* {console.log('orders', orders)} */}
           {orders &&
             orders.map(order =>
               order.delivery.map(item => (

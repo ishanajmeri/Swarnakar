@@ -6,7 +6,7 @@ import { UrlMethod } from '@gqlapp/core-client-react';
 const { Title, Text } = Typography;
 
 const CategoryCards = props => {
-  console.log('category card', props);
+  // console.log('category card', props);
   const { categories, category, subCategory, subSubCategory } = props;
 
   const getUrl = caT => {

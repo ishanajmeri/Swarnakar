@@ -124,7 +124,7 @@ export default (pubsub: any) => ({
 
         // Total Rent
         const amount = TotalPrice(orderDetails);
-        console.log(amount);
+        // console.log(amount);
 
         // const amount = 100000;
         const currency = 'INR';
@@ -143,7 +143,7 @@ export default (pubsub: any) => ({
           receipt,
           payment_capture: paymentCapture
         });
-        console.log(rpInstance);
+        // console.log(rpInstance);
 
         const objFinal = {
           order_id: orderId,
@@ -153,7 +153,7 @@ export default (pubsub: any) => ({
           status: rpInstance.status
         };
         const res = Order.addPayment(objFinal);
-        console.log(res);
+        // console.log(res);
 
         return res;
       } else {
@@ -170,9 +170,9 @@ export default (pubsub: any) => ({
         }
         const id = await Order.addToCart(input);
         if (id) {
-          console.log('resolver2', id);
+          // console.log('resolver2', id);
           const orderItem = await Order.order(id);
-          console.log('resolver2', orderItem);
+          // console.log('resolver2', orderItem);
           pubsub.publish(ORDERS_SUBSCRIPTION, {
             ordersUpdated: {
               mutation: 'CREATED',
@@ -274,7 +274,7 @@ export default (pubsub: any) => ({
     deleteOrder: withAuth(async (obj: any, { id }: Identifier, context: any) => {
       const order = await context.Order.order(id);
       const isDeleted = await context.Order.deleteOrder(id);
-      console.log('order', order);
+      // console.log('order', order);
       const orderItem = await context.Order.order(order.orderDetail[0].orderId);
       if (isDeleted) {
         pubsub.publish(ORDERS_SUBSCRIPTION, {
@@ -308,7 +308,7 @@ export default (pubsub: any) => ({
       try {
         await Order.patchAddress(cartId, id);
         const orderItem = await Order.order(cartId);
-        console.log('resolver2', orderItem);
+        // console.log('resolver2', orderItem);
         pubsub.publish(ORDERS_SUBSCRIPTION, {
           ordersUpdated: {
             mutation: 'ADDRESS_UPDATED',

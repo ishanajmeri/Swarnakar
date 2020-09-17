@@ -2,10 +2,12 @@ import React from 'react';
 import { Button, Icon, Card, Row, Col } from '@gqlapp/look-client-react';
 import QueueAnim from 'rc-queue-anim';
 // import { } from 'antd';
+import { compose } from '@gqlapp/core-common';
+import { UrlMethod } from '@gqlapp/core-client-react';
 
 import TweenOne, { TweenOneGroup } from 'rc-tween-one';
 import OverPack from 'rc-scroll-anim/lib/ScrollOverPack';
-
+import { withCategories } from '@gqlapp/category-client-react/containers/CategoryOperations';
 import { isImg } from './utils';
 
 const Banner00DataSource = {
@@ -22,28 +24,32 @@ const Banner00DataSource = {
   button: { className: 'midBanner-button', children: 'Learn More' }
 };
 
-const dataSourceT = [
-  {
-    image: 'https://res.cloudinary.com/gemspremium/image/upload/v1600359243/REIKI_HEALING_p16rom.png',
-    content: 'REIKI HEALING'
-  },
-  {
-    image: 'https://res.cloudinary.com/gemspremium/image/upload/v1600359255/RUDRAKSHA_a0ebrx.png',
-    content: 'RUDRAKSHA'
-  },
-  {
-    image: 'https://res.cloudinary.com/gemspremium/image/upload/v1600359268/VASTU___POOJA_mzo3z6.png',
-    content: 'VASTU POOJA'
-  },
-  {
-    image: 'https://res.cloudinary.com/gemspremium/image/upload/v1600359228/BEADS___MALAS_eftrrs.png',
-    content: 'BEADS MALAS'
-  }
-];
-
 class Banner extends React.PureComponent {
   render() {
     const { ...currentProps } = this.props;
+    const { categories } = this.props;
+    const dataSourceT = [
+      {
+        image: 'https://res.cloudinary.com/gemspremium/image/upload/v1600359243/REIKI_HEALING_p16rom.png',
+        category: categories && categories.filter(c => c.title === 'REIKI HEALING'),
+        content: 'REIKI HEALING'
+      },
+      {
+        image: 'https://res.cloudinary.com/gemspremium/image/upload/v1600359255/RUDRAKSHA_a0ebrx.png',
+        category: categories && categories.filter(c => c.title === 'RUDRAKSHA'),
+        content: 'RUDRAKSHA'
+      },
+      {
+        image: 'https://res.cloudinary.com/gemspremium/image/upload/v1600359268/VASTU___POOJA_mzo3z6.png',
+        category: categories && categories.filter(c => c.title === 'VASTU POOJA'),
+        content: 'VASTU POOJA'
+      },
+      {
+        image: 'https://res.cloudinary.com/gemspremium/image/upload/v1600359228/BEADS___MALAS_eftrrs.png',
+        category: categories && categories.filter(c => c.title === 'BEADS MALAS'),
+        content: 'BEADS MALAS'
+      }
+    ];
     const dataSource = Banner00DataSource;
     delete currentProps.isMobile;
     return (
@@ -116,9 +122,17 @@ class Banner extends React.PureComponent {
                     {/* <br /> */}
                     <div align="center">
                       <h3>{item.content}</h3>
-                      <Button icon="eye" type="primary" style={{ marginTop: '20px' }} block>
-                        View More
-                      </Button>
+                      <a
+                        href={
+                          item.category &&
+                          item.category.length > 0 &&
+                          `/category-item/${item.category[0].id}/${UrlMethod(item.category[0].title)}`
+                        }
+                      >
+                        <Button icon="eye" type="primary" style={{ marginTop: '20px' }} block>
+                          View More
+                        </Button>
+                      </a>
                     </div>
                   </Card>
                 </Col>
@@ -130,4 +144,4 @@ class Banner extends React.PureComponent {
     );
   }
 }
-export default Banner;
+export default compose(withCategories)(Banner);

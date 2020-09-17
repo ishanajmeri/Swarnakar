@@ -25,7 +25,7 @@ const CheckoutOrder = props => {
     refetch();
     return () => subscribe();
   });
-  console.log('orderPayment', orderPayment);
+  // console.log('orderPayment', orderPayment);
   const openCheckout = () => {
     // Variables
     props.orderPaymentRefetch();
@@ -44,7 +44,7 @@ const CheckoutOrder = props => {
         'https://res.cloudinary.com/approxyma/image/upload/v1596304728/rsz_logo_final-0-removebg-preview_biq5n2.png',
       // order_id: razorpayOrderId, //This is a sample Order ID. Create an Order using Orders API. (https://razorpay.com/docs/payment-gateway/orders/integration/#step-1-create-an-order). Refer the Checkout form table given below
       handler: function handler(response) {
-        console.log(response);
+        // console.log(response);
         document.getElementById('razorpay_order_id').value = response.razorpay_order_id;
         document.getElementById('razorpay_payment_id').value = response.razorpay_payment_id;
         document.getElementById('razorpay_signature').value = response.razorpay_signature;
@@ -70,7 +70,7 @@ const CheckoutOrder = props => {
   async function onSubmit(e) {
     e.preventDefault();
 
-    console.log('onSubmit Called!');
+    // console.log('onSubmit Called!');
     const razorpayOrderId = document.getElementById('razorpay_order_id').value;
     const razorpaySignature = document.getElementById('razorpay_signature').value;
     const razorpayPaymentId = document.getElementById('razorpay_payment_id').value;
@@ -83,7 +83,7 @@ const CheckoutOrder = props => {
       razorpayOrderId,
       status: 'completed'
     };
-    console.log('paymmmmmmm', finalObj);
+    // console.log('paymmmmmmm', finalObj);
 
     try {
       await props.patchOrderPayment(finalObj);
@@ -100,7 +100,7 @@ const CheckoutOrder = props => {
     // Redirect
   }
 
-  console.log('props', props);
+  // console.log('props', props);
   if (props.loading) {
     return <div>Loading.......................</div>;
   }
@@ -219,14 +219,14 @@ export default compose(
   graphql(ORDER_PAYMENT, {
     props({ data: { loading, error, orderPayment, refetch } }) {
       if (error) throw new Error(error);
-      console.log(orderPayment);
+      // console.log(orderPayment);
       return { loading, orderPayment, orderPaymentRefetch: refetch };
     }
   }),
   graphql(PATCH_ORDER_PAYMENT, {
     props: ({ ownProps: { history, navigation }, mutate }) => ({
       patchOrderPayment: async values => {
-        console.log('mutation called in container', values);
+        // console.log('mutation called in container', values);
         await mutate({
           variables: {
             input: values
@@ -238,13 +238,13 @@ export default compose(
   graphql(PATCH_ORDER, {
     props: ({ mutate }) => ({
       patchOrder: async values => {
-        console.log('mutation start', values);
+        // console.log('mutation start', values);
         await mutate({
           variables: {
             input: values
           }
         });
-        console.log(values, 'mutation called');
+        // console.log(values, 'mutation called');
       }
     })
   })

@@ -224,7 +224,7 @@ export default class OrderDAO extends Model {
         .where('state', STATES.STALE)
     )[0];
 
-    console.log(cart);
+    // console.log(cart);
     if (!cart) {
       // Create a STALE order
       input.orderId = await returnId(knex('order')).insert({
@@ -235,9 +235,9 @@ export default class OrderDAO extends Model {
       input.orderDetail.orderId = cart.id;
     }
 
-    console.log(input);
+    // console.log(input);
     const newOrderDetail = camelizeKeys(await OrderDetail.query().insert(decamelizeKeys(input.orderDetail)));
-    console.log('coooooooooooooooooooooooooooooooooooo', newOrderDetail);
+    // console.log('coooooooooooooooooooooooooooooooooooo', newOrderDetail);
     return true;
   }
 

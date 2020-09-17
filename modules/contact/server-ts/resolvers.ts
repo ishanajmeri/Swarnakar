@@ -41,7 +41,7 @@ export default () => ({
       }
 
       try {
-        console.log('input', input);
+        // console.log('input', input);
         const { name, email, phone, gem, quantity, requiredRange, price, shape, comments } = input;
         await mailer.sendMail({
           from: input.email,
@@ -101,7 +101,7 @@ export default () => ({
       }
 
       try {
-        console.log('input', input);
+        // console.log('input', input);
         const { email, name, phone, comments } = input;
         await mailer.sendMail({
           from: input.email,
@@ -210,7 +210,7 @@ export default () => ({
       }
 
       try {
-        console.log('input', input);
+        // console.log('input', input);
         const { phone, email, name, address, city, state, firm, designation, turnOver } = input;
         await mailer.sendMail({
           from: input.email,

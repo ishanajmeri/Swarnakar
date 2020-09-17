@@ -43,7 +43,7 @@ const ListingsCatalogue = props => {
   }
 
   const onFiltersRemove = filtersss => {
-    console.log('onFilters remove');
+    // console.log('onFilters remove');
     props.onFiltersRemove(filtersss);
 
     history &&
@@ -52,7 +52,7 @@ const ListingsCatalogue = props => {
       });
   };
 
-  console.log('props', props);
+  // console.log('props', props);
   const pageTitle = 'All Listings';
   return <ListingCatalogueView pageTitle={pageTitle} {...props} onFiltersRemove={onFiltersRemove} />;
 };

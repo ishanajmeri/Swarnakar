@@ -12,7 +12,7 @@ class SuggestedCardListComponent extends Component {
     this.state = {
       data: this.props.listings,
       loading: false,
-      hasMore: true,
+      hasMore: true
     };
   }
   componentDidMount = () => {
@@ -21,7 +21,7 @@ class SuggestedCardListComponent extends Component {
       this.setState({
         hasMore: listings && listings.pageInfo && listings.pageInfo.hasNextPage,
         loading: false,
-        data: listings,
+        data: listings
       });
   };
 
@@ -31,7 +31,7 @@ class SuggestedCardListComponent extends Component {
     const endCursor = this.props.listings && this.props.listings.pageInfo && this.props.listings.pageInfo.endCursor;
 
     if (!hasMore) {
-      console.log('end reached');
+      // console.log('end reached');
       this.setState({ hasMore: false });
 
       return;
@@ -39,7 +39,7 @@ class SuggestedCardListComponent extends Component {
       const newData = await this.props.loadData(endCursor + 1, 'add');
       this.setState({
         data: newData.listings,
-        loading: false,
+        loading: false
       });
     }
   }
@@ -74,7 +74,7 @@ class SuggestedCardListComponent extends Component {
                 md: 2,
                 lg: 3,
                 xl: 4,
-                xxl: 4,
+                xxl: 4
               }}
               dataSource={this.state.data && this.state.data.edges}
               renderItem={item => (
@@ -101,7 +101,7 @@ SuggestedCardListComponent.propTypes = {
   loading: PropTypes.bool,
   currentUser: PropTypes.object,
   history: PropTypes.object,
-  loadData: PropTypes.func,
+  loadData: PropTypes.func
 };
 
 export default SuggestedCardListComponent;

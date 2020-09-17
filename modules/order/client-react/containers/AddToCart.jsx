@@ -30,9 +30,9 @@ class AddToCart extends React.Component {
     //   return history.push("/login/");
     // }
     // Get Values
-    console.log(values);
-    console.log('****************', values.addOnPrice);
-    console.log(this.props.listing);
+    // console.log(values);
+    // console.log('****************', values.addOnPrice);
+    // console.log(this.props.listing);
     // Call Mutation
 
     const obj = {
@@ -77,7 +77,7 @@ class AddToCart extends React.Component {
   };
 
   render() {
-    console.log('props, add to cart', this.props);
+    // console.log('props, add to cart', this.props);
     return (
       <>
         <AddTocartCard onSubmit={this.onSubmit} {...this.props} />
@@ -91,13 +91,13 @@ export default compose(
   graphql(ADD_TO_CART, {
     props: ({ mutate }) => ({
       addToCart: async values => {
-        console.log('mutation start', values);
+        // console.log('mutation start', values);
         await mutate({
           variables: {
             input: values
           }
         });
-        console.log(values, 'mutation called');
+        // console.log(values, 'mutation called');
       }
     })
   }),

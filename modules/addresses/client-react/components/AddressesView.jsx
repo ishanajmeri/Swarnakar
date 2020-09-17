@@ -22,7 +22,7 @@ const AddressesView = ({ t, values, addOrEditAddresses, deleteAddress }) => {
   const addresses = [...address];
 
   const onSelect = addressId => {
-    console.log('address id', addressId);
+    // console.log('address id', addressId);
     setId(addressId);
   };
 
@@ -103,7 +103,7 @@ const AddressesViewWithFormik = withFormik({
   async handleSubmit(
     values // , { props: { addOrEditAddresses } }
   ) {
-    console.log('values', values);
+    // console.log('values', values);
     // try {
     //   await addOrEditAddresses(values);
     // } catch (e) {

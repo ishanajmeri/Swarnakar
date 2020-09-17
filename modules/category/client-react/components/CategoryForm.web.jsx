@@ -37,7 +37,7 @@ const CategoryForm = ({
 }) => {
   const DataUpdate = data => (values.description = data);
   const { title, description, cover, avatar, subCategories } = values;
-  console.log('form values', values);
+  // console.log('form values', values);
   const [load, setload] = React.useState(false);
   // React.useEffect(()=>{
   //   setload(true);
@@ -117,7 +117,7 @@ CategoryForm.propTypes = {
 
 const CategoryFormWithFormik = withFormik({
   mapPropsToValues: props => {
-    console.log('map props', props);
+    // console.log('map props', props);
     const { title, cover, avatar, description, isHidden, subCategories, level } = props.initialValues;
 
     function getSubCategories(subCategory) {
@@ -143,7 +143,7 @@ const CategoryFormWithFormik = withFormik({
     };
   },
   async handleSubmit(values, { setErrors, props: { onSubmit } }) {
-    console.log('vvvvvallllll', values);
+    // console.log('vvvvvallllll', values);
     await onSubmit(values).catch(e => {
       if (isFormError(e)) {
         setErrors(e.errors);

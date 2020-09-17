@@ -51,7 +51,7 @@ class AddToCart extends React.Component {
     const cancellationPolicy = 'This is the cancellationPolicy';
     // const damagePolicy = t('listingDetail.content.damagePolicy');
     // const damagePolicy = 'This is the damagePolicy';
-    console.log('props, add to cart', this.props);
+    // console.log('props, add to cart', this.props);
     return (
       <>
         {/* <h1>Add TO Cart</h1> */}

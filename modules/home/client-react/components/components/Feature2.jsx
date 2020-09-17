@@ -225,7 +225,7 @@ const Content120DataSource = {
         name: 'block0',
         className: 'block',
         md: 8,
-        xs: 12,
+        xs: 24,
         children: {
           wrapper: { className: 'block-content' },
           img: {
@@ -241,11 +241,12 @@ const Content120DataSource = {
         name: 'block1',
         className: 'block',
         md: 8,
-        xs: 12,
+        xs: 24,
         children: {
           wrapper: { className: 'block-content' },
           img: {
-            children: 'https://res.cloudinary.com/gemspremium/image/upload/v1600358955/2_Widest_variety_ejybp2.png'
+            children:
+              'https://res.cloudinary.com/gemspremium/image/upload/v1600370602/imageonline-co-whitebackgroundremoved_xbwysw.png'
           },
           content: {
             text: 'WORLDWIDE SHIPPING'
@@ -256,12 +257,12 @@ const Content120DataSource = {
         name: 'block2',
         className: 'block',
         md: 8,
-        xs: 12,
+        xs: 24,
         children: {
           wrapper: { className: 'block-content' },
           img: {
             children:
-              'https://res.cloudinary.com/gemspremium/image/upload/v1600359025/2_Widest_variety-removebg-preview_er1nfz.png'
+              'https://res.cloudinary.com/gemspremium/image/upload/v1600370346/3__35000___satisfied_customers-removebg-preview_ap37tn.png'
           },
           content: {
             text: 'HUGE VARIETY'
@@ -272,7 +273,7 @@ const Content120DataSource = {
         name: 'block3',
         className: 'block',
         md: 8,
-        xs: 12,
+        xs: 24,
         children: {
           wrapper: { className: 'block-content' },
           img: {
@@ -288,7 +289,7 @@ const Content120DataSource = {
         name: 'block4',
         className: 'block',
         md: 8,
-        xs: 12,
+        xs: 24,
         children: {
           wrapper: { className: 'block-content' },
           img: {
@@ -304,7 +305,7 @@ const Content120DataSource = {
         name: 'block5',
         className: 'block',
         md: 8,
-        xs: 12,
+        xs: 24,
         children: {
           wrapper: { className: 'block-content' },
           img: {
@@ -320,7 +321,7 @@ const Content120DataSource = {
         name: 'block6',
         className: 'block',
         md: 8,
-        xs: 12,
+        xs: 24,
         children: {
           wrapper: { className: 'block-content' },
           img: {
@@ -336,7 +337,7 @@ const Content120DataSource = {
         name: 'block7',
         className: 'block',
         md: 8,
-        xs: 12,
+        xs: 24,
         children: {
           wrapper: { className: 'block-content' },
           img: {
@@ -352,7 +353,7 @@ const Content120DataSource = {
         name: 'block8',
         className: 'block',
         md: 8,
-        xs: 12,
+        xs: 24,
         children: {
           wrapper: { className: 'block-content' },
           img: {

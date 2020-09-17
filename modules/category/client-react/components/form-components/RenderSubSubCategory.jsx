@@ -51,7 +51,7 @@ export default class RenderSubSubCategoriesField extends React.Component {
     const arrayHelpers = this.props.arrayHelpers;
     const sectionIndex = this.props.sectionIndex;
     let formItems = null;
-    console.log('valllll', values);
+    // console.log('valllll', values);
 
     if (values && values.length !== 0) {
       formItems = values.map((v, indexv) => {

@@ -75,7 +75,7 @@ class CheckoutBill extends React.Component {
   }
 
   handleSelect = id => {
-    console.log('addresses id', id);
+    // console.log('addresses id', id);
     this.setState({ addressId: id });
   };
 
@@ -95,7 +95,7 @@ class CheckoutBill extends React.Component {
       .catch(e => {
         throw new Error(e);
       });
-    console.log('object', addressMutation);
+    // console.log('object', addressMutation);
 
     // Add Message
     // message.info('Success! Complete Payment.');
@@ -109,7 +109,7 @@ class CheckoutBill extends React.Component {
   }
 
   render() {
-    console.log('props', this.props);
+    // console.log('props', this.props);
     return (
       <>
         {/* {this.props.loading ? (
@@ -118,6 +118,7 @@ class CheckoutBill extends React.Component {
         <CheckoutBillView
           // order={ORDER}
           // addresses={ADDRESSES}
+          btnDisabled={this.state.addressId === 0}
           onSubmit={this.onSubmit}
           onSelect={this.handleSelect}
           {...this.props}
@@ -224,7 +225,7 @@ export default compose(
   graphql(PATCH_ADDRESS, {
     props: ({ mutate, ownProps: { getCart } }) => ({
       patchAddress: async id => {
-        console.log('mutation start', id);
+        // console.log('mutation start', id);
         const {
           data: { patchAddress }
         } = await mutate({

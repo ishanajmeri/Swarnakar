@@ -17,7 +17,7 @@ import AddressesView from '../components/AddressesView';
 
 class Addresses extends React.Component {
   render() {
-    console.log('props', this.props);
+    // console.log('props', this.props);
     return <PageLayout>{!this.props.loading && <AddressesView {...this.props} />}</PageLayout>;
   }
 }

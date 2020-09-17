@@ -9,7 +9,7 @@ import SliderControlled from './form-component/FIlterSliderControlledComponent';
 const { Option } = Select;
 
 const ListingsFilterComponent = props => {
-  console.log('listings filter component', props);
+  // console.log('listings filter component', props);
   const {
     filter: { searchText, lowerCost, upperCost, isActive, category, weightCategory, lowerWeight, upperWeight },
     orderBy,

@@ -31,15 +31,15 @@ const Profile = props => {
       rating: 5,
       responseTime: 35,
       acceptanceRate: 35,
-      mobile: 8888888888,
-      flag: 'good',
+      mobile: currentUser.mobile,
+      flag: 'good'
     },
 
     photoId: {
       image:
         'https://images.unsplash.com/photo-1518806118471-f28b20a1d79d?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=crop&w=700&q=80',
       isVerified: true,
-      error: null,
+      error: null
     },
     addresses: [
       {
@@ -47,15 +47,15 @@ const Profile = props => {
         streetAddress2: 'bbbbbbb',
         city: 'ccccc',
         state: 'dddddd',
-        pinCode: 'eeeeee',
+        pinCode: 'eeeeee'
       },
       {
         streetAddress1: 'wwaaaaaa',
         streetAddress2: 'wwwbbbbb',
         city: 'wwccc',
         state: 'wwdddd',
-        pinCode: 'wweeee',
-      },
+        pinCode: 'wweeee'
+      }
     ],
 
     identification: {
@@ -63,7 +63,7 @@ const Profile = props => {
       documentUrl:
         'https://images.unsplash.com/photo-1518806118471-f28b20a1d79d?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=crop&w=700&q=80',
       isVerified: true,
-      error: null,
+      error: null
     },
     verification: {
       isEmailVerified: true,
@@ -71,7 +71,7 @@ const Profile = props => {
       isPhotoIdVerified: false,
       isAddressVerified: false,
       isIdVerified: true,
-      isReferred: false,
+      isReferred: false
     },
     endorsements: [
       {
@@ -80,9 +80,9 @@ const Profile = props => {
         profile: {
           firstName: 'of',
           lastName: 'rebellion',
-          avatar: null,
-        },
-      },
+          avatar: null
+        }
+      }
     ],
     endorsed: [
       {
@@ -91,9 +91,9 @@ const Profile = props => {
         profile: {
           firstName: 'of',
           lastName: 'rebellion',
-          avatar: null,
-        },
-      },
+          avatar: null
+        }
+      }
     ],
     followers: [
       {
@@ -102,9 +102,9 @@ const Profile = props => {
         profile: {
           firstName: 'of',
           lastName: 'rebellion',
-          avatar: null,
-        },
-      },
+          avatar: null
+        }
+      }
     ],
     following: [
       {
@@ -113,16 +113,16 @@ const Profile = props => {
         profile: {
           firstName: 'of',
           lastName: 'rebellion',
-          avatar: null,
-        },
-      },
+          avatar: null
+        }
+      }
     ],
 
     portfolios: [
       {
         platform: 'google',
-        portfolioUrl: 'www.google.com',
-      },
+        portfolioUrl: 'www.google.com'
+      }
     ],
     // authCertificate {
     //   serial
@@ -144,14 +144,14 @@ const Profile = props => {
     //   displayName
     // }
     createdAt: currentUser.createdAt,
-    updatedAt: currentUser.updatedAt,
+    updatedAt: currentUser.updatedAt
   };
   console.log('props', props);
   return <ProfileView {...props} currentUser={profile_data} />;
 };
 
 Profile.propTypes = {
-  currentUser: PropTypes.object,
+  currentUser: PropTypes.object
   // shape({
   //   id: PropTypes.number,
   //   role: PropTypes.string,
@@ -170,7 +170,7 @@ export default compose(
     props({ data: { loading, error, currentUser } }) {
       if (error) throw new Error(error);
       return { loading, currentUser };
-    },
+    }
   }),
   graphql(ADDRESSES_QUERY, {
     options: props => {
@@ -179,6 +179,6 @@ export default compose(
     props({ data: { loading, error, addresses } }) {
       if (error) throw new Error(error);
       return { loading, addresses };
-    },
+    }
   })
 )(Profile);

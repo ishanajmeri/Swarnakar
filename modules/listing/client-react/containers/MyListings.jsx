@@ -19,7 +19,7 @@ const MyListings = props => {
       updateMyListingsState(listingsUpdated, updateQuery);
     }
   });
-  console.log('props', props);
+  // console.log('props', props);
   return <MyListingsView {...props} />;
 };
 
