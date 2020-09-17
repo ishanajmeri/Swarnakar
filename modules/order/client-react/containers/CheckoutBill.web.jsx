@@ -118,6 +118,7 @@ class CheckoutBill extends React.Component {
         <CheckoutBillView
           // order={ORDER}
           // addresses={ADDRESSES}
+          btnDisabled={this.state.addressId === 0}
           onSubmit={this.onSubmit}
           onSelect={this.handleSelect}
           {...this.props}
