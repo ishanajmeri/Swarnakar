@@ -54,12 +54,12 @@ class CheckoutPay extends React.Component {
     const razorpayOrderId = orderPayment.razorpayOrderId;
 
     let options = {
-      key: 'rzp_test_vmG2tbpGt4EDR2',
-      key_secret: 'zOerAsWXjhWe9fr8i38F5g1X',
+      key: 'rzp_live_M3HSIIhji1boQF',
+      key_secret: 'aqNITcczz1q1R8kC32gk9VqD',
       amount: amount, // 2000 paise = INR 20, amount in paisa
       currency: 'INR',
-      name: 'Edgenus',
-      description: 'Payment for events',
+      name: 'GemsPremium',
+      description: 'Payment for order.',
       image: 'https://res.cloudinary.com/dpvrqxttb/image/upload/v1585145914/edgenus/tkv2wuwutfj0brqbmbja.svg',
       // order_id: razorpayOrderId, //This is a sample Order ID. Create an Order using Orders API. (https://razorpay.com/docs/payment-gateway/orders/integration/#step-1-create-an-order). Refer the Checkout form table given below
       handler: function handler(response) {
@@ -78,7 +78,7 @@ class CheckoutPay extends React.Component {
       },
 
       theme: {
-        color: '#3F0869'
+        color: '#3F0869' //'#1890ff',
       }
     };
 
