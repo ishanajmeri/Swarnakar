@@ -26,8 +26,14 @@ const middleware = (app, { social }) => {
 };
 
 const onAppCreate = async ({ appContext }) => {
+  const completeCallbackUrl = `https://gemspremium.com${callbackURL}`;
   if (enabled && !__TEST__) {
-    passport.use(new GoogleStrategy({ clientID, clientSecret, callbackURL }, appContext.social.google.verifyCallback));
+    passport.use(
+      new GoogleStrategy(
+        { clientID, clientSecret, callbackURL: completeCallbackUrl },
+        appContext.social.google.verifyCallback
+      )
+    );
   }
 };
 

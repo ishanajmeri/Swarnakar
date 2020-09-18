@@ -44,14 +44,14 @@ const LoginView = ({ onSubmit, t, isRegistered, hideModal }) => {
             <Icon type="login" /> {t('login.form.title')}
           </CardTitle>
           <LoginForm onSubmit={onSubmit} />
-          <hr />
+          {/* <hr />
           <Card>
             <CardGroup>
               <CardTitle>{t('login.cardTitle')}:</CardTitle>
               <CardText>admin@example.com:admin123</CardText>
               <CardText>user@example.com:user1234</CardText>
             </CardGroup>
-          </Card>
+          </Card> */}
         </Card>
       )}
     </>

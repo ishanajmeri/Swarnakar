@@ -13,7 +13,8 @@ const CategoryPageView = props => {
     category,
     match: {
       params: { cid, scid, sscid }
-    }
+    },
+    history
   } = props;
   const subCategory =
     category && category.subCategories && category.subCategories.find(suBB => suBB.id === Number(scid));
@@ -78,7 +79,9 @@ const CategoryPageView = props => {
         <>
           <Divider />
 
-          {category && <CategoryPageListings categoryTitle={currentCategory && currentCategory.title} />}
+          {category && (
+            <CategoryPageListings history={history} categoryTitle={currentCategory && currentCategory.title} />
+          )}
         </>
       )}
     </>

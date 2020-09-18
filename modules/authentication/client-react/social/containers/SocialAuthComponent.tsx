@@ -5,8 +5,8 @@ import { IconDefinition } from '@fortawesome/free-brands-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { Button } from '@gqlapp/look-client-react';
 
+// min-width: 320px;
 const StyledButton = styled(({ backgroundColor, hoverColor, ...other }) => <Button {...other} />)`
-  min-width: 320px;
   margin-top: 10px;
   color: white !important;
   background-color: ${props => props.backgroundColor} !important;
@@ -38,7 +38,7 @@ const Separator = styled.div`
 const ButtonLabel = styled.div`
   display: flex;
   justify-content: flex-start;
-  flex: 5;
+  flex: 2.5;
 `;
 
 const ButtonIcon = styled(FontAwesomeIcon)`
@@ -61,7 +61,8 @@ const SocialAuthButton = ({ text, backgroundColor, hoverColor, icon, serverAuthU
     backgroundColor={backgroundColor}
     hoverColor={hoverColor}
     type="button"
-    size="lg"
+    // size="lg"
+    block
     onClick={() => redirectToSocialLogin(serverAuthUrl)}
   >
     <IconContainer>

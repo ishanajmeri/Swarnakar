@@ -69,7 +69,7 @@ class RelatedCardComponent extends Component {
 
   render() {
     // To Do: check if it is not present then set as default value
-    const { currentUser, loading, onSubmit } = this.props;
+    const { currentUser, loading, onSubmit, history } = this.props;
     const componentStyle = this.props.componentStyle;
     let listing = this.props.listing;
     if (!listing) {
@@ -96,12 +96,27 @@ class RelatedCardComponent extends Component {
         </IfLoggedIn>
         {listing_is_new && <NewLabel />}
         <div align="center" style={{ padding: '20px', zIndex: 1, position: 'absolute', bottom: 0, width: '100%' }}>
-          <Button block onClick={() => this.handleSubmit(listing, false)}>
+          <Button
+            block
+            onClick={() =>
+              !currentUser
+                ? history.push(`/login?redirectBack=${history && history.location && history.location.pathname}`)
+                : this.handleSubmit(listing, false)
+            }
+          >
             <Icon type="plus-circle" /> Add to Cart
           </Button>
           <br />
           <br />
-          <Button type="primary" block onClick={() => this.handleSubmit(listing, true)}>
+          <Button
+            type="primary"
+            block
+            onClick={() =>
+              !currentUser
+                ? history.push(`/login?redirectBack=${history && history.location && history.location.pathname}`)
+                : this.handleSubmit(listing, true)
+            }
+          >
             <Icon type="shopping" /> Book Now
           </Button>
         </div>
