@@ -32,7 +32,7 @@ const CategoriesNavbarItemComponent = ({
         <Menu
           overflowedIndicator={'View More...'}
           mode="horizontal"
-          style={{ lineHeight: '40px', background: '#f7f7f7' }}
+          style={{ lineHeight: '50px', background: '#f7f7f7' }}
         >
           {!loading &&
             categories &&
