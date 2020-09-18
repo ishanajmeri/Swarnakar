@@ -20,7 +20,7 @@ const ADDRESSES = [
     state: 'Assam',
     city: 'Guwahati',
     pinCode: '7810390',
-    mobile: '+91-9085626859'
+    mobile: '+91-9085626859',
   },
   {
     id: 3,
@@ -29,8 +29,8 @@ const ADDRESSES = [
     state: 'Assam',
     city: 'Guwahati',
     pinCode: '7810390',
-    mobile: '+91-9085626859'
-  }
+    mobile: '+91-9085626859',
+  },
 ];
 class CheckoutPay extends React.Component {
   constructor(props) {
@@ -74,12 +74,13 @@ class CheckoutPay extends React.Component {
       //   email: 'harshil@razorpay.com'
       // },
       notes: {
-        address: 'note value'
+        address: 'note value',
       },
 
       theme: {
-        color: '#3F0869' //'#1890ff',
-      }
+        // color: '#3F0869'
+        color: '#1890ff',
+      },
     };
 
     let rzp = new window.Razorpay(options);
@@ -102,7 +103,7 @@ class CheckoutPay extends React.Component {
       razorpaySignature,
       razorpayPaymentId,
       razorpayOrderId,
-      status: 'completed'
+      status: 'completed',
     };
     // console.log('paymmmmmmm', finalObj);
 
@@ -136,12 +137,7 @@ class CheckoutPay extends React.Component {
         ) : ( */}
         <>
           {/* {console.log('props', this.props)} */}
-          <CheckoutPayView
-            {...this.props}
-            addresses={ADDRESSES}
-            onSubmit={this.onSubmit}
-            openCheckout={this.openCheckout}
-          />
+          <CheckoutPayView {...this.props} addresses={ADDRESSES} onSubmit={this.onSubmit} openCheckout={this.openCheckout} />
           <div ref={el => (this.instance = el)} />
 
           <form onSubmit={this.onSubmit} id="rp_custom" hidden>

@@ -108,7 +108,7 @@ class NavBar extends React.Component {
         location="page-layout"
         className="navbar-parallex"
         animation={{
-          y: '-97px',
+          y: !isMobile ? '-85px' : '-97px',
           boxShadow: '0  1px 6px 0 rgba(32, 33, 36, 0.28)',
           playScale: [1, 1.3]
         }}
@@ -188,7 +188,7 @@ class NavBar extends React.Component {
                   </Col>
                   <Col xs={12} md={12} lg={6} align="right">
                     <NavLink to="/">
-                      <div style={{ height: !isMobile ? '90px' : '88px' }} className="navbar-logo-img">
+                      <div style={{ height: !isMobile ? '80px' : '88px' }} className="navbar-logo-img">
                         <img
                           height={'65px'}
                           src={
