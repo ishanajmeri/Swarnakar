@@ -76,7 +76,7 @@ function Content1(props) {
             }}
           >
             <div className={dataSource.img1.className}>
-              <h3 className="current-content1-right-circle" style={{ margin: '80px 0 0 305px' }}>
+              <h3 className="current-content1-right-circle" style={{ marginRight: '10px' }}>
                 <br />
                 <div align="center">Gem</div>
                 <div align="center">Recommendations!</div>
@@ -120,7 +120,7 @@ function Content1(props) {
             }}
           >
             <div className={dataSource.img1.className}>
-              <div className="current-content1-right-circle" style={{ margin: '80px -22px' }}>
+              <div className="current-content1-right-circle" style={{ marginRight: '10px' }}>
                 <h3
                   style={{
                     textAlign: 'center',

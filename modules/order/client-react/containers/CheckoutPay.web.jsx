@@ -20,7 +20,7 @@ const ADDRESSES = [
     state: 'Assam',
     city: 'Guwahati',
     pinCode: '7810390',
-    mobile: '+91-9085626859'
+    mobile: '+91-9085626859',
   },
   {
     id: 3,
@@ -29,8 +29,8 @@ const ADDRESSES = [
     state: 'Assam',
     city: 'Guwahati',
     pinCode: '7810390',
-    mobile: '+91-9085626859'
-  }
+    mobile: '+91-9085626859',
+  },
 ];
 class CheckoutPay extends React.Component {
   constructor(props) {
@@ -54,12 +54,12 @@ class CheckoutPay extends React.Component {
     const razorpayOrderId = orderPayment.razorpayOrderId;
 
     let options = {
-      key: 'rzp_test_vmG2tbpGt4EDR2',
-      key_secret: 'zOerAsWXjhWe9fr8i38F5g1X',
+      key: 'rzp_live_M3HSIIhji1boQF',
+      key_secret: 'aqNITcczz1q1R8kC32gk9VqD',
       amount: amount, // 2000 paise = INR 20, amount in paisa
       currency: 'INR',
-      name: 'Edgenus',
-      description: 'Payment for events',
+      name: 'GemsPremium',
+      description: 'Payment for order.',
       image: 'https://res.cloudinary.com/dpvrqxttb/image/upload/v1585145914/edgenus/tkv2wuwutfj0brqbmbja.svg',
       // order_id: razorpayOrderId, //This is a sample Order ID. Create an Order using Orders API. (https://razorpay.com/docs/payment-gateway/orders/integration/#step-1-create-an-order). Refer the Checkout form table given below
       handler: function handler(response) {
@@ -74,12 +74,13 @@ class CheckoutPay extends React.Component {
       //   email: 'harshil@razorpay.com'
       // },
       notes: {
-        address: 'note value'
+        address: 'note value',
       },
 
       theme: {
-        color: '#3F0869'
-      }
+        // color: '#3F0869'
+        color: '#1890ff',
+      },
     };
 
     let rzp = new window.Razorpay(options);
@@ -102,7 +103,7 @@ class CheckoutPay extends React.Component {
       razorpaySignature,
       razorpayPaymentId,
       razorpayOrderId,
-      status: 'completed'
+      status: 'completed',
     };
     // console.log('paymmmmmmm', finalObj);
 
@@ -136,12 +137,7 @@ class CheckoutPay extends React.Component {
         ) : ( */}
         <>
           {/* {console.log('props', this.props)} */}
-          <CheckoutPayView
-            {...this.props}
-            addresses={ADDRESSES}
-            onSubmit={this.onSubmit}
-            openCheckout={this.openCheckout}
-          />
+          <CheckoutPayView {...this.props} addresses={ADDRESSES} onSubmit={this.onSubmit} openCheckout={this.openCheckout} />
           <div ref={el => (this.instance = el)} />
 
           <form onSubmit={this.onSubmit} id="rp_custom" hidden>

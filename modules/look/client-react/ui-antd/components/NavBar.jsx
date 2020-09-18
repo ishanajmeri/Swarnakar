@@ -108,7 +108,7 @@ class NavBar extends React.Component {
         location="page-layout"
         className="navbar-parallex"
         animation={{
-          y: !isMobile ? '-87px' : '-95px',
+          y: !isMobile ? '-86px' : '-97px',
           boxShadow: '0  1px 6px 0 rgba(32, 33, 36, 0.28)',
           playScale: [1, 1.3]
         }}
@@ -294,7 +294,7 @@ class NavBar extends React.Component {
                           'https://res.cloudinary.com/approxyma/image/upload/v1596304728/rsz_logo_final-0-removebg-preview_biq5n2.png'
                         }
                         // className="navbar-logo-img"
-                        style={{ marginTop: '-26px' }}
+                        style={{ marginTop: '-20px' }}
                         alt="Mountain"
                       />
                     </NavLink>

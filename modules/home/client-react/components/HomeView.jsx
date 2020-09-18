@@ -1,11 +1,11 @@
 import React from 'react';
+import Helmet from 'react-helmet';
 import { Spin } from 'antd';
-// import Helmet from 'react-helmet';
 
 import { PageLayout } from '@gqlapp/look-client-react';
 // import { TranslateFunction } from '@gqlapp/i18n-client-react';
-// import settings from '@gqlapp/config';
 import { enquireScreen } from 'enquire-js';
+import settings from '../../../../settings';
 
 import Banner1 from './components/Banner1';
 
@@ -103,7 +103,15 @@ class HomeView extends React.Component {
     ];
     return (
       <PageLayout type="home">
-        {/* {renderMetaData(this.props.t)} */}
+        <Helmet
+          title={`${settings.app.name} - Home`}
+          meta={[
+            {
+              name: 'description',
+              content: `${settings.app.name} - Home page`
+            }
+          ]}
+        />
         <div
           className="templates-wrapper"
           ref={d => {
