@@ -129,10 +129,11 @@ function Content1(props) {
                     fontWeight: 'bold'
                   }}
                 >
+                  <br />
                   Month&apos;s Gemstone
                 </h3>
-                <h5 style={{ textAlign: 'center' }}>BUY GEMSTONES WITH</h5>
-                <h5 style={{ textAlign: 'center' }}>FLAT DISCOUNT</h5>
+                {/* <h5 style={{ textAlign: 'center' }}>BUY GEMSTONES WITH</h5>
+                <h5 style={{ textAlign: 'center' }}>FLAT DISCOUNT</h5> */}
                 <div style={{ textAlign: 'center' }}>
                   <Button
                     href="/daily-deal"

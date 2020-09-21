@@ -22,10 +22,14 @@ const EditListingView = props => {
       <PageLayout>
         {renderMetaData(t)}
         {loading ? (
-          <Spin />
+          <div align="center">
+            <br />
+            <br />
+            <Spin />
+          </div>
         ) : (
           <>
-            <div style={{margin:'20px auto 30px', maxWidth:'1024px'}}>
+            <div style={{ margin: '20px auto 30px', maxWidth: '1024px' }}>
               <ListingFormComponent
                 cardTitle="Edit Listing"
                 t={t}

@@ -1,4 +1,5 @@
 import React from 'react';
+import styled from 'styled-components';
 import { Button, Icon, Card, Row, Col } from '@gqlapp/look-client-react';
 import QueueAnim from 'rc-queue-anim';
 // import { } from 'antd';
@@ -121,7 +122,9 @@ class Banner extends React.PureComponent {
                     {/* {key == 1 && <br />} */}
                     {/* <br /> */}
                     <div align="center">
-                      <h3>{item.content}</h3>
+                      <Title>
+                        <b>{item.content}</b>
+                      </Title>
                       <a
                         href={
                           item.category &&
@@ -145,3 +148,7 @@ class Banner extends React.PureComponent {
   }
 }
 export default compose(withCategories)(Banner);
+
+const Title = styled.div`
+  font-size: 20px;
+`;

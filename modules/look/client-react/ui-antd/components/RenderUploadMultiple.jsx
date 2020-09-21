@@ -42,10 +42,9 @@ export default class RenderUpload extends React.Component {
     const cloudinary_url = 'https://api.cloudinary.com/v1_1/gemspremium/image/upload';
     // const cloudinary_url =
     //   'https://api.cloudinary.com/v1_1/www-lenshood-in/image/upload';
-    // { upload_preset: 'nxzf2ip6' }
     // const headers = { 'Content-Type': 'application/x-www-form-urlencoded' };
     // const cloudinary_data = { upload_preset: 'nxzf2ip6' };
-    const cloudinary_data = { upload_preset: 'nxzf2ip6' };
+    const cloudinary_data = { upload_preset: 'nu4nfnxt' };
 
     let validateStatus = '';
     // if (touched && error) {

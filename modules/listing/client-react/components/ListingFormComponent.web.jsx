@@ -2,7 +2,6 @@ import React from 'react';
 import { PropTypes } from 'prop-types';
 import { Icon, Form, Card, Row, Col, Divider, Button, Typography } from 'antd';
 import { withFormik, FieldArray } from 'formik';
-import { removeTypename } from '@gqlapp/core-common';
 
 import { isFormError, FieldAdapter as Field } from '@gqlapp/forms-client-react';
 import { minLength, required, validate } from '@gqlapp/validation-common-react';
@@ -128,7 +127,7 @@ class ListingFormComponent extends React.Component {
                     component={RenderCheckBox}
                     type="checkbox"
                     label={'Is Discount'}
-                    checked={values.isDiscount || values.isDailyDeal}
+                    checked={values.isDiscount}
                   />
                   <Field
                     name="listingCost.dailyDiscount"
@@ -164,7 +163,7 @@ class ListingFormComponent extends React.Component {
                     name="isFeatured"
                     component={RenderCheckBox}
                     type="checkbox"
-                    label={'Is Featured'}
+                    label={'Is Rare Collection'}
                     checked={values.isFeatured}
                   />
                   <Field
@@ -516,8 +515,8 @@ const ListingWithFormik = withFormik({
   },
   async handleSubmit(values, { setErrors, props: { onSubmit } }) {
     // console.log('on submit called');
-    values.isDailyDeal && (values.isDiscount = true);
-    (values.isRing || values.isPooja || values.isLabCertificate || values.isRingSize) && (values.isOrderOptions = true);
+    // values.isDailyDeal && (values.isDiscount = true);
+    // (values.isRing || values.isPooja || values.isLabCertificate || values.isRingSize) && (values.isOrderOptions = true);
     // console.log('values', values);
     // values.isOrderOptions === true && (
     //   values.isRing === true && values.isPooja === true && values.isLabCertificate === true && values.isRingSize  )
