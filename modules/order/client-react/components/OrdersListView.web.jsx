@@ -73,7 +73,7 @@ const OrdersView = ({ deleteOrder, onOrdersOrderBy, onState, orderBy, loading, o
     {
       title: (
         <a onClick={e => handleOrderBy(e, 'User')} href="#">
-          OrderId
+          User
           {renderOrderByArrow('User')}
         </a>
       ),
