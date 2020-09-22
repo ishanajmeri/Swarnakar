@@ -39,12 +39,13 @@ export default class OrderTrackCardComponent extends React.Component {
     }
   }
   render() {
+    const { orderPayment } = this.props;
     // const status = this.props.orderStatus;
 
     // const dates = this.props.status.date;
     const stepsText = [
-      { id: 0, text: 'Payment Done.' },
-      { id: 2, text: 'Delivery processing.' },
+      { id: 0, text: orderPayment ? `Payment Done. (${orderPayment.razorpayOrderId})` : 'Payment Done.' },
+      { id: 2, text: 'Delivery processing.' }
       // {
       //   id: 2,
       //   text: 'Quality check done and prduct picked up from'

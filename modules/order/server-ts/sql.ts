@@ -37,7 +37,7 @@ const eager_od = '[order]';
 // const eager =
 //   '[user.[profile], user_address, order_details.[extension.[order_detail], listing.[user.[profile], listing_images,  listing_detail.damages, listing_rental, listing_content]], order_payment, cards]';
 
-const eager = '[order_details.listing, address]';
+const eager = '[order_details.listing, address, order_payment]';
 
 export default class OrderDAO extends Model {
   // private id: any;

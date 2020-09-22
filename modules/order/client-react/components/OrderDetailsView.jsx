@@ -30,6 +30,7 @@ const OrderDetailsView = props => {
                   {props.order && props.order.address && (
                     <>
                       <OrderTrackCardComponent
+                        orderPayment={order.orderPayment}
                         orderStatus={props.order.state}
                         // status={state.status}
                         completed={3}

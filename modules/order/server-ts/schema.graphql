@@ -8,6 +8,7 @@ type Order {
   address: Address
   state: String
   orderDetails: [OrderDetail]
+  orderPayment: OrderPayment
 
   createdAt: String
   updatedAt: String

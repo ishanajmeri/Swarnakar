@@ -36,6 +36,10 @@ fragment OrderInfo on Order {
     title
     thumbnail
   }
+  orderPayment {
+    id
+    razorpayOrderId
+  }
   createdAt
   updatedAt
 }
