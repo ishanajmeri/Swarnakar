@@ -2,7 +2,7 @@ import React from 'react';
 import Helmet from 'react-helmet';
 import { PageLayout } from '@gqlapp/look-client-react';
 // import { TranslateFunction } from "@gqlapp/i18n-client-react";
-import { Row, Col, Card, Divider } from 'antd';
+import { Row, Col, Card, Divider, Alert } from 'antd';
 
 import AddressView from '@gqlapp/addresses-client-react/components/AddressView';
 import settings from '../../../../settings';
@@ -146,6 +146,15 @@ export default class CheckoutOrderView extends React.Component {
                   </Row>
                 </Col>
                 <Col lg={{ span: 14, offset: 0 }} xs={{ span: 24, offset: 0 }} className="marginT20">
+                  {this.props.paymentError && (
+                    <Alert
+                      type="error"
+                      showIcon
+                      message="Payment unavailable"
+                      description={this.props.paymentError}
+                      style={{ marginBottom: 16 }}
+                    />
+                  )}
                   {this.props.getCart && (
                     <CheckoutCardComponent
                       onSubmit={this.props.openCheckout}

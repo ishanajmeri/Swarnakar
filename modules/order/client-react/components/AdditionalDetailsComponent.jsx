@@ -69,32 +69,32 @@ const AdditionalDetailsComponent = props => {
                 </h4>
               </Col>
             )}
-            {details.listing.isPooja && (
+            {/* {details.listing.isPooja && (
               <Col span={24}>
                 <h4>
                   <span>Pooja:</span>
                   <strong>{`  ${details.pooja ? details.pooja : 'Not selected'}`}</strong>
                 </h4>
               </Col>
-            )}
-            <Col span={24}>
+            )} */}
+            {/* <Col span={24}>
               <h4>
                 <span>Refered By:</span>
                 <strong>{`  ${details.referedBy ? details.referedBy : 'Not provided'}`}</strong>
               </h4>
-            </Col>
-            <Col span={24}>
+            </Col> */}
+            {/* <Col span={24}>
               <h4>
                 <span>Gst number:</span>
                 <strong>{`  ${details.gst ? details.gst : 'Not provided'}`}</strong>
               </h4>
-            </Col>
-            <Col span={24}>
+            </Col> */}
+            {/* <Col span={24}>
               <h4>
                 <span>Firm/Company name</span>
                 <strong>{`  ${details.firm ? details.firm : 'Not provided'}`}</strong>
               </h4>
-            </Col>
+            </Col> */}
             <Col span={24}>
               <br />
               <h3>

@@ -149,12 +149,19 @@ export default (pubsub: any) => ({
         //   receipt,
         //   payment_capture
         // });
-        const rpInstance = await instance.orders.create({
-          amount: amount * 100,
-          currency,
-          receipt,
-          payment_capture: paymentCapture
-        });
+        let rpInstance;
+        try {
+          rpInstance = await instance.orders.create({
+            amount: amount * 100,
+            currency,
+            receipt,
+            payment_capture: paymentCapture
+          });
+        } catch (e) {
+          // Razorpay rejects with a plain object, which GraphQL reports as "Unexpected error value".
+          const description = (e && e.error && e.error.description) || 'Unknown payment gateway error';
+          throw new Error(`Could not start payment: ${description}`);
+        }
         // console.log(rpInstance);
 
         const objFinal = {

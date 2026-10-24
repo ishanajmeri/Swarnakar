@@ -1,328 +1,196 @@
 import React, { Component } from 'react';
-import { Icon, Button, Row, Col, Card, Rate, Avatar, Divider, Modal, Popconfirm, message, Tooltip } from 'antd';
+import { Icon, Button, Card, Popconfirm, Tooltip, message } from 'antd';
 import { Link } from 'react-router-dom';
 import styled from 'styled-components';
-import moment from 'moment';
 import { PropTypes } from 'prop-types';
 
 import AddToCartForm from './AddToCartForm';
 import AdditionalDetailsComponent from './AdditionalDetailsComponent';
 
-// const OrderCard = styled(Card)`
-//   margin: 0px 0px 15px 0px !important;
-//   border-radius: 10px !important;
-//   min-width: 100%;
-//   box-shadow: 1px 2px 10px rgba(0, 0, 0, 0.3);
-// `;
-
-// const OrderHorizontalImage = styled.img`
-//   height: 100%;
-// `;
-
-// const OrderCardCol = styled(Col)`
-//   overflow: hidden !important;
-//   border-radius: 10px 0px 0px 10px !important;
-
-//   object-fit: cover;
-//   height: 250px;
-// `;
-
-// const ItemName = styled.h2`
-//   font-size: 13px;
-//   line-height: 14px;
-//   color: #4a4a4a;
-//   letter-spacing: 0.1px;
-//   text-align: justify;
-// `;
-
-// const Title = styled.span`
-//   margin-left: -5px;
-//   margin-right: -5px;
-// `;
-
-const { Meta } = Card;
-
-// const RelCardMeta = styled(Meta)`
-//   margin-top: 20px !important;
-//   padding: 0 !important;
-// `;
-
-// const CatalogUserName = styled.h3`
-//   font-size: 13px;
-//   line-height: 14px;
-//   margin: 0;
-// `;
-
-// const CardRate = styled(Rate)`
-//   color: #23b195 !important;
-//   font-size: 11px !important;
-// `;
-
-// const OrderTotalDate = styled(Col)`
-//   margin-top: 13px !important;
-//   margin-bottom: 2px !important;
-// `;
-
-// const OrderGrey = styled(Col)`
-//   color: #676767;
-//   position: relative;
-//   bottom: 10px;
-// `;
-
-const BorderListzero = styled(Button)`
-  border: 0 !important;
-  padding: 0 !important;
-  padding-left: 10px !important;
+const ItemBody = styled.div`
+  display: flex;
+  align-items: flex-start;
+  padding: ${props => (props.mobile ? '12px' : '20px')};
 `;
 
-const Position1 = styled.h4`
-  position: absolute;
-  bottom: ${props => props.bottom && `${parseInt(props.bottom)}px`};
-  @media only screen and (max-width: 768px) {
-    bottom: ${props => props.bottom && `${parseInt(props.bottom) - 35}px`};
-  }
+const Thumb = styled.img`
+  width: ${props => (props.mobile ? '88px' : '140px')};
+  height: ${props => (props.mobile ? '88px' : '140px')};
+  flex-shrink: 0;
+  object-fit: contain;
+  background: #fff;
 `;
-const Position = styled.h4`
-  position: absolute;
-  bottom: ${props => props.bottom && `${parseInt(props.bottom)}px`};
-  @media only screen and (max-width: 768px) {
-    bottom: ${props => props.bottom && `${parseInt(props.bottom) - 15}px`};
+
+const Info = styled.div`
+  flex: 1;
+  min-width: 0;
+  margin-left: ${props => (props.mobile ? '12px' : '24px')};
+  display: flex;
+  flex-direction: column;
+  min-height: ${props => (props.mobile ? '88px' : '140px')};
+`;
+
+const Header = styled.div`
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+`;
+
+const Title = styled.div`
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  font-size: ${props => (props.mobile ? '15px' : '18px')};
+  font-weight: 500;
+  line-height: 1.4;
+
+  a {
+    color: inherit;
   }
 `;
 
-const Ribbon = styled.div`
-  width: ${props => (props.width ? props.width : '150px')};
-  bottom: ${props => props.bottom && props.bottom};
-  background: ${props => (props.color ? props.color : '#16130f')};
+const Actions = styled.div`
+  display: flex;
+  flex-shrink: 0;
+  gap: 6px;
+  margin-left: 12px;
+`;
 
-  position: absolute;
-  right: 0;
-  z-index: 1;
-  padding: 0.15em 0.5em;
-  font-size: 1.3em;
-  margin: 0 0 0 -0.625em;
-  line-height: 1.875em;
-  text-align: center;
-  color: #e6e2c8;
-  border-radius: 0 0.156em 0.156em 0;
-  box-shadow: -1px 2px 3px rgba(0, 0, 0, 0.5);
+const Meta = styled.div`
+  margin-top: 4px;
+  font-size: 13px;
+  color: #8c8c8c;
 `;
-const Align = styled.div`
-  position: absolute;
-  right: 0;
-  z-index: 1;
-  padding-right: 10px;
-  margin: 15px 20px;
+
+const PriceRow = styled.div`
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  margin-top: auto;
+  padding-top: 12px;
 `;
+
+const UnitPrice = styled.div`
+  font-size: 14px;
+  color: #595959;
+`;
+
+const LineTotal = styled.div`
+  font-size: ${props => (props.mobile ? '16px' : '20px')};
+  font-weight: 600;
+  white-space: nowrap;
+`;
+
+const formatPrice = value => `₹ ${Number(value || 0).toLocaleString('en-IN')}`;
 
 class CartItemComponent extends Component {
   constructor(props) {
     super(props);
     this.state = {
       visibleEditModal: false,
-      visibleDetailsModal: false,
-      myBooks: [],
-      modal1Visible: false
+      visibleDetailsModal: false
     };
   }
-
-  setModal1Visible = () => {
-    this.setState({ modal1Visible: !this.state.modal1Visible });
-  };
 
   cancel = () => {
     message.error('Click on No');
   };
 
-  // disabledDate(current) {
-  //   if (
-  //     (current && current.valueOf() < Date.now()) ||
-  //     this.state.myBooks.some(row => row === moment(current._d).format('YYYY-MM-DD'))
-  //   ) {
-  //     return true;
-  //   } else {
-  //     return false;
-  //   }
-  // }
-
   render() {
-    const { item, onEditItem, showForm } = this.props;
-    // console.log('cart item', this.props.item);
-
-    var coverGrid = {
-      xs: { span: 24 },
-      md: { span: 9 },
-      xxl: { span: 6 }
-    };
-
-    var infoGrid = {
-      xs: { span: 24 },
-      md: { span: 15 },
-      xxl: { span: 18 }
-    };
-
-    if (this.props.mobile) {
-      coverGrid = null;
-      infoGrid = null;
-      coverGrid = { span: 24 };
-      infoGrid = { span: 24 };
-    }
+    const { item, onEditItem, deleteProduct, mobile } = this.props;
+    const productLink = `/listing-detail/${item.listingId}`;
+    const variant = [
+      item.sizeLabel && `${item.sizeChartTitle || 'Size'}: ${item.sizeLabel}`,
+      item.colorName && `Colour: ${item.colorName}`
+    ]
+      .filter(Boolean)
+      .join(' · ');
 
     return (
-      <Col span={24} style={{ paddingRight: '10px' }}>
-        <Align>
-          <Row type="flex" justify="space-around" align="middle" gutter={12}>
-            {(item.isOrderOptions || item.referedBy) && (
-              <Col span={8}>
-                <Button shape="circle" size="large" onClick={() => this.setState({ visibleDetailsModal: true })}>
-                  <Icon type="info-circle" />
-                </Button>
-                <AdditionalDetailsComponent
-                  details={item}
-                  visible={this.state.visibleDetailsModal}
-                  handleVisible={() => this.setState({ visibleDetailsModal: false })}
-                />
-              </Col>
-            )}
+      <Card
+        type={this.props.inner && 'inner'}
+        style={this.props.componentStyle || { boxShadow: '0px 1px 24px rgba(0, 0, 0, 0.08)' }}
+        bodyStyle={{ padding: 0 }}
+      >
+        <ItemBody mobile={mobile}>
+          <Link to={productLink}>
+            <Thumb alt={item.title} src={item.thumbnail} mobile={mobile} />
+          </Link>
+          <Info mobile={mobile}>
+            <Header>
+              <Title title={item.title} mobile={mobile}>
+                <Link to={productLink}>{item.title}</Link>
+              </Title>
+              <Actions>
+                {(item.isOrderOptions || item.referedBy) && (
+                  <Tooltip title="Details">
+                    <Button shape="circle" size="small" onClick={() => this.setState({ visibleDetailsModal: true })}>
+                      <Icon type="info-circle" />
+                    </Button>
+                  </Tooltip>
+                )}
+                {onEditItem && (
+                  <Tooltip title="Edit">
+                    <Button shape="circle" size="small" onClick={() => this.setState({ visibleEditModal: true })}>
+                      <Icon type="edit" />
+                    </Button>
+                  </Tooltip>
+                )}
+                {deleteProduct && (
+                  <Popconfirm
+                    title="Are you sure to delete this order?"
+                    onConfirm={() => deleteProduct(item.id)}
+                    onCancel={this.cancel}
+                    okText="Yes"
+                    cancelText="No"
+                  >
+                    <Button type="danger" shape="circle" size="small" ghost>
+                      <Icon type="delete" />
+                    </Button>
+                  </Popconfirm>
+                )}
+              </Actions>
+            </Header>
+            {variant && <Meta>{variant}</Meta>}
+            <PriceRow>
+              <UnitPrice>
+                Qty {item.quantity} × {formatPrice(item.cost)}
+              </UnitPrice>
+              <LineTotal mobile={mobile}>{formatPrice(item.cost * item.quantity)}</LineTotal>
+            </PriceRow>
+          </Info>
+        </ItemBody>
 
-            {onEditItem && (
-              <Col span={8}>
-                <Button shape="circle" size="large" onClick={() => this.setState({ visibleEditModal: true })}>
-                  <Icon type="edit" />
-                </Button>
-
-                <AddToCartForm
-                  onSubmit={onEditItem}
-                  showForm={item.isOrderOptions}
-                  details={item}
-                  visible={this.state.visibleEditModal}
-                  handleVisible={() => this.setState({ visibleEditModal: false })}
-                />
-              </Col>
-            )}
-
-            <Col span={8}>
-              {this.props.deleteProduct && (
-                <Popconfirm
-                  title="Are you sure to delete this order?"
-                  onConfirm={() => this.props.deleteProduct(item.id)}
-                  onCancel={this.cancel}
-                  okText="Yes"
-                  cancelText="No"
-                >
-                  <Button type="danger" shape="circle" size="large">
-                    <Icon type="delete" />
-                  </Button>
-                </Popconfirm>
-              )}
-            </Col>
-          </Row>
-        </Align>
-        <Link to={`/listing-detail/${item.listingId}`}>
-          <Ribbon bottom={this.props.mobile ? '70px' : '105px'} width="120px" color="#16130f">
-            {item.quantity}
-          </Ribbon>
-          <Ribbon bottom={this.props.mobile ? '15px' : '30px'}>&#8377; {` ${item.cost * item.quantity}`}</Ribbon>
-          {/* {console.log('object', this.props.componentStyle)} */}
-          <Card
-            type={this.props.inner && 'inner'}
-            style={
-              (this.props.componentStyle && this.props.componentStyle) || {
-                boxShadow: '0px 1px 24px rgba(0, 0, 0, 0.12)'
-                // maxHeight: '250px',
-              }
-            }
-            // className="order-cart-item"
-            bodyStyle={{
-              padding: '0px'
-            }}
-          >
-            <Row>
-              <Col
-                {...coverGrid}
-                align="center"
-                style={{ maxHeight: this.props.mobile ? '130px' : '250px', overflow: 'hidden' }}
-              >
-                <img alt="" src={item.thumbnail} width="100%" />
-              </Col>
-              <Col {...infoGrid}>
-                <Card
-                  style={{ height: this.props.mobile ? '180px' : '250px', borderWidth: '0px' }}
-                  title={
-                    <>
-                      <h3>{item.title}</h3>
-                      {(item.sizeLabel || item.colorName) && (
-                        <span style={{ fontSize: 13, fontWeight: 400 }}>
-                          {[
-                            item.sizeLabel && `${item.sizeChartTitle || 'Size'}: ${item.sizeLabel}`,
-                            item.colorName && `Colour: ${item.colorName}`
-                          ]
-                            .filter(Boolean)
-                            .join(' · ')}
-                        </span>
-                      )}
-                    </>
-                  }
-                  // bodyStyle={{
-                  //   padding: "40px 20px 20px 20px",
-                  // }}
-                  // extra={
-
-                  // }
-                >
-                  {/* {console.log('this.props.mobile', this.props.mobile)} */}
-                  <br />
-                  <h3>
-                    <Position1 bottom={'100'}>
-                      <span>Quantity: </span>
-                    </Position1>
-                  </h3>
-
-                  <br />
-                  <br />
-                  <Position bottom={'30'}>
-                    <strong>
-                      <span>Amount</span> &#8377; {`${item.cost} X ${item.quantity}`}
-                    </strong>
-                  </Position>
-                </Card>
-              </Col>
-            </Row>
-          </Card>
-        </Link>
-      </Col>
+        {(item.isOrderOptions || item.referedBy) && (
+          <AdditionalDetailsComponent
+            details={item}
+            visible={this.state.visibleDetailsModal}
+            handleVisible={() => this.setState({ visibleDetailsModal: false })}
+          />
+        )}
+        {onEditItem && (
+          <AddToCartForm
+            onSubmit={onEditItem}
+            showForm={item.isOrderOptions}
+            details={item}
+            visible={this.state.visibleEditModal}
+            handleVisible={() => this.setState({ visibleEditModal: false })}
+          />
+        )}
+      </Card>
     );
   }
 }
 
 CartItemComponent.propTypes = {
   item: PropTypes.object,
-  deleteProduct: PropTypes.func
+  onEditItem: PropTypes.func,
+  deleteProduct: PropTypes.func,
+  mobile: PropTypes.bool,
+  inner: PropTypes.bool,
+  componentStyle: PropTypes.object
 };
 
-export default // compose(
-//   graphql(DISABLED_DATES, {
-//     options: props => {
-//       return {
-//         variables: { listingId: props.item.listing.id }
-//       };
-//     },
-//     props({ data: { loading, error, disabledDates, subscribeToMore, updateQuery, refetch } }) {
-//       if (error) throw new Error(error);
-//       return { loading, disabledDates, subscribeToMore, updateQuery, refetch };
-//     }
-//   }),
-//   graphql(BOOKED_DATES, {
-//     options: props => {
-//       return {
-//         variables: { listingId: props.item.listing.id }
-//       };
-//     },
-//     props({ data: { loading, error, orderDetailsList } }) {
-//       if (error) throw new Error(error);
-//       return { bookLoading: loading, orderDetailsList };
-//     }
-//   })
-// )(
-CartItemComponent;
-// );
+export default CartItemComponent;

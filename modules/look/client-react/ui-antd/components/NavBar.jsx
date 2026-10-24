@@ -139,21 +139,23 @@ class NavBar extends React.Component {
                   <Col xs={5} md={4} lg={8} align="left">
                     <NavBarLeft>
                       {!isMobile && (
-                        <DropDown
-                          id="navbar-cart-dropdown"
-                          placement="bottomLeft"
-                          style={{ width: '400px' }}
-                          noMenu={true}
-                          trigger={['hover']}
-                          content={
-                            <>
-                              <Icon type="shopping" style={{ marginRight: '5px' }} />
-                              {'Cart '}
-                            </>
-                          }
-                        >
-                          <NavItemCart />
-                        </DropDown>
+                        <LoggedIn>
+                          <DropDown
+                            id="navbar-cart-dropdown"
+                            placement="bottomLeft"
+                            style={{ width: '400px' }}
+                            noMenu={true}
+                            trigger={['hover']}
+                            content={
+                              <>
+                                <Icon type="shopping" style={{ marginRight: '5px' }} />
+                                {'Cart '}
+                              </>
+                            }
+                          >
+                            <NavItemCart />
+                          </DropDown>
+                        </LoggedIn>
                       )}
                       <Menu
                         onClick={this.handleClick}
@@ -278,7 +280,9 @@ class NavBar extends React.Component {
                   <GemsDrawer location={location} match={match} history={history} />
                 </Col>
                 <Col xs={8} md={8} lg={0} style={{ lineHeight: '0px' }}>
-                  <CartDrawer />
+                  <LoggedIn>
+                    <CartDrawer />
+                  </LoggedIn>
                 </Col>
                 <Col xs={0} md={0} lg={2} align="right" style={{ lineHeight: '40px', overflow: 'hidden' }}></Col>
                 <Col xs={8} md={8} lg={0} style={{ lineHeight: '0px' }}>

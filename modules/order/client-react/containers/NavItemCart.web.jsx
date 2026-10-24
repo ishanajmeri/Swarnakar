@@ -1,67 +1,135 @@
 import React, { useEffect } from 'react';
 import { compose } from '@gqlapp/core-common';
 import { graphql } from 'react-apollo';
-import { Button } from 'antd';
-import { NavLink } from 'react-router-dom';
+import { Link } from 'react-router-dom';
+import styled from 'styled-components';
 
-import { Row, Col, Card, SlickCarousel, Spin } from '@gqlapp/look-client-react';
+import { Spin } from '@gqlapp/look-client-react';
 import { translate } from '@gqlapp/i18n-client-react';
 import update from 'immutability-helper';
 import ORDERS_SUBSCRIPTION from '../graphql/OrdersSubscription.graphql';
 import GET_CART_QUERY from '../graphql/GetCartQuery.graphql';
-import CartItemComponent from '../components/CartItemComponent';
+
+const CartList = styled.div`
+  margin: -24px;
+`;
+
+const CartItems = styled.div`
+  max-height: 320px;
+  overflow-y: auto;
+`;
+
+const CartRow = styled(Link)`
+  display: flex;
+  align-items: center;
+  padding: 12px 24px;
+  color: inherit !important;
+  border-bottom: 1px solid #f0f0f0;
+
+  &:hover {
+    background: #fafafa;
+  }
+`;
+
+const Thumb = styled.img`
+  width: 64px;
+  height: 64px;
+  flex-shrink: 0;
+  object-fit: contain;
+  border: 1px solid #f0f0f0;
+  background: #fff;
+`;
+
+const Info = styled.div`
+  flex: 1;
+  min-width: 0;
+  margin-left: 12px;
+  line-height: 1.5;
+`;
+
+const Title = styled.div`
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+`;
+
+const Meta = styled.div`
+  font-size: 12px;
+  color: #8c8c8c;
+`;
+
+const LineTotal = styled.div`
+  margin-left: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+`;
+
+const Subtotal = styled.div`
+  display: flex;
+  justify-content: space-between;
+  padding: 14px 24px;
+  font-size: 15px;
+  font-weight: 600;
+`;
+
+const formatPrice = value => `₹ ${Number(value || 0).toLocaleString('en-IN')}`;
 
 const NavItemCart = props => {
   useEffect(() => {
-    console.log('use effect', props.subscribeToMore);
     const subscribe = subscribeToOrders(props.subscribeToMore);
     props.refetch();
     return () => subscribe();
-  });
+  }, []);
 
-  const itemLength = props.getCart && props.getCart.orderDetails && props.getCart.orderDetails.length;
-  const carouselSettings = itemLength => {
-    return {
-      className: 'slider variable-width',
-      variableWidth: true,
-      autoplay: false,
-      easing: 1000,
-      // infinite: true,
-      speed: 500,
-      slidesToShow: 1,
-      slidesToScroll: 1,
-      swipeToSlide: true,
+  const items = (props.getCart && props.getCart.orderDetails) || [];
+  const subtotal = items.reduce((sum, item) => sum + item.cost * item.quantity, 0);
 
-      arrows: true,
-      dots: false,
-    };
-  };
+  if (props.cartLoading && items.length === 0) {
+    return (
+      <div align="center">
+        <Spin />
+      </div>
+    );
+  }
+
+  if (items.length === 0) {
+    return <h5>No Items in cart</h5>;
+  }
+
   return (
-    <div className="nav-item-cart-inner-wrapper">
-      {props.cartLoading && (
-        <div align="center">
-          <Spin />
-        </div>
-      )}
-      {props.getCart && props.getCart.orderDetails && props.getCart.orderDetails.length !== 0 ? (
-        <SlickCarousel
-          Compo={CartItemComponent}
-          settings={carouselSettings(itemLength)}
-          data={props.getCart.orderDetails}
-          height={'300px'}
-          // node={true}
-          itemName={'item'}
-          componentProps={{
-            mobile: true,
-            inner: true,
-          }}
-          componentStyle={{ margin: '0px', width: '300px' }}
-        />
-      ) : (
-        <h5>No Items in cart</h5>
-      )}
-      {}
-    </div>
+    <CartList className="nav-item-cart-inner-wrapper">
+      <CartItems>
+        {items.map(item => (
+          <CartRow key={item.id} to={`/listing-detail/${item.listingId}`}>
+            <Thumb alt={item.title} src={item.thumbnail} />
+            <Info>
+              <Title title={item.title}>{item.title}</Title>
+              {(item.sizeLabel || item.colorName) && (
+                <Meta>
+                  {[
+                    item.sizeLabel && `${item.sizeChartTitle || 'Size'}: ${item.sizeLabel}`,
+                    item.colorName && `Colour: ${item.colorName}`
+                  ]
+                    .filter(Boolean)
+                    .join(' · ')}
+                </Meta>
+              )}
+              <Meta>
+                Qty {item.quantity} × {formatPrice(item.cost)}
+              </Meta>
+            </Info>
+            <LineTotal>{formatPrice(item.cost * item.quantity)}</LineTotal>
+          </CartRow>
+        ))}
+      </CartItems>
+      <Subtotal>
+        <span>
+          Subtotal ({items.length} {items.length === 1 ? 'item' : 'items'})
+        </span>
+        <span>{formatPrice(subtotal)}</span>
+      </Subtotal>
+    </CartList>
   );
 };
 

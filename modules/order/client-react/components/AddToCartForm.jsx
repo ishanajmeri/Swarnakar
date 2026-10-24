@@ -17,33 +17,33 @@ const AddToCartFormSchema = {
   quantity: [required]
 };
 
+// Saved values that are not one of the listed options (e.g. seed data) count as no add-on.
+const addOnPrice = (options, title) => {
+  const option = title && options.find(item => item.title === title);
+  return option ? option.price : 0;
+};
+
 const AddToCartForm = props => {
   const { values, visible, details, handleSubmit, setFieldValue, handleVisible, showForm } = props;
   const sizes = ((details.listing && details.listing.listingSizes) || []).filter(item => item.isActive);
   const colors = ((details.listing && details.listing.listingColors) || []).filter(item => item.isActive);
-  const [addRingPrice, setAddRingPrice] = useState(
-    details.addRingOrPendant ? RING.filter(r => r.title === details.addRingOrPendant)[0].price : 0
-  );
-  const [addPoojaPrice, setAddPoojaPrice] = useState(
-    details.pooja ? POOJA.filter(r => r.title === details.pooja)[0].price : 0
-  );
-  const [labPrice, setLabPrice] = useState(
-    details.labCertificate ? LAB_CERTIFICATE.filter(r => r.title === details.labCertificate)[0].price : 0
-  );
+  const [addRingPrice, setAddRingPrice] = useState(addOnPrice(RING, details.addRingOrPendant));
+  const [addPoojaPrice, setAddPoojaPrice] = useState(addOnPrice(POOJA, details.pooja));
+  const [labPrice, setLabPrice] = useState(addOnPrice(LAB_CERTIFICATE, details.labCertificate));
   const handleChange = (field, value) => {
     const { cost } = values;
     field === 'addRingOrPendant' &&
       (setFieldValue(field, value),
-      setAddRingPrice(RING.filter(r => r.title === value)[0].price),
-      setFieldValue('cost', cost - addRingPrice + RING.filter(r => r.title === value)[0].price));
+        setAddRingPrice(RING.filter(r => r.title === value)[0].price),
+        setFieldValue('cost', cost - addRingPrice + RING.filter(r => r.title === value)[0].price));
     field === 'pooja' &&
       (setFieldValue(field, value),
-      setAddPoojaPrice(POOJA.filter(r => r.title === value)[0].price),
-      setFieldValue('cost', cost - addPoojaPrice + POOJA.filter(r => r.title === value)[0].price));
+        setAddPoojaPrice(POOJA.filter(r => r.title === value)[0].price),
+        setFieldValue('cost', cost - addPoojaPrice + POOJA.filter(r => r.title === value)[0].price));
     field === 'labCertificate' &&
       (setFieldValue(field, value),
-      setLabPrice(LAB_CERTIFICATE.filter(r => r.title === value)[0].price),
-      setFieldValue('cost', cost - labPrice + LAB_CERTIFICATE.filter(r => r.title === value)[0].price));
+        setLabPrice(LAB_CERTIFICATE.filter(r => r.title === value)[0].price),
+        setFieldValue('cost', cost - labPrice + LAB_CERTIFICATE.filter(r => r.title === value)[0].price));
   };
   // const onChange = value => {
   //   // const { values } = this.props;
@@ -59,7 +59,7 @@ const AddToCartForm = props => {
         </FormItem> */}
           {showForm && (
             <>
-              {details.listing.isRing && (
+              {/* {details.listing.isRing && (
                 <>
                   <Col span={10}>
                     <FormItem label={'Add ring or pendant'}>
@@ -79,8 +79,8 @@ const AddToCartForm = props => {
                   </Col>
                   <Col span={2} />
                 </>
-              )}
-              {details.listing.isPooja && (
+              )} */}
+              {/* {details.listing.isPooja && (
                 <>
                   <Col span={10}>
                     <FormItem label={'Pooja'}>
@@ -100,7 +100,7 @@ const AddToCartForm = props => {
                   </Col>
                   {!details.listing.isRing && <Col span={2} />}
                 </>
-              )}
+              )} */}
               {details.listing.isLabCertificate && (
                 <>
                   <Col span={10}>
@@ -173,7 +173,7 @@ const AddToCartForm = props => {
               <Col span={2} />
             </>
           )}
-          <Col span={10}>
+          {/* <Col span={10}>
             <Field
               name="referedBy"
               component={RenderField}
@@ -183,8 +183,8 @@ const AddToCartForm = props => {
               value={values.referedBy}
             />
           </Col>
-          <Col span={2} />
-          <Col span={10}>
+          <Col span={2} /> */}
+          {/* <Col span={10}>
             <Field
               name="gst"
               component={RenderField}
@@ -193,9 +193,9 @@ const AddToCartForm = props => {
               label="Gst number"
               value={values.gst}
             />
-          </Col>
-          <Col span={2} />
-          <Col span={10}>
+          </Col> */}
+          {/* <Col span={2} /> */}
+          {/* <Col span={10}>
             <Field
               name="firm"
               component={RenderField}
@@ -204,7 +204,7 @@ const AddToCartForm = props => {
               label="Firm / Company name"
               value={values.firm}
             />
-          </Col>
+          </Col> */}
           <Col span={24}>
             <Field
               name="quantity"

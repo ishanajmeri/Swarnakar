@@ -42,9 +42,9 @@ const BaseContactForm = ({
       <Col md={12} xs={24}>
         <Field name="state" component={RenderField} type="text" label={'State'} value={values.state} />
       </Col>
-      <Col md={12} xs={24}>
+      {/* <Col md={12} xs={24}>
         <Field name="firm" component={RenderField} type="text" label={'Firm / Company name'} value={values.firm} />
-      </Col>
+      </Col> */}
       <Col md={12} xs={24}>
         <FormItem label={'Designation'}>
           <Select

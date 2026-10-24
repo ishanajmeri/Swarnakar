@@ -12,7 +12,7 @@ const NavItemWithUser = props => {
   // console.log('props nav', props);
   return (
     <Card
-      style={{ width: '100%', minWidth: '250px' }}
+      style={{ width: '100%', minWidth: 'min(360px, 100%)' }}
       title={
         <>
           <Icon type="shopping" />

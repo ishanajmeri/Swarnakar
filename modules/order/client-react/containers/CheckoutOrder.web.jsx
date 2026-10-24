@@ -24,6 +24,10 @@ const CheckoutOrder = props => {
   });
   // console.log('orderPayment', orderPayment);
   const openCheckout = () => {
+    if (!orderPayment) {
+      message.error(props.paymentError || 'Payment is not ready yet. Please try again.');
+      return;
+    }
     // Variables
     props.orderPaymentRefetch();
     const orderId = orderPayment.orderId;
@@ -210,9 +214,9 @@ export default compose(
   }),
   graphql(ORDER_PAYMENT, {
     props({ data: { loading, error, orderPayment, refetch } }) {
-      if (error) throw new Error(error);
-      // console.log(orderPayment);
-      return { loading, orderPayment, orderPaymentRefetch: refetch };
+      const paymentError =
+        error && (error.graphQLErrors && error.graphQLErrors.length ? error.graphQLErrors[0].message : error.message);
+      return { loading, orderPayment, orderPaymentRefetch: refetch, paymentError };
     }
   }),
   graphql(PATCH_ORDER_PAYMENT, {
