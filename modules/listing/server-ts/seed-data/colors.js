@@ -15,7 +15,18 @@ const COLOR_OF_MATERIAL = {
   '18K rose gold': 'ROSE_GOLD',
   '18K white gold': 'SILVER',
   platinum: 'SILVER',
-  '999 gold': 'GOLD'
+  '999 gold': 'GOLD',
+  // Imported Chow Sang Sang metals. Two-tone pieces read as their warmer tone.
+  '999.9 gold': 'GOLD',
+  '18K brown gold': 'ROSE_GOLD',
+  '18K white & rose gold': 'ROSE_GOLD',
+  '18K rose & black gold': 'ROSE_GOLD',
+  '18K white & black gold': 'SILVER',
+  '18K multi-coloured gold': 'GOLD',
+  '18K gold & 950 platinum': 'GOLD',
+  '950 platinum': 'SILVER',
+  '900 platinum': 'SILVER',
+  '990 platinum': 'SILVER'
 };
 
 /**

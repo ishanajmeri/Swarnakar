@@ -73,18 +73,18 @@ export async function seed(knex, Promise) {
     vendor_id: 1,
     state: STATES.STALE
   });
-  await lineItem(orderStale[0], 'ECL-SOL-01', 1, '14');
-  await lineItem(orderStale[0], 'CAS-STM-01', 1, '20"');
-  await lineItem(orderStale[0], 'CAS-STD-01', 2);
+  await lineItem(orderStale[0], '96069R-18WR-DD', 1, '14');
+  await lineItem(orderStale[0], '96940N-18KR-DD', 1, '20"');
+  await lineItem(orderStale[0], '96940E-18KW-DD', 2);
 
-  // A placed order awaiting fulfilment: a bangle, a chain and a wedding band.
+  // A placed order awaiting fulfilment: a bracelet, a necklace and a ring.
   const orderInitiated = await returnId(knex('order')).insert({
     consumer_id: 1,
     vendor_id: 1,
     address_id: 1,
     state: STATES.INITIATED
   });
-  await lineItem(orderInitiated[0], 'ECL-BNG-01', 1, '2.6');
-  await lineItem(orderInitiated[0], 'RIV-CHN-03', 1, '55 cm');
-  await lineItem(orderInitiated[0], 'BRD-WBW-02', 1, '16');
+  await lineItem(orderInitiated[0], '96938B-18KW-DD', 1, '2.6');
+  await lineItem(orderInitiated[0], '96651N-24GG-00', 1, '18"');
+  await lineItem(orderInitiated[0], '95326R-18WR-DD', 1, '16');
 }

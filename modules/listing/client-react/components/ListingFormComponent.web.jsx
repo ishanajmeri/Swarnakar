@@ -68,6 +68,14 @@ class ListingFormComponent extends React.Component {
                     label="Description"
                     value={values.description}
                   />
+                  <Field
+                    name="listingCost.cost"
+                    component={RenderFieldNumber}
+                    placeholder="Cost"
+                    type="number"
+                    label="Cost"
+                    value={values.listingCost.cost}
+                  />
                 </Col>
                 <Col md={12} xs={24}>
                   <br />
@@ -100,11 +108,11 @@ class ListingFormComponent extends React.Component {
                     value={values.inventoryCount}
                   />
                 </Col>
-                <Col span={24}>
+                {/* <Col span={24}>
                   <Divider />
-                </Col>
+                </Col> */}
               </Col>
-              <Col align="left">
+              {/* <Col align="left">
                 <Col md={12} xs={24}>
                   <Field
                     name="isDailyDeal"
@@ -112,15 +120,6 @@ class ListingFormComponent extends React.Component {
                     type="checkbox"
                     label={`Is Month's Gemstone`}
                     checked={values.isDailyDeal}
-                  />
-
-                  <Field
-                    name="listingCost.cost"
-                    component={RenderFieldNumber}
-                    placeholder="Cost"
-                    type="number"
-                    label="Cost"
-                    value={values.listingCost.cost}
                   />
                 </Col>
                 <Col md={12} xs={24}>
@@ -140,7 +139,7 @@ class ListingFormComponent extends React.Component {
                     value={values.listingCost.dailyDiscount}
                   />
                 </Col>
-              </Col>
+              </Col> */}
               <Col span={24} align="right">
                 <br />
                 <Button type="primary" onClick={() => this.changeStep(1)}>
@@ -212,15 +211,15 @@ class ListingFormComponent extends React.Component {
                       label={'Is Ring'}
                       checked={values.isRing}
                     />
-                    <Field
+                    {/* <Field
                       name="isLabCertificate"
                       component={RenderCheckBox}
                       type="checkbox"
                       label={'Is Lab Certificate'}
                       checked={values.isLabCertificate}
-                    />
+                    /> */}
                   </Col>
-                  <Col md={12} xs={24}>
+                  {/* <Col md={12} xs={24}>
                     <Field
                       name="isPooja"
                       component={RenderCheckBox}
@@ -228,7 +227,7 @@ class ListingFormComponent extends React.Component {
                       label={'Is Pooja'}
                       checked={values.isPooja}
                     />
-                  </Col>
+                  </Col> */}
                 </Card>
               </Col>
               <Col span={24} align="left">
@@ -275,27 +274,27 @@ class ListingFormComponent extends React.Component {
                   <Field
                     name="listingInfo.weightInCaret"
                     component={RenderFieldNumber}
-                    placeholder="Weight In Caret"
+                    placeholder="Stone Weight In Caret"
                     type="number"
-                    label="Weight In Caret"
+                    label="Stone Weight In Caret"
                     value={values.listingInfo.weightInCaret}
                   />
 
-                  <Field
+                  {/* <Field
                     name="listingInfo.weightInRatti"
                     component={RenderFieldNumber}
                     placeholder="Weight In Ratti"
                     type="number"
                     label="Weight In Ratti"
                     value={values.listingInfo.weightInRatti}
-                  />
+                  /> */}
 
                   <Field
                     name="listingInfo.weightInGram"
                     component={RenderFieldNumber}
                     placeholder="Weight In Gram"
                     type="number"
-                    label="Weight In Gram"
+                    label="Metal Weight In Gram"
                     value={values.listingInfo.weightInGram}
                   />
                 </Col>
@@ -305,17 +304,17 @@ class ListingFormComponent extends React.Component {
                     component={RenderField}
                     placeholder="Color"
                     type="text"
-                    label="Color"
+                    label="Stone Color"
                     value={values.listingInfo.color}
                   />
-                  <Field
+                  {/* <Field
                     name="listingInfo.benefits"
                     component={RenderField}
                     placeholder="Benefits"
                     type="text"
                     label="Benefits"
                     value={values.listingInfo.benefits}
-                  />
+                  /> */}
                   <Field
                     name="listingInfo.quality"
                     component={RenderField}
@@ -326,39 +325,39 @@ class ListingFormComponent extends React.Component {
                   />
                 </Col>
                 <Col md={12} xs={24} align="left">
-                  <Field
+                  {/* <Field
                     name="listingInfo.origin"
                     component={RenderField}
                     placeholder="Origin"
                     type="text"
                     label="Origin"
                     value={values.listingInfo.origin}
-                  />
+                  /> */}
                   <Field
                     name="listingInfo.shape"
                     component={RenderField}
                     placeholder="Shape"
                     type="text"
-                    label="Shape"
+                    label="Stone Shape"
                     value={values.listingInfo.shape}
                   />
                 </Col>
                 <Col md={12} xs={24} align="left">
-                  <Field
+                  {/* <Field
                     name="listingInfo.mantra"
                     component={RenderField}
                     placeholder="Mantra"
                     type="text"
                     label="Mantra"
                     value={values.listingInfo.mantra}
-                  />
+                  /> */}
 
                   <Field
                     name="listingInfo.size"
                     component={RenderField}
                     placeholder="Size"
                     type="text"
-                    label="Size"
+                    label="Stone Size"
                     value={values.listingInfo.size}
                   />
                 </Col>

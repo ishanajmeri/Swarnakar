@@ -40,6 +40,27 @@ const ListingSizesField = ({ sizeCharts, sizeChartsLoading, sizeChartId, listing
     }
   };
 
+  const chartSizes = (chart && chart.sizes) || [];
+  const allOffered = chartSizes.length > 0 && chartSizes.every(size => offeredBySizeId.has(size.id));
+  const someOffered = chartSizes.some(size => offeredBySizeId.has(size.id));
+
+  const toggleAll = offered => {
+    if (!offered) {
+      setFieldValue('listingSizes', []);
+      return;
+    }
+    // Keep the surcharge and stock already entered, and only add what is missing.
+    const hasDefault = listingSizes.some(item => item.isDefault);
+    const added = chartSizes
+      .filter(size => !offeredBySizeId.has(size.id))
+      .map(size => ({ sizeId: size.id, extraCost: 0, inventoryCount: 0, isDefault: false, isActive: true }));
+    const next = [...listingSizes, ...added];
+    if (!hasDefault && next.length > 0) {
+      next[0] = { ...next[0], isDefault: true };
+    }
+    setFieldValue('listingSizes', next);
+  };
+
   const updateSize = (sizeId, changes) =>
     setFieldValue(
       'listingSizes',
@@ -54,7 +75,15 @@ const ListingSizesField = ({ sizeCharts, sizeChartsLoading, sizeChartId, listing
 
   const columns = [
     {
-      title: 'Offered',
+      title: (
+        <Checkbox
+          checked={allOffered}
+          indeterminate={someOffered && !allOffered}
+          onChange={e => toggleAll(e.target.checked)}
+        >
+          Offered
+        </Checkbox>
+      ),
       key: 'offered',
       render: size => (
         <Checkbox checked={offeredBySizeId.has(size.id)} onChange={e => toggleSize(size, e.target.checked)} />

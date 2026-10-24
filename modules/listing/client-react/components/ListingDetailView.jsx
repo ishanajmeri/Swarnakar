@@ -94,13 +94,13 @@ class ListingDetailView extends Component {
       });
     const info = (listing && listing.listingInfo) || {};
     const specifications = [
-      ['Weight in carat', info.weightInCaret],
+      ['Stone Weight in carat', info.weightInCaret],
       ['Weight in ratti', info.weightInRatti],
-      ['Weight in gram', info.weightInGram],
+      ['Metal Weight in gram', info.weightInGram],
       ['Colour', info.color],
       ['Quality', info.quality],
       ['Shape', info.shape],
-      ['Size', info.size],
+      ['Stone Size', info.size],
       ['Benefits', info.benefits],
       ['Mantra', info.mantra]
     ].filter(([, value]) => value);

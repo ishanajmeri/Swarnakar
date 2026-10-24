@@ -27,7 +27,7 @@ export default class CategoryTreeSelect extends React.Component {
           onChange={this.onChange}
         >
           {categories.map((categoryItem, categoryKey) => (
-            <TreeNode value={categoryItem.id} title={categoryItem.title} key={categoryKey} disabled>
+            <TreeNode value={categoryItem.id} title={categoryItem.title} key={categoryKey}>
               {categoryItem.subCategories &&
                 categoryItem.subCategories.map((subCategoryItem, subCategoryKey) => (
                   <TreeNode
