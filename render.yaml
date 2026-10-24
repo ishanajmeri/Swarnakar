@@ -1,0 +1,50 @@
+services:
+  - type: web
+    name: gems-premium
+    runtime: node
+    plan: starter
+    # Dev dependencies are needed for the webpack build; NODE_ENV=production would skip them
+    buildCommand: yarn install --frozen-lockfile --production=false && NODE_OPTIONS=--openssl-legacy-provider yarn build
+    startCommand: yarn migrate && yarn start
+    healthCheckPath: /
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: AUTH_SECRET
+        generateValue: true
+      - key: WEBSITE_URL
+        sync: false
+
+      # Supabase: use the Session pooler connection (Render can't reach the IPv6-only direct host)
+      - key: DB_CLIENT
+        value: pg
+      - key: DB_SSL
+        value: "true"
+      - key: DB_HOST
+        sync: false
+      - key: DB_PORT
+        value: "5432"
+      - key: DB_USER
+        sync: false
+      - key: DB_PASSWORD
+        sync: false
+      - key: DB_DATABASE
+        value: postgres
+
+      # Gmail OAuth2 for confirmation and password emails
+      - key: EMAIL_USER
+        sync: false
+      - key: EMAIL_SENDER
+        sync: false
+      - key: CLIENT_ID
+        sync: false
+      - key: CLIENT_SECRET_KEY
+        sync: false
+      - key: REFRESH_TOKENS
+        sync: false
+
+      # Google login
+      - key: GOOGLE_CLIENTID
+        sync: false
+      - key: GOOGLE_CLIENTSECRET
+        sync: false

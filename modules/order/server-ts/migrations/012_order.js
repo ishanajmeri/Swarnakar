@@ -46,7 +46,7 @@ exports.up = function(knex, Promise) {
       table.string('date');
 
       table
-        .string('listing_id')
+        .integer('listing_id')
         .unsigned()
         .references('id')
         .inTable('listing')
