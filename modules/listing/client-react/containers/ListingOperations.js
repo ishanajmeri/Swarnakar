@@ -12,6 +12,8 @@ import USER_LISTINGS from '../graphql/UserListingsQuery.graphql';
 import MY_LISTINGS_BOOKMARK_QUERY from '../graphql/MyListingsBookmark.graphql';
 import LISTING_BOOKMARK_STATUS from '../graphql/ListingBookmarkStatus.graphql';
 import LISTINGS_STATE_QUERY from '../graphql/ListingsStateQuery.client.graphql';
+import SIZE_CHARTS_QUERY from '../graphql/SizeChartsQuery.graphql';
+import COLORS_QUERY from '../graphql/ColorsQuery.graphql';
 
 // Mutation
 import ADD_LISTING from '../graphql/AddListing.graphql';
@@ -174,6 +176,10 @@ const withFilterUpdating = Component =>
       },
       onLowerCostChange(cost) {
         mutate({ variables: { filter: { lowerCost: cost } } });
+      },
+      // Both ends in one update, so the listings are fetched once.
+      onCostChange(lowerCost, upperCost) {
+        mutate({ variables: { filter: { lowerCost, upperCost } } });
       },
       onIsActiveChange(isActive) {
         mutate({ variables: { filter: { isActive } } });
@@ -656,7 +662,25 @@ const withListingBookmarkStatus = Component =>
     }
   })(Component);
 
+const withSizeCharts = Component =>
+  graphql(SIZE_CHARTS_QUERY, {
+    props({ data: { loading, error, sizeCharts } }) {
+      if (error) throw new Error(error);
+      return { sizeChartsLoading: loading, sizeCharts };
+    }
+  })(Component);
+
+const withColors = Component =>
+  graphql(COLORS_QUERY, {
+    props({ data: { loading, error, colors } }) {
+      if (error) throw new Error(error);
+      return { colorsLoading: loading, colors };
+    }
+  })(Component);
+
 export {
+  withColors,
+  withSizeCharts,
   withListingsState,
   withCurrentUser,
   withListing,

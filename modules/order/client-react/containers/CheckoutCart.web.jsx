@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { compose, removeTypename } from '@gqlapp/core-common';
 import { graphql } from 'react-apollo';
+import { pick } from 'lodash';
 import { message } from 'antd';
 import { enquireScreen } from 'enquire-js';
 
@@ -16,6 +17,23 @@ import ORDERS_SUBSCRIPTION from '../graphql/OrdersSubscription.graphql';
 import EDIT_ORDER from '../graphql/EditOrder.graphql';
 
 import CheckoutCartView from '../components/CheckoutCartView';
+
+// The fields of OrderDetailInput, so nested query data such as `listing` is not
+// sent back to the server.
+const ORDER_DETAIL_INPUT = [
+  'id',
+  'listingId',
+  'listingSizeId',
+  'listingColorId',
+  'addRingOrPendant',
+  'pooja',
+  'labCertificate',
+  'isOrderOptions',
+  'quantity',
+  'referedBy',
+  'gst',
+  'firm'
+];
 
 let isMobilee;
 enquireScreen(b => {
@@ -37,26 +55,21 @@ const CheckoutCart = props => {
   });
 
   const handleSubmit = async values => {
-    // console.log('props', props, 'values', values);
-    // delete values.addOnPrice;
-    const index = getCart.orderDetails.indexOf(
-      getCart.orderDetails.filter((order, index) => order.id === values.id)[0]
+    // Send every line back, with the edited one replaced, keeping only the
+    // fields the input accepts. The server re-prices each line.
+    const orderDetails = getCart.orderDetails.map(item =>
+      pick(item.id === values.id ? values : item, ORDER_DETAIL_INPUT)
     );
-    getCart.orderDetails[index] = values;
-    // console.log('value', {
-    //   id: getCart.id,
-    //   state: getCart.state,
-    //   orderDetails: Object.values(removeTypename(getCart.orderDetails))
-    // });
 
     try {
       await editOrder({
         id: getCart.id,
         state: getCart.state,
-        orderDetails: Object.values(removeTypename(getCart.orderDetails))
+        orderDetails: removeTypename(orderDetails)
       });
     } catch (e) {
-      throw Error(e);
+      const reason = e.graphQLErrors && e.graphQLErrors.length ? e.graphQLErrors[0].message : 'Failed!';
+      message.error(reason);
     }
   };
   // console.log('props', props);

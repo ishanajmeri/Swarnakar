@@ -1,12 +1,13 @@
 import React from 'react';
-import styled from 'styled-components';
 import PropTypes from 'prop-types';
-import { Menu, Icon, Row, Col, Divider, Button } from 'antd';
+import { Menu, Icon } from 'antd';
 import { MenuItem } from '@gqlapp/look-client-react';
 import DropDown from '@gqlapp/look-client-react/ui-antd/components/Dropdown';
 import { UrlMethod } from '@gqlapp/core-client-react';
 import { NavLink } from 'react-router-dom';
 import { match } from '@gqlapp/validation-common-react';
+
+import CategoryNavListings from './CategoryNavListings';
 
 const { SubMenu } = Menu;
 
@@ -40,67 +41,7 @@ const CategoriesNavbarItemComponent = ({
               <MenuItem key={caI}>
                 {!caT.isHidden && (
                   <DropDown trigger={['hover']} content={<strong>{caT.title}</strong>}>
-                    <Row gutter={24} style={{ padding: '20px' }} className="navbar-large-stone-menu">
-                      <Col span={24}>
-                        <div align="center">
-                          <NavLink className="navbar-link" to={`/category-item/${caT.id}/${UrlMethod(caT.title)}`}>
-                            <Button ghost block type="primary">
-                              {`View all in ${caT.title}`}
-                            </Button>
-                          </NavLink>
-                          <Divider />
-                        </div>
-                      </Col>
-                      {caT.subCategories &&
-                        caT.subCategories.map((caTT, caTTI) => (
-                          <>
-                            {!caTT.isHidden &&
-                              (caT.level > 2 ? (
-                                <Col key={caTTI} span={Math.round(24 / caT.subCategories.length) + 1}>
-                                  <NavLink
-                                    className="navbar-link"
-                                    to={`/category-item/${caT.id}/${UrlMethod(caT.title)}/${caTT.id}/${UrlMethod(
-                                      caTT.title
-                                    )}`}
-                                  >
-                                    <h3 className="navbar-subcategory-title">
-                                      <b>{caTT.title}</b>
-                                    </h3>
-                                  </NavLink>
-                                  {/* <br /> */}
-                                  {caTT.subCategories &&
-                                    caTT.subCategories.map(
-                                      (caTTT, caTTTI) =>
-                                        !caTTT.isHidden && (
-                                          <NavLink
-                                            className="navbar-link"
-                                            to={`/category-item/${caT.id}/${UrlMethod(caT.title)}/${
-                                              caTT.id
-                                            }/${UrlMethod(caTT.title)}/${caTTT.id}/${UrlMethod(caTTT.title)}`}
-                                          >
-                                            <h4 className="navbar-subcategory-title" key={caTTTI}>
-                                              {caTTT.title}
-                                            </h4>
-                                          </NavLink>
-                                        )
-                                    )}
-                                  <Divider />
-                                </Col>
-                              ) : (
-                                <Col key={caTTI} span={6}>
-                                  <NavLink
-                                    className="navbar-link"
-                                    to={`/category-item/${caT.id}/${UrlMethod(caT.title)}/${caTT.id}/${UrlMethod(
-                                      caTT.title
-                                    )}`}
-                                  >
-                                    <h3 className="navbar-subcategory-title">{caTT.title}</h3>
-                                  </NavLink>
-                                </Col>
-                              ))}
-                          </>
-                        ))}
-                    </Row>
+                    <CategoryNavListings category={caT} />
                   </DropDown>
                 )}
               </MenuItem>

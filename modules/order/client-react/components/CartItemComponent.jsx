@@ -93,7 +93,7 @@ const Position = styled.h4`
 const Ribbon = styled.div`
   width: ${props => (props.width ? props.width : '150px')};
   bottom: ${props => props.bottom && props.bottom};
-  background: ${props => (props.color ? props.color : 'rgb(123, 159, 199)')};
+  background: ${props => (props.color ? props.color : '#16130f')};
 
   position: absolute;
   right: 0;
@@ -219,7 +219,7 @@ class CartItemComponent extends Component {
           </Row>
         </Align>
         <Link to={`/listing-detail/${item.listingId}`}>
-          <Ribbon bottom={this.props.mobile ? '70px' : '105px'} width="120px" color="#df0303">
+          <Ribbon bottom={this.props.mobile ? '70px' : '105px'} width="120px" color="#16130f">
             {item.quantity}
           </Ribbon>
           <Ribbon bottom={this.props.mobile ? '15px' : '30px'}>&#8377; {` ${item.cost * item.quantity}`}</Ribbon>
@@ -248,7 +248,21 @@ class CartItemComponent extends Component {
               <Col {...infoGrid}>
                 <Card
                   style={{ height: this.props.mobile ? '180px' : '250px', borderWidth: '0px' }}
-                  title={<h3>{item.title}</h3>}
+                  title={
+                    <>
+                      <h3>{item.title}</h3>
+                      {(item.sizeLabel || item.colorName) && (
+                        <span style={{ fontSize: 13, fontWeight: 400 }}>
+                          {[
+                            item.sizeLabel && `${item.sizeChartTitle || 'Size'}: ${item.sizeLabel}`,
+                            item.colorName && `Colour: ${item.colorName}`
+                          ]
+                            .filter(Boolean)
+                            .join(' · ')}
+                        </span>
+                      )}
+                    </>
+                  }
                   // bodyStyle={{
                   //   padding: "40px 20px 20px 20px",
                   // }}

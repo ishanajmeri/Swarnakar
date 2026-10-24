@@ -1,6 +1,6 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import { Spin, Divider, Empty } from 'antd';
+import { Spin, Empty } from 'antd';
 import { translate } from '@gqlapp/i18n-client-react';
 import SuggestedCardListComponent from './SuggestedCardListComponent';
 import CategoryPageListingsFilter from './CategoryPageListingsFilter';
@@ -11,7 +11,6 @@ const CategoryPageListingsComponent = props => {
   const RenderListings = () => (
     <div>
       <CategoryPageListingsFilter {...props} />
-      <Divider />
       {listings && listings.totalCount ? <SuggestedCardListComponent {...props} /> : <NoListingsMessage t={t} />}
     </div>
   );

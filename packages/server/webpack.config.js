@@ -123,6 +123,9 @@ const config = {
   ]),
   target: 'node',
   externals: [
+    // Not installed by default: `stripe-local` was unpublished from npm. Keeping it
+    // external leaves the runtime require intact for developers who install it.
+    'stripe-local',
     nodeExternals(),
     nodeExternals({
       modulesDir: path.resolve(__dirname, '../../node_modules'),

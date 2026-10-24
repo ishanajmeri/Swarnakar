@@ -66,4 +66,36 @@ fragment ListingInfo on Listing {
       cover
     }
   }
+  sizeChartId
+  sizeChart {
+    id
+    title
+    unit
+  }
+  listingSizes {
+    id
+    listingId
+    sizeId
+    extraCost
+    inventoryCount
+    isDefault
+    isActive
+    size {
+      id
+      label
+      description
+    }
+  }
+  listingColors {
+    id
+    listingId
+    colorId
+    isDefault
+    isActive
+    color {
+      id
+      name
+      hex
+    }
+  }
 }

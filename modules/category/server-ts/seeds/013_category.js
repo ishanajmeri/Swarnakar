@@ -1,59 +1,38 @@
 import { returnId, truncateTables } from '@gqlapp/database-server-ts';
+import { CATEGORY_TREE, PRODUCTS } from '@gqlapp/listing-server-ts/seed-data/catalog';
 
-const CATEGORY = [
-  'GEMSTONES',
-  'SEMI PRECIOUS STONES',
-  'REIKI HEALING',
-  'RUDRAKSHA',
-  'VASTU POOJA',
-  'BEADS MALAS',
-  'GEM LOCKET & RING',
-  'FREE GEMS RECOMMENDATION'
-];
+const COVER = photo => `https://loremflickr.com/1200/500/${photo}?lock=900`;
+const AVATAR = photo => `https://loremflickr.com/300/300/${photo}?lock=901`;
 
 export async function seed(knex) {
   await truncateTables(knex, Promise, ['category', 'category_listing']);
 
-  await Promise.all(
-    [...Array(8).keys()].map(async i => {
-      let category = await returnId(knex('category')).insert({
-        title: CATEGORY[i],
-        description: `Category description ${i + 1}`,
-        cover: 'https://res.cloudinary.com/dpvrqxttb/image/upload/v1587816894/vjpsys4h8owcwgndhqxk.jpg',
-        avatar: 'https://picsum.photos/200',
-        level: i % 2 === 0 ? 3 : 2
-      });
-      await Promise.all(
-        [...Array(10).keys()].map(async ii => {
-          let subCategory = await returnId(knex('category')).insert({
-            category_id: category[0],
-            title: `Sub Category ${i + 1} ${ii}`,
-            description: `Sub Category description ${i + 1} ${ii}`,
-            cover: 'https://res.cloudinary.com/dpvrqxttb/image/upload/v1587816894/vjpsys4h8owcwgndhqxk.jpg',
-            avatar: 'https://picsum.photos/200'
-          });
-          i % 2 === 0 &&
-            (await Promise.all(
-              [...Array(5).keys()].map(async iii => {
-                return returnId(knex('category')).insert({
-                  category_id: subCategory[0],
-                  title: `Sub Sub Category ${i + 1} ${ii} ${iii}`,
-                  description: `Sub Sub Category description ${i + 1} ${ii}`,
-                  cover: 'https://res.cloudinary.com/dpvrqxttb/image/upload/v1587816894/vjpsys4h8owcwgndhqxk.jpg',
-                  avatar: 'https://picsum.photos/200'
-                });
-              })
-            ));
-        })
-      );
-    })
-  );
-  await Promise.all(
-    [...Array(100).keys()].map(async iii => {
-      return returnId(knex('category_listing')).insert({
-        category_id: Math.round(Math.random() * (80 - 6) + 6),
-        listing_id: iii + 1
-      });
-    })
-  );
+  // One flat tier of categories. `level` records how many tiers deep the tree
+  // goes, which is now always one.
+  const idByTitle = new Map();
+
+  for (const category of CATEGORY_TREE) {
+    const row = await returnId(knex('category')).insert({
+      title: category.title,
+      description: category.description,
+      cover: COVER(category.photo),
+      avatar: AVATAR(category.photo),
+      level: 1
+    });
+    idByTitle.set(category.title, row[0]);
+  }
+
+  // The listing seed has already run, so look the products up by sku rather
+  // than assuming their ids.
+  const listings = await knex('listing').select('id', 'sku');
+  const idBySku = new Map(listings.map(row => [row.sku, row.id]));
+
+  for (const product of PRODUCTS) {
+    const listingId = idBySku.get(product.sku);
+    const categoryId = idByTitle.get(product.category);
+
+    if (listingId && categoryId) {
+      await returnId(knex('category_listing')).insert({ category_id: categoryId, listing_id: listingId });
+    }
+  }
 }

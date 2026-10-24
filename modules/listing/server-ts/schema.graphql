@@ -23,8 +23,62 @@ type Listing {
   listingImages: [ListingImages]
   listingCost: ListingCost
   categoryItem: CategoryListingItem
+  sizeChartId: Int
+  sizeChart: SizeChart
+  listingSizes: [ListingSize]
+  listingColors: [ListingColor]
   createdAt: String!
   updatedAt: String!
+}
+
+# A sizing system, e.g. Indian ring sizes or necklace lengths
+type SizeChart {
+  id: Int
+  categoryId: Int
+  code: String
+  title: String
+  unit: String
+  sizes: [Size]
+}
+
+type Size {
+  id: Int
+  sizeChartId: Int
+  label: String
+  value: Float
+  description: String
+  sortOrder: Int
+}
+
+# A size a listing is offered in, with its surcharge and stock
+type ListingSize {
+  id: Int
+  listingId: Int
+  sizeId: Int
+  extraCost: Float
+  inventoryCount: Int
+  isDefault: Boolean
+  isActive: Boolean
+  size: Size
+}
+
+# A metal colour, e.g. rose gold
+type Color {
+  id: Int
+  code: String
+  name: String
+  hex: String
+  sortOrder: Int
+}
+
+# A colour a listing is offered in
+type ListingColor {
+  id: Int
+  listingId: Int
+  colorId: Int
+  isDefault: Boolean
+  isActive: Boolean
+  color: Color
 }
 
 type ListingInfo {
@@ -99,6 +153,8 @@ extend type Query {
   ): Listings
   listing(id: Int!): Listing
   userListings(userId: Int): [Listing]
+  sizeCharts: [SizeChart]
+  colors: [Color]
 
   #Bookmark
   myListingsBookmark(userId: Int, limit: Int, after: Int): Listings
@@ -164,6 +220,27 @@ input AddListingInput {
   listingCost: ListingCostInput
   categoryItem: CategoryItemInput
   listingInfo: ListingInfoInput
+  sizeChartId: Int
+  listingSizes: [ListingSizeInput]
+  listingColors: [ListingColorInput]
+}
+
+input ListingColorInput {
+  id: Int
+  listingId: Int
+  colorId: Int!
+  isDefault: Boolean
+  isActive: Boolean
+}
+
+input ListingSizeInput {
+  id: Int
+  listingId: Int
+  sizeId: Int!
+  extraCost: Float
+  inventoryCount: Int
+  isDefault: Boolean
+  isActive: Boolean
 }
 
 # Input for addListing Mutation
@@ -224,6 +301,9 @@ input EditListingInput {
   listingCost: ListingCostInput
   categoryItem: CategoryItemInput
   listingInfo: ListingInfoInput
+  sizeChartId: Int
+  listingSizes: [ListingSizeInput]
+  listingColors: [ListingColorInput]
 }
 
 extend type Subscription {

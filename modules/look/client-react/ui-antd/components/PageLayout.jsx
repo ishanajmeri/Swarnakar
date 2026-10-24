@@ -27,6 +27,12 @@ const layoutTypes = [
   }
 ];
 
+// The navbar wordmark and the home page headings use this serif, so it is
+// loaded here rather than per page. It cannot come from the stylesheet:
+// less-loader resolves every @import through webpack, which cannot fetch a URL.
+const DISPLAY_FONT_HREF =
+  'https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&display=swap';
+
 const { Content } = Layout;
 let isMobile;
 enquireScreen(b => {
@@ -79,6 +85,7 @@ class PageLayout extends React.Component {
     };
     return (
       <Layout id="page-layout">
+        <Helmet link={[{ rel: 'stylesheet', href: DISPLAY_FONT_HREF }]} />
         {navBar !== false && <NavBar isMobile={this.state.isMobile} />}
         {__SERVER__ && __DEV__ && (
           <Helmet>

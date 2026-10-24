@@ -27,7 +27,15 @@ type OrderDetail {
   addRingOrPendant: String
   pooja: String
   labCertificate: String
-  ringSize: String
+  # The size the item was ordered in, copied from the listing at the time
+  listingSizeId: Int
+  sizeLabel: String
+  sizeUnit: String
+  sizeChartTitle: String
+  sizeExtraCost: Float
+  # The colour the item was ordered in, copied from the listing at the time
+  listingColorId: Int
+  colorName: String
   quantity: Int
   referedBy: String
   gst: String
@@ -141,6 +149,8 @@ input AddToCartInput {
   orderDetail: OrderDetailInput!
 }
 
+# The server fills in cost, title, thumbnail and the size details from the
+# listing; values sent for them are ignored.
 input OrderDetailInput {
   id: Int
   # date: String
@@ -152,7 +162,10 @@ input OrderDetailInput {
   addRingOrPendant: String
   pooja: String
   labCertificate: String
-  ringSize: String
+  # Required when the listing is offered in sizes
+  listingSizeId: Int
+  # Required when the listing is offered in colours
+  listingColorId: Int
   quantity: Int
   referedBy: String
   gst: String

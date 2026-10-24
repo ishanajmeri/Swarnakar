@@ -27,7 +27,7 @@ const OrderGrey = styled(Col)`
 const Price = styled(Row)`
   height: 100%;
   color: white;
-  background-color: #1890ff;
+  background-color: #16130f;
 `;
 
 const StatusText = styled.div`

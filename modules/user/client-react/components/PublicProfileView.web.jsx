@@ -64,7 +64,7 @@ class ProfileView extends React.Component {
                 />
                 <Divider />
                 <Row type="flex" justify="space-around" align="middle">
-                  <Col align="left" style={{ borderRight: '2px solid #23B195' }} span={12}>
+                  <Col align="left" style={{ borderRight: '2px solid #16130f' }} span={12}>
                     <div>
                       <h2>
                         <Icon type="user" /> {t('profile.card.group.name')}:

@@ -35,6 +35,8 @@ class AddToCart extends React.Component {
     // console.log(this.props.listing);
     // Call Mutation
 
+    // The server recomputes cost, title, thumbnail and the size details from
+    // the listing, so the values sent for those are ignored.
     const obj = {
       consumerId: currentUser.id,
       orderDetail: {
@@ -47,7 +49,8 @@ class AddToCart extends React.Component {
         listingId: listingId,
         addRingOrPendant: values.addRingOrPendant,
         pooja: values.pooja,
-        ringSize: values.ringSize,
+        listingSizeId: values.listingSizeId,
+        listingColorId: values.listingColorId,
         labCertificate: values.labCertificate,
         quantity: values.quantity,
         gst: values.gst,
@@ -60,7 +63,9 @@ class AddToCart extends React.Component {
     try {
       await this.props.addToCart(obj);
     } catch (e) {
-      message.error('Failed!');
+      // Surface the server's reason, e.g. a size that has just sold out.
+      const reason = e.graphQLErrors && e.graphQLErrors.length ? e.graphQLErrors[0].message : 'Failed!';
+      message.error(reason);
       console.log(e);
       throw new FormError('Failed!', e);
     }

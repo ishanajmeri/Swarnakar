@@ -3,8 +3,9 @@ import { Model, raw } from 'objection';
 import { knex, returnId, orderedFor } from '@gqlapp/database-server-ts';
 import { has } from 'lodash';
 // import { User, UserAddress } from '@gqlapp/user-server-ts/sql';
-import ListingDAO from '@gqlapp/listing-server-ts/sql';
+import ListingDAO, { ListingSize } from '@gqlapp/listing-server-ts/sql';
 import Addresses from '@gqlapp/addresses-server-ts/sql';
+import { RING, POOJA, LAB_CERTIFICATE } from '@gqlapp/order-client-react/components/Constants';
 
 // import { has } from 'lodash';
 import STATES from './constants/order_states';
@@ -19,7 +20,18 @@ interface OrderDetail {
   quantity: number;
   title: string;
   thumbnail: string;
+  listingId: number;
+  listingSizeId: number;
+  listingColorId: number;
+  addRingOrPendant: string;
+  pooja: string;
+  labCertificate: string;
 }
+
+const addOnPrice = (options: Array<{ title: string; price: number }>, title: string) => {
+  const option = title && options.find(item => item.title === title);
+  return option ? option.price : 0;
+};
 
 export interface Order {
   id: number;
@@ -37,7 +49,8 @@ const eager_od = '[order]';
 // const eager =
 //   '[user.[profile], user_address, order_details.[extension.[order_detail], listing.[user.[profile], listing_images,  listing_detail.damages, listing_rental, listing_content]], order_payment, cards]';
 
-const eager = '[order_details.listing, address, order_payment]';
+const eager =
+  '[order_details.[listing.[size_chart, listing_sizes(bySortOrder).[size], listing_colors(bySortOrder).[color]]], address, order_payment]';
 
 export default class OrderDAO extends Model {
   // private id: any;
@@ -224,21 +237,97 @@ export default class OrderDAO extends Model {
         .where('state', STATES.STALE)
     )[0];
 
-    // console.log(cart);
+    let orderId;
     if (!cart) {
       // Create a STALE order
-      input.orderId = await returnId(knex('order')).insert({
+      const ids = await returnId(knex('order')).insert({
         consumer_id: input.consumerId,
         state: STATES.STALE
       });
+      orderId = ids[0];
     } else {
-      input.orderDetail.orderId = cart.id;
+      orderId = cart.id;
     }
 
-    // console.log(input);
-    const newOrderDetail = camelizeKeys(await OrderDetail.query().insert(decamelizeKeys(input.orderDetail)));
-    // console.log('coooooooooooooooooooooooooooooooooooo', newOrderDetail);
-    return true;
+    const orderDetail = await this.priceLineItem(input.orderDetail);
+    await OrderDetail.query().insert(decamelizeKeys({ ...orderDetail, orderId }));
+    return orderId;
+  }
+
+  /**
+   * Fills in a line item from the database rather than from what the client
+   * sent: the title, thumbnail and price of the listing, the price of the
+   * chosen add-ons, and a copy of the chosen size. The size is required when
+   * the listing is offered in sizes, and must be one of its sizes. It must be
+   * in stock when newly chosen; `checkStock` is false for a size already in
+   * the cart, so a size selling out does not block editing the rest. The
+   * colour works the same way: required when the listing offers colours, and
+   * must be one of them.
+   */
+  public async priceLineItem(detail: OrderDetail, checkStock = true) {
+    const listing = camelizeKeys(
+      await ListingDAO.query()
+        .findById(detail.listingId)
+        .eager('[listing_cost, listing_images, listing_sizes, listing_colors.[color]]')
+    );
+    if (!listing) {
+      throw new Error('This piece is no longer available.');
+    }
+
+    const offersSizes = (listing.listingSizes || []).some(item => item.isActive);
+    let listingSize = null;
+    if (offersSizes) {
+      if (!detail.listingSizeId) {
+        throw new Error('Please select a size.');
+      }
+      listingSize = camelizeKeys(
+        await ListingSize.query()
+          .eager('size.[size_chart]')
+          .where('listing_id', listing.id)
+          .findById(detail.listingSizeId)
+      );
+      if (!listingSize || !listingSize.isActive) {
+        throw new Error('That size is not offered for this piece.');
+      }
+      if (checkStock && listingSize.inventoryCount <= 0) {
+        throw new Error(`Size ${listingSize.size.label} is sold out.`);
+      }
+    }
+
+    const colors = (listing.listingColors || []).filter(item => item.isActive);
+    let listingColor = null;
+    if (colors.length) {
+      if (!detail.listingColorId) {
+        throw new Error('Please select a colour.');
+      }
+      listingColor = colors.find(item => item.id === detail.listingColorId);
+      if (!listingColor) {
+        throw new Error('That colour is not offered for this piece.');
+      }
+    }
+
+    const { cost = 0, dailyDiscount = 0 } = listing.listingCost || {};
+    const listingPrice = listing.isDiscount && dailyDiscount ? cost - (cost * dailyDiscount) / 100 : cost;
+    const sizeExtraCost = listingSize ? listingSize.extraCost || 0 : 0;
+    const addOns =
+      addOnPrice(RING, detail.addRingOrPendant) +
+      addOnPrice(POOJA, detail.pooja) +
+      addOnPrice(LAB_CERTIFICATE, detail.labCertificate);
+
+    return {
+      ...detail,
+      title: listing.title,
+      thumbnail: listing.listingImages && listing.listingImages.length ? listing.listingImages[0].imageUrl : null,
+      isOrderOptions: listing.isOrderOptions,
+      cost: Math.round(listingPrice + sizeExtraCost + addOns),
+      listingSizeId: listingSize ? listingSize.id : null,
+      sizeLabel: listingSize ? listingSize.size.label : null,
+      sizeUnit: listingSize ? listingSize.size.sizeChart.unit : null,
+      sizeChartTitle: listingSize ? listingSize.size.sizeChart.title : null,
+      sizeExtraCost: listingSize ? sizeExtraCost : null,
+      listingColorId: listingColor ? listingColor.id : null,
+      colorName: listingColor ? listingColor.color.name : null
+    };
   }
 
   public async getCart(userId: number) {
@@ -272,6 +361,18 @@ export default class OrderDAO extends Model {
   }
 
   public async editOrder(params: Order & Identifier) {
+    if (params.orderDetails) {
+      const saved = await knex('order_detail')
+        .where('order_id', params.id)
+        .select('id', 'listing_size_id');
+      const savedSizeById = new Map(saved.map(row => [row.id, row.listing_size_id]));
+
+      params.orderDetails = await Promise.all(
+        params.orderDetails.map((detail: any) =>
+          this.priceLineItem(detail, savedSizeById.get(detail.id) !== detail.listingSizeId)
+        )
+      );
+    }
     const res = await OrderDAO.query().upsertGraph(decamelizeKeys(params));
     return res.id;
   }
@@ -401,6 +502,14 @@ class OrderDetail extends Model {
         join: {
           from: 'order_detail.listing_id',
           to: 'listing.id'
+        }
+      },
+      listing_size: {
+        relation: Model.BelongsToOneRelation,
+        modelClass: ListingSize,
+        join: {
+          from: 'order_detail.listing_size_id',
+          to: 'listing_size.id'
         }
       }
     };

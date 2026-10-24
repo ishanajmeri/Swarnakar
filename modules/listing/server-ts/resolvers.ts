@@ -48,6 +48,12 @@ export default (pubsub: any) => ({
     async listing(obj: any, { id }: Identifier, context: any) {
       return context.Listing.listing(id);
     },
+    async sizeCharts(obj: any, args: any, context: any) {
+      return context.Listing.sizeCharts();
+    },
+    async colors(obj: any, args: any, context: any) {
+      return context.Listing.colors();
+    },
     userListings: withAuth(['user:view:self'], async (obj: any, { userId }: any, context: any) => {
       return context.Listing.userListings(userId || context.req.identity.id);
     }),
@@ -229,8 +235,10 @@ export default (pubsub: any) => ({
             //         cost.upperLimit > node.listingInfo.cost)))) &&
             (!searchText ||
               node.title.toUpperCase().includes(searchText.toUpperCase()) ||
-              !lowerWeight || node.listingInfo.lowerWeight.toUpperCase().includes(lowerWeight.toUpperCase()) ||
-              !upperWeight || node.listingInfo.upperWeight.toUpperCase().includes(upperWeight.toUpperCase()));
+              !lowerWeight ||
+              node.listingInfo.lowerWeight.toUpperCase().includes(lowerWeight.toUpperCase()) ||
+              !upperWeight ||
+              node.listingInfo.upperWeight.toUpperCase().includes(upperWeight.toUpperCase()));
           // ||node.email.toUpperCase().includes(searchText.toUpperCase()));
 
           // console.log('payyyyyyyyyyyy', checkByFilter);

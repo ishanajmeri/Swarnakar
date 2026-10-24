@@ -1,0 +1,20 @@
+query categoryNavListings($limit: Int!, $after: Int, $filter: FilterListInput) {
+  listings(limit: $limit, after: $after, filter: $filter) {
+    totalCount
+    edges {
+      node {
+        id
+        title
+        listingImages {
+          id
+          imageUrl
+        }
+        listingCost {
+          id
+          cost
+          dailyDiscount
+        }
+      }
+    }
+  }
+}

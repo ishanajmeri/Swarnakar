@@ -8,6 +8,18 @@ import { log } from '@gqlapp/core-common';
 import { Identifier, Order } from './sql';
 import { TotalPrice } from '@gqlapp/order-client-react/components/CheckoutCartView';
 
+// One line per item, with the size and colour it was ordered in where it has them.
+const lineItemsHtml = (orderDetails: any[] = []) =>
+  `<ul>${orderDetails
+    .map(item => {
+      const options = [
+        item.sizeLabel && `${item.sizeChartTitle}: ${item.sizeLabel}`,
+        item.colorName && `Colour: ${item.colorName}`
+      ].filter(Boolean);
+      return `<li>${item.title}${options.length ? ` (${options.join(', ')})` : ''} x ${item.quantity}</li>`;
+    })
+    .join('')}</ul>`;
+
 // import { withFilter } from 'graphql-subscriptions';
 import moment from 'moment';
 import settings from '@gqlapp/config';
@@ -249,6 +261,7 @@ export default (pubsub: any) => ({
                 <p>Below are your order details. Please click the following link to view the order details</p>
                 <p><a href="${url}">${url}</a></p>
                 <p>Order id: ${order.id}</p>
+                ${lineItemsHtml(order.orderDetails)}
                 <p>Total cost: ${TotalPrice(order.orderDetails)}</p>
                 <p>This order will be delivered at: ${order.address.streetAddress1}, ${order.address.streetAddress2}, ${
               order.address.city
@@ -338,6 +351,7 @@ export default (pubsub: any) => ({
                   <p>Below are your order details. Please click the following link to view the order details</p>
                   <p><a href="${url}">${url}</a></p>
                   <p>Order id: ${order.id}</p>
+                  ${lineItemsHtml(order.orderDetails)}
                   <p>Total cost: ${TotalPrice(order.orderDetails)}</p>
                   <p>This order will be delivered at: ${order.address.streetAddress1}, ${
                 order.address.streetAddress2

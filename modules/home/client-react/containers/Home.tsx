@@ -15,7 +15,6 @@ interface HomeProps {
 
 class Home extends React.Component<HomeProps> {
   public render() {
-    console.log('props', this.props);
     return <HomeView {...this.props} />;
   }
 }
@@ -30,16 +29,6 @@ export default compose(
     },
     props({ data: { homeBanners, loading } }) {
       return { homeBannersCarousel: homeBanners, loading };
-    }
-  }),
-  graphql(HOME_BANNERS_QUERY, {
-    options: props => {
-      return {
-        variables: { label: 'Gem'.toLowerCase() }
-      };
-    },
-    props({ data: { homeBanners, loading } }) {
-      return { homeBannersGem: homeBanners, loading };
     }
   }),
   translate('home')

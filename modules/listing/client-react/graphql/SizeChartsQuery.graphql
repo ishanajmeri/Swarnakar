@@ -1,0 +1,14 @@
+query sizeCharts {
+  sizeCharts {
+    id
+    categoryId
+    code
+    title
+    unit
+    sizes {
+      id
+      label
+      description
+    }
+  }
+}

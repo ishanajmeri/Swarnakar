@@ -50,7 +50,7 @@ const CatalogUserName = styled.h3`
 `;
 
 const CardRate = styled(Rate)`
-  color: #23b195 !important;
+  color: #16130f !important;
   font-size: 11px !important;
 `;
 

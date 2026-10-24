@@ -1,0 +1,551 @@
+/**
+ * Home page — luxury maison layout.
+ *
+ * Follows the structure a high jewellery house uses on its landing page: a
+ * full-bleed hero, collection tiles, product rails, editorial splits and a
+ * newsletter. Global class names, prefixed `mn-` so they cannot collide with
+ * the antd overrides elsewhere in this stylesheet.
+ */
+
+@mn-ink: #16130f;
+@mn-ivory: #ffffff;
+@mn-sand: #f6f3ee;
+@mn-gold: #b08d4f;
+@mn-wine: #7d1128;
+@mn-muted: #6b645c;
+@mn-rule: rgba(22, 19, 15, 0.12);
+
+@mn-serif: 'Cormorant Garamond', 'Times New Roman', Georgia, serif;
+@mn-sans: 'Poppins', -apple-system, 'Helvetica Neue', Arial, sans-serif;
+
+.mn-home {
+  background: @mn-ivory;
+  color: @mn-ink;
+  font-family: @mn-sans;
+}
+
+// Shared -------------------------------------------------------------------
+
+.mn-eyebrow {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: @mn-gold;
+  margin: 0 0 18px;
+}
+
+.mn-display {
+  font-family: @mn-serif;
+  font-weight: 300;
+  line-height: 1.1;
+  letter-spacing: 0.01em;
+  margin: 0;
+}
+
+.mn-section {
+  padding: 96px 40px;
+
+  &--sand {
+    background: @mn-sand;
+  }
+}
+
+.mn-section__head {
+  max-width: 1360px;
+  margin: 0 auto 56px;
+  text-align: center;
+
+  .mn-display {
+    font-size: 44px;
+  }
+
+  p {
+    max-width: 620px;
+    margin: 18px auto 0;
+    color: @mn-muted;
+    font-size: 15px;
+    line-height: 1.75;
+  }
+}
+
+// A hairline that reads as a luxury rule rather than a button border.
+.mn-link {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: @mn-ink;
+  padding-bottom: 6px;
+  border-bottom: 1px solid @mn-ink;
+  transition: color 0.3s ease, border-color 0.3s ease;
+
+  &:hover {
+    color: @mn-wine;
+    border-color: @mn-wine;
+  }
+
+  &--light {
+    color: @mn-ivory;
+    border-color: rgba(255, 255, 255, 0.7);
+
+    &:hover {
+      color: @mn-ivory;
+      border-color: @mn-ivory;
+    }
+  }
+}
+
+.mn-btn {
+  display: inline-block;
+  padding: 15px 44px;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: @mn-ivory;
+  background: @mn-wine;
+  border: 1px solid @mn-wine;
+  transition: background 0.3s ease, color 0.3s ease;
+
+  &:hover {
+    background: transparent;
+    color: @mn-wine;
+  }
+
+  &--onImage {
+    background: @mn-ivory;
+    border-color: @mn-ivory;
+    color: @mn-ink;
+
+    &:hover {
+      background: transparent;
+      color: @mn-ivory;
+    }
+  }
+}
+
+// Hero ---------------------------------------------------------------------
+
+.mn-hero {
+  position: relative;
+  background: @mn-ink;
+
+  &__slide {
+    position: relative;
+    height: 78vh;
+    min-height: 480px;
+    max-height: 820px;
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: flex-end;
+  }
+
+  // Keeps the headline legible whatever photograph sits behind it.
+  &__scrim {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 70%;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.72), rgba(0, 0, 0, 0));
+  }
+
+  &__copy {
+    position: relative;
+    width: 100%;
+    max-width: 1360px;
+    margin: 0 auto;
+    padding: 0 40px 88px;
+    color: @mn-ivory;
+  }
+
+  &__title {
+    font-size: 62px;
+    max-width: 12em;
+    color: @mn-ivory;
+  }
+
+  &__sub {
+    margin: 20px 0 30px;
+    max-width: 34em;
+    font-size: 15px;
+    line-height: 1.8;
+    color: rgba(255, 255, 255, 0.86);
+  }
+
+  .mn-eyebrow {
+    color: rgba(255, 255, 255, 0.82);
+  }
+
+  .slick-dots {
+    bottom: 32px;
+
+    li button {
+      height: 1px;
+      width: 34px;
+      background: rgba(255, 255, 255, 0.45);
+    }
+
+    li.slick-active button {
+      background: @mn-ivory;
+    }
+  }
+}
+
+// Collection tiles ---------------------------------------------------------
+
+.mn-tiles {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+  max-width: 1360px;
+  margin: 0 auto;
+}
+
+.mn-tile {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  background: @mn-ink;
+  aspect-ratio: 3 / 4;
+  color: @mn-ivory;
+
+  &__img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.86;
+    transition: transform 0.9s ease, opacity 0.5s ease;
+  }
+
+  &__body {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    padding: 28px 26px;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0));
+  }
+
+  &__title {
+    font-family: @mn-serif;
+    font-size: 26px;
+    font-weight: 400;
+    margin: 0 0 4px;
+    color: @mn-ivory;
+  }
+
+  &__count {
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.72);
+  }
+
+  &:hover &__img {
+    transform: scale(1.06);
+    opacity: 1;
+  }
+}
+
+// Product rail -------------------------------------------------------------
+
+.mn-rail {
+  max-width: 1360px;
+  margin: 0 auto;
+
+  // Horizontal scroll keeps the rail honest on narrow screens without pulling
+  // in a carousel library.
+  &__track {
+    display: flex;
+    gap: 28px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding-bottom: 12px;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  &__track::-webkit-scrollbar {
+    height: 2px;
+  }
+
+  &__track::-webkit-scrollbar-thumb {
+    background: @mn-rule;
+  }
+}
+
+.mn-card {
+  flex: 0 0 300px;
+  scroll-snap-align: start;
+  display: block;
+  color: inherit;
+  text-align: center;
+
+  &__frame {
+    position: relative;
+    background: @mn-sand;
+    aspect-ratio: 1;
+    overflow: hidden;
+    margin-bottom: 20px;
+  }
+
+  &__img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.9s ease;
+  }
+
+  &__flag {
+    position: absolute;
+    top: 16px;
+    left: 16px;
+    padding: 5px 12px;
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    background: @mn-ivory;
+    color: @mn-ink;
+  }
+
+  &__title {
+    font-family: @mn-serif;
+    font-size: 21px;
+    font-weight: 400;
+    margin: 0 0 6px;
+    color: @mn-ink;
+  }
+
+  &__meta {
+    font-size: 12px;
+    letter-spacing: 0.06em;
+    color: @mn-muted;
+    margin: 0 0 12px;
+  }
+
+  &__price {
+    font-size: 14px;
+    letter-spacing: 0.05em;
+    color: @mn-ink;
+  }
+
+  &__was {
+    margin-left: 10px;
+    color: @mn-muted;
+    text-decoration: line-through;
+  }
+
+  &:hover &__img {
+    transform: scale(1.05);
+  }
+
+  &:hover &__title {
+    color: @mn-wine;
+  }
+}
+
+// Editorial split ----------------------------------------------------------
+
+.mn-editorial {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: stretch;
+  max-width: 1360px;
+  margin: 0 auto;
+
+  &__media {
+    min-height: 460px;
+    background-size: cover;
+    background-position: center;
+  }
+
+  &__body {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 72px 80px;
+    background: @mn-sand;
+
+    .mn-display {
+      font-size: 38px;
+    }
+
+    p {
+      margin: 18px 0 30px;
+      color: @mn-muted;
+      font-size: 15px;
+      line-height: 1.85;
+    }
+
+    .mn-link {
+      align-self: flex-start;
+    }
+  }
+
+  // Alternating blocks put the photograph on the opposite side.
+  &--reverse &__media {
+    order: 2;
+  }
+}
+
+// Newsletter ---------------------------------------------------------------
+
+.mn-newsletter {
+  background: @mn-ink;
+  color: @mn-ivory;
+  text-align: center;
+  padding: 88px 40px;
+
+  .mn-display {
+    font-size: 38px;
+    color: @mn-ivory;
+  }
+
+  p {
+    margin: 16px auto 34px;
+    max-width: 30em;
+    color: rgba(255, 255, 255, 0.68);
+    font-size: 14px;
+    line-height: 1.8;
+  }
+
+  &__form {
+    display: flex;
+    max-width: 520px;
+    margin: 0 auto;
+    gap: 0;
+  }
+
+  input {
+    flex: 1;
+    background: transparent;
+    border: 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.35);
+    color: @mn-ivory;
+    padding: 14px 4px;
+    font-size: 14px;
+    outline: none;
+
+    &::placeholder {
+      color: rgba(255, 255, 255, 0.45);
+    }
+
+    &:focus {
+      border-bottom-color: @mn-gold;
+    }
+  }
+
+  button {
+    background: transparent;
+    border: 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.35);
+    color: @mn-ivory;
+    padding: 14px 22px;
+    font-size: 11px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: color 0.3s ease;
+
+    &:hover {
+      color: @mn-gold;
+    }
+  }
+
+  &__note {
+    margin-top: 22px;
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.5);
+  }
+}
+
+// Service strip ------------------------------------------------------------
+
+.mn-services {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 48px;
+  max-width: 1180px;
+  margin: 0 auto;
+  text-align: center;
+
+  h4 {
+    font-family: @mn-serif;
+    font-size: 22px;
+    font-weight: 400;
+    margin: 0 0 10px;
+  }
+
+  p {
+    color: @mn-muted;
+    font-size: 14px;
+    line-height: 1.8;
+    margin: 0;
+  }
+}
+
+// Responsive ---------------------------------------------------------------
+
+@media only screen and (max-width: 1024px) {
+  .mn-tiles {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .mn-editorial {
+    grid-template-columns: 1fr;
+
+    &--reverse .mn-editorial__media {
+      order: 0;
+    }
+
+    &__body {
+      padding: 56px 40px;
+    }
+  }
+
+  .mn-services {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+}
+
+@media only screen and (max-width: 767px) {
+  .mn-section {
+    padding: 64px 20px;
+  }
+
+  .mn-section__head .mn-display {
+    font-size: 32px;
+  }
+
+  .mn-hero {
+    &__slide {
+      height: 68vh;
+    }
+
+    &__copy {
+      padding: 0 20px 56px;
+    }
+
+    &__title {
+      font-size: 36px;
+    }
+  }
+
+  .mn-tiles {
+    grid-template-columns: 1fr;
+  }
+
+  .mn-card {
+    flex-basis: 240px;
+  }
+
+  .mn-newsletter {
+    padding: 64px 20px;
+  }
+}

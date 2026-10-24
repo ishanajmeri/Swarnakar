@@ -5,7 +5,7 @@ import { UrlMethod } from '@gqlapp/core-client-react';
 import CategoryPageListings from '@gqlapp/listing-client-react/containers/CategoryPageListings';
 import CategoryCards from './CategoryCards';
 
-const { Title, Paragraph, Text } = Typography;
+const { Title } = Typography;
 const BreadCrumbItem = Breadcrumb.Item;
 
 const CategoryPageView = props => {
@@ -60,7 +60,6 @@ const CategoryPageView = props => {
       {currentCategory && (
         <Typography style={{ marginTop: '15px' }}>
           <Title level={2}>{currentCategory.title}</Title>
-          <Paragraph>{currentCategory.description}</Paragraph>
         </Typography>
       )}
       {currentCategory && currentCategory.subCategories && currentCategory.subCategories.length !== 0 ? (
@@ -77,8 +76,7 @@ const CategoryPageView = props => {
         </>
       ) : (
         <>
-          <Divider />
-
+          {/* The filter bar draws the line between the title and the listings. */}
           {category && (
             <CategoryPageListings history={history} categoryTitle={currentCategory && currentCategory.title} />
           )}

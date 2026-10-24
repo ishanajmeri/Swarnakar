@@ -1,13 +1,632 @@
-.listing-card-component-wrapper {
-  position: relative;
+/**
+ * Product card. Image over a neutral ground, wishlist heart, then name, metal,
+ * price and a single link through to the piece.
+ */
+.pcard {
+  display: flex;
+  flex-direction: column;
+  background: #ffffff;
+  text-align: center;
+  margin: 12px;
+  padding: 14px 14px 18px;
+  // Transparent by default so revealing the border on hover does not shift the
+  // card by a pixel.
+  border: 1px solid transparent;
+  transition: border-color 0.3s ease;
+
+  &:hover {
+    border-color: rgba(22, 19, 15, 0.18);
+  }
+
+  &__frame {
+    position: relative;
+    background: #f2f0ec;
+    overflow: hidden;
+
+    a {
+      display: block;
+    }
+  }
+
+  &__img {
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.9s ease;
+  }
+
+  &:hover &__img {
+    transform: scale(1.04);
+  }
+
+  &__flag {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    padding: 4px 10px;
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    background: #ffffff;
+    color: #16130f;
+  }
+
+  // One segment per image; hovering a segment swaps the picture.
+  &__indicators {
+    display: flex;
+    justify-content: center;
+    gap: 6px;
+    margin: 12px 0 16px;
+  }
+
+  &__indicator {
+    width: 34px;
+    height: 2px;
+    padding: 0;
+    border: 0;
+    cursor: pointer;
+    background: rgba(22, 19, 15, 0.18);
+    transition: background 0.3s ease;
+
+    &.is-active {
+      background: #16130f;
+    }
+  }
+
+  &__body {
+    display: block;
+    color: inherit;
+    padding: 0 8px;
+
+    &:hover {
+      color: inherit;
+    }
+  }
+
+  &__title {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    line-height: 1.5;
+    color: #16130f;
+    margin: 0 0 8px;
+  }
+
+  &__material {
+    font-family: 'Cormorant Garamond', 'Times New Roman', Georgia, serif;
+    font-size: 15px;
+    line-height: 1.4;
+    color: #6b645c;
+    margin: 0 0 10px;
+  }
+
+  &__price {
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    color: #16130f;
+    margin: 0;
+  }
+
+  &__was {
+    margin-left: 8px;
+    color: #6b645c;
+    text-decoration: line-through;
+  }
+
+  // Revealed on hover. Faded rather than removed from the flow, so the card
+  // keeps its height and a grid of cards does not jump as the pointer moves
+  // across it. Opacity alone (not visibility) keeps the link focusable, so
+  // `:focus-within` brings it back for keyboard users.
+  &__cta {
+    margin-top: 18px;
+    padding: 13px 10px;
+    border: 1px solid #16130f;
+    color: #16130f;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease, background 0.3s ease, color 0.3s ease;
+
+    &:hover {
+      background: #16130f;
+      color: #ffffff;
+    }
+  }
+
+  &:hover &__cta,
+  &:focus-within &__cta {
+    opacity: 1;
+    pointer-events: auto;
+  }
 }
 
-.listing-card-new-label {
-  position: absolute;
-  top: 10px;
-  left: 0;
-  padding:5px;
-  color: white;
-  background: #0985be;
-  z-index: 2;
+// The wishlist heart sits directly on the image, without button chrome.
+.bookmark-button.ant-btn {
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  color: #16130f;
+
+  &:hover,
+  &:focus {
+    background: transparent;
+    color: #7d1128;
+  }
+}
+
+/**
+ * Product detail page, laid out the way a jewellery maison presents a single
+ * piece: a large gallery on the left and a quiet, sticky buying column on the
+ * right, with details folded into accordions rather than tabs.
+ */
+@pdp-ink: #16130f;
+@pdp-muted: #6b645c;
+@pdp-rule: rgba(22, 19, 15, 0.12);
+@pdp-sand: #f6f3ee;
+@pdp-serif: 'Cormorant Garamond', 'Times New Roman', Georgia, serif;
+
+.pdp {
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: 8px 0 40px;
+  color: @pdp-ink;
+}
+
+.pdp-breadcrumb {
+  padding: 0 24px 24px;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+
+  a,
+  .ant-breadcrumb-separator,
+  .ant-breadcrumb-link {
+    color: @pdp-muted;
+  }
+
+  a:hover {
+    color: @pdp-ink;
+  }
+}
+
+// Gallery ------------------------------------------------------------------
+
+.pdp-gallery {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 40px;
+
+  &__thumbs {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    flex: 0 0 72px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  &__thumb {
+    display: block;
+    width: 72px;
+    height: 72px;
+    padding: 0;
+    border: 1px solid transparent;
+    background: @pdp-sand;
+    cursor: pointer;
+    opacity: 0.6;
+    transition: opacity 0.2s ease, border-color 0.2s ease;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    &:hover,
+    &.is-active {
+      opacity: 1;
+    }
+
+    &.is-active {
+      border-color: @pdp-ink;
+    }
+  }
+
+  // A small triangle marks the video thumbnail.
+  &__play {
+    display: block;
+    width: 0;
+    height: 0;
+    margin: 0 auto;
+    border-style: solid;
+    border-width: 10px 0 10px 16px;
+    border-color: transparent transparent transparent @pdp-ink;
+  }
+
+  &__stage {
+    position: relative;
+    flex: 1;
+    margin: 0;
+    background: @pdp-sand;
+    aspect-ratio: 1;
+    overflow: hidden;
+
+    img,
+    iframe {
+      width: 100%;
+      height: 100%;
+      display: block;
+      border: 0;
+    }
+
+    img {
+      object-fit: contain;
+    }
+  }
+
+  &__bookmark {
+    position: absolute;
+    top: 0;
+    right: 0;
+    z-index: 2;
+  }
+}
+
+// Buying column ------------------------------------------------------------
+
+.pdp-info {
+  position: sticky;
+  top: 24px;
+  max-width: 440px;
+  padding-top: 24px;
+
+  &__eyebrow {
+    margin: 0 0 14px;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: @pdp-muted;
+  }
+}
+
+.pdp-buy {
+  &__title {
+    margin: 0 0 10px;
+    font-family: @pdp-serif;
+    font-size: 30px;
+    font-weight: 400;
+    line-height: 1.2;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: @pdp-ink;
+  }
+
+  &__ref {
+    margin: 0 0 22px;
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    color: @pdp-muted;
+  }
+
+  &__price {
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+    margin-bottom: 32px;
+
+    .ant-statistic-content {
+      font-size: 18px;
+      font-weight: 400;
+      color: @pdp-ink;
+    }
+  }
+
+  &__was .ant-statistic-content {
+    font-size: 14px;
+    color: @pdp-muted;
+    text-decoration: line-through;
+  }
+
+  &__form {
+    .ant-form-item {
+      margin-bottom: 18px;
+    }
+
+    .ant-form-item-label {
+      line-height: 1.6;
+      padding-bottom: 6px;
+
+      label {
+        font-size: 11px;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: @pdp-muted;
+
+        &::after {
+          content: '';
+        }
+      }
+    }
+
+    .ant-select-selection,
+    .ant-input {
+      height: 44px;
+      border-radius: 0;
+      border-color: @pdp-rule;
+    }
+
+    .ant-select-selection__rendered {
+      line-height: 42px;
+    }
+  }
+
+  &__colors {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  // A swatch inside a ring; the ring darkens to mark the chosen colour.
+  &__color {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    border: 1px solid transparent;
+    border-radius: 50%;
+    background: transparent;
+    cursor: pointer;
+    transition: border-color 0.15s ease;
+
+    &:hover {
+      border-color: @pdp-rule;
+    }
+
+    &:focus-visible {
+      outline: 2px solid @pdp-ink;
+      outline-offset: 2px;
+    }
+
+    &--selected,
+    &--selected:hover {
+      border-color: @pdp-ink;
+    }
+  }
+
+  &__color-swatch {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.12);
+  }
+
+  &__actions {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 28px;
+
+    .ant-btn {
+      height: 52px;
+      margin: 0;
+      border-radius: 0;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+    }
+  }
+
+  &__cta.ant-btn,
+  &__cta.ant-btn:hover,
+  &__cta.ant-btn:focus {
+    background: @pdp-ink;
+    border-color: @pdp-ink;
+    color: #fff;
+  }
+
+  &__cta.ant-btn:hover {
+    opacity: 0.85;
+  }
+
+  &__secondary.ant-btn {
+    background: transparent;
+    border-color: @pdp-ink;
+    color: @pdp-ink;
+
+    &:hover,
+    &:focus {
+      background: @pdp-ink;
+      border-color: @pdp-ink;
+      color: #fff;
+    }
+  }
+
+  .ant-btn[disabled],
+  .ant-btn[disabled]:hover {
+    background: @pdp-sand;
+    border-color: @pdp-rule;
+    color: @pdp-muted;
+    opacity: 1;
+  }
+}
+
+// Details accordion --------------------------------------------------------
+
+.pdp-accordion {
+  margin-top: 40px;
+  border-top: 1px solid @pdp-rule;
+
+  details {
+    border-bottom: 1px solid @pdp-rule;
+  }
+
+  summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 0;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    cursor: pointer;
+    list-style: none;
+
+    &::-webkit-details-marker {
+      display: none;
+    }
+
+    &::after {
+      content: '+';
+      font-size: 18px;
+      font-weight: 300;
+      letter-spacing: 0;
+    }
+  }
+
+  details[open] summary::after {
+    content: '\2212';
+  }
+
+  &__text {
+    margin: 0 0 24px;
+    font-size: 14px;
+    line-height: 1.8;
+    color: @pdp-muted;
+    white-space: pre-line;
+  }
+}
+
+.pdp-specs {
+  margin: 0 0 20px;
+
+  &__row {
+    display: flex;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 10px 0;
+    font-size: 13px;
+
+    & + & {
+      border-top: 1px solid @pdp-rule;
+    }
+  }
+
+  dt {
+    color: @pdp-muted;
+  }
+
+  dd {
+    margin: 0;
+    text-align: right;
+    color: @pdp-ink;
+  }
+}
+
+.pdp-related {
+  margin-top: 64px;
+  padding-top: 48px;
+  border-top: 1px solid @pdp-rule;
+}
+
+@media only screen and (max-width: 767px) {
+  .pdp-info {
+    position: static;
+    max-width: none;
+    padding: 0 8px;
+  }
+
+  // Thumbnails move beneath the main image and scroll sideways on phones.
+  .pdp-gallery {
+    flex-direction: column-reverse;
+    margin-bottom: 24px;
+
+    &__thumbs {
+      flex-direction: row;
+      flex: none;
+      overflow-x: auto;
+    }
+
+    &__thumb {
+      width: 60px;
+      height: 60px;
+    }
+  }
+
+  .pdp-buy__title {
+    font-size: 24px;
+  }
+}
+
+// Category page filter bar: price and sort order on one line, wrapping onto
+// two on narrow screens. Spacing uses margins rather than flex gap.
+.category-filter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 32px;
+  padding: 20px 0;
+  border-top: 1px solid #e8e8e8;
+  border-bottom: 1px solid #e8e8e8;
+
+  &__group {
+    display: flex;
+    align-items: center;
+    flex-wrap: nowrap;
+
+    > * + * {
+      margin-left: 16px;
+    }
+  }
+
+  &__group--price {
+    flex: 1 1 auto;
+    min-width: 0;
+    margin-right: 48px;
+  }
+
+  &__label {
+    flex: none;
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    color: #8c8c8c;
+  }
+
+  &__slider {
+    flex: 0 1 320px;
+    min-width: 140px;
+
+    .ant-slider {
+      margin: 10px 6px;
+    }
+  }
+
+  &__range {
+    flex: none;
+    font-size: 13px;
+    white-space: nowrap;
+    color: #16130f;
+  }
+
+  @media (max-width: 767px) {
+    &__group--price {
+      flex-basis: 100%;
+      margin-right: 0;
+      margin-bottom: 16px;
+    }
+  }
 }

@@ -1,6 +1,5 @@
 import { json } from 'body-parser';
 import { Express } from 'express';
-import stripeLocal from 'stripe-local';
 
 import ServerModule from '@gqlapp/module-server-ts';
 import { log } from '@gqlapp/core-common';
@@ -19,11 +18,18 @@ const { webhookUrl, enabled } = settings.stripe.subscription;
  * Requests Stripe events and sends them to our webhook in development mode.
  */
 if (__DEV__ && enabled && process.env.STRIPE_SECRET_KEY) {
-  log.debug('Starting stripe-local proxy');
-  stripeLocal({
-    secretKey: process.env.STRIPE_SECRET_KEY,
-    webhookUrl: `http://localhost:${__SERVER_PORT__}${webhookUrl}`
-  });
+  try {
+    // `stripe-local` is no longer published to npm, so it is loaded lazily and
+    // only when a developer has installed it and provided a Stripe secret key.
+    const stripeLocal = require('stripe-local');
+    log.debug('Starting stripe-local proxy');
+    stripeLocal({
+      secretKey: process.env.STRIPE_SECRET_KEY,
+      webhookUrl: `http://localhost:${__SERVER_PORT__}${webhookUrl}`
+    });
+  } catch (e) {
+    log.warn('stripe-local is not installed, skipping the local Stripe webhook proxy');
+  }
 }
 
 const createContextFunc = async ({ req }: any) => ({

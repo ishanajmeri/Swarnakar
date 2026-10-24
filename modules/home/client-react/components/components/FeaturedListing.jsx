@@ -188,7 +188,7 @@ class Content5 extends React.PureComponent {
                 Compo={RelatedCardComponent}
                 settings={carouselSettings(itemLength)}
                 data={listings.edges}
-                height={'400px'}
+                height={'480px'}
                 node={true}
                 itemName={'listing'}
                 componentProps={{ currentUser: currentUser, history: history }}

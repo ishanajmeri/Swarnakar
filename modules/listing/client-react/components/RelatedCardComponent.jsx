@@ -1,64 +1,26 @@
 import React, { Component } from 'react';
-import { graphql } from 'react-apollo';
-import ADD_TO_CART from '@gqlapp/order-client-react/graphql/AddToCart.graphql';
 import PropTypes from 'prop-types';
 import { Link } from 'react-router-dom';
-import { message, Card, Icon, Statistic, Row, Col, Divider, Typography } from 'antd';
-import { Button } from '@gqlapp/look-client-react';
-import { compose } from '@gqlapp/core-common';
-import { FormError } from '@gqlapp/forms-client-react';
 
+import { compose } from '@gqlapp/core-common';
 import { IfLoggedIn } from '@gqlapp/user-client-react/containers/Auth';
-import CurrencyDisplay from '@gqlapp/currency-client-react/containers/CurrencyDisplay';
+
 import BookmarkComponent from './BookmarkComponent';
 import { withToogleListingBookmark } from '../containers/ListingOperations';
 
-const { Meta } = Card;
-const { Title, Text } = Typography;
+const amountFormatter = new Intl.NumberFormat('en-IN', { maximumFractionDigits: 0 });
 
-const NewLabel = () => {
-  return <div className="listing-card-new-label">New</div>;
-};
+// Prices read as "INR 219,000" rather than a symbol with decimals, so the
+// figures line up down a grid of cards.
+const formatPrice = value => `INR ${amountFormatter.format(value)}`;
 
-const DailyDiscount = () => {
-  return <div className="listing-card-new-label">New</div>;
-};
+/**
+ * Product card: image over a neutral ground, wishlist heart, then the name,
+ * the price and a single link through to the piece.
+ */
 class RelatedCardComponent extends Component {
-  constructor(props) {
-    super(props);
-    this.carousel = React.createRef();
-  }
+  state = { imageIndex: 0 };
 
-  handleSubmit = async (listing, redirect) => {
-    const { currentUser, history } = this.props;
-    // console.log('object', this.props);
-    // Call Mutation
-    const obj = {
-      consumerId: currentUser.id,
-      orderDetail: {
-        cost: listing.isDailyDeal
-          ? parseInt(listing.listingCost.cost - listing.listingCost.cost * (listing.listingCost.dailyDiscount / 100))
-          : parseInt(listing.listingCost.cost),
-        listingId: listing.id,
-        isOrderOptions: listing.isOrderOptions,
-        title: listing.title,
-        quantity: 1,
-        // date:values.date,
-        thumbnail: listing.listingImages[0].imageUrl
-      }
-    };
-
-    try {
-      await this.props.addToCart(obj);
-    } catch (e) {
-      message.error('Failed!');
-      console.log(e);
-      throw new FormError('Failed!', e);
-    }
-
-    // Add Message
-    redirect ? history.push('/checkout-cart') : message.success('Success! Complete your Order.');
-  };
   bookmarkListing = async (id, userId) => {
     try {
       await this.props.addOrRemoveListingBookmark(id, userId);
@@ -68,163 +30,77 @@ class RelatedCardComponent extends Component {
   };
 
   render() {
-    // To Do: check if it is not present then set as default value
-    const { currentUser, loading, onSubmit, history } = this.props;
-    const componentStyle = this.props.componentStyle;
-    let listing = this.props.listing;
+    const { currentUser, componentStyle } = this.props;
+    const listing = this.props.listing || this.props.item;
+
     if (!listing) {
-      listing = this.props.item;
+      return null;
     }
 
-    const listing_id = listing && listing.id;
-    const listing_is_new = listing && listing.isNew;
-    const isDailyDeal = listing && listing.isDailyDeal;
-    const dailyDiscount = listing && listing.listingCost && listing.listingCost.dailyDiscount;
-    const listing_img =
-      listing && listing.listingImages.length !== 0 && listing.listingImages && listing.listingImages[0].imageUrl;
-
-    const rent_per_day = listing && listing.listingCost && listing.listingCost.cost;
+    const images = listing.listingImages || [];
+    const image = images[Math.min(this.state.imageIndex, images.length - 1)];
+    const cost = listing.listingCost && listing.listingCost.cost;
+    const discount = listing.listingCost && listing.listingCost.dailyDiscount;
+    const payable = listing.isDailyDeal && discount ? cost - (cost * discount) / 100 : cost;
+    const detailUrl = `/listing-detail/${listing.id}`;
 
     return (
-      <div style={componentStyle} className="listing-card-component-wrapper">
-        <IfLoggedIn>
-          <BookmarkComponent
-            handleBookmark={() => this.bookmarkListing(listing.id, currentUser.id)}
-            listing={listing}
-            currentUser={currentUser}
-          />
-        </IfLoggedIn>
-        {listing_is_new && <NewLabel />}
-        <div align="center" style={{ padding: '20px', zIndex: 1, position: 'absolute', bottom: 0, width: '100%' }}>
-          <Button
-            block
-            onClick={() =>
-              !currentUser
-                ? history.push(`/login?redirectBack=${history && history.location && history.location.pathname}`)
-                : this.handleSubmit(listing, false)
-            }
-          >
-            <Icon type="plus-circle" /> Add to Cart
-          </Button>
-          <br />
-          <br />
-          <Button
-            type="primary"
-            block
-            onClick={() =>
-              !currentUser
-                ? history.push(`/login?redirectBack=${history && history.location && history.location.pathname}`)
-                : this.handleSubmit(listing, true)
-            }
-          >
-            <Icon type="shopping" /> Book Now
-          </Button>
-        </div>
-        <Link className="listing-link" to={`/listing-detail/${listing_id}`}>
-          <Card
-            style={{ width: '100%' }}
-            bodyStyle={{ margin: '0px' }}
-            hoverable
-            cover={
-              <div
-                style={{
-                  overflow: 'hidden',
-
-                  height: '230px',
-
-                  borderRadius: '8px 8px 0px 0px'
-                }}
-                align="center"
-              >
-                <img
-                  src={listing_img}
-                  style={{
-                    height: '100%'
-                  }}
-                />
-              </div>
-            }
-          >
-            <Meta
-              title={
-                <span
-                  style={{
-                    fontSize: '20px',
-                    overflow: 'hidden',
-                    lineClamp: 1,
-                    display: 'box'
-                  }}
-                >
-                  {listing && listing.title}
-                </span>
-              }
-              description={
-                <Row style={{ height: '70px' }}>
-                  <Col span={12}>
-                    {isDailyDeal ? (
-                      <>
-                        <CurrencyDisplay
-                          style={{ display: 'inline' }}
-                          input={(rent_per_day - rent_per_day * (dailyDiscount / 100)).toFixed(2)}
-                        />
-                        <CurrencyDisplay
-                          input={rent_per_day.toFixed(2)}
-                          valueStyle={{
-                            textDecoration: 'line-through',
-                            fontSize: '15px'
-                          }}
-                        />
-                      </>
-                    ) : (
-                      <CurrencyDisplay input={rent_per_day.toFixed(2)} />
-                    )}
-                  </Col>
-                  {isDailyDeal && (
-                    <Col align="right" span={12} style={{}}>
-                      <Statistic
-                        title=""
-                        precision={2}
-                        valueStyle={{ color: '#cf1322' }}
-                        value={dailyDiscount && dailyDiscount.toFixed(2)}
-                        suffix={'%'}
-                        prefix={<Icon type="arrow-down" />}
-                      />
-                    </Col>
-                  )}
-                </Row>
-              }
+      <article className="pcard" style={componentStyle}>
+        <div className="pcard__frame">
+          <Link to={detailUrl}>{image && <img className="pcard__img" src={image.imageUrl} alt={listing.title} />}</Link>
+          <IfLoggedIn>
+            <BookmarkComponent
+              handleBookmark={() => this.bookmarkListing(listing.id, currentUser && currentUser.id)}
+              listing={listing}
+              currentUser={currentUser}
             />
-            <br />
-            <br />
-            <br />
-            <br />
-          </Card>
+          </IfLoggedIn>
+          {listing.isNew && <span className="pcard__flag">New</span>}
+        </div>
+
+        {images.length > 1 && (
+          <div className="pcard__indicators">
+            {images.map((img, index) => (
+              <button
+                key={img.id || index}
+                type="button"
+                aria-label={`Show image ${index + 1} of ${images.length}`}
+                className={`pcard__indicator${index === this.state.imageIndex ? ' is-active' : ''}`}
+                onMouseEnter={() => this.setState({ imageIndex: index })}
+                onFocus={() => this.setState({ imageIndex: index })}
+                onClick={event => {
+                  event.preventDefault();
+                  this.setState({ imageIndex: index });
+                }}
+              />
+            ))}
+          </div>
+        )}
+
+        <Link className="pcard__body" to={detailUrl}>
+          <h3 className="pcard__title">{listing.title}</h3>
+          {typeof cost === 'number' && (
+            <p className="pcard__price">
+              {formatPrice(payable)}
+              {payable !== cost && <span className="pcard__was">{formatPrice(cost)}</span>}
+            </p>
+          )}
         </Link>
-      </div>
+
+        <Link className="pcard__cta" to={detailUrl}>
+          Discover
+        </Link>
+      </article>
     );
   }
 }
 
 RelatedCardComponent.propTypes = {
-  listing: PropTypes.object.isRequired,
+  listing: PropTypes.object,
+  item: PropTypes.object,
   addOrRemoveListingBookmark: PropTypes.func,
   currentUser: PropTypes.object,
-  listingBookmarkStatus: PropTypes.bool
+  componentStyle: PropTypes.object
 };
 
-export default compose(
-  withToogleListingBookmark,
-  graphql(ADD_TO_CART, {
-    props: ({ mutate }) => ({
-      addToCart: async values => {
-        // console.log('mutation start', values);
-        await mutate({
-          variables: {
-            input: values
-          }
-        });
-        // console.log(values, 'mutation called');
-      }
-    })
-  })
-)(RelatedCardComponent);
+export default compose(withToogleListingBookmark)(RelatedCardComponent);

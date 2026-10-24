@@ -1,0 +1,8 @@
+query colors {
+  colors {
+    id
+    code
+    name
+    hex
+  }
+}

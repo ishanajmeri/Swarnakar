@@ -19,18 +19,48 @@ fragment OrderInfo on Order {
     isOrderOptions
     pooja
     labCertificate
-    ringSize
+    listingSizeId
+    sizeLabel
+    sizeUnit
+    sizeChartTitle
+    sizeExtraCost
+    listingColorId
+    colorName
     quantity
     referedBy
     gst
     firm
     listing {
+      id
       isQuantityFixed
       isDiscount
       isRing
       isPooja
       isLabCertificate
-      isRingSize
+      sizeChart {
+        id
+        title
+      }
+      listingSizes {
+        id
+        extraCost
+        inventoryCount
+        isActive
+        size {
+          id
+          label
+          description
+        }
+      }
+      listingColors {
+        id
+        isActive
+        color {
+          id
+          name
+          hex
+        }
+      }
     }
     # date
     title

@@ -2,31 +2,20 @@ import React from 'react';
 import styled from 'styled-components';
 import PropTypes from 'prop-types';
 import { withRouter, NavLink } from 'react-router-dom';
-import { Drawer, Menu, Icon, Row, Col, Layout, Input, Divider, Tag } from 'antd';
+import { Drawer, Menu, Icon, Row, Col, Layout, Divider } from 'antd';
 import UserAvatar from '@gqlapp/user-client-react/containers/UserAvatar';
 import { Parallax } from 'rc-scroll-anim';
 import NavItemCart from '@gqlapp/order-client-react/containers/NavItemWithUser';
-import SearchComponent from '@gqlapp/listing-client-react/containers/SearchComponent';
 import CategoriesNavbarItem from '@gqlapp/category-client-react/containers/CategoriesNavbarItem.web';
-import CurrencyDropDown from '@gqlapp/currency-client-react/containers/CurrencyDropDown';
 import MenuItem from './MenuItem';
 import LoggedIn from '../auth/LoggedIn';
 import DropDown from './Dropdown';
 import AccountDrawer from './navbar-components/AccountDrawer';
 import GemsDrawer from './navbar-components/GemsDrawer';
 import CartDrawer from './navbar-components/CartDrawer';
-import SearchDrawer from './navbar-components/SearchDrawer';
 
-const { CheckableTag } = Tag;
 const { SubMenu } = Menu;
-const { Search } = Input;
 
-const AboutUs = styled.span`
-  color: black;
-  &:hover {
-    color: #1890ff;
-  }
-`;
 const ref = { modules: null };
 
 const { Header } = Layout;
@@ -48,24 +37,51 @@ const dataStones = [
     ]
   }
 ];
-const Text = styled.i`
-  margin-right: 9px;
-  position: relative;
-  bottom: 24px;
-  font-size: 10px;
-  color: black;
+// Typographic wordmark used in place of the logo image. The serif and the gold
+// hairline match the palette the home page uses.
+const Brand = styled.div`
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
 `;
-const Text1 = styled.i`
-  position: relative;
-  bottom: 23px;
-  font-size: 10px;
-  color: black;
+
+const BrandName = styled.span`
+  font-family: 'Cormorant Garamond', 'Times New Roman', Georgia, serif;
+  font-size: ${props => (props.small ? '20px' : '34px')};
+  font-weight: 500;
+  letter-spacing: ${props => (props.small ? '0.22em' : '0.3em')};
+  /* Tracking leaves a gap after the final letter, which throws the centring off.
+     A negative right margin absorbs exactly that gap, so the letters sit
+     optically centred. Indenting instead would push the last glyph out of the
+     box, where it gets clipped. */
+  margin-right: ${props => (props.small ? '-0.22em' : '-0.3em')};
+  text-transform: uppercase;
+  color: #16130f;
+  white-space: nowrap;
+  transition: color 0.3s ease;
 `;
-const Text2 = styled.i`
-  position: relative;
-  bottom: 19px;
-  font-size: 10px;
-  color: black;
+
+const BrandRule = styled.div`
+  width: ${props => (props.small ? '28px' : '46px')};
+  height: 1px;
+  margin-top: ${props => (props.small ? '6px' : '10px')};
+  background: #b08d4f;
+`;
+
+const NavBarLeft = styled.div`
+  display: flex;
+  align-items: center;
+  padding-left: 16px;
+`;
+
+const BrandLink = styled(NavLink)`
+  display: inline-block;
+
+  &:hover span {
+    color: #7d1128;
+  }
 `;
 
 const LineTop = styled.div`
@@ -118,52 +134,36 @@ class NavBar extends React.Component {
           <Row className="navbar-wrapper">
             <Col span={24}>
               <div align="right" className="navbar-contact-menu">
-                <Row
-                  // style={{ lineHeight: '70px' }}
-                  align="middle"
-                >
+                <Row type="flex" align="middle">
                   <Col xs={1} md={2} lg={0} align="left" />
                   <Col xs={5} md={4} lg={8} align="left">
-                    <Col span={24}>
-                      <CurrencyDropDown />
+                    <NavBarLeft>
                       {!isMobile && (
-                        <>
-                          &nbsp; &nbsp;
-                          <DropDown
-                            id="navbar-cart-dropdown"
-                            placement="bottomLeft"
-                            style={{ width: '400px' }}
-                            noMenu={true}
-                            trigger={['hover']}
-                            content={
-                              <>
-                                <Icon type="shopping" style={{ marginRight: '5px' }} />
-                                {'Cart '}
-                              </>
-                            }
-                          >
-                            <NavItemCart />
-                          </DropDown>
-                          &nbsp; &nbsp;
-                          <NavLink className="navbar-link" to="/about-us">
-                            <AboutUs>About us</AboutUs>
-                          </NavLink>
-                          &nbsp; &nbsp;
-                          <CheckableTag checked={true}>Since 2005</CheckableTag>
-                        </>
+                        <DropDown
+                          id="navbar-cart-dropdown"
+                          placement="bottomLeft"
+                          style={{ width: '400px' }}
+                          noMenu={true}
+                          trigger={['hover']}
+                          content={
+                            <>
+                              <Icon type="shopping" style={{ marginRight: '5px' }} />
+                              {'Cart '}
+                            </>
+                          }
+                        >
+                          <NavItemCart />
+                        </DropDown>
                       )}
-                    </Col>
-                    <Col xs={0} md={0} lg={24} align="right">
                       <Menu
                         onClick={this.handleClick}
                         selectedKeys={[this.props.location.pathname]}
                         mode="horizontal"
                         overflowedIndicator={'See More'}
                         style={{
-                          lineHeight: '0px',
-                          position: 'relative',
-                          bottom: '15px',
-                          background: '#f7f7f7'
+                          lineHeight: '32px',
+                          background: 'transparent',
+                          borderBottom: 'none'
                         }}
                       >
                         {__DEV__ && (
@@ -184,30 +184,17 @@ class NavBar extends React.Component {
                           </MenuItem>
                         </LoggedIn>
                       </Menu>
-                    </Col>
+                    </NavBarLeft>
                   </Col>
-                  <Col xs={12} md={12} lg={6} align="right">
-                    <NavLink to="/">
-                      <div style={{ height: !isMobile ? '80px' : '88px' }} className="navbar-logo-img">
-                        <img
-                          height={'65px'}
-                          src={
-                            'https://res.cloudinary.com/approxyma/image/upload/v1596304728/rsz_logo_final-0-removebg-preview_biq5n2.png'
-                          }
-                          alt="Mountain"
-                        />
-                        <br />
-                        <Text>{'Widest range @ Affordable price'}</Text>
-                        {/* <Text1>{' & '}</Text1> */}
-                        {/* <Text2>{'Affordable price'}</Text2> */}
-                      </div>
-                    </NavLink>
+                  <Col xs={12} md={12} lg={6} align="center">
+                    <BrandLink to="/">
+                      <Brand style={{ height: !isMobile ? '80px' : '88px' }}>
+                        <BrandName small={isMobile}>Swarnakar</BrandName>
+                        <BrandRule small={isMobile} />
+                      </Brand>
+                    </BrandLink>
                   </Col>
                   <Col xs={0} md={0} lg={10} align="right">
-                    <Col span={24} style={{ lineHeight: '40px', paddingTop: '5px' }}>
-                      <SearchComponent history={history} />
-                      {/* <span style={{ color: '#676767', marginLeft: '5px' }}>Since 2005</span> */}
-                    </Col>
                     <Col span={24} style={{ lineHeight: '25px' }}>
                       <Menu
                         onClick={this.handleClick}
@@ -250,13 +237,6 @@ class NavBar extends React.Component {
                           {ref.modules.navItemsUser}
                         </SubMenu>
                         <Divider type="vertical" />
-                        {/* <MenuItem key="account">Account</MenuItem> */}
-                        <MenuItem key="/daily-deal">
-                          <NavLink to="/daily-deal">
-                            <Icon type="schedule" /> Month&apos;s Gemstone
-                          </NavLink>
-                        </MenuItem>
-                        <Divider type="vertical" />
                         {ref.modules.navItemsRight}
 
                         {/* <MenuItem key="login">Login</MenuItem> */}
@@ -269,51 +249,39 @@ class NavBar extends React.Component {
             <Col span={24}>
               <LineTop />
               <Row>
-                {/* <Col align="left" xs={12} md={12} lg={0}>
-                  <NavLink to="/" className="nav-link">
-                    <img
-                      height="40px"
-                      src={
-                        "https://res.cloudinary.com/approxyma/image/upload/v1596304728/rsz_logo_final-0-removebg-preview_biq5n2.png"
-                      }
-                      className="navbar-logo-img"
-                      alt="Mountain"
-                    />
-                  </NavLink>
-                </Col> */}
-                <Col xs={0} md={0} lg={2} align="left">
+                <Col
+                  xs={0}
+                  md={0}
+                  lg={2}
+                  align="left"
+                  style={{
+                    width: 'fit-content'
+                  }}
+                >
                   <Parallax
                     location="page-layout"
                     animation={{ opacity: 1, playScale: [1, 1.3] }}
                     style={{ opacity: 0 }}
                   >
-                    <NavLink to="/" className="nav-link">
-                      <img
-                        height="35px"
-                        src={
-                          'https://res.cloudinary.com/approxyma/image/upload/v1596304728/rsz_logo_final-0-removebg-preview_biq5n2.png'
-                        }
-                        // className="navbar-logo-img"
-                        style={{ marginTop: '-20px' }}
-                        alt="Mountain"
-                      />
-                    </NavLink>
+                    <BrandLink to="/" className="nav-link">
+                      <Brand style={{ marginTop: '-20px' }}>
+                        <BrandName small>Swarnakar</BrandName>
+                        <BrandRule small />
+                      </Brand>
+                    </BrandLink>
                   </Parallax>
                 </Col>
                 <Col xs={0} md={0} lg={20} align="center">
                   <CategoriesNavbarItem location={location} match={match} history={history} mobile={false} />
                 </Col>
-                <Col xs={6} md={6} lg={0} align="center" style={{ lineHeight: '0px' }}>
+                <Col xs={8} md={8} lg={0} align="center" style={{ lineHeight: '0px' }}>
                   <GemsDrawer location={location} match={match} history={history} />
                 </Col>
-                <Col xs={6} md={6} lg={0} align="center" style={{ lineHeight: '0px' }}>
-                  <SearchDrawer history={history} />
-                </Col>
-                <Col xs={6} md={6} lg={0} style={{ lineHeight: '0px' }}>
+                <Col xs={8} md={8} lg={0} style={{ lineHeight: '0px' }}>
                   <CartDrawer />
                 </Col>
                 <Col xs={0} md={0} lg={2} align="right" style={{ lineHeight: '40px', overflow: 'hidden' }}></Col>
-                <Col xs={6} md={6} lg={0} style={{ lineHeight: '0px' }}>
+                <Col xs={8} md={8} lg={0} style={{ lineHeight: '0px' }}>
                   <AccountDrawer
                     childrenItems={
                       <Menu

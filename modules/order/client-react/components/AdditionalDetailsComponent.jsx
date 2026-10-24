@@ -6,7 +6,7 @@ import { Row, Col, Modal } from 'antd';
 const Ribbon = styled.div`
   width: ${props => (props.width ? props.width : '150px')};
   bottom: ${props => props.bottom && props.bottom};
-  background: ${props => (props.color ? props.color : 'rgb(123, 159, 199)')};
+  background: ${props => (props.color ? props.color : '#16130f')};
 
   position: absolute;
   right: -2.75em;
@@ -53,11 +53,19 @@ const AdditionalDetailsComponent = props => {
                 </h4>
               </Col>
             )}
-            {details.listing.isRingSize && (
+            {details.sizeLabel && (
               <Col span={24}>
                 <h4>
-                  <span>Ring Size:</span>
-                  <strong>{`  ${details.ringSize ? details.ringSize : 'Not selected'}`}</strong>
+                  <span>{`${details.sizeChartTitle || 'Size'}:`}</span>
+                  <strong>{`  ${details.sizeLabel}`}</strong>
+                </h4>
+              </Col>
+            )}
+            {details.colorName && (
+              <Col span={24}>
+                <h4>
+                  <span>Colour:</span>
+                  <strong>{`  ${details.colorName}`}</strong>
                 </h4>
               </Col>
             )}

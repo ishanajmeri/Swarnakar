@@ -19,6 +19,8 @@ const AddToCartFormSchema = {
 
 const AddToCartForm = props => {
   const { values, visible, details, handleSubmit, setFieldValue, handleVisible, showForm } = props;
+  const sizes = ((details.listing && details.listing.listingSizes) || []).filter(item => item.isActive);
+  const colors = ((details.listing && details.listing.listingColors) || []).filter(item => item.isActive);
   const [addRingPrice, setAddRingPrice] = useState(
     details.addRingOrPendant ? RING.filter(r => r.title === details.addRingOrPendant)[0].price : 0
   );
@@ -120,23 +122,55 @@ const AddToCartForm = props => {
                   {!details.listing.isPooja && !details.listing.isRing && <Col span={2} />}
                 </>
               )}
-              {details.listing.isRingSize && (
-                <>
-                  <Col span={10}>
-                    <Field
-                      name="ringSize"
-                      component={RenderField}
-                      placeholder=" "
-                      type="text"
-                      label="Mention Ring Size or Adjustable (Free Size)"
-                      value={values.ringSize}
-                    />
-                  </Col>
-                  {(!details.listing.isLabCertificate || !details.listing.isPooja || !details.listing.isRing) && (
-                    <Col span={2} />
-                  )}
-                </>
-              )}
+            </>
+          )}
+          {sizes.length > 0 && (
+            <>
+              <Col span={10}>
+                <FormItem label={(details.listing.sizeChart && details.listing.sizeChart.title) || 'Size'}>
+                  <Select
+                    value={values.listingSizeId || undefined}
+                    placeholder="Select a size"
+                    style={{ width: '100%' }}
+                    onChange={value => setFieldValue('listingSizeId', value)}
+                  >
+                    {sizes.map(item => (
+                      <Select.Option
+                        key={item.id}
+                        value={item.id}
+                        // The size already in the cart stays selectable even if it has since sold out.
+                        disabled={item.inventoryCount <= 0 && item.id !== details.listingSizeId}
+                      >
+                        {item.size.label}
+                        {item.extraCost > 0 ? ` (+₹${item.extraCost})` : ''}
+                        {item.inventoryCount <= 0 ? ' - sold out' : ''}
+                      </Select.Option>
+                    ))}
+                  </Select>
+                </FormItem>
+              </Col>
+              <Col span={2} />
+            </>
+          )}
+          {colors.length > 0 && (
+            <>
+              <Col span={10}>
+                <FormItem label="Colour">
+                  <Select
+                    value={values.listingColorId || undefined}
+                    placeholder="Select a colour"
+                    style={{ width: '100%' }}
+                    onChange={value => setFieldValue('listingColorId', value)}
+                  >
+                    {colors.map(item => (
+                      <Select.Option key={item.id} value={item.id}>
+                        {item.color.name}
+                      </Select.Option>
+                    ))}
+                  </Select>
+                </FormItem>
+              </Col>
+              <Col span={2} />
             </>
           )}
           <Col span={10}>
@@ -200,7 +234,9 @@ const AddToCartWithFormik = withFormik({
       addRingOrPendant: (props.details && props.details.addRingOrPendant) || '',
       pooja: (props.details && props.details.pooja) || '',
       labCertificate: (props.details && props.details.labCertificate) || '',
-      ringSize: (props.details && props.details.ringSize) || '',
+      listingSizeId: (props.details && props.details.listingSizeId) || null,
+      listingColorId: (props.details && props.details.listingColorId) || null,
+      listingId: props.details && props.details.listingId,
       cost: (props.details && props.details.cost) || 0,
       isOrderOptions: (props.details && props.details.isOrderOptions) || false,
       // date: (props.details && props.details.date) || '',

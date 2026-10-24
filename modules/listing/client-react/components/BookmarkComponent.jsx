@@ -8,8 +8,8 @@ import { withListingBookmarkStatus } from '../containers/ListingOperations';
 const BookmarkStyle = styled.div`
   position: absolute;
   z-index: 1;
-  right: 6%;
-  top: 3%;
+  right: 12px;
+  top: 12px;
 `;
 
 const BookmarkComponent = props => {
@@ -31,11 +31,11 @@ const BookmarkComponent = props => {
 
   return (
     <BookmarkStyle>
-      <Button shape="circle" onClick={handleClick}>
+      <Button shape="circle" className="bookmark-button" onClick={handleClick}>
         {status && status ? (
-          <Icon type="star" theme="filled" style={{ fontSize: '15px' }} />
+          <Icon type="heart" theme="filled" style={{ fontSize: '17px' }} />
         ) : (
-          <Icon type="star" style={{ fontSize: '15px' }} />
+          <Icon type="heart" style={{ fontSize: '17px' }} />
         )}
       </Button>
     </BookmarkStyle>
@@ -44,7 +44,7 @@ const BookmarkComponent = props => {
 
 BookmarkComponent.propTypes = {
   handleBookmark: PropTypes.func,
-  listingBookmarkStatus: PropTypes.bool,
+  listingBookmarkStatus: PropTypes.bool
 };
 
 export default compose(withListingBookmarkStatus)(BookmarkComponent);

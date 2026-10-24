@@ -8,6 +8,8 @@ import { minLength, required, validate } from '@gqlapp/validation-common-react';
 import { RenderField, RenderUploadMultiple, RenderUpload, RenderCheckBox } from '@gqlapp/look-client-react';
 import RenderFieldNumber from '@gqlapp/look-client-react/ui-antd/components/RenderNumberFIeld';
 import TreeSelectCategory from '../containers/TreeSelectCategory';
+import ListingSizesField from './form-component/ListingSizesField';
+import ListingColorsField from './form-component/ListingColorsField';
 
 const ButtonGroup = Button.Group;
 const { Title } = Typography;
@@ -226,14 +228,23 @@ class ListingFormComponent extends React.Component {
                       label={'Is Pooja'}
                       checked={values.isPooja}
                     />
-                    <Field
-                      name="isRingSize"
-                      component={RenderCheckBox}
-                      type="checkbox"
-                      label={'Is Ring Size'}
-                      checked={values.isRingSize}
-                    />
                   </Col>
+                </Card>
+              </Col>
+              <Col span={24} align="left">
+                <br />
+                <Card title={<strong>Sizes</strong>}>
+                  <ListingSizesField
+                    sizeChartId={values.sizeChartId}
+                    listingSizes={values.listingSizes}
+                    setFieldValue={this.props.setFieldValue}
+                  />
+                </Card>
+              </Col>
+              <Col span={24} align="left">
+                <br />
+                <Card title={<strong>Colours</strong>}>
+                  <ListingColorsField listingColors={values.listingColors} setFieldValue={this.props.setFieldValue} />
                 </Card>
               </Col>
               <Col md={24} xs={0}>
@@ -508,6 +519,32 @@ const ListingWithFormik = withFormik({
         size: '',
         origin: ''
       },
+
+      sizeChartId: (propListing && propListing.sizeChartId) || null,
+      listingSizes:
+        (propListing &&
+          propListing.listingSizes &&
+          propListing.listingSizes.map(item => ({
+            id: item.id,
+            listingId: item.listingId,
+            sizeId: item.sizeId,
+            extraCost: item.extraCost,
+            inventoryCount: item.inventoryCount,
+            isDefault: item.isDefault,
+            isActive: item.isActive
+          }))) ||
+        [],
+      listingColors:
+        (propListing &&
+          propListing.listingColors &&
+          propListing.listingColors.map(item => ({
+            id: item.id,
+            listingId: item.listingId,
+            colorId: item.colorId,
+            isDefault: item.isDefault,
+            isActive: item.isActive
+          }))) ||
+        [],
 
       youtubeUrl: (propListing && propListing.youtubeUrl) || '',
       listingImages: (propListing && propListing.listingImages && propListing.listingImages.map(getListingImage)) || []

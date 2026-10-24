@@ -1,12 +1,7 @@
-const xoauth2 = require('xoauth2');
-
-let xoauth2gen = xoauth2.createXOAuth2Generator({
-  user: process.env.EMAIL_USER,
-  clientId: process.env.CLIENT_ID,
-  clientSecret: process.env.CLIENT_SECRET_KEY,
-  refreshToken: process.env.REFRESH_TOKENS
-});
-
+// Nodemailer requests and refreshes the OAuth2 access token itself when a
+// message is sent, so no token is fetched at boot. Fetching one here made
+// startup depend on the network and crashed the process when the refresh token
+// was rejected.
 export default {
   service: 'gmail',
   auth: {
@@ -14,11 +9,6 @@ export default {
     user: process.env.EMAIL_USER,
     clientId: process.env.CLIENT_ID,
     clientSecret: process.env.CLIENT_SECRET_KEY,
-    refreshToken: process.env.REFRESH_TOKENS,
-    accessToken: xoauth2gen.getToken(function(err) {
-      if (err) {
-        return console.log('Error fetching access token.', err);
-      }
-    })
+    refreshToken: process.env.REFRESH_TOKENS
   }
 };

@@ -9,7 +9,7 @@ import {
   //  CardGroup,
   CardText,
   //  CardTitle,
-  PageLayout,
+  PageLayout
 } from '@gqlapp/look-client-react';
 import { Row, Col, Divider, Icon, Button, Spin as Loader } from 'antd';
 // import UserVerificationsComponent from './verification/UserVerificationsComponent';
@@ -40,8 +40,8 @@ class ProfileView extends React.Component {
           meta={[
             {
               name: 'description',
-              content: `${settings.app.name} - ${t('profile.meta')}`,
-            },
+              content: `${settings.app.name} - ${t('profile.meta')}`
+            }
           ]}
         />
       );
@@ -71,7 +71,7 @@ class ProfileView extends React.Component {
                     fontWeight: 'bold',
                     height: '61px',
                     marginBottom: '0px',
-                    position: 'relative',
+                    position: 'relative'
                   }}
                 >
                   <Icon type="user" /> My Profile
@@ -90,7 +90,7 @@ class ProfileView extends React.Component {
                 />
                 <Divider />
                 <Row type="flex" justify="space-around" align="middle">
-                  <Col align="left" style={{ borderRight: '2px solid #23B195' }} span={12}>
+                  <Col align="left" style={{ borderRight: '2px solid #16130f' }} span={12}>
                     <div>
                       {/* <Col span={24}> */}
                       <h2>
@@ -149,7 +149,9 @@ class ProfileView extends React.Component {
                         <Icon type="shake" /> Mobile
                       </h2>
                       <CardText>
-                        {currentUser.profile && currentUser.profile.mobile ? currentUser.profile.mobile : 'Not Provided'}
+                        {currentUser.profile && currentUser.profile.mobile
+                          ? currentUser.profile.mobile
+                          : 'Not Provided'}
                       </CardText>
                     </div>
                   </Col>
@@ -208,6 +210,6 @@ ProfileView.propTypes = {
   currentUser: PropTypes.object,
   t: PropTypes.func,
   match: PropTypes.object,
-  navigation: PropTypes.object,
+  navigation: PropTypes.object
 };
 export default translate('user')(ProfileView);

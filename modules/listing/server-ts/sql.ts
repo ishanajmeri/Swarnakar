@@ -19,6 +19,27 @@ export interface Listing {
   listingImages: ListingImage[];
   listingCost: ListingCost;
   listingInfo: ListingInfo;
+  sizeChartId: number;
+  listingSizes: ListingSizeItem[];
+  listingColors: ListingColorItem[];
+}
+
+interface ListingColorItem {
+  id: number;
+  listingId: number;
+  colorId: number;
+  isDefault: boolean;
+  isActive: boolean;
+}
+
+interface ListingSizeItem {
+  id: number;
+  listingId: number;
+  sizeId: number;
+  extraCost: number;
+  inventoryCount: number;
+  isDefault: boolean;
+  isActive: boolean;
 }
 
 interface ListingInfo {
@@ -47,7 +68,8 @@ export interface Identifier {
   id: number;
 }
 
-const eager = '[user, listing_images, listing_cost, listing_info, category_item.[category]]';
+const eager =
+  '[user, listing_images, listing_cost, listing_info, category_item.[category], size_chart, listing_sizes(bySortOrder).[size], listing_colors(bySortOrder).[color]]';
 
 export default class ListingDAO extends Model {
   private id: any;
@@ -109,6 +131,30 @@ export default class ListingDAO extends Model {
           from: 'listing.id',
           to: 'category_listing.listing_id'
         }
+      },
+      size_chart: {
+        relation: Model.BelongsToOneRelation,
+        modelClass: SizeChart,
+        join: {
+          from: 'listing.size_chart_id',
+          to: 'size_chart.id'
+        }
+      },
+      listing_sizes: {
+        relation: Model.HasManyRelation,
+        modelClass: ListingSize,
+        join: {
+          from: 'listing.id',
+          to: 'listing_size.listing_id'
+        }
+      },
+      listing_colors: {
+        relation: Model.HasManyRelation,
+        modelClass: ListingColor,
+        join: {
+          from: 'listing.id',
+          to: 'listing_color.listing_id'
+        }
       }
     };
   }
@@ -156,13 +202,13 @@ export default class ListingDAO extends Model {
       }
       if (has(filter, 'lowerCost') && filter.lowerCost !== 0) {
         queryBuilder.where(function() {
-          this.where('listing_cost.cost', '>', filter.lowerCost);
+          this.where('listing_cost.cost', '>=', filter.lowerCost);
         });
       }
 
       if (has(filter, 'upperCost') && filter.upperCost !== 0) {
         queryBuilder.where(function() {
-          this.where('listing_cost.cost', '<', filter.upperCost);
+          this.where('listing_cost.cost', '<=', filter.upperCost);
         });
       }
       if (has(filter, 'weightCategory') && filter.weightCategory !== '') {
@@ -189,21 +235,22 @@ export default class ListingDAO extends Model {
     }
     const rangeQueryBuilder = ListingDAO.query();
 
-    const maxCost = camelizeKeys(
-      await rangeQueryBuilder
-        .from('listing')
-        .leftJoin('listing_cost AS list_cost', 'list_cost.listing_id', 'listing.id')
-        .max('list_cost.cost as var')
-        .first()
-    );
-
-    const minCost = camelizeKeys(
-      await rangeQueryBuilder
-        .from('listing')
-        .leftJoin('listing_cost AS list_cost1', 'list_cost1.listing_id', 'listing.id')
-        .min('list_cost1.cost as var')
-        .first()
-    );
+    // The price range of the listings in view: one category's when the filter
+    // names one, so a category page's price slider spans its own pieces.
+    const costRangeQuery = knex('listing')
+      .leftJoin('listing_cost AS range_cost', 'range_cost.listing_id', 'listing.id')
+      .min('range_cost.cost as min')
+      .max('range_cost.cost as max')
+      .first();
+    if (filter && filter.category) {
+      costRangeQuery
+        .join('category_listing AS range_cl', 'range_cl.listing_id', 'listing.id')
+        .join('category AS range_category', 'range_category.id', 'range_cl.category_id')
+        .where('range_category.title', filter.category);
+    }
+    const costRange = await costRangeQuery;
+    const maxCost = { var: costRange && costRange.max };
+    const minCost = { var: costRange && costRange.min };
 
     const maxWeightCaret = camelizeKeys(
       await rangeQueryBuilder
@@ -286,6 +333,29 @@ export default class ListingDAO extends Model {
     );
     // console.log(query[0]);
     return res;
+  }
+
+  public async sizeCharts() {
+    return camelizeKeys(
+      await SizeChart.query()
+        .eager('sizes(bySortOrder)')
+        .orderBy('id')
+    );
+  }
+
+  public async colors() {
+    return camelizeKeys(await Color.query().orderBy('sort_order'));
+  }
+
+  // One size of a listing, with its size and chart, for pricing a line item.
+  // Returns undefined when the size does not belong to the listing.
+  public async listingSize(listingId: number, listingSizeId: number) {
+    return camelizeKeys(
+      await ListingSize.query()
+        .eager('size.[size_chart]')
+        .where('listing_id', listingId)
+        .findById(listingSizeId)
+    );
   }
 
   public async addListing(params: Listing) {
@@ -462,6 +532,155 @@ class ListingInfo extends Model {
         join: {
           from: 'listing_info.listing_id',
           to: 'listing.id'
+        }
+      }
+    };
+  }
+}
+
+// SizeChart model: one sizing system, e.g. Indian ring sizes.
+export class SizeChart extends Model {
+  static get tableName() {
+    return 'size_chart';
+  }
+
+  static get idColumn() {
+    return 'id';
+  }
+
+  static get relationMappings() {
+    return {
+      sizes: {
+        relation: Model.HasManyRelation,
+        modelClass: Size,
+        join: {
+          from: 'size_chart.id',
+          to: 'size.size_chart_id'
+        }
+      }
+    };
+  }
+}
+
+// Size model: one size within a chart.
+export class Size extends Model {
+  static get tableName() {
+    return 'size';
+  }
+
+  static get idColumn() {
+    return 'id';
+  }
+
+  static get modifiers() {
+    return {
+      bySortOrder(builder: any) {
+        builder.orderBy('sort_order');
+      }
+    };
+  }
+
+  static get relationMappings() {
+    return {
+      size_chart: {
+        relation: Model.BelongsToOneRelation,
+        modelClass: SizeChart,
+        join: {
+          from: 'size.size_chart_id',
+          to: 'size_chart.id'
+        }
+      }
+    };
+  }
+}
+
+// ListingSize model: a size a listing is offered in, with its surcharge and stock.
+export class ListingSize extends Model {
+  static get tableName() {
+    return 'listing_size';
+  }
+
+  static get idColumn() {
+    return 'id';
+  }
+
+  static get modifiers() {
+    return {
+      // Smallest size first, following the chart's order.
+      bySortOrder(builder: any) {
+        builder.orderByRaw('(SELECT sort_order FROM size WHERE size.id = listing_size.size_id)');
+      }
+    };
+  }
+
+  static get relationMappings() {
+    return {
+      listing: {
+        relation: Model.BelongsToOneRelation,
+        modelClass: ListingDAO,
+        join: {
+          from: 'listing_size.listing_id',
+          to: 'listing.id'
+        }
+      },
+      size: {
+        relation: Model.BelongsToOneRelation,
+        modelClass: Size,
+        join: {
+          from: 'listing_size.size_id',
+          to: 'size.id'
+        }
+      }
+    };
+  }
+}
+
+// Color model: a metal colour, e.g. rose gold.
+export class Color extends Model {
+  static get tableName() {
+    return 'color';
+  }
+
+  static get idColumn() {
+    return 'id';
+  }
+}
+
+// ListingColor model: a colour a listing is offered in.
+export class ListingColor extends Model {
+  static get tableName() {
+    return 'listing_color';
+  }
+
+  static get idColumn() {
+    return 'id';
+  }
+
+  static get modifiers() {
+    return {
+      // In the colours' own order: gold, silver, rose gold.
+      bySortOrder(builder: any) {
+        builder.orderByRaw('(SELECT sort_order FROM color WHERE color.id = listing_color.color_id)');
+      }
+    };
+  }
+
+  static get relationMappings() {
+    return {
+      listing: {
+        relation: Model.BelongsToOneRelation,
+        modelClass: ListingDAO,
+        join: {
+          from: 'listing_color.listing_id',
+          to: 'listing.id'
+        }
+      },
+      color: {
+        relation: Model.BelongsToOneRelation,
+        modelClass: Color,
+        join: {
+          from: 'listing_color.color_id',
+          to: 'color.id'
         }
       }
     };
